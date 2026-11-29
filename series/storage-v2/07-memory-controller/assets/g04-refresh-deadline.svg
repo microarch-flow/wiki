@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="612" viewBox="0 0 500 612" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">一次额外写入可能让刷新错过时限</title><desc id="desc">沿用前篇 的 DDR4-1600K 时序，RD A 在 CK0，RD B 在 CK5，WR W0 在 CK13，DQ W0 为 [22,26)，其余 Bank 已预充。本例最迟 CK50 发 REF。CK18 不发 WR W1 时，W0 在 CK26 交付，写恢复 tWR=12 CK，最早 CK38 PRE、CK49 REF、CK329 ACT。若 CK18 发 WR W1，DQ W1 为 [27,31)，最早 CK43 PRE、CK54 REF，晚于时限 4 CK。时间不按图中距离成比例。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="610" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="30" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">一次额外写入，可能让刷新错过时限</text>
+<text x="18" y="52" font-size="13" fill="#526861" text-anchor="start" font-weight="400">沿用 DDR4-1600K 时序；本例最迟 CK50 发 REF。</text>
+<rect x="12" y="65" width="476" height="77" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="88" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">此前已发：RD A@0、RD B@5、WR W0@13</text>
+<text x="24" y="110" font-size="13" fill="#526861" text-anchor="start" font-weight="400">W0 的 DQ 窗口：[22,26)，其余 Bank 已预充。</text>
+<text x="24" y="131" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">现在 CK18，是否继续发送 WR W1？</text>
+<rect x="12" y="151" width="232" height="37" rx="6" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="24" y="175" font-size="16" fill="#39735b" text-anchor="start" font-weight="650">先刷新：不发 WR W1</text>
+<rect x="256" y="151" width="232" height="37" rx="6" fill="#f5e6e1" stroke="#a34e49" stroke-width="1.2"/>
+<text x="268" y="175" font-size="16" fill="#a34e49" text-anchor="start" font-weight="650">继续写：发送 WR W1</text>
+<rect x="12" y="198" width="232" height="48" rx="6" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="24" y="218" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">CK18：W1 暂留写队列</text>
+<text x="24" y="236" font-size="12" fill="#526861" text-anchor="start" font-weight="400">W0 的 DQ 仍将在 [22,26)</text>
+<path d="M128 246L128 260" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="12" y="264" width="232" height="48" rx="6" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="24" y="284" font-size="15" fill="#927740" text-anchor="start" font-weight="650">CK26：末笔写数据结束</text>
+<text x="24" y="302" font-size="12" fill="#526861" text-anchor="start" font-weight="400">W0 已交付到 DQ 接口</text>
+<path d="M128 312L128 342" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="136" y="331" font-size="12" fill="#526861" text-anchor="start" font-weight="400">+12 tWR</text>
+<rect x="12" y="346" width="232" height="48" rx="6" fill="#fffdf7" stroke="#526861" stroke-width="1.2"/>
+<text x="24" y="366" font-size="15" fill="#526861" text-anchor="start" font-weight="650">CK38：最早 PRE</text>
+<text x="24" y="384" font-size="12" fill="#526861" text-anchor="start" font-weight="400">等待写恢复约束满足</text>
+<path d="M128 394L128 424" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="136" y="413" font-size="12" fill="#526861" text-anchor="start" font-weight="400">+11 tRP</text>
+<rect x="12" y="428" width="232" height="48" rx="6" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="24" y="448" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">CK49：可发 REF</text>
+<text x="24" y="466" font-size="12" fill="#526861" text-anchor="start" font-weight="400">未越过最迟 CK50</text>
+<path d="M128 476L128 506" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="136" y="495" font-size="12" fill="#526861" text-anchor="start" font-weight="400">+280 tRFC</text>
+<rect x="12" y="510" width="232" height="48" rx="6" fill="#f1ebf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="24" y="530" font-size="15" fill="#76568c" text-anchor="start" font-weight="650">CK329：允许 ACT</text>
+<text x="24" y="548" font-size="12" fill="#526861" text-anchor="start" font-weight="400">刷新约束解除</text>
+<rect x="256" y="198" width="232" height="48" rx="6" fill="#f5e6e1" stroke="#a34e49" stroke-width="1.2"/>
+<text x="268" y="218" font-size="15" fill="#a34e49" text-anchor="start" font-weight="650">CK18：WR W1</text>
+<text x="268" y="236" font-size="12" fill="#526861" text-anchor="start" font-weight="400">DQ W1：[27,31)</text>
+<path d="M372 246L372 260" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="256" y="264" width="232" height="48" rx="6" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="268" y="284" font-size="15" fill="#927740" text-anchor="start" font-weight="650">CK31：末笔写数据结束</text>
+<text x="268" y="302" font-size="12" fill="#526861" text-anchor="start" font-weight="400">此前 W0 也已交付</text>
+<path d="M372 312L372 342" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="380" y="331" font-size="12" fill="#526861" text-anchor="start" font-weight="400">+12 tWR</text>
+<rect x="256" y="346" width="232" height="48" rx="6" fill="#fffdf7" stroke="#526861" stroke-width="1.2"/>
+<text x="268" y="366" font-size="15" fill="#526861" text-anchor="start" font-weight="650">CK43：最早 PRE</text>
+<text x="268" y="384" font-size="12" fill="#526861" text-anchor="start" font-weight="400">等待写恢复约束满足</text>
+<path d="M372 394L372 424" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="380" y="413" font-size="12" fill="#526861" text-anchor="start" font-weight="400">+11 tRP</text>
+<rect x="256" y="428" width="232" height="48" rx="6" fill="#f5e6e1" stroke="#a34e49" stroke-width="1.2"/>
+<text x="268" y="448" font-size="15" fill="#a34e49" text-anchor="start" font-weight="650">CK54：最早 REF</text>
+<text x="268" y="466" font-size="12" fill="#526861" text-anchor="start" font-weight="400">已越过最迟 CK50</text>
+<rect x="256" y="510" width="232" height="48" rx="6" fill="#f5e6e1" stroke="#a34e49" stroke-width="1.2"/>
+<text x="268" y="530" font-size="15" fill="#a34e49" text-anchor="start" font-weight="650">错过时限 4 CK</text>
+<text x="268" y="548" font-size="12" fill="#526861" text-anchor="start" font-weight="400">此候选不能放行</text>
+<text x="18" y="580" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">WR 本身合法，不代表发出后仍来得及刷新。</text>
+<text x="18" y="600" font-size="12" fill="#526861" text-anchor="start" font-weight="400">图按事件顺序绘制，间距不代表实际 CK 长度。</text>
+</g>
+</svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="638" viewBox="0 0 500 638" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">刷新占用的资源由命令作用范围决定</title><desc id="desc">DDR4 普通全 Bank REF：以 4 个 Bank Group 每组 4 Bank 的 x8 器件为例，同一 Channel 的选中 Rank 0 全部 16 个 Bank 受本次刷新约束，另一 Rank 1 未被刷新覆盖，仍须检查共享 CA/DQ 与切换及命令时序。DDR5 16 Gb x8 器件示例有 8 个 Bank Group、每组 4 Bank；REFsb 选组内编号 2，在 BG0–BG7 分别刷新 Bank 2，共 8 个 Bank，其余 24 Bank 不被本次刷新覆盖，可保留已打开行。发往非目标 Bank 的 ACT 仍须满足 tREFSBRD 等适用限制。不同器件模式查目标手册。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="636" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="30" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">刷新占用的资源，由命令的作用范围决定</text>
+<rect x="16" y="46" width="20" height="14" rx="2" fill="#f1ebf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="43" y="57" font-size="12" fill="#76568c" text-anchor="start" font-weight="650">本次需要预充、刷新</text>
+<rect x="259" y="46" width="20" height="14" rx="2" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="286" y="57" font-size="12" fill="#39735b" text-anchor="start" font-weight="650">未被本次刷新覆盖</text>
+<rect x="12" y="70" width="476" height="220" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="95" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">DDR4：普通全 Bank REF（例：x8 器件）</text>
+<text x="24" y="117" font-size="13" fill="#526861" text-anchor="start" font-weight="400">同一 Channel 选中 Rank 0；Rank 1 不参与。</text>
+<text x="38" y="140" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">Rank 0</text>
+<text x="275" y="140" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">Rank 1</text>
+<text x="82.5" y="154" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">0</text>
+<text x="123.5" y="154" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">1</text>
+<text x="164.5" y="154" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">2</text>
+<text x="205.5" y="154" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">3</text>
+<text x="57" y="175" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG0</text>
+<rect x="65" y="162" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="106" y="162" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="147" y="162" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="188" y="162" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<text x="57" y="199" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG1</text>
+<rect x="65" y="186" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="106" y="186" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="147" y="186" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="188" y="186" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<text x="57" y="223" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG2</text>
+<rect x="65" y="210" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="106" y="210" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="147" y="210" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="188" y="210" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<text x="57" y="247" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG3</text>
+<rect x="65" y="234" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="106" y="234" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="147" y="234" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="188" y="234" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<text x="319.5" y="154" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">0</text>
+<text x="360.5" y="154" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">1</text>
+<text x="401.5" y="154" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">2</text>
+<text x="442.5" y="154" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">3</text>
+<text x="294" y="175" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG0</text>
+<rect x="302" y="162" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="343" y="162" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="384" y="162" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="425" y="162" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="294" y="199" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG1</text>
+<rect x="302" y="186" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="343" y="186" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="384" y="186" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="425" y="186" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="294" y="223" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG2</text>
+<rect x="302" y="210" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="343" y="210" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="384" y="210" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="425" y="210" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="294" y="247" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG3</text>
+<rect x="302" y="234" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="343" y="234" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="384" y="234" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="425" y="234" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="22" y="266" font-size="13" fill="#76568c" text-anchor="start" font-weight="650">Rank 0：全部 16 个 Bank 忙</text>
+<text x="260" y="266" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">Rank 1：可服务其他访问</text>
+<text x="24" y="282" font-size="11" fill="#526861" text-anchor="start" font-weight="400">仍需检查共享 CA/DQ 和适用的切换、命令限制。</text>
+<rect x="12" y="300" width="476" height="304" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="326" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">DDR5：同编号 Bank 刷新 REFsb</text>
+<text x="24" y="349" font-size="13" fill="#526861" text-anchor="start" font-weight="400">例：16 Gb ×8 器件，8 个 Bank Group，每组 4 Bank。</text>
+<text x="24" y="367" font-size="13" fill="#76568c" text-anchor="start" font-weight="650">本次 REFsb 选择组内编号 2。</text>
+<text x="99.5" y="382" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">0</text>
+<text x="140.5" y="382" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">1</text>
+<text x="181.5" y="382" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">2</text>
+<text x="222.5" y="382" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">3</text>
+<text x="74" y="403" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG0</text>
+<rect x="82" y="390" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="123" y="390" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="164" y="390" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="205" y="390" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="74" y="427" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG1</text>
+<rect x="82" y="414" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="123" y="414" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="164" y="414" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="205" y="414" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="74" y="451" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG2</text>
+<rect x="82" y="438" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="123" y="438" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="164" y="438" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="205" y="438" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="74" y="475" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG3</text>
+<rect x="82" y="462" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="123" y="462" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="164" y="462" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="205" y="462" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="74" y="499" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG4</text>
+<rect x="82" y="486" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="123" y="486" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="164" y="486" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="205" y="486" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="74" y="523" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG5</text>
+<rect x="82" y="510" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="123" y="510" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="164" y="510" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="205" y="510" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="74" y="547" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG6</text>
+<rect x="82" y="534" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="123" y="534" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="164" y="534" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="205" y="534" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="74" y="571" font-size="11" fill="#526861" text-anchor="end" font-weight="400">BG7</text>
+<rect x="82" y="558" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="123" y="558" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<rect x="164" y="558" width="35" height="18" rx="3" fill="#f1ebf7" stroke="#76568c" stroke-width="1"/>
+<rect x="205" y="558" width="35" height="18" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+<text x="274" y="412" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">每组选中 Bank 2</text>
+<text x="274" y="434" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">8 Bank 需预充、刷新</text>
+<text x="274" y="475" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">其余 24 Bank</text>
+<text x="274" y="495" font-size="13" fill="#39735b" text-anchor="start" font-weight="400">不被本次刷新覆盖</text>
+<text x="274" y="515" font-size="13" fill="#39735b" text-anchor="start" font-weight="400">可保留已打开的行</text>
+<text x="274" y="552" font-size="13" fill="#526861" text-anchor="start" font-weight="650">非目标 Bank 的 ACT</text>
+<text x="274" y="571" font-size="13" fill="#526861" text-anchor="start" font-weight="400">仍需满足 tREFSBRD。</text>
+<text x="24" y="593" font-size="11" fill="#526861" text-anchor="start" font-weight="400">不同器件、模式的支持条件和刷新频率需查手册。</text>
+<text x="18" y="626" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">局部刷新缩小阻塞范围，但共享资源仍可能竞争。</text>
+</g>
+</svg>
