@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 613" role="img" aria-labelledby="title desc">
+  <title id="title">选择内存，也在选择物理布局</title>
+  <desc id="desc">概念俯视图。DDR 例：处理器封装中的计算裸片含计算阵列、共享 SRAM、共享片上 NoC、两个内存控制器及 PHY，信号通过封装基板和球连接到主板走线，再通向两个 DIMM。HBM 例：计算裸片同样含计算阵列、共享 SRAM、共享 NoC、内存控制器、PHY；两个 HBM stack 与算力裸片在共同封装内通过高密度硅中介层示意连接。供电、地和其他 I/O 也需要位置和布线资源。布局仅用于认识相互约束，不能按图推导真实面积、时钟、距离和比例。</desc>
+  <defs>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#934c4c"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="611" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="21" fill="#173d35" font-weight="700" text-anchor="start">选择内存，也在选择物理布局</text>
+    <rect x="19" y="52" width="522" height="246" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="77" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">① DDR：PHY、封装球与主板走线要对应</text>
+    <rect x="31" y="90" width="498" height="195" rx="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="43" y="109" font-size="14" fill="#925b3d" font-weight="700" text-anchor="start">主板</text>
+    <rect x="49" y="116" width="275" height="152" rx="5" fill="#e9eee8" stroke="#526860" stroke-width="1.3"/>
+    <text x="59" y="132" font-size="14" fill="#526860" font-weight="700" text-anchor="start">处理器封装</text>
+    <rect x="59" y="139" width="238" height="104" rx="5" fill="#fffdf7" stroke="#39735b" stroke-width="1.3"/>
+    <text x="67" y="151" font-size="11" fill="#39735b" font-weight="700" text-anchor="start">计算裸片</text>
+    <rect x="65" y="157" width="82" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="106.0" y="177.16" font-size="13" fill="#39735b" font-weight="700" text-anchor="middle">计算阵列</text>
+    <rect x="65" y="195" width="82" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="106.0" y="214.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">共享 SRAM</text>
+    <path d="M106 189 V195" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="153" y="153" width="57" height="77" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="181.5" y="195.98" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">NoC</text>
+    <rect x="217" y="148" width="40" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="237.0" y="170.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">MC0</text>
+    <rect x="262" y="148" width="29" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="276.5" y="170.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">PHY</text>
+    <path d="M210 167 H217" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M257 167 H262" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="313" cy="167" r="4" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <rect x="415" y="147" width="102" height="40" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="466.0" y="171.8" font-size="15" fill="#09677b" font-weight="700" text-anchor="middle">DIMM 0</text>
+    <path d="M291 163 H415" fill="none" stroke="#09677b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 167 H415" fill="none" stroke="#09677b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 171 H415" fill="none" stroke="#09677b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="217" y="199" width="40" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="237.0" y="221.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">MC1</text>
+    <rect x="262" y="199" width="29" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="276.5" y="221.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">PHY</text>
+    <path d="M210 218 H217" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M257 218 H262" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="313" cy="218" r="4" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <rect x="415" y="198" width="102" height="40" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="466.0" y="222.8" font-size="15" fill="#09677b" font-weight="700" text-anchor="middle">DIMM 1</text>
+    <path d="M291 214 H415" fill="none" stroke="#09677b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 218 H415" fill="none" stroke="#09677b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 222 H415" fill="none" stroke="#09677b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M147 211 H153" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="363" y="145" font-size="14" fill="#925b3d" font-weight="700" text-anchor="middle">板级布线</text>
+    <text x="185" y="260" font-size="13" fill="#526860" font-weight="400" text-anchor="middle">封装基板与球（示意）</text>
+    <text x="280" y="281" font-size="14" fill="#925b3d" font-weight="700" text-anchor="middle">还要保留供电、接地与其他 I/O 的连接</text>
+    <rect x="19" y="307" width="522" height="251" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="332" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">② HBM：计算裸片与堆栈要在封装内对齐</text>
+    <rect x="31" y="344" width="498" height="200" rx="5" fill="#e9eee8" stroke="#526860" stroke-width="1.3"/>
+    <text x="43" y="363" font-size="14" fill="#526860" font-weight="700" text-anchor="start">共同封装</text>
+    <rect x="46" y="370" width="468" height="153" rx="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="280" y="388" font-size="14" fill="#925b3d" font-weight="700" text-anchor="middle">中介层：高密度横向互连（示意）</text>
+    <rect x="59" y="398" width="238" height="106" rx="5" fill="#fffdf7" stroke="#39735b" stroke-width="1.3"/>
+    <text x="67" y="410" font-size="11" fill="#39735b" font-weight="700" text-anchor="start">计算裸片</text>
+    <rect x="65" y="416" width="82" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="106.0" y="436.16" font-size="13" fill="#39735b" font-weight="700" text-anchor="middle">计算阵列</text>
+    <rect x="65" y="454" width="82" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="106.0" y="473.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">共享 SRAM</text>
+    <path d="M106 448 V454" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="153" y="412" width="57" height="77" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="181.5" y="454.98" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">NoC</text>
+    <path d="M147 470 H153" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="217" y="407" width="40" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="237.0" y="429.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">MC0</text>
+    <rect x="262" y="407" width="29" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="276.5" y="429.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">PHY</text>
+    <path d="M210 426 H217" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M257 426 H262" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="403" y="406" width="99" height="40" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="452.5" y="430.8" font-size="15" fill="#09677b" font-weight="700" text-anchor="middle">HBM 0</text>
+    <path d="M291 419 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 421 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 423 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 425 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 427 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 429 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 431 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 433 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="217" y="458" width="40" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="237.0" y="480.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">MC1</text>
+    <rect x="262" y="458" width="29" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="276.5" y="480.84" font-size="12" fill="#39735b" font-weight="700" text-anchor="middle">PHY</text>
+    <path d="M210 477 H217" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M257 477 H262" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="403" y="457" width="99" height="40" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="452.5" y="481.8" font-size="15" fill="#09677b" font-weight="700" text-anchor="middle">HBM 1</text>
+    <path d="M291 470 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 472 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 474 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 476 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 478 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 480 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 482 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M291 484 H403" fill="none" stroke="#09677b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="350" y="406" font-size="13" fill="#09677b" font-weight="700" text-anchor="middle">密集连线</text>
+    <text x="280" y="538" font-size="14" fill="#526860" font-weight="700" text-anchor="middle">还要保留供电、接地及散热所需结构</text>
+    <text x="280" y="582" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">MC：内存控制器　PHY：物理接口　NoC：片上互连</text>
+    <text x="280" y="603" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">不代表实际位置、连接数量或尺寸；控制器无需都在边缘</text>
+  </g>
+</svg>

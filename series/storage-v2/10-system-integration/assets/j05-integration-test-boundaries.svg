@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 569" role="img" aria-labelledby="title desc">
+  <title id="title">组装边界，影响测试与损失范围</title>
+  <desc id="desc">分立 DIMM 路线中，处理器封装与 DIMM 模块分别完成测试，再在主板装配并进行系统验证；具体返工按平台条件。共同 HBM 封装路线，从筛测计算裸片及合格堆栈、相应中介层等部件开始，组装成共同封装后进行终测和相应系统验证。组装前筛测不保证尚未组装的连线；若终测发现故障且不可返修/回收，可能连同原本合格的其他部件一起损失。流程、测试点和失效处置均为简化示意。</desc>
+  <defs>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#934c4c"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="567" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="21" fill="#173d35" font-weight="700" text-anchor="start">组装边界，影响测试与损失范围</text>
+    <rect x="19" y="52" width="522" height="199" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="77" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">① 分立 DIMM：两个可分别检查的部件</text>
+    <rect x="35" y="90" width="233" height="35" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="151.5" y="112.62" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">处理器封装与测试</text>
+    <rect x="291" y="90" width="233" height="35" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="407.5" y="112.62" font-size="16" fill="#09677b" font-weight="700" text-anchor="middle">DIMM 模块与测试</text>
+    <path d="M151 125 V140 H409 V125" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 140 V151" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+    <rect x="132" y="154" width="296" height="36" rx="5" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="280.0" y="177.12" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">主板装配、整机验证</text>
+    <text x="280" y="214" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">可更换或返工的范围，依平台支持与失效位置而定</text>
+    <text x="280" y="234" font-size="15" fill="#173d35" font-weight="700" text-anchor="middle">分别合格，也不代表连接后一定合格</text>
+    <rect x="19" y="260" width="522" height="264" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="285" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">② HBM 同封装：测试边界随组装改变</text>
+    <rect x="35" y="298" width="161" height="39" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="115.5" y="321.98" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">筛测计算裸片</text>
+    <rect x="199" y="298" width="161" height="39" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="279.5" y="321.98" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">合格堆栈</text>
+    <rect x="363" y="298" width="161" height="39" rx="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="443.5" y="321.98" font-size="14" fill="#925b3d" font-weight="700" text-anchor="middle">中介层等部件</text>
+    <path d="M115 337 V352 H443 V337" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 337 V367" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+    <rect x="103" y="371" width="354" height="53" rx="5" fill="#e9eee8" stroke="#526860" stroke-width="1.3"/>
+    <text x="280" y="391" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">共同封装组装</text>
+    <text x="280" y="412" font-size="15" fill="#526860" font-weight="400" text-anchor="middle">包含新增互连与接合点</text>
+    <path d="M280 424 V432 H161 V438" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+    <rect x="37" y="442" width="248" height="34" rx="5" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="161.0" y="464.12" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">封装终测</text>
+    <path d="M285 459 H302" fill="none" stroke="#934c4c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red-arrow)"/>
+    <rect x="305" y="434" width="218" height="50" rx="5" fill="#f4e2dd" stroke="#934c4c" stroke-width="1.3"/>
+    <text x="414" y="454" font-size="14" fill="#934c4c" font-weight="700" text-anchor="middle">若终测失败且不可返修</text>
+    <text x="414" y="473" font-size="14" fill="#934c4c" font-weight="400" text-anchor="middle">部分合格部件也可能损失</text>
+    <path d="M161 476 V489" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <text x="161" y="509" font-size="15" fill="#39735b" font-weight="700" text-anchor="middle">通过后仍需系统验证</text>
+    <text x="280" y="548" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">各工序的筛测、返修和报废条件，应按实际产品确认</text>
+  </g>
+</svg>

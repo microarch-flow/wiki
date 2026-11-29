@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 855" role="img" aria-labelledby="title desc">
+  <title id="title">同一份权重，不同的物理返回路径</title>
+  <desc id="desc">三种概念剖面。DIMM：DRAM 裸片位于器件封装内，器件连接模块电路板及插槽，数据经主板走线进入处理器封装基板、到计算侧 PHY。PoP：DRAM 在上层存储封装内，数据经上层基板、封装间连接及下层处理器封装基板到 PHY，不需经主板。HBM：读数据由选中 DRAM 裸片经堆内 TSV 及层间连接向下、过底部基底裸片和硅中介层的横向走线至相邻计算裸片的 PHY，双方在共同封装内，不需经主板。均跟踪 W[0,0]=3 的返回，不按真实尺寸或实际引脚数绘制。</desc>
+  <defs>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#934c4c"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="853" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="21" fill="#173d35" font-weight="700" text-anchor="start">同一份权重，不同的物理返回路径</text>
+    <rect x="19" y="52" width="522" height="245" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="77" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">① DIMM：经过主板的模块化连接</text>
+    <rect x="47" y="89" width="197" height="119" rx="5" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="145" y="109" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">DIMM 模块</text>
+    <rect x="60" y="117" width="170" height="64" rx="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="144" y="135" font-size="14" fill="#925b3d" font-weight="700" text-anchor="middle">DRAM 器件封装</text>
+    <rect x="78" y="143" width="134" height="28" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="145.0" y="161.16" font-size="13" fill="#09677b" font-weight="700" text-anchor="middle">裸片 W[0,0]=3</text>
+    <rect x="60" y="186" width="170" height="13" rx="2" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="251" y="198" font-size="14" fill="#526860" font-weight="400" text-anchor="start">模块 PCB</text>
+    <rect x="95" y="211" width="110" height="21" rx="3" fill="#e9eee8" stroke="#526860" stroke-width="1.3"/>
+    <text x="150" y="226" font-size="14" fill="#526860" font-weight="700" text-anchor="middle">内存插槽</text>
+    <rect x="315" y="116" width="204" height="116" rx="5" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="417" y="137" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">处理器封装</text>
+    <rect x="329" y="145" width="176" height="60" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="417" y="162" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">计算裸片</text>
+    <rect x="354" y="169" width="126" height="28" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="417.0" y="187.8" font-size="15" fill="#39735b" font-weight="700" text-anchor="middle">计算侧 PHY</text>
+    <rect x="328" y="211" width="178" height="13" rx="2" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="417" y="221" font-size="12" fill="#925b3d" font-weight="700" text-anchor="middle">封装基板</text>
+    <circle cx="340" cy="236" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="365" cy="236" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="390" cy="236" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="415" cy="236" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="440" cy="236" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="465" cy="236" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="490" cy="236" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <rect x="35" y="252" width="490" height="23" rx="4" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="280" y="264" font-size="14" fill="#925b3d" font-weight="700" text-anchor="middle">主板（PCB）走线</text>
+    <path d="M104 171 V271 H490 V183 H480" fill="none" stroke="#09677b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <text x="280" y="289" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">蓝色箭头：目标权重的返回，进入计算侧</text>
+    <rect x="19" y="306" width="522" height="239" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="331" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">② PoP：两个封装垂直叠放</text>
+    <rect x="116" y="343" width="312" height="78" rx="5" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="272" y="362" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">上层存储封装</text>
+    <rect x="196" y="369" width="181" height="28" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="286.5" y="387.48" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">DRAM：W[0,0]=3</text>
+    <rect x="126" y="402" width="292" height="12" rx="2" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <rect x="116" y="433" width="312" height="78" rx="5" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="272" y="450" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">下层处理器封装</text>
+    <rect x="204" y="456" width="203" height="31" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="218" y="476" font-size="14" fill="#39735b" font-weight="700" text-anchor="start">计算裸片</text>
+    <rect x="302" y="459" width="96" height="24" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="350.0" y="475.48" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">PHY</text>
+    <rect x="126" y="494" width="292" height="12" rx="2" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <circle cx="138" cy="426" r="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="157" cy="426" r="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="176" cy="426" r="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="368" cy="426" r="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="389" cy="426" r="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="409" cy="426" r="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="137" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="167" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="197" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="227" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="257" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="287" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="317" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="347" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="377" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="407" cy="516" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <rect x="35" y="522" width="490" height="15" rx="2" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="280" y="533" font-size="12" fill="#925b3d" font-weight="700" text-anchor="middle">主板</text>
+    <text x="438" y="415" font-size="14" fill="#526860" font-weight="400" text-anchor="start">封装间</text>
+    <text x="438" y="433" font-size="14" fill="#526860" font-weight="400" text-anchor="start">电连接</text>
+    <path d="M196 383 H157 V500 H350 V484" fill="none" stroke="#09677b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <text x="35" y="470" font-size="14" fill="#526860" font-weight="400" text-anchor="start">板级占位</text>
+    <text x="35" y="488" font-size="14" fill="#526860" font-weight="400" text-anchor="start">重叠</text>
+    <path d="M111 347 V510" fill="none" stroke="#526860" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+    <rect x="19" y="554" width="522" height="246" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="579" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">③ HBM：堆栈内垂直连接，再横向连接</text>
+    <rect x="35" y="591" width="490" height="170" rx="6" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="280" y="609" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">共同封装</text>
+    <rect x="51" y="615" width="188" height="102" rx="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.3"/>
+    <text x="60" y="629" font-size="14" fill="#09677b" font-weight="700" text-anchor="start">HBM 堆栈</text>
+    <rect x="62" y="635" width="164" height="16" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="144.0" y="646.84" font-size="12" fill="#09677b" font-weight="700" text-anchor="middle">W[0,0]=3</text>
+    <rect x="62" y="654" width="164" height="16" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="144.0" y="665.84" font-size="12" fill="#09677b" font-weight="400" text-anchor="middle">DRAM 裸片</text>
+    <rect x="62" y="673" width="164" height="16" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="144.0" y="684.84" font-size="12" fill="#09677b" font-weight="400" text-anchor="middle">DRAM 裸片</text>
+    <rect x="62" y="694" width="164" height="18" rx="5" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="144.0" y="707.16" font-size="13" fill="#925b3d" font-weight="700" text-anchor="middle">底部 Base Die</text>
+    <rect x="310" y="640" width="203" height="72" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="412" y="658" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">计算裸片</text>
+    <rect x="394" y="676" width="106" height="28" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="447.0" y="694.48" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">计算侧 PHY</text>
+    <rect x="48" y="722" width="464" height="19" rx="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="355" y="733" font-size="13" fill="#925b3d" font-weight="700" text-anchor="middle">硅中介层：细密横向布线</text>
+    <rect x="48" y="746" width="464" height="10" rx="1" fill="#e9eee8" stroke="#526860" stroke-width="1.3"/>
+    <circle cx="65" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="110" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="155" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="200" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="245" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="290" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="335" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="380" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="425" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="470" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <circle cx="500" cy="766" r="3" fill="#f4e6d2" stroke="#925b3d" stroke-width="1"/>
+    <rect x="35" y="773" width="490" height="16" rx="2" fill="#f4e6d2" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="280" y="785" font-size="12" fill="#925b3d" font-weight="700" text-anchor="middle">主板</text>
+    <path d="M214 643 V737 H468 V704" fill="none" stroke="#09677b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <text x="245" y="653" font-size="14" fill="#526860" font-weight="700" text-anchor="start">TSV</text>
+    <text x="245" y="671" font-size="14" fill="#526860" font-weight="400" text-anchor="start">＋层间</text>
+    <text x="245" y="689" font-size="14" fill="#526860" font-weight="400" text-anchor="start">连接</text>
+    <text x="280" y="823" font-size="15" fill="#526860" font-weight="700" text-anchor="middle">PoP 与 HBM 的图示读数据不需绕行主板</text>
+    <text x="280" y="843" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">概念剖面；层数、布线和大小不代表实际规格</text>
+  </g>
+</svg>

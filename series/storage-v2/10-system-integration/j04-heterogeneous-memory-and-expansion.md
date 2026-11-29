@@ -256,4 +256,4 @@ Device DAX 表示一种直接映射设备内存的接口，不等于在普通 SS
 
 CXL 等内存互连改变了哪些容量可以被访问及怎样连接；[近存计算](../../microarchitecture-v2/09-compute-paradigms/README.md)改变了计算发生的位置；封装则改变了器件之间的物理组织。这些方案可以组合，却不能用一个名称代替对实际路径的分析。
 
-下一篇，我们将重点观察存储器件的封装与集成方式，理解为何采用 HBM、DIMM 或 PoP 会改变整颗芯片的设计约束。
+下一篇，[为什么采用 HBM、DIMM 或 PoP，会改变整颗芯片的设计约束？](j05-memory-packaging-and-integration.md)将重点观察存储器件的封装与物理集成方式。
