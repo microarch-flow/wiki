@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="447" viewBox="0 0 600 447" role="img" aria-labelledby="title desc">
+<title id="title">按字节写入时，只替换掩码为1的字节</title><desc id="desc">地址6的旧字0x00000002，写数据0xAABBCCDD，wmask[3:0]=0101；按位31至0，字节3和1保持旧值00，字节2和0写入BB、DD，得到0x00BB00DD。</desc>
+<defs><marker id="arrow-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker><marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker><marker id="arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker><marker id="arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#795591"/></marker><marker id="arrow-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker><marker id="arrow-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker><marker id="arrow-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="445" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" text-anchor="start" fill="#213c36" font-weight="700">4 位写掩码，控制 4 个字节</text>
+<text x="20" y="64" font-size="17" text-anchor="start" fill="#526860" font-weight="400">W6 的旧值为 0x00000002；本次写入数据 0xAABBCCDD。</text>
+<rect x="14" y="80" width="572" height="298" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="214" y="112" font-size="17" text-anchor="middle" fill="#213c36" font-weight="700">字节 3</text>
+<text x="214" y="134" font-size="14" text-anchor="middle" fill="#526860" font-weight="500">[31:24]</text>
+<text x="318" y="112" font-size="17" text-anchor="middle" fill="#213c36" font-weight="700">字节 2</text>
+<text x="318" y="134" font-size="14" text-anchor="middle" fill="#526860" font-weight="500">[23:16]</text>
+<text x="422" y="112" font-size="17" text-anchor="middle" fill="#213c36" font-weight="700">字节 1</text>
+<text x="422" y="134" font-size="14" text-anchor="middle" fill="#526860" font-weight="500">[15:8]</text>
+<text x="526" y="112" font-size="17" text-anchor="middle" fill="#213c36" font-weight="700">字节 0</text>
+<text x="526" y="134" font-size="14" text-anchor="middle" fill="#526860" font-weight="500">[7:0]</text>
+<text x="27" y="178" font-size="18" text-anchor="start" fill="#213c36" font-weight="700">旧字</text>
+<rect x="172" y="151" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="214" y="179" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="276" y="151" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="318" y="179" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="380" y="151" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="422" y="179" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="484" y="151" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="526" y="179" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">02</text>
+<text x="27" y="232" font-size="18" text-anchor="start" fill="#213c36" font-weight="700">写入数据</text>
+<rect x="172" y="205" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="214" y="233" font-size="22" text-anchor="middle" fill="#526860" font-weight="700">AA</text>
+<rect x="276" y="205" width="84" height="42" rx="6" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.5"/>
+<text x="318" y="233" font-size="22" text-anchor="middle" fill="#9f5b2b" font-weight="700">BB</text>
+<rect x="380" y="205" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="422" y="233" font-size="22" text-anchor="middle" fill="#526860" font-weight="700">CC</text>
+<rect x="484" y="205" width="84" height="42" rx="6" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.5"/>
+<text x="526" y="233" font-size="22" text-anchor="middle" fill="#9f5b2b" font-weight="700">DD</text>
+<text x="27" y="286" font-size="18" text-anchor="start" fill="#213c36" font-weight="700">掩码位</text>
+<rect x="172" y="259" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="214" y="287" font-size="22" text-anchor="middle" fill="#526860" font-weight="700">0</text>
+<rect x="276" y="259" width="84" height="42" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<text x="318" y="287" font-size="22" text-anchor="middle" fill="#315b49" font-weight="700">1</text>
+<rect x="380" y="259" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="422" y="287" font-size="22" text-anchor="middle" fill="#526860" font-weight="700">0</text>
+<rect x="484" y="259" width="84" height="42" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<text x="526" y="287" font-size="22" text-anchor="middle" fill="#315b49" font-weight="700">1</text>
+<text x="27" y="340" font-size="18" text-anchor="start" fill="#213c36" font-weight="700">新字</text>
+<rect x="172" y="313" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="214" y="341" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="276" y="313" width="84" height="42" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<text x="318" y="341" font-size="22" text-anchor="middle" fill="#315b49" font-weight="700">BB</text>
+<rect x="380" y="313" width="84" height="42" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="422" y="341" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="484" y="313" width="84" height="42" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<text x="526" y="341" font-size="22" text-anchor="middle" fill="#315b49" font-weight="700">DD</text>
+<text x="27" y="400" font-size="17" text-anchor="start" fill="#526860" font-weight="600">1：使用写入数据     0：保留该字节旧值</text>
+<text x="27" y="428" font-size="19" text-anchor="start" fill="#315b49" font-weight="700">写入生效后，W6 = 0x00BB00DD。</text>
+</g>
+</svg>

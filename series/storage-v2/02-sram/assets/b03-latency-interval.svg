@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="465" viewBox="0 0 600 465" role="img" aria-labelledby="title desc">
+<title id="title">读延迟与请求接纳间隔是两个量</title><desc id="desc">假设一个流水化宏每拍可以接纳一笔新读请求，读结果在发起后的第二个上升沿采样。n接纳A，n+1接纳B；n+2采样A、n+3采样B。接纳间隔一拍，读延迟两拍。</desc>
+<defs><marker id="arrow-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker><marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker><marker id="arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker><marker id="arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#795591"/></marker><marker id="arrow-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker><marker id="arrow-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker><marker id="arrow-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="463" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" text-anchor="start" fill="#213c36" font-weight="700">两拍读延迟，不等于两拍接纳一次</text>
+<text x="20" y="64" font-size="17" text-anchor="start" fill="#526860" font-weight="400">另一种假设宏：流水化读，每拍可接纳一笔。</text>
+<rect x="14" y="80" width="572" height="195" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="195" y="111" font-size="18" text-anchor="middle" fill="#795591" font-weight="700">n</text>
+<path d="M195 119L195 251" stroke="#795591" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="300" y="111" font-size="18" text-anchor="middle" fill="#795591" font-weight="700">n+1</text>
+<path d="M300 119L300 251" stroke="#795591" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="405" y="111" font-size="18" text-anchor="middle" fill="#795591" font-weight="700">n+2</text>
+<path d="M405 119L405 251" stroke="#795591" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="510" y="111" font-size="18" text-anchor="middle" fill="#795591" font-weight="700">n+3</text>
+<path d="M510 119L510 251" stroke="#795591" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="28" y="156" font-size="18" text-anchor="start" fill="#213c36" font-weight="700">宏接纳</text>
+<text x="28" y="180" font-size="16" text-anchor="start" fill="#526860" font-weight="400">新读请求</text>
+<rect x="152" y="133" width="86" height="50" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.4"/>
+<text x="195" y="164" font-size="17" text-anchor="middle" fill="#315b49" font-weight="700">A</text>
+<rect x="257" y="133" width="86" height="50" rx="6" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.4"/>
+<text x="300" y="164" font-size="17" text-anchor="middle" fill="#9f5b2b" font-weight="700">B</text>
+<rect x="362" y="133" width="86" height="50" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.4"/>
+<text x="405" y="164" font-size="16" text-anchor="middle" fill="#526860" font-weight="700">可接纳</text>
+<rect x="467" y="133" width="86" height="50" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.4"/>
+<text x="510" y="164" font-size="16" text-anchor="middle" fill="#526860" font-weight="700">可接纳</text>
+<text x="28" y="222" font-size="18" text-anchor="start" fill="#213c36" font-weight="700">下游</text>
+<text x="28" y="246" font-size="16" text-anchor="start" fill="#526860" font-weight="400">采样结果</text>
+<rect x="152" y="200" width="86" height="50" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.4"/>
+<text x="195" y="231" font-size="18" text-anchor="middle" fill="#526860" font-weight="700">—</text>
+<rect x="257" y="200" width="86" height="50" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.4"/>
+<text x="300" y="231" font-size="18" text-anchor="middle" fill="#526860" font-weight="700">—</text>
+<rect x="362" y="200" width="86" height="50" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.4"/>
+<text x="405" y="231" font-size="18" text-anchor="middle" fill="#315b49" font-weight="700">A</text>
+<rect x="467" y="200" width="86" height="50" rx="6" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.4"/>
+<text x="510" y="231" font-size="18" text-anchor="middle" fill="#9f5b2b" font-weight="700">B</text>
+<rect x="14" y="287" width="572" height="161" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<path d="M195 318L300 318" stroke="#795591" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-3)" marker-start="url(#arrow-3)"/>
+<text x="247.5" y="309" font-size="17" text-anchor="middle" fill="#795591" font-weight="700">1 拍</text>
+<text x="330" y="325" font-size="17" text-anchor="start" fill="#795591" font-weight="650">接纳间隔（A → B）</text>
+<path d="M195 366L405 366" stroke="#39735b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-0)" marker-start="url(#arrow-0)"/>
+<text x="300" y="357" font-size="17" text-anchor="middle" fill="#315b49" font-weight="700">A：2 拍</text>
+<path d="M300 416L510 416" stroke="#9f5b2b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-2)" marker-start="url(#arrow-2)"/>
+<text x="405" y="407" font-size="17" text-anchor="middle" fill="#9f5b2b" font-weight="700">B：2 拍</text>
+<text x="28" y="373" font-size="18" text-anchor="start" fill="#213c36" font-weight="700">读延迟</text>
+<text x="28" y="397" font-size="16" text-anchor="start" fill="#526860" font-weight="400">接纳到采样</text>
+</g>
+</svg>

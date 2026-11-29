@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="655" viewBox="0 0 600 655" role="img" aria-labelledby="title desc">
+<title id="title">整字读改写可能覆盖另一方的更新</title><desc id="desc">W6初始0x00BB00DD。A读后希望字节0改为AA并准备整字0x00BB00AA；B也读到旧值后希望字节1改为CC并准备0x00BBCCDD。B先写回，A随后用旧副本写回，CC被覆盖，结果0x00BB00AA；正确保护两次修改应得到0x00BBCCAA。</desc>
+<defs><marker id="arrow-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker><marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker><marker id="arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker><marker id="arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#795591"/></marker><marker id="arrow-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker><marker id="arrow-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker><marker id="arrow-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="653" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" text-anchor="start" fill="#213c36" font-weight="700">两个读改写，为什么会丢掉一次更新？</text>
+<text x="20" y="64" font-size="17" text-anchor="start" fill="#526860" font-weight="400">只支持整字写；A 改字节 0，B 改字节 1。</text>
+<rect x="14" y="80" width="572" height="125" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="28" y="108" font-size="19" text-anchor="start" fill="#213c36" font-weight="700">初始 W6</text>
+<text x="259" y="108" font-size="16" text-anchor="middle" fill="#526860" font-weight="600">字节3</text>
+<text x="349" y="108" font-size="16" text-anchor="middle" fill="#526860" font-weight="600">字节2</text>
+<text x="439" y="108" font-size="16" text-anchor="middle" fill="#526860" font-weight="600">字节1</text>
+<text x="529" y="108" font-size="16" text-anchor="middle" fill="#526860" font-weight="600">字节0</text>
+<rect x="220" y="120" width="78" height="44" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="259" y="149" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="310" y="120" width="78" height="44" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="349" y="149" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">BB</text>
+<rect x="400" y="120" width="78" height="44" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="439" y="149" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="490" y="120" width="78" height="44" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="529" y="149" font-size="22" text-anchor="middle" fill="#213c36" font-weight="700">DD</text>
+<text x="28" y="185" font-size="16" text-anchor="start" fill="#526860" font-weight="600">两笔读取均在任一写回之前完成，A、B 都得到这一份旧字。</text>
+<path d="M300 205V220H155V237" stroke="#89978e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-4)"/>
+<path d="M300 220H445V237" stroke="#89978e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-4)"/>
+<rect x="14" y="238" width="280" height="113" rx="9" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.4"/>
+<text x="154" y="263" font-size="18" text-anchor="middle" fill="#9f5b2b" font-weight="700">A 的副本：00BB00DD</text>
+<text x="154" y="288" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">只想把字节 0 改为 AA</text>
+<text x="154" y="330" font-size="20" text-anchor="middle" fill="#9f5b2b" font-weight="700">待写回：00BB00AA</text>
+<rect x="306" y="238" width="280" height="113" rx="9" fill="#dceff2" stroke="#09677b" stroke-width="1.4"/>
+<text x="446" y="263" font-size="18" text-anchor="middle" fill="#09677b" font-weight="700">B 的副本：00BB00DD</text>
+<text x="446" y="288" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">只想把字节 1 改为 CC</text>
+<text x="446" y="330" font-size="20" text-anchor="middle" fill="#09677b" font-weight="700">待写回：00BBCCDD</text>
+<rect x="14" y="365" width="572" height="269" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="28" y="393" font-size="19" text-anchor="start" fill="#213c36" font-weight="700">整字写回的先后顺序</text>
+<text x="259" y="419" font-size="16" text-anchor="middle" fill="#526860" font-weight="600">字节3</text>
+<text x="349" y="419" font-size="16" text-anchor="middle" fill="#526860" font-weight="600">字节2</text>
+<text x="439" y="419" font-size="16" text-anchor="middle" fill="#526860" font-weight="600">字节1</text>
+<text x="529" y="419" font-size="16" text-anchor="middle" fill="#526860" font-weight="600">字节0</text>
+<text x="28" y="458" font-size="17" text-anchor="start" fill="#213c36" font-weight="700">① B 先写回</text>
+<rect x="221" y="431" width="76" height="41" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="259" y="458" font-size="21" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="311" y="431" width="76" height="41" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="349" y="458" font-size="21" text-anchor="middle" fill="#213c36" font-weight="700">BB</text>
+<rect x="401" y="431" width="76" height="41" rx="5" fill="#dceff2" stroke="#09677b" stroke-width="1.2"/>
+<text x="439" y="458" font-size="21" text-anchor="middle" fill="#09677b" font-weight="700">CC</text>
+<rect x="491" y="431" width="76" height="41" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="529" y="458" font-size="21" text-anchor="middle" fill="#213c36" font-weight="700">DD</text>
+<text x="28" y="513" font-size="17" text-anchor="start" fill="#213c36" font-weight="700">② A 后写回</text>
+<rect x="221" y="486" width="76" height="41" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="259" y="513" font-size="21" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="311" y="486" width="76" height="41" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="349" y="513" font-size="21" text-anchor="middle" fill="#213c36" font-weight="700">BB</text>
+<rect x="401" y="486" width="76" height="41" rx="5" fill="#f9e0dc" stroke="#a03934" stroke-width="1.2"/>
+<text x="439" y="513" font-size="21" text-anchor="middle" fill="#a03934" font-weight="700">00</text>
+<rect x="491" y="486" width="76" height="41" rx="5" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.2"/>
+<text x="529" y="513" font-size="21" text-anchor="middle" fill="#9f5b2b" font-weight="700">AA</text>
+<text x="205" y="545" font-size="16" text-anchor="start" fill="#a03934" font-weight="700">字节 1 的 CC 被 A 的旧值 00 覆盖</text>
+<text x="28" y="587" font-size="17" text-anchor="start" fill="#213c36" font-weight="700">应保留两次修改</text>
+<rect x="221" y="560" width="76" height="41" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="259" y="587" font-size="21" text-anchor="middle" fill="#213c36" font-weight="700">00</text>
+<rect x="311" y="560" width="76" height="41" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="349" y="587" font-size="21" text-anchor="middle" fill="#213c36" font-weight="700">BB</text>
+<rect x="401" y="560" width="76" height="41" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="439" y="587" font-size="21" text-anchor="middle" fill="#315b49" font-weight="700">CC</text>
+<rect x="491" y="560" width="76" height="41" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="529" y="587" font-size="21" text-anchor="middle" fill="#315b49" font-weight="700">AA</text>
+<text x="28" y="621" font-size="17" text-anchor="start" fill="#213c36" font-weight="700">期望 W6 = 0x00BBCCAA；实际 W6 = 0x00BB00AA。</text>
+</g>
+</svg>
