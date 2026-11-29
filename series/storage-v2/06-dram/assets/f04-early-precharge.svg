@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="461" viewBox="0 0 500 461" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">PRE 可以早于上一笔读数据的首拍</title><desc id="desc">独立变体：旧行在CK0 ACT，B在CK26 RD，C在CK30到达，tRAS最早CK28，tRTP最早26+6=32，因此PRE32。Bank CK32至43预充，ACT S43，RD54，C DQ65至69。B的DQ仍为37至41。PRE早于B首拍，不表示B数据丢失。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="459" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">PRE 可以早于上一笔读数据的首拍</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">独立变体：B 在 CK26 发 RD；C 在 CK30 到达。</text>
+<rect x="12" y="66" width="476" height="97" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="89" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">PRE 的下界（上一条 ACT 在 CK0）</text>
+<text x="24" y="112" font-size="14" fill="#526861" text-anchor="start">tRAS：CK0 + 28 = CK28；tRTP：CK26 + 6 = CK32。</text>
+<text x="24" y="143" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">PRE = max(30, 28, 32) = CK32（假定无其他限制）</text>
+<rect x="12" y="174" width="476" height="239" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="196" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">命令与数据路径分开观察</text>
+<path d="M134.5 219V365" fill="none" stroke="#76568c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="24" y="236" font-size="13" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<path d="M79 232H476.75" fill="none" stroke="#53675b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="79.0" cy="232" r="3.3" fill="#39735b"/>
+<text x="79.0" y="219" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">RD B</text>
+<text x="79.0" y="250" font-size="12" fill="#526861" text-anchor="start" font-weight="650">26</text>
+<circle cx="134.5" cy="232" r="3.3" fill="#76568c"/>
+<text x="134.5" y="219" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">PRE</text>
+<text x="134.5" y="250" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">32</text>
+<circle cx="236.25" cy="232" r="3.3" fill="#39735b"/>
+<text x="236.25" y="219" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">ACT S</text>
+<text x="236.25" y="250" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">43</text>
+<circle cx="338.0" cy="232" r="3.3" fill="#39735b"/>
+<text x="338.0" y="219" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">RD C</text>
+<text x="338.0" y="250" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">54</text>
+<text x="24" y="282" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Bank</text>
+<path d="M79 279H476.75" fill="none" stroke="#c9d3c7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="79" y="267" width="55.5" height="22" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="106.75" y="282" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">R</text>
+<rect x="134.5" y="267" width="101.75" height="22" rx="0" fill="#f1ebf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="185.375" y="282" font-size="12" fill="#76568c" text-anchor="middle" font-weight="650">预充 · 11 CK</text>
+<rect x="236.25" y="267" width="240.5" height="22" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="356.5" y="282" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">打开 S、感测与列访问</text>
+<text x="24" y="335" font-size="13" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M79 333H476.75" fill="none" stroke="#c9d3c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 333H180.75" fill="none" stroke="#527d91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#write)"/>
+<text x="89" y="315" font-size="12" fill="#527d91" text-anchor="start" font-weight="650">B 的读出路径</text>
+<rect x="180.75" y="323" width="37.0" height="21" rx="0" fill="#e1ecf0" stroke="#527d91" stroke-width="1.6"/>
+<path d="M185.375 323V344" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190.0 323V344" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194.625 323V344" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199.25 323V344" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203.875 323V344" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208.5 323V344" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213.125 323V344" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="199.25" y="359" font-size="13" fill="#527d91" text-anchor="middle" font-weight="650">B [37, 41)</text>
+<path d="M338.0 333H439.75" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#step)"/>
+<text x="388.875" y="315" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">C 的读出路径</text>
+<rect x="439.75" y="323" width="37.0" height="21" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.6"/>
+<path d="M444.375 323V344" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M449.0 323V344" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M453.625 323V344" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M458.25 323V344" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462.875 323V344" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M467.5 323V344" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M472.125 323V344" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="458.25" y="359" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">C [65, 69)</text>
+<path d="M134.5 369V374H180.75V369" fill="none" stroke="#76568c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194.75" y="393" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">PRE CK32 早于 B 首拍 CK37。</text>
+<text x="18" y="433" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">B 的读出与关行可以重叠；B 的 DQ 时隙不变。</text>
+<text x="18" y="451" font-size="13" fill="#526861" text-anchor="start">虚线仅表示读出流程，不是实际 DQ / DQS 波形。</text>
+</g>
+</svg>

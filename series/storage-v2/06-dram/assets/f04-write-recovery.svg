@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="472" viewBox="0 0 500 472" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">写恢复时间从数据输入结束的参考边沿算起</title><desc id="desc">独立写入变体：CK0 ACT，CK11 WR，写延迟 WL=9CK，DQ输入窗口CK20到24，最后一个半周期数据时隙自CK23.5开始，写恢复参考边沿CK24，tWR=12CK，最早CK36 PRE。tRAS下界CK28，二者共同约束PRE不得早于CK36；最早下一ACT47。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="470" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">写恢复：从数据输入后的参考边沿算起</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">独立变体：tRCD = 11，WL（CWL）= 9，tWR = 12 CK。</text>
+<rect x="12" y="67" width="476" height="262" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="92" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">分别跟踪命令、数据和写恢复约束</text>
+<text x="24" y="129" font-size="13" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<path d="M68 125H474.55" fill="none" stroke="#53675b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.0" cy="125" r="3.3" fill="#39735b"/>
+<text x="68.0" y="112" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">ACT</text>
+<text x="68.0" y="143" font-size="12" fill="#526861" text-anchor="start" font-weight="650">0</text>
+<circle cx="163.15" cy="125" r="3.3" fill="#39735b"/>
+<text x="163.15" y="112" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">WR</text>
+<text x="163.15" y="143" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">11</text>
+<circle cx="379.40000000000003" cy="125" r="3.3" fill="#76568c"/>
+<text x="379.40000000000003" y="112" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">PRE</text>
+<text x="379.40000000000003" y="143" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">36</text>
+<circle cx="474.55" cy="125" r="3.3" fill="#39735b"/>
+<text x="474.55" y="112" font-size="14" fill="#39735b" text-anchor="end" font-weight="650">可 ACT</text>
+<text x="474.55" y="143" font-size="12" fill="#526861" text-anchor="end" font-weight="650">47</text>
+<text x="24" y="179" font-size="13" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M68 177H474.55" fill="none" stroke="#c9d3c7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="241.0" y="166" width="34.60000000000002" height="21" rx="0" fill="#e1ecf0" stroke="#527d91" stroke-width="1.6"/>
+<path d="M245.325 166V187" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M249.65 166V187" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253.97500000000002 166V187" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M258.3 166V187" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262.625 166V187" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266.95000000000005 166V187" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M271.27500000000003 166V187" fill="none" stroke="#527d91" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="258.3" y="158" font-size="13" fill="#527d91" text-anchor="middle" font-weight="650">输入 [20, 24)</text>
+<path d="M163.15 145V177H241.0" fill="none" stroke="#527d91" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#write)"/>
+<text x="202.075" y="168" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">WL 9</text>
+<path d="M275.6 145V254" fill="none" stroke="#76568c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="281.6" y="203" font-size="13" fill="#76568c" text-anchor="start" font-weight="650">参考边沿 CK24</text>
+<text x="24" y="229" font-size="13" fill="#526861" text-anchor="start" font-weight="650">tRAS</text>
+<path d="M68.0 225V230H310.20000000000005V225" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="189.10000000000002" y="248" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">28 CK：最早 CK28</text>
+<text x="24" y="277" font-size="13" fill="#76568c" text-anchor="start" font-weight="650">tWR</text>
+<path d="M275.6 268V273H379.40000000000003V268" fill="none" stroke="#76568c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="327.5" y="293" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">12 CK</text>
+<text x="384.40000000000003" y="270" font-size="12" fill="#76568c" text-anchor="start" font-weight="650">CK36</text>
+<text x="24" y="316" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">PRE 最早 = max(28, 24 + 12) = CK36；下一 ACT ≥ CK47。</text>
+<rect x="12" y="340" width="476" height="105" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="365" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">放大最后两个数据时隙（非实际波形）</text>
+<text x="92" y="396" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">beat 6</text>
+<text x="228" y="396" font-size="13" fill="#527d91" text-anchor="middle" font-weight="650">beat 7（末拍）</text>
+<rect x="24" y="403" width="136" height="17" rx="0" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="160" y="403" width="136" height="17" rx="0" fill="#e1ecf0" stroke="#527d91" stroke-width="1.6"/>
+<path d="M160 397V424" fill="none" stroke="#527d91" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M296 397V424" fill="none" stroke="#76568c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="437" font-size="12" fill="#526861" text-anchor="start">CK23</text>
+<text x="160" y="437" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">CK23.5</text>
+<text x="296" y="437" font-size="12" fill="#76568c" text-anchor="middle" font-weight="650">CK24</text>
+<text x="326" y="410" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">时隙结束</text>
+<text x="326" y="430" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">开始计算 tWR</text>
+<text x="18" y="461" font-size="13" fill="#526861" text-anchor="start">写数据由 DQ 输入；参考边沿之后还需给存储单元足够恢复时间。</text>
+</g>
+</svg>

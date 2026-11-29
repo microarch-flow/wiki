@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="691" viewBox="0 0 500 691" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">三笔读取，三种等待时间</title><desc id="desc">同一个Bank中的三个连续读请求。A在CK0到达并ACT R，CK11 RD，DQ CK22至26；B在CK26到达并RD，同一已开行，DQ CK37至41；C在CK41到达并PRE，CK52 ACT S，CK63 RD，DQ CK74至78。首数据等待分别22、11和33 CK。所有窗口左闭右开，三个局部轴使用共同时间单位。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="689" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">三笔读取，三种等待时间</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">例：tRCD = RL = tRP = 11 CK；每次 BL8 占 4 CK。</text>
+<text x="18" y="71" font-size="14" fill="#526861" text-anchor="start">三个局部时间轴同尺度，数字为全局 CK 编号。</text>
+<rect x="12" y="84" width="476" height="185" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="109" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① A 到达 CK0：未开行（打开 R）</text>
+<g transform="translate(0 84)">
+<text x="26" y="64" font-size="13" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<path d="M82 60H355.0" fill="none" stroke="#53675b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.0" cy="60" r="3.3" fill="#39735b"/>
+<text x="82.0" y="47" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">ACT R</text>
+<text x="82.0" y="78" font-size="12" fill="#526861" text-anchor="start" font-weight="650">0</text>
+<circle cx="197.5" cy="60" r="3.3" fill="#39735b"/>
+<text x="197.5" y="47" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">RD</text>
+<text x="197.5" y="78" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">11</text>
+<text x="26" y="109" font-size="13" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M82 105H355.0" fill="none" stroke="#c9d3c7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.0 80V97" fill="none" stroke="#c9d3c7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M197.5 80V97" fill="none" stroke="#c9d3c7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="313.0" y="95" width="42.0" height="21" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.6"/>
+<path d="M318.25 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M323.5 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328.75 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334.0 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339.25 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M344.5 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.75 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="334.0" y="131" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">[22, 26)</text>
+<path d="M313.0 83V95" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M82 140V145H313.0V140" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="197.5" y="164" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">等待首拍 22 CK</text>
+<text x="482" y="177" font-size="12" fill="#526861" text-anchor="end" font-weight="650">11（tRCD）+ 11（RL）</text>
+</g>
+<rect x="12" y="279" width="476" height="185" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="304" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② B 到达 CK26：命中已经打开的 R</text>
+<g transform="translate(0 279)">
+<text x="26" y="64" font-size="13" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<path d="M82 60H239.5" fill="none" stroke="#53675b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.0" cy="60" r="3.3" fill="#39735b"/>
+<text x="82.0" y="47" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">RD</text>
+<text x="82.0" y="78" font-size="12" fill="#526861" text-anchor="start" font-weight="650">26</text>
+<text x="26" y="109" font-size="13" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M82 105H239.5" fill="none" stroke="#c9d3c7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.0 80V97" fill="none" stroke="#c9d3c7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="197.5" y="95" width="42.0" height="21" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.6"/>
+<path d="M202.75 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208.0 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213.25 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.5 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M223.75 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234.25 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="218.5" y="131" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">[37, 41)</text>
+<path d="M197.5 83V95" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M82 140V145H197.5V140" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139.75" y="164" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">等待首拍 11 CK</text>
+<text x="482" y="177" font-size="12" fill="#526861" text-anchor="end" font-weight="650">11（RL）</text>
+</g>
+<rect x="12" y="474" width="476" height="185" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="499" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">③ C 到达 CK41：行冲突（改开 S）</text>
+<g transform="translate(0 474)">
+<text x="26" y="64" font-size="13" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<path d="M82 60H470.5" fill="none" stroke="#53675b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.0" cy="60" r="3.3" fill="#39735b"/>
+<text x="82.0" y="47" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">PRE</text>
+<text x="82.0" y="78" font-size="12" fill="#526861" text-anchor="start" font-weight="650">41</text>
+<circle cx="197.5" cy="60" r="3.3" fill="#39735b"/>
+<text x="197.5" y="47" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">ACT S</text>
+<text x="197.5" y="78" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">52</text>
+<circle cx="313.0" cy="60" r="3.3" fill="#39735b"/>
+<text x="313.0" y="47" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">RD</text>
+<text x="313.0" y="78" font-size="12" fill="#526861" text-anchor="middle" font-weight="650">63</text>
+<text x="26" y="109" font-size="13" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M82 105H470.5" fill="none" stroke="#c9d3c7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.0 80V97" fill="none" stroke="#c9d3c7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M197.5 80V97" fill="none" stroke="#c9d3c7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M313.0 80V97" fill="none" stroke="#c9d3c7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="428.5" y="95" width="42.0" height="21" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.6"/>
+<path d="M433.75 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M439.0 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M444.25 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M449.5 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454.75 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.0 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M465.25 95V116" fill="none" stroke="#39735b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="449.5" y="131" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">[74, 78)</text>
+<path d="M428.5 83V95" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M82 140V145H428.5V140" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="255.25" y="164" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">等待首拍 33 CK</text>
+<text x="482" y="177" font-size="12" fill="#526861" text-anchor="end" font-weight="650">11（tRP）+ 11（tRCD）+ 11（RL）</text>
+</g>
+<text x="18" y="679" font-size="13" fill="#526861" text-anchor="start">点为命令采样沿，格为 DQ 数据时隙；不代表 CPU 总延迟。</text>
+</g>
+</svg>
