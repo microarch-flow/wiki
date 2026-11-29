@@ -24,7 +24,7 @@ DRAM（Dynamic Random-Access Memory，动态随机存取存储器）利用电荷
 
 ## 阅读顺序 {#计划阅读顺序}
 
-本专题规划 6 篇正文，前五篇已完成初稿。从电荷保存到行列访问，再从器件组织到命令和时序，最后比较接口家族。想研究控制器的调度，需要掌握单元行为、器件接口及命令时序的相关约束；不要求先掌握所有接口家族或特定器件参数。
+本专题 6 篇正文均已完成初稿。从电荷保存到行列访问，再从器件组织到命令和时序，最后比较接口家族。想研究控制器的调度，需要掌握单元行为、器件接口及命令时序的相关约束；不要求先掌握所有接口家族或特定器件参数。
 
 | 编号 | 文章 | 读完应理解什么 | 主要前置知识 | 状态 |
 | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ DRAM（Dynamic Random-Access Memory，动态随机存取存储器）利用电荷
 | F03 | [一次 64 B 读取，为什么可能由八颗 DRAM 一起送出？](f03-dram-interface-organization.md) | Channel、Rank、Chip、位宽、DDR、Prefetch、Burst | F02 | 初稿完成 |
 | F04 | [同一个 Bank 连续读取三次，为什么等待时间可能不同？](f04-dram-commands-and-timing.md) | ACT、RD、WR、PRE、行状态、基本命令时序 | F02、F03 | 初稿完成 |
 | F05 | [两笔请求位于不同的 Bank，为什么仍可能互相等待？](f05-dram-shared-resource-timing.md) | Bank Group、共享资源、跨 Bank 时序、读写切换、刷新约束 | F03、F04 | 初稿完成 |
-| F06 | 同样是 DRAM，为什么 DDR、LPDDR、GDDR 和 HBM 的组织不同？ | 各类接口的设计动机、位宽、速率、功耗及通道组织 | F03–F05 | 未发布 |
+| F06 | [同样是 DRAM，为什么 DDR、LPDDR、GDDR 和 HBM 的组织不同？](f06-dram-interface-families.md) | 各类接口的设计动机、位宽、速率、功耗及通道组织 | F03–F05 | 初稿完成 |
 
 ## 从哪里来，接下来往哪读
 
@@ -43,7 +43,7 @@ DRAM（Dynamic Random-Access Memory，动态随机存取存储器）利用电荷
 - [系统级存储组织与集成](../10-system-integration/README.md)：比较及组织不同通道、容量、封装和集成方式。
 - [数据完整性与存储可靠性](../11-reliability/README.md)：理解保持错误、扰动和多层数据保护。
 
-新版正文正在分篇建设。详细原理和参数资料可参阅旧版 [DRAM 单元与阵列](../../storage/03-dram/foundations/README.md)、[DRAM 命令与接口](../../storage/03-dram/protocols/README.md)。
+本专题六篇初稿已完成，并保留旧版资料入口。进一步查阅原理和参数可参阅旧版 [DRAM 单元与阵列](../../storage/03-dram/foundations/README.md)、[DRAM 命令与接口](../../storage/03-dram/protocols/README.md)。
 
 想了解设备如何达到可访问状态，可按需查阅 [PHY 初始化与训练](../../storage/03-dram/protocols/dram-interface-init-training.md)，不必将其作为理解稳态请求路径的前置。
 

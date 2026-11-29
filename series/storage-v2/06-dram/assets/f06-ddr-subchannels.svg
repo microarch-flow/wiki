@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="585" viewBox="0 0 500 585" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">DDR4 与 DDR5：同样 64 bit，接口怎样分组？</title><desc id="desc">非 ECC 单 Rank x8 DIMM 教学示意。DDR4 八颗 x8 器件共用一套命令地址通路，并行提供 64 bit，每次 BL8 传 64 B。DDR5 八颗 x8 器件分成两组，各有独立的命令地址与 32 bit DQ；每组 BL16 传 64 B。DDR5-4800 每组理论峰值 19.2 GB/s，两组都可用时合计 38.4 GB/s。上游资源仍可能共享。</desc>
+<defs>
+<marker id="read" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker>
+<marker id="second" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#76568c"/></marker>
+<marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker>
+<marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker>
+</defs>
+<rect x="1" y="1" width="498" height="583" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">同样 64 bit，接口怎样分组？</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">非 ECC、单 Rank、每颗器件 x8 的示例。</text>
+<rect x="12" y="66" width="476" height="202" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="89" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① DDR4：八颗器件一起传输</text>
+<rect x="64" y="100" width="372" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="250" y="121" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">共同接收一次列命令（共享 CA）</text>
+<path d="M250 132V142M47.5 142H446.5" fill="none" stroke="#526861" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M47.5 142V150" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="25.5" y="153" width="44" height="31" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="47.5" y="173" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M47.5 184V195" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104.5 142V150" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="82.5" y="153" width="44" height="31" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="104.5" y="173" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M104.5 184V195" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M161.5 142V150" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="139.5" y="153" width="44" height="31" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="161.5" y="173" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M161.5 184V195" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.5 142V150" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="196.5" y="153" width="44" height="31" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="218.5" y="173" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M218.5 184V195" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275.5 142V150" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="253.5" y="153" width="44" height="31" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="275.5" y="173" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M275.5 184V195" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332.5 142V150" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="310.5" y="153" width="44" height="31" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="332.5" y="173" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M332.5 184V195" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M389.5 142V150" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="367.5" y="153" width="44" height="31" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="389.5" y="173" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M389.5 184V195" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M446.5 142V150" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="424.5" y="153" width="44" height="31" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="446.5" y="173" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M446.5 184V195" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47.5 195H446.5M250 195V207" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#read)"/>
+<rect x="48" y="211" width="404" height="42" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="250" y="229" font-size="16" fill="#173d35" text-anchor="middle" font-weight="650">64 bit DQ × BL8 ÷ 8 = 64 B</text>
+<text x="250" y="246" font-size="13" fill="#526861" text-anchor="middle">一条共享数据通路，一次返回 64 B</text>
+<rect x="12" y="279" width="476" height="251" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="302" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② DDR5：两组器件可分别访问</text>
+<rect x="23" y="313" width="222" height="176" rx="7" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="134" y="333" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">子通道 A：独立 CA</text>
+<path d="M134 338V345M54 345H213" fill="none" stroke="#526861" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M54 345V356" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="33" y="358" width="42" height="30" rx="4" fill="#fffdf7" stroke="#39735b" stroke-width="1.2"/>
+<text x="54" y="378" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M54 388V400" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 345V356" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="86" y="358" width="42" height="30" rx="4" fill="#fffdf7" stroke="#39735b" stroke-width="1.2"/>
+<text x="107" y="378" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M107 388V400" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 345V356" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="139" y="358" width="42" height="30" rx="4" fill="#fffdf7" stroke="#39735b" stroke-width="1.2"/>
+<text x="160" y="378" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M160 388V400" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213 345V356" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="192" y="358" width="42" height="30" rx="4" fill="#fffdf7" stroke="#39735b" stroke-width="1.2"/>
+<text x="213" y="378" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">x8</text>
+<path d="M213 388V400" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 400H213M134 400V410" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#read)"/>
+<rect x="32" y="414" width="204" height="63" rx="5" fill="#fffdf7" stroke="#39735b" stroke-width="1.2"/>
+<text x="134" y="434" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">32 bit DQ</text>
+<text x="134" y="453" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">BL16 → 64 B</text>
+<text x="134" y="470" font-size="12.5" fill="#526861" text-anchor="middle">19.2 GB/s @ 4800 MT/s</text>
+<rect x="255" y="313" width="222" height="176" rx="7" fill="#ede6f2" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="366" y="333" font-size="15" fill="#76568c" text-anchor="middle" font-weight="650">子通道 B：独立 CA</text>
+<path d="M366 338V345M286 345H445" fill="none" stroke="#526861" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M286 345V356" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="265" y="358" width="42" height="30" rx="4" fill="#fffdf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="286" y="378" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">x8</text>
+<path d="M286 388V400" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339 345V356" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="318" y="358" width="42" height="30" rx="4" fill="#fffdf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="339" y="378" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">x8</text>
+<path d="M339 388V400" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392 345V356" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="371" y="358" width="42" height="30" rx="4" fill="#fffdf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="392" y="378" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">x8</text>
+<path d="M392 388V400" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M445 345V356" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#muted)"/>
+<rect x="424" y="358" width="42" height="30" rx="4" fill="#fffdf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="445" y="378" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">x8</text>
+<path d="M445 388V400" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M286 400H445M366 400V410" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#second)"/>
+<rect x="264" y="414" width="204" height="63" rx="5" fill="#fffdf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="366" y="434" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">32 bit DQ</text>
+<text x="366" y="453" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">BL16 → 64 B</text>
+<text x="366" y="470" font-size="12.5" fill="#526861" text-anchor="middle">19.2 GB/s @ 4800 MT/s</text>
+<text x="250" y="513" font-size="16" fill="#173d35" text-anchor="middle" font-weight="650">两组同时利用时，合计峰值 38.4 GB/s</text>
+<text x="18" y="552" font-size="13.5" fill="#526861" text-anchor="start">虚线：命令、地址归属；实线：读出数据路径。</text>
+<text x="18" y="572" font-size="13.5" fill="#526861" text-anchor="start">两组共 64 bit，不是把原来的 64 bit 再增加一倍。</text>
+</g>
+</svg>

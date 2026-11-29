@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="684" viewBox="0 0 500 684" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">HBM3：数据怎样从堆栈到计算芯片？</title><desc id="desc">上部是近距离封装的教学剖面，示意四层 DRAM 和底部接口芯片，选中的 DRAM 裸片读出数据，沿 TSV 和层间连接向下进入接口，再沿封装内细密连线横向到计算侧 PHY。四层仅用于示意，不代表某个实际规格。下部是 HBM3 逻辑组织，一个 stack 有 16 个 64 bit channel，合计 1024 根有效数据线。一个 channel 可分为两个 32 bit 伪通道，数据位宽分开，但命令地址资源仍有共享；通道与裸片层数不能简单相乘。</desc>
+<defs>
+<marker id="read" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker>
+<marker id="second" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#76568c"/></marker>
+<marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker>
+<marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker>
+</defs>
+<rect x="1" y="1" width="498" height="682" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">HBM3：堆叠与宽接口各解决什么？</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">上：物理数据路径示意；下：逻辑接口组织。</text>
+<rect x="12" y="66" width="476" height="287" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="89" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">① 选中一片 DRAM，读出的数据怎样到达主机？</text>
+<rect x="26" y="159" width="190" height="121" rx="6" fill="#e5eef2" stroke="#527d91" stroke-width="1.2"/>
+<text x="121" y="181" font-size="16" fill="#527d91" text-anchor="middle" font-weight="650">计算 die</text>
+<rect x="42" y="190" width="115" height="41" rx="4" fill="#fffdf7" stroke="#527d91" stroke-width="1.2"/>
+<text x="99.5" y="206" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">内存</text>
+<text x="99.5" y="223" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">控制器</text>
+<rect x="166" y="189" width="38" height="80" rx="4" fill="#fffdf7" stroke="#527d91" stroke-width="1.2"/>
+<text x="185" y="219" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">PHY</text>
+<path d="M166 210H158" fill="none" stroke="#39735b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#read)"/>
+<text x="370" y="112" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">HBM stack（示意四层）</text>
+<rect x="259" y="121" width="205" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1"/>
+<text x="271" y="139" font-size="14" fill="#526861" text-anchor="start">DRAM die</text>
+<rect x="400" y="149" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="428" y="149" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="449" y="149" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="259" y="154" width="205" height="27" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.4"/>
+<text x="271" y="172" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">选中的 DRAM die</text>
+<rect x="400" y="182" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="428" y="182" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="449" y="182" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="259" y="187" width="205" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1"/>
+<text x="271" y="205" font-size="14" fill="#526861" text-anchor="start">DRAM die</text>
+<rect x="400" y="215" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="428" y="215" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="449" y="215" width="5" height="4" rx="1" fill="#c9d3c7" stroke="#c9d3c7" stroke-width="0"/>
+<rect x="259" y="220" width="205" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1"/>
+<text x="271" y="238" font-size="14" fill="#526861" text-anchor="start">DRAM die</text>
+<rect x="259" y="254" width="205" height="26" rx="4" fill="#e5eef2" stroke="#527d91" stroke-width="1.2"/>
+<text x="270" y="272" font-size="14" fill="#527d91" text-anchor="start" font-weight="650">底部接口电路</text>
+<rect x="26" y="286" width="438" height="36" rx="4" fill="#e8e3d5" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="245" y="318" font-size="13.5" fill="#526861" text-anchor="middle" font-weight="650">封装内的短距、细密连线（例：中介层）</text>
+<path d="M387 167H423V295H185V234" fill="none" stroke="#39735b" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#read)"/>
+<circle cx="423" cy="167" r="3.2" fill="#39735b"/>
+<text x="430" y="202" font-size="12.5" fill="#39735b" text-anchor="start" font-weight="650">TSV</text>
+<text x="25" y="332" font-size="13.5" fill="#526861" text-anchor="start">绿色箭头：一笔读数据沿层间连接返回。</text>
+<text x="25" y="347" font-size="13.5" fill="#526861" text-anchor="start">更多层可增加容量；不等于对外数据线随层数增加。</text>
+<rect x="12" y="365" width="476" height="290" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="388" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">② 这一个 HBM3 stack 有多少对外数据位？</text>
+<text x="25" y="410" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">16 个 Channel × 64 bit = 1024 bit</text>
+<rect x="27" y="424" width="50" height="27" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="52" y="442" font-size="13.5" fill="#39735b" text-anchor="middle" font-weight="650">C0</text>
+<rect x="83" y="424" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="108" y="442" font-size="13.5" fill="#526861" text-anchor="middle">C1</text>
+<rect x="139" y="424" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="164" y="442" font-size="13.5" fill="#526861" text-anchor="middle">C2</text>
+<rect x="195" y="424" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="220" y="442" font-size="13.5" fill="#526861" text-anchor="middle">C3</text>
+<rect x="251" y="424" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="276" y="442" font-size="13.5" fill="#526861" text-anchor="middle">C4</text>
+<rect x="307" y="424" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="332" y="442" font-size="13.5" fill="#526861" text-anchor="middle">C5</text>
+<rect x="363" y="424" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="388" y="442" font-size="13.5" fill="#526861" text-anchor="middle">C6</text>
+<rect x="419" y="424" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="444" y="442" font-size="13.5" fill="#526861" text-anchor="middle">C7</text>
+<rect x="27" y="458" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="52" y="476" font-size="13.5" fill="#526861" text-anchor="middle">C8</text>
+<rect x="83" y="458" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="108" y="476" font-size="13.5" fill="#526861" text-anchor="middle">C9</text>
+<rect x="139" y="458" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="164" y="476" font-size="13.5" fill="#526861" text-anchor="middle">C10</text>
+<rect x="195" y="458" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="220" y="476" font-size="13.5" fill="#526861" text-anchor="middle">C11</text>
+<rect x="251" y="458" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="276" y="476" font-size="13.5" fill="#526861" text-anchor="middle">C12</text>
+<rect x="307" y="458" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="332" y="476" font-size="13.5" fill="#526861" text-anchor="middle">C13</text>
+<rect x="363" y="458" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="388" y="476" font-size="13.5" fill="#526861" text-anchor="middle">C14</text>
+<rect x="419" y="458" width="50" height="27" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="444" y="476" font-size="13.5" fill="#526861" text-anchor="middle">C15</text>
+<path d="M52 451H19V535H29" fill="none" stroke="#39735b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#read)"/>
+<rect x="30" y="492" width="440" height="148" rx="5" fill="#fffdf7" stroke="#39735b" stroke-width="1.2"/>
+<text x="42" y="514" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">展开 Channel 0（64 bit）</text>
+<rect x="110" y="522" width="280" height="28" rx="4" fill="#eceee7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="250" y="541" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">共享本 Channel 的命令 / 地址资源</text>
+<path d="M250 550V558H146V566M250 558H354V566" fill="none" stroke="#526861" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<rect x="43" y="566" width="206" height="62" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="146" y="588" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">伪通道 0</text>
+<text x="146" y="608" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">32 bit DQ</text>
+<text x="146" y="621" font-size="11.5" fill="#526861" text-anchor="middle">数据位分开</text>
+<rect x="251" y="566" width="206" height="62" rx="5" fill="#ede6f2" stroke="#76568c" stroke-width="1.2"/>
+<text x="354" y="588" font-size="15" fill="#76568c" text-anchor="middle" font-weight="650">伪通道 1</text>
+<text x="354" y="608" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">32 bit DQ</text>
+<text x="354" y="621" font-size="11.5" fill="#526861" text-anchor="middle">数据位分开</text>
+<text x="18" y="673" font-size="13.5" fill="#526861" text-anchor="start">不把 1024 bit 再乘堆叠层数；图中省略其余控制线。</text>
+</g>
+</svg>

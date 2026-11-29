@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="394" viewBox="0 0 500 394" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">LPDDR5：WCK 比 CK 快，数据率怎样计算？</title><desc id="desc">LPDDR5-6400、BG 模式、WCK:CK 为 4:1 的概念时间比例。CK 是 800 MHz，周期 1.25 ns；WCK 是 3.2 GHz，每个 WCK 周期可传输两次，每个 CK 周期内有四个 WCK 周期和八个数据传输时隙。连续 16 次 x16 数据传输为 BL16、32 B，名义占 2 CK 即 2.5 ns。本图不是实际采样相位、信号波形或完整读访问延迟。</desc>
+<defs>
+<marker id="read" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker>
+<marker id="second" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#76568c"/></marker>
+<marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker>
+<marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker>
+</defs>
+<rect x="1" y="1" width="498" height="392" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">LPDDR5：不同的时钟分工</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">例：6400 MT/s，WCK:CK = 4:1，单 x16 通道。</text>
+<rect x="12" y="66" width="476" height="224" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<path d="M66 94V267" fill="none" stroke="#c9d3c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M266 94V267" fill="none" stroke="#c9d3c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M466 94V267" fill="none" stroke="#c9d3c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M66 99V91H266V99" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="87" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">1 CK = 1.25 ns</text>
+<path d="M266 99V91H466V99" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="87" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">1 CK</text>
+<text x="24" y="123" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">CK</text>
+<path d="M66 137V111H166V137H266V111H366V137H466" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="172" font-size="14" fill="#527d91" text-anchor="start" font-weight="650">WCK</text>
+<path d="M66 186V158H91V186H116V158H141V186H166V158H191V186H216V158H241V186H266V158H291V186H316V158H341V186H366V158H391V186H416V158H441V186H466" fill="none" stroke="#527d91" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="227" font-size="15" fill="#76568c" text-anchor="start" font-weight="650">DQ</text>
+<path d="M66 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="66" y="205" width="25" height="31" rx="0" fill="#ede6f2" stroke="#76568c" stroke-width="0.8"/>
+<text x="78.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">0</text>
+<path d="M91 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="91" y="205" width="25" height="31" rx="0" fill="#ede6f2" stroke="#76568c" stroke-width="0.8"/>
+<text x="103.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">1</text>
+<path d="M116 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="116" y="205" width="25" height="31" rx="0" fill="#ede6f2" stroke="#76568c" stroke-width="0.8"/>
+<text x="128.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">2</text>
+<path d="M141 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="141" y="205" width="25" height="31" rx="0" fill="#ede6f2" stroke="#76568c" stroke-width="0.8"/>
+<text x="153.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">3</text>
+<path d="M166 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="166" y="205" width="25" height="31" rx="0" fill="#ede6f2" stroke="#76568c" stroke-width="0.8"/>
+<text x="178.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">4</text>
+<path d="M191 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="191" y="205" width="25" height="31" rx="0" fill="#ede6f2" stroke="#76568c" stroke-width="0.8"/>
+<text x="203.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">5</text>
+<path d="M216 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="216" y="205" width="25" height="31" rx="0" fill="#ede6f2" stroke="#76568c" stroke-width="0.8"/>
+<text x="228.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">6</text>
+<path d="M241 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="241" y="205" width="25" height="31" rx="0" fill="#ede6f2" stroke="#76568c" stroke-width="0.8"/>
+<text x="253.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">7</text>
+<path d="M266 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="266" y="205" width="25" height="31" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="0.8"/>
+<text x="278.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">8</text>
+<path d="M291 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="291" y="205" width="25" height="31" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="0.8"/>
+<text x="303.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">9</text>
+<path d="M316 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="316" y="205" width="25" height="31" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="0.8"/>
+<text x="328.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">10</text>
+<path d="M341 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="341" y="205" width="25" height="31" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="0.8"/>
+<text x="353.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">11</text>
+<path d="M366 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="366" y="205" width="25" height="31" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="0.8"/>
+<text x="378.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">12</text>
+<path d="M391 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="391" y="205" width="25" height="31" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="0.8"/>
+<text x="403.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">13</text>
+<path d="M416 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="416" y="205" width="25" height="31" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="0.8"/>
+<text x="428.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">14</text>
+<path d="M441 190V203" fill="none" stroke="#527d91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<rect x="441" y="205" width="25" height="31" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="0.8"/>
+<text x="453.5" y="225" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">15</text>
+<path d="M66 243V251H266V243" fill="none" stroke="#76568c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="268" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">8 次传输</text>
+<path d="M266 243V251H466V243" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="268" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">8 次传输</text>
+<text x="250" y="285" font-size="13.5" fill="#526861" text-anchor="middle">每个 WCK 周期 2 次数据传输</text>
+<rect x="12" y="302" width="476" height="54" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="250" y="323" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">CK 800 MHz；WCK 3.2 GHz</text>
+<text x="250" y="345" font-size="14" fill="#173d35" text-anchor="middle" font-weight="650">BL16 = 16 × 2 B = 32 B（名义数据时隙 2.5 ns）</text>
+<text x="18" y="375" font-size="13" fill="#526861" text-anchor="start">横向为时间比例，不表示实际电气采样相位或读延迟。</text>
+</g>
+</svg>
