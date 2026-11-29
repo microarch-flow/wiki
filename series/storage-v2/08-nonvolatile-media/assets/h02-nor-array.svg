@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="525" viewBox="0 0 480 525" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">NOR：同一列的单元并联</title>
+<desc id="desc">简化 NOR 连接。三个独立位线各有两个存储单元并联至公共源极。所选 WL0 为 2 V，WL1 为 0 V；仅 BL1 经列选择开关连接感测电路。选中 BL1 的单元阈值为 3 V，因此读出电流较小，判为 0。控制栅虚线与导电线路交叉不表示电连接。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="zoom-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="523" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2" />
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">NOR：同一列的单元并联</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="500">选择一行，再把所需的位线接到感测电路</text>
+<rect x="12" y="68" width="456" height="391" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2" />
+<rect x="170" y="82" width="140" height="45" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.5" />
+<text x="240" y="100" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">感测电路</text>
+<text x="240" y="119" font-size="15" fill="#09677b" text-anchor="middle" font-weight="700">判为 bit = 0</text>
+<path d="M52 146V137" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 170V184" fill="none" stroke="#89978e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="146" r="2.7" fill="#89978e"/>
+<circle cx="52" cy="170" r="2.7" fill="#89978e"/>
+<path d="M52 170L62 151" fill="none" stroke="#89978e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="180" font-size="13" fill="#89978e" text-anchor="start" font-weight="700">BL0</text>
+<path d="M52 184V386" fill="none" stroke="#89978e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 258V430" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 146V137" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 170V184" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="146" r="2.7" fill="#09677b"/>
+<circle cx="190" cy="170" r="2.7" fill="#09677b"/>
+<path d="M190 146V170" fill="none" stroke="#09677b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206" y="180" font-size="13" fill="#09677b" text-anchor="start" font-weight="700">BL1</text>
+<path d="M190 184V386" fill="none" stroke="#09677b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 258V430" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328 146V137" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328 170V184" fill="none" stroke="#89978e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="328" cy="146" r="2.7" fill="#89978e"/>
+<circle cx="328" cy="170" r="2.7" fill="#89978e"/>
+<path d="M328 170L338 151" fill="none" stroke="#89978e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="180" font-size="13" fill="#89978e" text-anchor="start" font-weight="700">BL2</text>
+<path d="M328 184V386" fill="none" stroke="#89978e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M428 258V430" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 137H328" fill="none" stroke="#526861" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 127V137" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="240" cy="137" r="3" fill="#526861"/>
+<text x="436" y="141" font-size="14" fill="#09677b" text-anchor="end" font-weight="700">列选择</text>
+<text x="27" y="201" font-size="14" fill="#39735b" text-anchor="start" font-weight="700">WL0 = 2 V（读取参考）</text>
+<path d="M27 210H453" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M102 210V235" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M240 210V235" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M378 210V235" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="27" y="316" font-size="14" fill="#89978e" text-anchor="start" font-weight="700">WL1 = 0 V（关闭未选行）</text>
+<path d="M27 325H453" fill="none" stroke="#89978e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M102 325V350" fill="none" stroke="#89978e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M240 325V350" fill="none" stroke="#89978e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M378 325V350" fill="none" stroke="#89978e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M52 258H67" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M137 258H152" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="258" r="3" fill="#526861"/>
+<circle cx="152" cy="258" r="3" fill="#526861"/>
+<rect x="67" y="235" width="70" height="46" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.5" />
+<text x="102" y="254" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="102" y="272" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M190 258H205" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 258H290" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="258" r="3" fill="#09677b"/>
+<circle cx="290" cy="258" r="3" fill="#526861"/>
+<rect x="205" y="235" width="70" height="46" rx="5" fill="#e5dced" stroke="#76568c" stroke-width="1.5" />
+<text x="240" y="254" font-size="12.5" fill="#76568c" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="240" y="272" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">电流小</text>
+<path d="M328 258H343" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M413 258H428" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="328" cy="258" r="3" fill="#526861"/>
+<circle cx="428" cy="258" r="3" fill="#526861"/>
+<rect x="343" y="235" width="70" height="46" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.5" />
+<text x="378" y="254" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="378" y="272" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M52 373H67" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M137 373H152" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52" cy="373" r="3" fill="#89978e"/>
+<circle cx="152" cy="373" r="3" fill="#526861"/>
+<rect x="67" y="350" width="70" height="46" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.5" />
+<text x="102" y="369" font-size="12.5" fill="#89978e" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="102" y="387" font-size="13" fill="#89978e" text-anchor="middle" font-weight="700">未选</text>
+<path d="M190 373H205" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 373H290" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="373" r="3" fill="#89978e"/>
+<circle cx="290" cy="373" r="3" fill="#526861"/>
+<rect x="205" y="350" width="70" height="46" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.5" />
+<text x="240" y="369" font-size="12.5" fill="#89978e" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="240" y="387" font-size="13" fill="#89978e" text-anchor="middle" font-weight="700">未选</text>
+<path d="M328 373H343" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M413 373H428" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="328" cy="373" r="3" fill="#89978e"/>
+<circle cx="428" cy="373" r="3" fill="#526861"/>
+<rect x="343" y="350" width="70" height="46" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.5" />
+<text x="378" y="369" font-size="12.5" fill="#89978e" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="378" y="387" font-size="13" fill="#89978e" text-anchor="middle" font-weight="700">未选</text>
+<path d="M152 430H428" fill="none" stroke="#526861" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="152" cy="430" r="3" fill="#526861"/>
+<circle cx="290" cy="430" r="3" fill="#526861"/>
+<circle cx="428" cy="430" r="3" fill="#526861"/>
+<path d="M240 430V438" fill="none" stroke="#526861" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240" y="454" font-size="15" fill="#526861" text-anchor="middle" font-weight="700">公共源极 SL = 0 V</text>
+<path d="M25 478H57" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="67" y="483" font-size="13" fill="#173d35" text-anchor="start" font-weight="500">字线（仅控制栅，交叉处不相连）</text>
+<text x="20" y="507" font-size="13" fill="#526861" text-anchor="start" font-weight="500">每个方块简化为 Flash 单元；位线读偏置及阈值仅为教学假设。</text>
+</g>
+</svg>

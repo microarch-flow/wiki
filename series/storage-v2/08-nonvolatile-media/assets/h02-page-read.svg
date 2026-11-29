@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="618" viewBox="0 0 480 618" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">NAND：先感测并保存一页数据</title>
+<desc id="desc">简化 SLC 例子：三条选中的 NAND 串分别由独立位线连接感测和页缓冲电路。WL1 施加 2 V；其他 WL0、WL2 施加 4 V；SGD 和 SGS 开启，公共源极为 0 V。各列目标阈值为 1 V、3 V、1 V，感测结果 1、0、1，并锁存在页缓冲器。随后列地址选择第 1 和第 2 列数据输出，返回 0、1。示意图只画三列；真实页含大量单元，且实际器件有不同的页与阵列组织。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="zoom-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="616" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2" />
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">NAND：先感测并保存一页数据</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="500">一次读取先得到各列的状态，再选取请求的数据</text>
+<rect x="12" y="68" width="456" height="502" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2" />
+<text x="24" y="91" font-size="15" fill="#09677b" text-anchor="start" font-weight="700">② 列地址取出缓冲器中的所需数据</text>
+<rect x="254" y="103" width="183" height="35" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.4" />
+<text x="345" y="126" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">输出第 1、2 列：0、1</text>
+<rect x="132" y="167" width="319" height="85" rx="7" fill="#f0f2eb" stroke="#39735b" stroke-width="1.4" />
+<text x="24" y="182" font-size="13.5" fill="#39735b" text-anchor="start" font-weight="700">① 各位线感测</text>
+<text x="24" y="201" font-size="13.5" fill="#39735b" text-anchor="start" font-weight="500">结果锁存到</text>
+<text x="24" y="220" font-size="13.5" fill="#39735b" text-anchor="start" font-weight="700">页缓冲器</text>
+<text x="24" y="239" font-size="12.5" fill="#39735b" text-anchor="start" font-weight="500">Page Buffer</text>
+<rect x="146" y="192" width="76" height="44" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="184" y="209" font-size="12" fill="#526861" text-anchor="middle" font-weight="500">列 0</text>
+<text x="184" y="229" font-size="19" fill="#39735b" text-anchor="middle" font-weight="700">1</text>
+<rect x="256" y="192" width="76" height="44" rx="5" fill="#e5dced" stroke="#76568c" stroke-width="1.4" />
+<text x="294" y="209" font-size="12" fill="#526861" text-anchor="middle" font-weight="500">列 1</text>
+<text x="294" y="229" font-size="19" fill="#76568c" text-anchor="middle" font-weight="700">0</text>
+<path d="M294 192V141" fill="none" stroke="#09677b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="366" y="192" width="76" height="44" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="404" y="209" font-size="12" fill="#526861" text-anchor="middle" font-weight="500">列 2</text>
+<text x="404" y="229" font-size="19" fill="#39735b" text-anchor="middle" font-weight="700">1</text>
+<path d="M404 192V141" fill="none" stroke="#09677b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M184 236V277" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="193" y="263" font-size="12" fill="#09677b" text-anchor="start" font-weight="700">BL0</text>
+<rect x="155" y="277" width="58" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="184" y="295" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">开</text>
+<rect x="155" y="498" width="58" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="184" y="516" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">开</text>
+<rect x="154" y="324" width="60" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="184" y="340" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="184" y="356" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<rect x="154" y="381" width="60" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="184" y="397" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="184" y="413" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<rect x="154" y="438" width="60" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="184" y="454" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="184" y="470" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M184 303V324" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 362V381" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 419V438" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 476V498" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 524V550" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 236V277" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="303" y="263" font-size="12" fill="#09677b" text-anchor="start" font-weight="700">BL1</text>
+<rect x="265" y="277" width="58" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="294" y="295" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">开</text>
+<rect x="265" y="498" width="58" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="294" y="516" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">开</text>
+<rect x="264" y="324" width="60" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="294" y="340" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="294" y="356" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<rect x="264" y="381" width="60" height="38" rx="4" fill="#e5dced" stroke="#76568c" stroke-width="1.4" />
+<text x="294" y="397" font-size="11.5" fill="#76568c" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="294" y="413" font-size="11.5" fill="#76568c" text-anchor="middle" font-weight="700">弱导通</text>
+<rect x="264" y="438" width="60" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="294" y="454" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="294" y="470" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M294 303V324" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 362V381" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 419V438" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 476V498" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M294 524V550" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 236V277" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="413" y="263" font-size="12" fill="#09677b" text-anchor="start" font-weight="700">BL2</text>
+<rect x="375" y="277" width="58" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="404" y="295" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">开</text>
+<rect x="375" y="498" width="58" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="404" y="516" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">开</text>
+<rect x="374" y="324" width="60" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="404" y="340" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="404" y="356" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<rect x="374" y="381" width="60" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="404" y="397" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="404" y="413" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<rect x="374" y="438" width="60" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4" />
+<text x="404" y="454" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="404" y="470" font-size="11.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M404 303V324" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 362V381" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 419V438" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 476V498" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 524V550" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 267H448" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="24" y="292" font-size="13.5" fill="#89978e" text-anchor="start" font-weight="700">SGD</text>
+<path d="M148 267V290H154" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M258 267V290H264" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M368 267V290H374" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M24 320H448" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="24" y="345" font-size="13.5" fill="#89978e" text-anchor="start" font-weight="700">WL0 = 4 V</text>
+<path d="M148 320V343H154" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M258 320V343H264" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M368 320V343H374" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M24 377H448" fill="none" stroke="#39735b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="24" y="402" font-size="13.5" fill="#39735b" text-anchor="start" font-weight="700">WL1 = 2 V</text>
+<path d="M148 377V400H154" fill="none" stroke="#39735b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M258 377V400H264" fill="none" stroke="#39735b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M368 377V400H374" fill="none" stroke="#39735b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M24 434H448" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="24" y="459" font-size="13.5" fill="#89978e" text-anchor="start" font-weight="700">WL2 = 4 V</text>
+<path d="M148 434V457H154" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M258 434V457H264" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M368 434V457H374" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M24 488H448" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="24" y="513" font-size="13.5" fill="#89978e" text-anchor="start" font-weight="700">SGS</text>
+<path d="M148 488V511H154" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M258 488V511H264" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M368 488V511H374" fill="none" stroke="#89978e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="24" y="419" font-size="13.5" fill="#39735b" text-anchor="start" font-weight="700">选中行</text>
+<path d="M184 550H404" fill="none" stroke="#526861" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="550" r="3" fill="#526861"/>
+<circle cx="294" cy="550" r="3" fill="#526861"/>
+<circle cx="404" cy="550" r="3" fill="#526861"/>
+<text x="24" y="554" font-size="14" fill="#526861" text-anchor="start" font-weight="700">SL = 0 V</text>
+<text x="20" y="589" font-size="13" fill="#526861" text-anchor="start" font-weight="500">SLC 示意：WL1 控制的选中串组本次形成 1、0、1。</text>
+<text x="20" y="606" font-size="13" fill="#526861" text-anchor="start" font-weight="500">虚线为控制线路，未接到竖直导电路径；实际页包含大量列。</text>
+</g>
+</svg>

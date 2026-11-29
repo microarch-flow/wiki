@@ -253,7 +253,7 @@
 | ID | 暂定标题 | 核心范围 | 主要前置 | 计划文件名 | 状态 |
 | --- | --- | --- | --- | --- | --- |
 | H01 | 断开电源以后，芯片怎样仍然记住一份启动程序？ | ROM、OTP、Flash 单元、浮栅、电荷俘获 | 半导体与电路基础；A01 | `h01-nonvolatile-cell.md` | 初稿完成 |
-| H02 | 为什么 NOR 通常适合直接取指，而 NAND 要先感测一个 Page？ | NOR、NAND 阵列、XIP、Page、Block、Plane | H01、A02 | `h02-nor-and-nand-arrays.md` | 未发布 |
+| H02 | 为什么 NOR 通常适合直接取指，而 NAND 要先感测一个 Page？ | NOR、NAND 阵列、XIP、Page、Block、Plane | H01、A02 | `h02-nor-and-nand-arrays.md` | 初稿完成 |
 | H03 | 为什么 NAND 无法像 SRAM 一样随意覆盖已有的数据？ | NAND 编程、验证、擦除、物理操作约束 | H02 | `h03-nand-program-and-erase.md` | 未发布 |
 | H04 | 一个存储单元保存更多 bit，为什么会更难正确读取数据？ | SLC、MLC、TLC、QLC、保持与磨损 | H01–H03 | `h04-nand-multilevel-and-endurance.md` | 未发布 |
 | H05 | 除了电荷，还能利用哪些物理状态保存数据？ | MRAM、ReRAM、PCM、铁电存储等 | A01、H01 | `h05-emerging-nonvolatile-media.md` | 未发布（深化） |

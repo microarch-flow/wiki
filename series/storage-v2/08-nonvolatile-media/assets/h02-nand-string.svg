@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="581" viewBox="0 0 480 581" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">NAND：目标单元决定串的读电流</title>
+<desc id="desc">同样的三单元 NAND 串在两次独立读取中，两端选通管 SGD 和 SGS 开启。中间 WL1 加读取参考 2 V，其他 WL0 和 WL2 加通过电压 4 V。目标阈值 1 V 时整串电流较大，判为 1；目标阈值 3 V 时中间单元难以导通，整串电流较小，判为 0。箭头表示约定电流方向。示例电压与阈值，体偏置及细节均简化。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="zoom-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="579" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2" />
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">NAND：目标单元决定串的读电流</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="500">同一条串的两次读取：位线和公共源极条件相同</text>
+<rect x="12" y="68" width="222" height="435" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2" />
+<text x="123" y="95" font-size="16" fill="#39735b" text-anchor="middle" font-weight="700">① 目标低阈值</text>
+<rect x="116" y="107" width="88" height="38" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.4" />
+<text x="160" y="121" font-size="13" fill="#09677b" text-anchor="middle" font-weight="700">感测电路</text>
+<text x="160" y="138" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">判为 1</text>
+<path d="M160 145V172" fill="none" stroke="#09677b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="164" font-size="13" fill="#09677b" text-anchor="end" font-weight="700">BL</text>
+<path d="M25 185H122" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="25" y="178" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">SGD</text>
+<rect x="123" y="172" width="74" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="160" y="190" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">选择管开</text>
+<path d="M160 198V225" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 244H120" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="25" y="236" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">WL0 = 4 V</text>
+<rect x="121" y="225" width="78" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.5" />
+<text x="160" y="241" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="160" y="257" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M160 263V293" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 312H120" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="25" y="304" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">WL1 = 2 V</text>
+<rect x="121" y="293" width="78" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.5" />
+<text x="160" y="309" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="160" y="325" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M160 331V361" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 380H120" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="25" y="372" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">WL2 = 4 V</text>
+<rect x="121" y="361" width="78" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.5" />
+<text x="160" y="377" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="160" y="393" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M160 399V426" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 439H122" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="25" y="432" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">SGS</text>
+<rect x="123" y="426" width="74" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="160" y="444" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">选择管开</text>
+<path d="M160 452V473" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 473H190" fill="none" stroke="#526861" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="160" y="490" font-size="13" fill="#526861" text-anchor="middle" font-weight="700">SL = 0 V</text>
+<path d="M221 190V451" fill="none" stroke="#09677b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="218" y="183" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">I</text>
+<text x="25" y="472" font-size="12.5" fill="#39735b" text-anchor="start" font-weight="700">整串电流</text>
+<text x="25" y="490" font-size="13.5" fill="#39735b" text-anchor="start" font-weight="700">较大</text>
+<rect x="246" y="68" width="222" height="435" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2" />
+<text x="357" y="95" font-size="16" fill="#76568c" text-anchor="middle" font-weight="700">② 目标高阈值</text>
+<rect x="350" y="107" width="88" height="38" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.4" />
+<text x="394" y="121" font-size="13" fill="#09677b" text-anchor="middle" font-weight="700">感测电路</text>
+<text x="394" y="138" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">判为 0</text>
+<path d="M394 145V172" fill="none" stroke="#09677b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="384" y="164" font-size="13" fill="#09677b" text-anchor="end" font-weight="700">BL</text>
+<path d="M259 185H356" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="259" y="178" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">SGD</text>
+<rect x="357" y="172" width="74" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="394" y="190" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">选择管开</text>
+<path d="M394 198V225" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 244H354" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="259" y="236" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">WL0 = 4 V</text>
+<rect x="355" y="225" width="78" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.5" />
+<text x="394" y="241" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="394" y="257" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M394 263V293" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 312H354" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="259" y="304" font-size="13" fill="#76568c" text-anchor="start" font-weight="700">WL1 = 2 V</text>
+<rect x="355" y="293" width="78" height="38" rx="4" fill="#e5dced" stroke="#76568c" stroke-width="1.5" />
+<text x="394" y="309" font-size="12" fill="#76568c" text-anchor="middle" font-weight="700">Vₜ = 3 V</text>
+<text x="394" y="325" font-size="12.5" fill="#76568c" text-anchor="middle" font-weight="700">电流小</text>
+<path d="M394 331V361" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 380H354" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="259" y="372" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">WL2 = 4 V</text>
+<rect x="355" y="361" width="78" height="38" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.5" />
+<text x="394" y="377" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ = 1 V</text>
+<text x="394" y="393" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">易导通</text>
+<path d="M394 399V426" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 439H356" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<text x="259" y="432" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">SGS</text>
+<rect x="357" y="426" width="74" height="26" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3" />
+<text x="394" y="444" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">选择管开</text>
+<path d="M394 452V473" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M364 473H424" fill="none" stroke="#526861" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394" y="490" font-size="13" fill="#526861" text-anchor="middle" font-weight="700">SL = 0 V</text>
+<text x="259" y="472" font-size="12.5" fill="#76568c" text-anchor="start" font-weight="700">整串电流</text>
+<text x="259" y="490" font-size="13.5" fill="#76568c" text-anchor="start" font-weight="700">较小</text>
+<path d="M21 522H55" fill="none" stroke="#09677b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="66" y="527" font-size="13" fill="#173d35" text-anchor="start" font-weight="500">约定电流方向（BL → SL，较小电流省略）</text>
+<text x="20" y="549" font-size="13" fill="#526861" text-anchor="start" font-weight="500">偏置为教学简化；未选单元须在实际沟道条件下足够导通。</text>
+<text x="20" y="567" font-size="13" fill="#526861" text-anchor="start" font-weight="500">读电流由外部偏置电路提供，不需取出存储电子。</text>
+</g>
+</svg>
