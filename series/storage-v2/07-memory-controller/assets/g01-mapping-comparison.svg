@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="482" viewBox="0 0 440 482" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">同一地址流，在两种映射下落入不同的 Bank</title><desc id="desc">同一 Channel、Rank 下，四个 Bank 的零号行，每行有 8 个 64 B 列组。顺序数据组 块编号 0 到 7：映射 X 的 8 组都落入 Bank 0、Row 0 的列组 0 到 7；映射 Y 按 Bank 0、1、2、3、0、1、2、3 交错分布，先落在各 Bank 的列组 0，再落在列组 1。空框表示其余列组。图中不表示执行时间。</desc>
+<defs><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="neutral" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="480" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="31" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">同样八个 64 B 数据组，两种分布</text>
+<text x="18" y="54" font-size="14" fill="#526861" text-anchor="start">Channel 0 / Rank 0；访问 块 0～7</text>
+<rect x="12" y="68" width="416" height="181" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="92" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">映射 X</text>
+<text x="110" y="92" font-size="13" fill="#526861" text-anchor="start">先填充同行的列组</text>
+<text x="25" y="113" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Row 0</text>
+<text x="100" y="113" font-size="12" fill="#526861" text-anchor="middle">0</text>
+<text x="140" y="113" font-size="12" fill="#526861" text-anchor="middle">1</text>
+<text x="180" y="113" font-size="12" fill="#526861" text-anchor="middle">2</text>
+<text x="220" y="113" font-size="12" fill="#526861" text-anchor="middle">3</text>
+<text x="260" y="113" font-size="12" fill="#526861" text-anchor="middle">4</text>
+<text x="300" y="113" font-size="12" fill="#526861" text-anchor="middle">5</text>
+<text x="340" y="113" font-size="12" fill="#526861" text-anchor="middle">6</text>
+<text x="380" y="113" font-size="12" fill="#526861" text-anchor="middle">7</text>
+<text x="419" y="113" font-size="12" fill="#526861" text-anchor="end">列组</text>
+<text x="23" y="139" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Bank 0</text>
+<rect x="81" y="121" width="38" height="25" rx="3" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="100" y="138" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="650">0</text>
+<rect x="121" y="121" width="38" height="25" rx="3" fill="#527d91" stroke="#527d91" stroke-width="1.2"/>
+<text x="140" y="138" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="650">1</text>
+<rect x="161" y="121" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="180" y="138" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">2</text>
+<rect x="201" y="121" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="220" y="138" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">3</text>
+<rect x="241" y="121" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="260" y="138" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">4</text>
+<rect x="281" y="121" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="300" y="138" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">5</text>
+<rect x="321" y="121" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="340" y="138" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">6</text>
+<rect x="361" y="121" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="380" y="138" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">7</text>
+<text x="23" y="169" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Bank 1</text>
+<rect x="81" y="151" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="121" y="151" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="161" y="151" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="201" y="151" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="241" y="151" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="281" y="151" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="321" y="151" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="361" y="151" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="23" y="199" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Bank 2</text>
+<rect x="81" y="181" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="121" y="181" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="161" y="181" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="201" y="181" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="241" y="181" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="281" y="181" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="321" y="181" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="361" y="181" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="23" y="229" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Bank 3</text>
+<rect x="81" y="211" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="121" y="211" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="161" y="211" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="201" y="211" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="241" y="211" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="281" y="211" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="321" y="211" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="361" y="211" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="12" y="258" width="416" height="181" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="282" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">映射 Y</text>
+<text x="110" y="282" font-size="13" fill="#526861" text-anchor="start">先在不同 Bank 间交错</text>
+<text x="25" y="303" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Row 0</text>
+<text x="100" y="303" font-size="12" fill="#526861" text-anchor="middle">0</text>
+<text x="140" y="303" font-size="12" fill="#526861" text-anchor="middle">1</text>
+<text x="180" y="303" font-size="12" fill="#526861" text-anchor="middle">2</text>
+<text x="220" y="303" font-size="12" fill="#526861" text-anchor="middle">3</text>
+<text x="260" y="303" font-size="12" fill="#526861" text-anchor="middle">4</text>
+<text x="300" y="303" font-size="12" fill="#526861" text-anchor="middle">5</text>
+<text x="340" y="303" font-size="12" fill="#526861" text-anchor="middle">6</text>
+<text x="380" y="303" font-size="12" fill="#526861" text-anchor="middle">7</text>
+<text x="419" y="303" font-size="12" fill="#526861" text-anchor="end">列组</text>
+<text x="23" y="329" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Bank 0</text>
+<rect x="81" y="311" width="38" height="25" rx="3" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="100" y="328" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="650">0</text>
+<rect x="121" y="311" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="140" y="328" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">4</text>
+<rect x="161" y="311" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="201" y="311" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="241" y="311" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="281" y="311" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="321" y="311" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="361" y="311" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="23" y="359" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Bank 1</text>
+<rect x="81" y="341" width="38" height="25" rx="3" fill="#527d91" stroke="#527d91" stroke-width="1.2"/>
+<text x="100" y="358" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="650">1</text>
+<rect x="121" y="341" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="140" y="358" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">5</text>
+<rect x="161" y="341" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="201" y="341" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="241" y="341" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="281" y="341" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="321" y="341" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="361" y="341" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="23" y="389" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Bank 2</text>
+<rect x="81" y="371" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="100" y="388" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">2</text>
+<rect x="121" y="371" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="140" y="388" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">6</text>
+<rect x="161" y="371" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="201" y="371" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="241" y="371" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="281" y="371" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="321" y="371" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="361" y="371" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="23" y="419" font-size="12" fill="#526861" text-anchor="start" font-weight="650">Bank 3</text>
+<rect x="81" y="401" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="100" y="418" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">3</text>
+<rect x="121" y="401" width="38" height="25" rx="3" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="140" y="418" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">7</text>
+<rect x="161" y="401" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="201" y="401" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="241" y="401" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="281" y="401" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="321" y="401" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="361" y="401" width="38" height="25" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="220" y="459" font-size="13" fill="#526861" text-anchor="middle">格内数字为 块编号 L；空格为其他数据组。</text>
+<text x="220" y="475" font-size="12" fill="#526861" text-anchor="middle">只比较地址对应位置，不表示服务时间。</text>
+</g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="502" viewBox="0 0 440 502" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">一笔 32 B 请求跨过两个 64 B 数据块</title><desc id="desc">DMA 请求 P（ID=5）读取物理地址 [48,80)。P0 读取 [0,64)，保留块内 [48,64) 到响应 [0,16)。P1 读取 [64,128)，保留块内 [0,16) 到响应 [16,32)。映射 X 中两笔都位于 Channel 0、Rank 0、Bank 0、Row 0，列组编号分别为 0、1。整次读取 DQ 传输 128 B，只向上游交付 32 B。</desc>
+<defs><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="neutral" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="500" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="31" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">一笔 32 B 请求，取回两个 64 B 块</text>
+<text x="18" y="54" font-size="14" fill="#526861" text-anchor="start">P：DMA · ID=5 · 读物理地址 [48,80)</text>
+<rect x="12" y="68" width="416" height="115" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">物理地址范围（每格 16 B）</text>
+<rect x="28" y="105" width="48" height="32" rx="2" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="76" y="105" width="48" height="32" rx="2" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="124" y="105" width="48" height="32" rx="2" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="172" y="105" width="48" height="32" rx="2" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="196.0" y="126" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="650">16 B</text>
+<rect x="220" y="105" width="48" height="32" rx="2" fill="#527d91" stroke="#527d91" stroke-width="1.2"/>
+<text x="244.0" y="126" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="650">16 B</text>
+<rect x="268" y="105" width="48" height="32" rx="2" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="316" y="105" width="48" height="32" rx="2" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="364" y="105" width="48" height="32" rx="2" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<path d="M28 137V143" fill="none" stroke="#526861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="156" font-size="12" fill="#526861" text-anchor="middle">0</text>
+<path d="M172 137V143" fill="none" stroke="#526861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="156" font-size="12" fill="#526861" text-anchor="middle">48</text>
+<path d="M220 137V143" fill="none" stroke="#526861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="220" y="156" font-size="12" fill="#526861" text-anchor="middle">64</text>
+<path d="M268 137V143" fill="none" stroke="#526861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="156" font-size="12" fill="#526861" text-anchor="middle">80</text>
+<path d="M412 137V143" fill="none" stroke="#526861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="156" font-size="12" fill="#526861" text-anchor="middle">128</text>
+<path d="M172 164H220" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 164H268" fill="none" stroke="#527d91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="220" y="178" font-size="12" fill="#173d35" text-anchor="middle" font-weight="650">需要的 32 B</text>
+<path d="M124 183V202" fill="none" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M316 183V202" fill="none" stroke="#527d91" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="16" y="208" width="200" height="145" rx="6" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<rect x="224" y="208" width="200" height="145" rx="6" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="28" y="231" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">P0：完整读 64 B</text>
+<text x="28" y="251" font-size="14" fill="#173d35" text-anchor="start">地址 [0,64)</text>
+<text x="28" y="274" font-size="12" fill="#526861" text-anchor="start">Channel 0 / Rank 0</text>
+<text x="28" y="294" font-size="12" fill="#526861" text-anchor="start">Bank 0 / Row 0 / 列组 0</text>
+<text x="28" y="315" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">保留 块内 [48,64)</text>
+<text x="28" y="336" font-size="12" fill="#526861" text-anchor="start">其余 48 B 不用于 P</text>
+<text x="236" y="231" font-size="15" fill="#527d91" text-anchor="start" font-weight="650">P1：完整读 64 B</text>
+<text x="236" y="251" font-size="14" fill="#173d35" text-anchor="start">地址 [64,128)</text>
+<text x="236" y="274" font-size="12" fill="#526861" text-anchor="start">Channel 0 / Rank 0</text>
+<text x="236" y="294" font-size="12" fill="#526861" text-anchor="start">Bank 0 / Row 0 / 列组 1</text>
+<text x="236" y="315" font-size="14" fill="#527d91" text-anchor="start" font-weight="650">保留 块内 [0,16)</text>
+<text x="236" y="336" font-size="12" fill="#526861" text-anchor="start">其余 48 B 不用于 P</text>
+<path d="M116 353V375H130V390" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M324 353V375H310V390" fill="none" stroke="#527d91" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="40" y="393" width="180" height="55" rx="4" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<rect x="220" y="393" width="180" height="55" rx="4" fill="#527d91" stroke="#527d91" stroke-width="1.2"/>
+<text x="130" y="414" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="650">响应偏移 [0,16)</text>
+<text x="130" y="434" font-size="12" fill="#ffffff" text-anchor="middle">来自地址 48～63</text>
+<text x="310" y="414" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="650">响应偏移 [16,32)</text>
+<text x="310" y="434" font-size="12" fill="#ffffff" text-anchor="middle">来自地址 64～79</text>
+<text x="220" y="474" font-size="14" fill="#173d35" text-anchor="middle" font-weight="650">DQ 共传输 128 B；上游交付 32 B</text>
+<text x="220" y="491" font-size="12" fill="#526861" text-anchor="middle">仅表示数据对应关系，不表示命令发射时序。</text>
+</g>
+</svg>
