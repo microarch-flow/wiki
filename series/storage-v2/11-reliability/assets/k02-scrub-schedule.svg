@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 343" role="img" aria-labelledby="title desc">
+<title id="title">后台巡检主动访问普通请求不常读取的码字</title>
+<desc id="desc">普通请求仅访问地址0；后台巡检游标按顺序读取地址0、1、2、3，在地址2发现可纠正单错并回写。教学假设同一1RW端口读写互斥，图中仅表示某一种操作顺序。</desc>
+<rect width="400" height="343" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" text-anchor="middle" fill="#173d35">
+<text x="200" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#173d35">普通请求没覆盖的地址，谁去检查？</text>
+<rect x="40" y="74" width="64" height="47" rx="5" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="72" y="93" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">地址 0</text>
+<text x="72" y="112" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">无错</text>
+<rect x="124" y="74" width="64" height="47" rx="5" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="156" y="93" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">地址 1</text>
+<text x="156" y="112" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">无错</text>
+<rect x="208" y="74" width="64" height="47" rx="5" fill="#f7dfd5" stroke="#b96144"/>
+<text x="240" y="93" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">地址 2</text>
+<text x="240" y="112" text-anchor="middle" font-size="13" font-weight="normal" fill="#843e25">单错</text>
+<rect x="292" y="74" width="64" height="47" rx="5" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="324" y="93" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">地址 3</text>
+<text x="324" y="112" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">无错</text>
+<text x="72" y="49" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">普通请求</text>
+<path d="M72 53L72 67" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M68 65L72 72L76 65Z" fill="#637d6d"/>
+<path d="M72 151L72 130" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M68 132L72 124L76 132Z" fill="#637d6d"/>
+<path d="M156 151L156 130" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M152 132L156 124L160 132Z" fill="#637d6d"/>
+<path d="M240 151L240 130" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M236 132L240 124L244 132Z" fill="#637d6d"/>
+<path d="M324 151L324 130" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M320 132L324 124L328 132Z" fill="#637d6d"/>
+<text x="200" y="173" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">巡检游标按地址依次读取</text>
+<path d="M102 141L120 141" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M118 137L125 141L118 145Z" fill="#637d6d"/>
+<path d="M186 141L204 141" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M202 137L209 141L202 145Z" fill="#637d6d"/>
+<path d="M270 141L288 141" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M286 137L293 141L286 145Z" fill="#637d6d"/>
+<path d="M18 186L382 186" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="18" y="207" text-anchor="start" font-size="15" font-weight="bold" fill="#173d35">共享一个 1RW 端口的操作顺序示意</text>
+<rect x="21" y="222" width="54" height="53" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="48" y="241" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">普通读</text>
+<text x="48" y="264" text-anchor="middle" font-size="17" font-weight="bold" fill="#173d35">0</text>
+<rect x="81" y="222" width="54" height="53" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="108" y="241" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">巡检读</text>
+<text x="108" y="264" text-anchor="middle" font-size="17" font-weight="bold" fill="#173d35">0</text>
+<rect x="141" y="222" width="54" height="53" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="168" y="241" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">巡检读</text>
+<text x="168" y="264" text-anchor="middle" font-size="17" font-weight="bold" fill="#173d35">1</text>
+<rect x="201" y="222" width="54" height="53" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="228" y="241" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">巡检读</text>
+<text x="228" y="264" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">2</text>
+<rect x="261" y="222" width="54" height="53" rx="4" fill="#dcead6" stroke="#396b55"/>
+<text x="288" y="241" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">巡检写</text>
+<text x="288" y="264" text-anchor="middle" font-size="17" font-weight="bold" fill="#173d35">2</text>
+<rect x="321" y="222" width="54" height="53" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="348" y="241" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">巡检读</text>
+<text x="348" y="264" text-anchor="middle" font-size="17" font-weight="bold" fill="#173d35">3</text>
+<text x="230" y="291" text-anchor="middle" font-size="13" font-weight="normal" fill="#843e25">发现单错</text>
+<text x="290" y="291" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">纠正回写</text>
+<path d="M17 306L377 306" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M375 302L382 306L375 310Z" fill="#637d6d"/>
+<text x="18" y="326" text-anchor="start" font-size="13" font-weight="normal" fill="#637d6d">先</text>
+<text x="382" y="326" text-anchor="end" font-size="13" font-weight="normal" fill="#637d6d">后</text>
+<text x="200" y="326" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">同一端口不同时读和写</text>
+</g>
+</svg>
