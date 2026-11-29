@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 695" role="img" aria-labelledby="title desc">
+<title id="title">一批矩阵乘法的各层流量</title>
+<desc id="desc">以 X 两行四列、W 四行两列、Y 两行两列为例。初始片上为空，W 每列 4 B 依次搬入共享槽，累计外存读 W 8 B、共享写 8 B、共享读 8 B，再广播到两个计算单元，每个接收 W 8 B。各 X 行从外存直接写入自己的局部缓冲，各写 4 B，两轮累计各读 8 B。P0 与 P1 各执行 8 MAC，部分和保留在累加器；各向局部结果缓冲写入 4 B，再读出 4 B 写回外存。整批外存读 16 B、写 8 B。箭头是有效数据字节，假设无额外传输且忽略协议开销，不是同一时刻。</desc>
+<defs>
+<marker id="w-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+<marker id="x-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="y-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="0.6" y="0.6" width="458.8" height="693.8" rx="12" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230" y="29" fill="#173d35" font-size="20" text-anchor="middle" font-weight="700">一批矩阵乘法的各层流量</text>
+<text x="230" y="51" fill="#526860" font-size="14" text-anchor="middle">X 8 B · W 8 B · Y 8 B · 16 MAC</text>
+<rect x="14" y="65" width="432" height="42" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230.0" y="91.6" fill="#173d35" font-size="16" text-anchor="middle" font-weight="700">片外 DRAM：读 16 B</text>
+<path d="M74 107 V315" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#x-arrow)"/>
+<path d="M386 107 V315" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#x-arrow)"/>
+<text x="60" y="139" fill="#39735b" font-size="14" text-anchor="end" font-weight="700">X0 4 B</text>
+<text x="400" y="139" fill="#39735b" font-size="14" text-anchor="start" font-weight="700">X1 4 B</text>
+<path d="M230 107 V153" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<text x="244" y="135" fill="#925b3d" font-size="14" text-anchor="start" font-weight="700">W 8 B</text>
+<rect x="138" y="153" width="184" height="62" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="230" y="173" fill="#925b3d" font-size="15" text-anchor="middle" font-weight="700">共享权重槽 4 B</text>
+<text x="230" y="194" fill="#925b3d" font-size="14" text-anchor="middle">两轮累计写 8 B</text>
+<path d="M230 215 V246" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<text x="244" y="237" fill="#925b3d" font-size="14" text-anchor="start" font-weight="700">源端读 8 B</text>
+<rect x="180" y="249" width="100" height="30" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="230.0" y="268.9" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">广播</text>
+<path d="M230 279 V288 H174 V397" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<path d="M230 288 H286 V397" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<rect x="12" y="296" width="206" height="265" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.2"/>
+<rect x="242" y="296" width="206" height="265" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="25" y="316" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">P0</text>
+<text x="255" y="316" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">P1</text>
+<path d="M74 296 V322" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#x-arrow)"/>
+<path d="M386 296 V322" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#x-arrow)"/>
+<rect x="21" y="323" width="106" height="43" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="74" y="340" fill="#39735b" font-size="14" text-anchor="middle" font-weight="700">局部 X0</text>
+<text x="74" y="358" fill="#39735b" font-size="13" text-anchor="middle">累计写 4 B</text>
+<path d="M74 366 V397" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#x-arrow)"/>
+<rect x="333" y="323" width="106" height="43" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="386" y="340" fill="#39735b" font-size="14" text-anchor="middle" font-weight="700">局部 X1</text>
+<text x="386" y="358" fill="#39735b" font-size="13" text-anchor="middle">累计写 4 B</text>
+<path d="M386 366 V397" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#x-arrow)"/>
+<text x="83" y="390" fill="#39735b" font-size="13" text-anchor="start" font-weight="700">读 8 B</text>
+<text x="377" y="390" fill="#39735b" font-size="13" text-anchor="end" font-weight="700">读 8 B</text>
+<path d="M174 296 V397" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<path d="M286 296 V397" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<text x="181" y="341" fill="#925b3d" font-size="14" text-anchor="start" font-weight="700">W</text>
+<text x="181" y="359" fill="#925b3d" font-size="14" text-anchor="start" font-weight="700">8 B</text>
+<text x="279" y="341" fill="#925b3d" font-size="14" text-anchor="end" font-weight="700">W</text>
+<text x="279" y="359" fill="#925b3d" font-size="14" text-anchor="end" font-weight="700">8 B</text>
+<rect x="24" y="399" width="182" height="56" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="115" y="420" fill="#173d35" font-size="15" text-anchor="middle" font-weight="700">8 MAC · 保留 ACC</text>
+<text x="115" y="441" fill="#173d35" font-size="14" text-anchor="middle">消费 X 8 B + W 8 B</text>
+<path d="M115 455 V486" fill="none" stroke="#09677b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#y-arrow)"/>
+<text x="126" y="476" fill="#09677b" font-size="13" text-anchor="start" font-weight="700">写 4 B</text>
+<rect x="24" y="488" width="182" height="40" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.2"/>
+<text x="115.0" y="513.25" fill="#09677b" font-size="15" text-anchor="middle" font-weight="700">局部结果缓冲</text>
+<path d="M115 528 V586" fill="none" stroke="#09677b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#y-arrow)"/>
+<text x="126" y="550" fill="#09677b" font-size="13" text-anchor="start" font-weight="700">读 4 B</text>
+<rect x="254" y="399" width="182" height="56" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="345" y="420" fill="#173d35" font-size="15" text-anchor="middle" font-weight="700">8 MAC · 保留 ACC</text>
+<text x="345" y="441" fill="#173d35" font-size="14" text-anchor="middle">消费 X 8 B + W 8 B</text>
+<path d="M345 455 V486" fill="none" stroke="#09677b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#y-arrow)"/>
+<text x="356" y="476" fill="#09677b" font-size="13" text-anchor="start" font-weight="700">写 4 B</text>
+<rect x="254" y="488" width="182" height="40" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.2"/>
+<text x="345.0" y="513.25" fill="#09677b" font-size="15" text-anchor="middle" font-weight="700">局部结果缓冲</text>
+<path d="M345 528 V586" fill="none" stroke="#09677b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#y-arrow)"/>
+<text x="356" y="550" fill="#09677b" font-size="13" text-anchor="start" font-weight="700">读 4 B</text>
+<rect x="14" y="587" width="432" height="42" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230.0" y="613.6" fill="#173d35" font-size="16" text-anchor="middle" font-weight="700">同一片外 DRAM：写 Y 8 B</text>
+<text x="230" y="652" fill="#526860" font-size="14" text-anchor="middle">箭头累计值：一整批的有效数据量</text>
+<text x="230" y="674" fill="#526860" font-size="14" text-anchor="middle">教学假设：不含过取或协议开销</text>
+</g>
+</svg>

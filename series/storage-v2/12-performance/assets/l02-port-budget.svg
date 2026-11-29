@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 449" role="img" aria-labelledby="title desc">
+<title id="title">共享端口的读写服务预算</title>
+<desc id="desc">假设双权重槽各可放一列 4 B 数据，每次读或写 1 B，占一个 1 ns 端口时隙。希望在当前一列的四个计算步同时填入下一列：当前列需四次读，下一列需四次写，合需八个服务时隙。若两个槽使用同一 1RW 单端口，四拍仅有四个服务时隙，不可能都满足。若两槽可分别使用独立读写路径且其他资源满足，可在每拍一读一写，实现重叠。图仅针对所列假设，不表示所有 SRAM。</desc>
+<defs>
+<marker id="w-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+<marker id="x-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="y-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="0.6" y="0.6" width="458.8" height="447.8" rx="12" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230" y="30" fill="#173d35" font-size="19" text-anchor="middle" font-weight="700">8 次服务能否挤进 4 个时隙？</text>
+<text x="230" y="52" fill="#526860" font-size="13" text-anchor="middle">假设每次读 / 写 1 B，占 1 ns 的端口时隙</text>
+<rect x="12" y="64" width="436" height="139" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="23" y="85" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">希望同时发生的操作</text>
+<text x="17" y="109" fill="#526860" font-size="13" text-anchor="start">时间 / ns</text>
+<text x="190.5" y="109" fill="#526860" font-size="12" text-anchor="middle">0～1</text>
+<text x="258.5" y="109" fill="#526860" font-size="12" text-anchor="middle">1～2</text>
+<text x="326.5" y="109" fill="#526860" font-size="12" text-anchor="middle">2～3</text>
+<text x="394.5" y="109" fill="#526860" font-size="12" text-anchor="middle">3～4</text>
+<text x="17" y="139" fill="#173d35" font-size="14" text-anchor="start" font-weight="700">读取当前列</text>
+<rect x="160" y="117" width="61" height="31" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="190.5" y="137.05" fill="#39735b" font-size="13" text-anchor="middle" font-weight="700">读 1 B</text>
+<rect x="228" y="117" width="61" height="31" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="258.5" y="137.05" fill="#39735b" font-size="13" text-anchor="middle" font-weight="700">读 1 B</text>
+<rect x="296" y="117" width="61" height="31" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="326.5" y="137.05" fill="#39735b" font-size="13" text-anchor="middle" font-weight="700">读 1 B</text>
+<rect x="364" y="117" width="61" height="31" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="394.5" y="137.05" fill="#39735b" font-size="13" text-anchor="middle" font-weight="700">读 1 B</text>
+<text x="17" y="178" fill="#173d35" font-size="14" text-anchor="start" font-weight="700">填充下一列</text>
+<rect x="160" y="156" width="61" height="31" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="190.5" y="176.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">写 1 B</text>
+<rect x="228" y="156" width="61" height="31" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="258.5" y="176.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">写 1 B</text>
+<rect x="296" y="156" width="61" height="31" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="326.5" y="176.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">写 1 B</text>
+<rect x="364" y="156" width="61" height="31" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="394.5" y="176.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">写 1 B</text>
+<text x="230" y="198" fill="#526860" font-size="13" text-anchor="middle" font-weight="700">每拍一读一写：4 次读 + 4 次写 = 8 次</text>
+<rect x="12" y="213" width="436" height="94" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="23" y="235" fill="#173d35" font-size="15" text-anchor="start" font-weight="700">同一 1RW 单端口（每拍只能服务一次）</text>
+<text x="17" y="266" fill="#173d35" font-size="14" text-anchor="start" font-weight="700">可服务时隙</text>
+<rect x="160" y="244" width="61" height="31" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="190.5" y="264.05" fill="#526860" font-size="13" text-anchor="middle" font-weight="700">1 次</text>
+<rect x="228" y="244" width="61" height="31" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="258.5" y="264.05" fill="#526860" font-size="13" text-anchor="middle" font-weight="700">1 次</text>
+<rect x="296" y="244" width="61" height="31" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="326.5" y="264.05" fill="#526860" font-size="13" text-anchor="middle" font-weight="700">1 次</text>
+<rect x="364" y="244" width="61" height="31" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="394.5" y="264.05" fill="#526860" font-size="13" text-anchor="middle" font-weight="700">1 次</text>
+<text x="230" y="294" fill="#a04436" font-size="14" text-anchor="middle" font-weight="700">只提供 4 次，不能同时满足 8 次需求</text>
+<rect x="12" y="317" width="436" height="98" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="23" y="338" fill="#173d35" font-size="15" text-anchor="start" font-weight="700">可独立服务的读写路径（其他资源充足）</text>
+<text x="17" y="364" fill="#173d35" font-size="14" text-anchor="start" font-weight="700">读路径</text>
+<rect x="160" y="346" width="61" height="27" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="190.5" y="364.05" fill="#39735b" font-size="13" text-anchor="middle" font-weight="700">读 1 B</text>
+<rect x="228" y="346" width="61" height="27" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="258.5" y="364.05" fill="#39735b" font-size="13" text-anchor="middle" font-weight="700">读 1 B</text>
+<rect x="296" y="346" width="61" height="27" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="326.5" y="364.05" fill="#39735b" font-size="13" text-anchor="middle" font-weight="700">读 1 B</text>
+<rect x="364" y="346" width="61" height="27" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+<text x="394.5" y="364.05" fill="#39735b" font-size="13" text-anchor="middle" font-weight="700">读 1 B</text>
+<text x="17" y="397" fill="#173d35" font-size="14" text-anchor="start" font-weight="700">写路径</text>
+<rect x="160" y="379" width="61" height="27" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="190.5" y="397.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">写 1 B</text>
+<rect x="228" y="379" width="61" height="27" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="258.5" y="397.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">写 1 B</text>
+<rect x="296" y="379" width="61" height="27" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="326.5" y="397.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">写 1 B</text>
+<rect x="364" y="379" width="61" height="27" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="394.5" y="397.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">写 1 B</text>
+<text x="230" y="435" fill="#526860" font-size="13" text-anchor="middle">例如两个槽分属可独立访问的 Bank</text>
+</g>
+</svg>

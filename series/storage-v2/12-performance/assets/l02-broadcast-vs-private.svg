@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 720" role="img" aria-labelledby="title desc">
+<title id="title">相同的权重消费量，不同的流量路径</title>
+<desc id="desc">一整批矩阵乘法中 W 共 8 B，每个计算单元使用 W 8 B，总消费 16 B。方案甲：从外存读 8 B，写共享槽 8 B（同一 4 B 槽两轮复用），共享源读取 8 B 后广播，两个单元各收到 8 B；方案乙：共享槽写 8 B，但每个单元独立读取 8 B，源端累计读取 16 B；方案丙：外存只读 8 B，互连多播到两个局部槽，每个槽 4 B 容量、累计写 8 B，各本地读 8 B，不经过共享 SRAM。三者互为独立方案而非同时执行。</desc>
+<defs>
+<marker id="w-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+<marker id="x-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="y-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="0.6" y="0.6" width="458.8" height="718.8" rx="12" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230" y="28" fill="#173d35" font-size="20" text-anchor="middle" font-weight="700">相同的 16 B 权重消费量</text>
+<text x="230" y="50" fill="#526860" font-size="14" text-anchor="middle">每个方案独立计算一整批 W（8 B）</text>
+<rect x="12" y="62" width="436" height="200" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="23" y="85" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">甲｜共享槽、同址读合并及广播</text>
+<rect x="150" y="95" width="160" height="26" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230.0" y="112.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">外存读 8 B</text>
+<path d="M230 121 V134" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<rect x="105" y="135" width="250" height="32" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="230.0" y="155.9" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">共享槽 4 B · 累计写 8 B</text>
+<path d="M230 167 V182" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<text x="242" y="179" fill="#925b3d" font-size="13" text-anchor="start" font-weight="700">源端读 8 B</text>
+<rect x="191" y="184" width="78" height="25" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="230.0" y="201.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">广播</text>
+<path d="M230 209 V215 H117 V228" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<path d="M230 215 H343 V228" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<rect x="36" y="229" width="162" height="22" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="117.0" y="244.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">P0 收 W 8 B</text>
+<rect x="262" y="229" width="162" height="22" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="343.0" y="244.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">P1 收 W 8 B</text>
+<rect x="12" y="272" width="436" height="191" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="23" y="295" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">乙｜共享槽、两笔独立读取</text>
+<rect x="150" y="305" width="160" height="26" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230.0" y="322.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">外存读 8 B</text>
+<path d="M230 331 V343" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<rect x="105" y="344" width="250" height="32" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="230.0" y="364.9" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">共享槽 4 B · 累计写 8 B</text>
+<path d="M164 376 V389 H117 V428" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<path d="M296 376 V389 H343 V428" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<text x="106" y="409" fill="#925b3d" font-size="13" text-anchor="end" font-weight="700">读 8 B</text>
+<text x="354" y="409" fill="#925b3d" font-size="13" text-anchor="start" font-weight="700">读 8 B</text>
+<text x="230" y="410" fill="#526860" font-size="12" text-anchor="middle">源端合计读</text>
+<text x="230" y="425" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">16 B</text>
+<rect x="36" y="433" width="162" height="22" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="117.0" y="448.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">P0 收 W 8 B</text>
+<rect x="262" y="433" width="162" height="22" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="343.0" y="448.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">P1 收 W 8 B</text>
+<rect x="12" y="473" width="436" height="225" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="23" y="496" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">丙｜互连多播、局部副本</text>
+<rect x="150" y="506" width="160" height="26" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230.0" y="523.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">外存读 8 B</text>
+<path d="M230 532 V544" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<rect x="169" y="546" width="122" height="27" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="230.0" y="564.05" fill="#925b3d" font-size="13" text-anchor="middle" font-weight="700">NoC 多播</text>
+<path d="M230 573 V579 H117 V592" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<path d="M230 579 H343 V592" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<rect x="24" y="594" width="186" height="43" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="117" y="611" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">局部槽 4 B</text>
+<text x="117" y="629" fill="#925b3d" font-size="13" text-anchor="middle">累计写 8 B</text>
+<path d="M117 637 V655" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<text x="126" y="652" fill="#925b3d" font-size="12" text-anchor="start" font-weight="700">本地读 8 B</text>
+<rect x="36" y="658" width="162" height="22" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="117.0" y="673.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">P0 收 W 8 B</text>
+<rect x="250" y="594" width="186" height="43" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.2"/>
+<text x="343" y="611" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">局部槽 4 B</text>
+<text x="343" y="629" fill="#925b3d" font-size="13" text-anchor="middle">累计写 8 B</text>
+<path d="M343 637 V655" fill="none" stroke="#925b3d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w-arrow)"/>
+<text x="352" y="652" fill="#925b3d" font-size="12" text-anchor="start" font-weight="700">本地读 8 B</text>
+<rect x="262" y="658" width="162" height="22" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="343.0" y="673.55" fill="#173d35" font-size="13" text-anchor="middle" font-weight="700">P1 收 W 8 B</text>
+<text x="230" y="690" fill="#526860" font-size="13" text-anchor="middle">两份局部副本合占 8 B；绕过共享 SRAM</text>
+<text x="230" y="707" fill="#526860" font-size="12" text-anchor="middle">槽容量按同一列统计，箭头按整批累计</text>
+</g>
+</svg>
