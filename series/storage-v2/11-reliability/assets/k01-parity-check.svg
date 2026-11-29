@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 262" role="img" aria-labelledby="title desc">
+<title id="title">一个偶校验位检测单错但漏过双错</title>
+<desc id="desc">原始数据1011，偶校验位1，码字共4个1。D3翻转后的1001加校验位1，共3个1，校验失败。D1、D3均翻转后的0001加校验位1，共2个1，校验通过。</desc>
+<rect width="400" height="262" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" text-anchor="middle" fill="#173d35">
+<text x="200" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#173d35">偶校验：读出后数一数 1</text>
+<text x="168.5" y="51" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">数据位</text>
+<text x="266" y="51" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">校验位</text>
+<text x="339" y="77" text-anchor="middle" font-size="12" font-weight="normal" fill="#173d35">1 的个数</text>
+<text x="110" y="77" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D1</text>
+<text x="149" y="77" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D2</text>
+<text x="188" y="77" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D3</text>
+<text x="227" y="77" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D4</text>
+<text x="266" y="77" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">P</text>
+<text x="88" y="105" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">原码字</text>
+<rect x="94" y="85" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="110.0" y="106.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="133" y="85" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="149.0" y="106.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="172" y="85" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="188.0" y="106.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="211" y="85" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="227.0" y="106.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="250" y="85" width="32" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="266.0" y="106.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<text x="339" y="105" text-anchor="middle" font-size="17" font-weight="bold" fill="#173d35">4</text>
+<text x="339" y="123" text-anchor="middle" font-size="11" font-weight="normal" fill="#637d6d">偶数，通过</text>
+<text x="88" y="159" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">单 bit 错</text>
+<rect x="94" y="139" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="110.0" y="160.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="133" y="139" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="149.0" y="160.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="172" y="139" width="32" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="188.0" y="160.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="211" y="139" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="227.0" y="160.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="250" y="139" width="32" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="266.0" y="160.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<text x="339" y="159" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">3</text>
+<text x="339" y="177" text-anchor="middle" font-size="11" font-weight="normal" fill="#843e25">奇数，失败</text>
+<text x="88" y="213" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">双 bit 错</text>
+<rect x="94" y="193" width="32" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="110.0" y="214.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="133" y="193" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="149.0" y="214.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="172" y="193" width="32" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="188.0" y="214.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="211" y="193" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="227.0" y="214.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="250" y="193" width="32" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="266.0" y="214.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<text x="339" y="213" text-anchor="middle" font-size="17" font-weight="bold" fill="#173d35">2</text>
+<text x="339" y="231" text-anchor="middle" font-size="11" font-weight="normal" fill="#637d6d">偶数，通过</text>
+<path d="M17 236L383 236" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="200" y="255" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">奇数个位翻转会改变奇偶性，偶数个不会</text>
+</g>
+</svg>

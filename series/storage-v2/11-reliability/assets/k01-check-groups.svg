@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 326" role="img" aria-labelledby="title desc">
+<title id="title">七个码字位置对应不同的校验组合</title>
+<desc id="desc">将数据1011放到位置3、5、6、7，校验位P1、P2、P4放到位置1、2、4，形成0110011。C1覆盖1、3、5、7；C2覆盖2、3、6、7；C4覆盖4、5、6、7。按C4、C2、C1形成的三个覆盖标记分别为001至111，每个位置不同。</desc>
+<rect width="400" height="326" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" text-anchor="middle" fill="#173d35">
+<text x="200" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#173d35">怎样让三个校验关系区分七个位置？</text>
+<text x="92.0" y="52" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">P1</text>
+<text x="92.0" y="73" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">1</text>
+<text x="136.0" y="52" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">P2</text>
+<text x="136.0" y="73" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">2</text>
+<text x="180.0" y="52" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D1</text>
+<text x="180.0" y="73" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">3</text>
+<text x="224.0" y="52" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">P4</text>
+<text x="224.0" y="73" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">4</text>
+<text x="268.0" y="52" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D2</text>
+<text x="268.0" y="73" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">5</text>
+<text x="312.0" y="52" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D3</text>
+<text x="312.0" y="73" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">6</text>
+<text x="356.0" y="52" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D4</text>
+<text x="356.0" y="73" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">7</text>
+<text x="64" y="73" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">位置</text>
+<text x="64" y="101" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">码字</text>
+<rect x="72" y="79" width="40" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="92.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="116" y="79" width="40" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="136.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="160" y="79" width="40" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="180.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="204" y="79" width="40" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="224.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="248" y="79" width="40" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="268.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="292" y="79" width="40" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="312.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="336" y="79" width="40" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="356.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<path d="M18 121L382 121" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="18" y="144" text-anchor="start" font-size="13" font-weight="normal" fill="#173d35">校验关系覆盖标记（1：参与该组检查；0：不参与）</text>
+<text x="64" y="176" text-anchor="end" font-size="15" font-weight="bold" fill="#173d35">C1</text>
+<rect x="72" y="155" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="92.0" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="116" y="155" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="136.0" y="174" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="160" y="155" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="180.0" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="204" y="155" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="224.0" y="174" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="248" y="155" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="268.0" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="292" y="155" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="312.0" y="174" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="336" y="155" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="356.0" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<text x="64" y="209" text-anchor="end" font-size="15" font-weight="bold" fill="#173d35">C2</text>
+<rect x="72" y="188" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="92.0" y="207" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="116" y="188" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="136.0" y="207" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="160" y="188" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="180.0" y="207" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="204" y="188" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="224.0" y="207" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="248" y="188" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="268.0" y="207" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="292" y="188" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="312.0" y="207" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="336" y="188" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="356.0" y="207" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<text x="64" y="242" text-anchor="end" font-size="15" font-weight="bold" fill="#173d35">C4</text>
+<rect x="72" y="221" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="92.0" y="240" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="116" y="221" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="136.0" y="240" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="160" y="221" width="40" height="27" rx="4" fill="#e9ede7" stroke="#c3cec4"/>
+<text x="180.0" y="240" text-anchor="middle" font-size="16" font-weight="normal" fill="#637d6d">0</text>
+<rect x="204" y="221" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="224.0" y="240" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="248" y="221" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="268.0" y="240" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="292" y="221" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="312.0" y="240" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<rect x="336" y="221" width="40" height="27" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="356.0" y="240" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">1</text>
+<path d="M18 259L382 259" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="18" y="280" text-anchor="start" font-size="14" font-weight="bold" fill="#173d35">覆盖组合（按 C4、C2、C1 排列）</text>
+<text x="92.0" y="312" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">001</text>
+<text x="136.0" y="312" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">010</text>
+<text x="180.0" y="312" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">011</text>
+<text x="224.0" y="312" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">100</text>
+<text x="268.0" y="312" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">101</text>
+<text x="312.0" y="312" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">110</text>
+<text x="356.0" y="312" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">111</text>
+</g>
+</svg>

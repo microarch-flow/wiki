@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 404" role="img" aria-labelledby="title desc">
+<title id="title">单错与双错产生相同的前三组校验结果，但总偶校验可以区分</title>
+<desc id="desc">七位海明码0110011后加总偶校验位P0=0。位置6翻转后01100010，C4、C2、C1结果为110，总偶校验失败。位置3和5翻转后01001110，同样得110，但总偶校验通过。若最多存在两个翻转，前者可纠正为原码字，而后者不能按单错位置纠正。</desc>
+<rect width="400" height="404" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" text-anchor="middle" fill="#173d35">
+<text x="200" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#173d35">相同的前三组检查结果，怎样区分？</text>
+<text x="97.0" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">1</text>
+<text x="135.0" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">2</text>
+<text x="173.0" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">3</text>
+<text x="211.0" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">4</text>
+<text x="249.0" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">5</text>
+<text x="287.0" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">6</text>
+<text x="325.0" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">7</text>
+<text x="363.0" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">8</text>
+<text x="72" y="55" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">位置</text>
+<text x="363.0" y="74" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">P0</text>
+<text x="72" y="99" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">原码字</text>
+<rect x="80" y="79" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="97.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="118" y="79" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="135.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="156" y="79" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="173.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="194" y="79" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="211.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="232" y="79" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="249.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="270" y="79" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="287.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="308" y="79" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="325.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="346" y="79" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="363.0" y="100.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<text x="200" y="128" text-anchor="middle" font-size="14" font-weight="normal" fill="#173d35">总偶校验位 P0 = 0，8 位中共有 4 个 1</text>
+<path d="M17 140L383 140" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="18" y="162" text-anchor="start" font-size="16" font-weight="bold" fill="#173d35">情况一：只有位置 6 翻转</text>
+<text x="72" y="194" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">读出</text>
+<rect x="80" y="174" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="97.0" y="195.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="118" y="174" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="135.0" y="195.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="156" y="174" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="173.0" y="195.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="194" y="174" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="211.0" y="195.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="232" y="174" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="249.0" y="195.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="270" y="174" width="34" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="287.0" y="195.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="308" y="174" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="325.0" y="195.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="346" y="174" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="363.0" y="195.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<text x="18" y="224" text-anchor="start" font-size="14" font-weight="normal" fill="#173d35">C4 C2 C1 = 110；1 的个数 = 3</text>
+<text x="18" y="246" text-anchor="start" font-size="15" font-weight="bold" fill="#843e25">总偶校验失败 → 按单错纠正位置 6</text>
+<path d="M17 256L383 256" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="18" y="277" text-anchor="start" font-size="16" font-weight="bold" fill="#173d35">情况二：位置 3 和 5 同时翻转</text>
+<text x="72" y="309" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">读出</text>
+<rect x="80" y="289" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="97.0" y="310.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="118" y="289" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="135.0" y="310.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="156" y="289" width="34" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="173.0" y="310.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="194" y="289" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="211.0" y="310.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="232" y="289" width="34" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="249.0" y="310.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">1</text>
+<rect x="270" y="289" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="287.0" y="310.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="308" y="289" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="325.0" y="310.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="346" y="289" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="363.0" y="310.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<text x="18" y="339" text-anchor="start" font-size="14" font-weight="normal" fill="#173d35">C4 C2 C1 = 110；1 的个数 = 4</text>
+<text x="18" y="362" text-anchor="start" font-size="15" font-weight="bold" fill="#843e25">总偶校验通过 → 检测双错，不作单错纠正</text>
+<text x="18" y="389" text-anchor="start" font-size="13" font-weight="normal" fill="#637d6d">上述判定保证同一码字中最多有 2 位翻转的情形</text>
+</g>
+</svg>

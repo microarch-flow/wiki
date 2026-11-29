@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-labelledby="title desc">
+<title id="title">没有校验信息时，无法仅凭读值发现错误</title>
+<desc id="desc">左边原来写入1001、无错误，右边原来写入1011、第三位由1翻为0。两边都读出1001，不能从读值判断是否发生错误。</desc>
+<rect width="400" height="240" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" text-anchor="middle" fill="#173d35">
+<text x="200" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#173d35">只看读出的 4 bit，能发现错误吗？</text>
+<text x="105" y="61" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">情况一：没有错误</text>
+<text x="295" y="61" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">情况二：第三位翻转</text>
+<path d="M200 49L200 189" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="55.5" y="82" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D1</text>
+<text x="88.5" y="82" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D2</text>
+<text x="121.5" y="82" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D3</text>
+<text x="154.5" y="82" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D4</text>
+<text x="245.5" y="82" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D1</text>
+<text x="278.5" y="82" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D2</text>
+<text x="311.5" y="82" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D3</text>
+<text x="344.5" y="82" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">D4</text>
+<rect x="41" y="89" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="55.5" y="110.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="74" y="89" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="88.5" y="110.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="107" y="89" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="121.5" y="110.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="140" y="89" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="154.5" y="110.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="231" y="89" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="245.5" y="110.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="264" y="89" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="278.5" y="110.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="297" y="89" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="311.5" y="110.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="330" y="89" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="344.5" y="110.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<path d="M105 120L105 148" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M101 146L105 153L109 146Z" fill="#637d6d"/>
+<path d="M295 120L295 148" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M291 146L295 153L299 146Z" fill="#637d6d"/>
+<text x="123" y="142" text-anchor="start" font-size="13" font-weight="normal" fill="#637d6d">保持</text>
+<text x="313" y="142" text-anchor="start" font-size="13" font-weight="normal" fill="#843e25">1 → 0</text>
+<rect x="41" y="160" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="55.5" y="181.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="74" y="160" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="88.5" y="181.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="107" y="160" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="121.5" y="181.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="140" y="160" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="154.5" y="181.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="231" y="160" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="245.5" y="181.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="264" y="160" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="278.5" y="181.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="297" y="160" width="29" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="311.5" y="181.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="330" y="160" width="29" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="344.5" y="181.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<path d="M20 203L380 203" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="200" y="226" text-anchor="middle" font-size="17" font-weight="bold" fill="#173d35">两种情况读出的数据都是 1001</text>
+</g>
+</svg>
