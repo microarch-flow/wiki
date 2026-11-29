@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="478" viewBox="0 0 500 478" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">同一批访问，交替读写与分批读写的 DQ 时序</title><desc id="desc">同 Bank 同一打开行，四笔独立访问，每笔 BL8 64 B，DQ 占用 4 CK。交替：RD A 在 CK0，WR W0 在 CK8，RD B 在 CK27，WR W1 在 CK35；DQ 窗口分别为 [11,15)、[17,21)、[38,42)、[44,48)，首末 DQ 跨 37 CK。分批：RD A 在 CK0，RD B 在 CK5，WR W0 在 CK13，WR W1 在 CK18；DQ 窗口分别为 [11,15)、[16,20)、[22,26)、[27,31)，首末 DQ 跨 20 CK。两图 DQ 横轴同一比例；读到写命令至少 8 CK，写到读至少 19 CK，连续同方向列命令至少 5 CK；不是所有 DRAM 的通用常数。</desc>
+<rect x="1" y="1" width="498" height="476" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="29" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">同一批访问，交替读写与分批读写</text>
+<text x="18" y="52" font-size="13" fill="#526861" text-anchor="start">同 Bank 同行已打开；每次 Burst 为 64 B、4 CK。</text>
+<rect x="18" y="66" width="22" height="16" rx="3" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="46" y="79" font-size="12" fill="#39735b" text-anchor="start" font-weight="650">读：DRAM → 控制器</text>
+<rect x="256" y="66" width="22" height="16" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="284" y="79" font-size="12" fill="#927740" text-anchor="start" font-weight="650">写：控制器 → DRAM</text>
+<rect x="12" y="92" width="476" height="171" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="115" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">交替执行：读 → 写 → 读 → 写</text>
+<text x="24" y="136" font-size="13" fill="#526861" text-anchor="start" font-weight="650">3 次方向切换</text>
+<text x="24" y="156" font-size="12" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<text x="81" y="156" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">RD A @0</text>
+<text x="182" y="156" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">WR W0 @8</text>
+<text x="283" y="156" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">RD B @27</text>
+<text x="384" y="156" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">WR W1 @35</text>
+<path d="M44.0 165L44.0 200" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="44.0" y="213" font-size="11" fill="#526861" text-anchor="middle">0</text>
+<path d="M131.5 165L131.5 200" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="131.5" y="213" font-size="11" fill="#526861" text-anchor="middle">10</text>
+<path d="M219.0 165L219.0 200" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="219.0" y="213" font-size="11" fill="#526861" text-anchor="middle">20</text>
+<path d="M306.5 165L306.5 200" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="306.5" y="213" font-size="11" fill="#526861" text-anchor="middle">30</text>
+<path d="M394.0 165L394.0 200" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="394.0" y="213" font-size="11" fill="#526861" text-anchor="middle">40</text>
+<path d="M464.0 165L464.0 200" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="464.0" y="213" font-size="11" fill="#526861" text-anchor="middle">48</text>
+<text x="25" y="188" font-size="12" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M44 200L464.0 200" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="140.25" y="171" width="35.0" height="26" rx="2" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="157.75" y="189" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">A</text>
+<rect x="192.75" y="171" width="35.0" height="26" rx="2" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="210.25" y="189" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">W0</text>
+<rect x="376.5" y="171" width="35.0" height="26" rx="2" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="394.0" y="189" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">B</text>
+<rect x="429.0" y="171" width="35.0" height="26" rx="2" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="446.5" y="189" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">W1</text>
+<text x="24" y="231" font-size="12" fill="#39735b" text-anchor="start" font-weight="650">A [11,15)</text>
+<text x="138" y="231" font-size="12" fill="#927740" text-anchor="start" font-weight="650">W0 [17,21)</text>
+<text x="252" y="231" font-size="12" fill="#39735b" text-anchor="start" font-weight="650">B [38,42)</text>
+<text x="366" y="231" font-size="12" fill="#927740" text-anchor="start" font-weight="650">W1 [44,48)</text>
+<text x="24" y="252" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">从首数据到最后 DQ 结束：[11,48) = 37 CK</text>
+<rect x="12" y="272" width="476" height="171" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="295" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">分批执行：读 → 读 → 写 → 写</text>
+<text x="24" y="316" font-size="13" fill="#526861" text-anchor="start" font-weight="650">1 次方向切换</text>
+<text x="24" y="336" font-size="12" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<text x="81" y="336" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">RD A @0</text>
+<text x="182" y="336" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">RD B @5</text>
+<text x="283" y="336" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">WR W0 @13</text>
+<text x="384" y="336" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">WR W1 @18</text>
+<path d="M44.0 345L44.0 380" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="44.0" y="393" font-size="11" fill="#526861" text-anchor="middle">0</text>
+<path d="M131.5 345L131.5 380" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="131.5" y="393" font-size="11" fill="#526861" text-anchor="middle">10</text>
+<path d="M219.0 345L219.0 380" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="219.0" y="393" font-size="11" fill="#526861" text-anchor="middle">20</text>
+<path d="M306.5 345L306.5 380" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="306.5" y="393" font-size="11" fill="#526861" text-anchor="middle">30</text>
+<path d="M394.0 345L394.0 380" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="394.0" y="393" font-size="11" fill="#526861" text-anchor="middle">40</text>
+<path d="M464.0 345L464.0 380" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="464.0" y="393" font-size="11" fill="#526861" text-anchor="middle">48</text>
+<text x="25" y="368" font-size="12" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M44 380L464.0 380" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="140.25" y="351" width="35.0" height="26" rx="2" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="157.75" y="369" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">A</text>
+<rect x="184.0" y="351" width="35.0" height="26" rx="2" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="201.5" y="369" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">B</text>
+<rect x="236.5" y="351" width="35.0" height="26" rx="2" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="254.0" y="369" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">W0</text>
+<rect x="280.25" y="351" width="35.0" height="26" rx="2" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="297.75" y="369" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">W1</text>
+<text x="24" y="411" font-size="12" fill="#39735b" text-anchor="start" font-weight="650">A [11,15)</text>
+<text x="138" y="411" font-size="12" fill="#39735b" text-anchor="start" font-weight="650">B [16,20)</text>
+<text x="252" y="411" font-size="12" fill="#927740" text-anchor="start" font-weight="650">W0 [22,26)</text>
+<text x="366" y="411" font-size="12" fill="#927740" text-anchor="start" font-weight="650">W1 [27,31)</text>
+<text x="24" y="432" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">从首数据到最后 DQ 结束：[11,31) = 20 CK</text>
+<text x="18" y="459" font-size="12" fill="#526861" text-anchor="start" font-weight="650">最短命令间隔：读→写 8 CK，写→读 19 CK，同方向 5 CK。</text>
+<text x="18" y="473" font-size="12" fill="#526861" text-anchor="start">两条 DQ 横轴采用同一比例；空白为无数据传输的时隙。</text>
+</g>
+</svg>

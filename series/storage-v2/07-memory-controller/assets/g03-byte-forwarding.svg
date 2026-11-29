@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="423" viewBox="0 0 500 423" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">部分重叠写尚未送出时，每个读字节如何选择正确值</title><desc id="desc">同一个 64 B 块的字节偏移 0、1、2、3。旧 DRAM 字节为 10、20、30、40（十六进制）。按系统要求 W0 先于 W1，W1 先于 R。W0 覆盖字节 0 和 1，分别写 A0、B0，W1 只覆盖字节 1，写 B1。对于随后 R，字节 0 从 W0 得 A0，字节 1 从 W1 得 B1，而未覆盖的字节 2 和 3 来自 DRAM 30、40。若允许此优化，实现可组合前序写缓冲与有效旧 DRAM 数据；不支持该组合时可以等待前序写完成。</desc>
+<rect x="1" y="1" width="498" height="421" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="29" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">按字节选择最新的前序写数据</text>
+<text x="18" y="52" font-size="13" fill="#526861" text-anchor="start">同一 64 B 块；R 读取偏移 0～3，字节值用十六进制。</text>
+<rect x="12" y="64" width="476" height="61" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="86" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">系统要求的顺序：W0 → W1 → R</text>
+<text x="24" y="109" font-size="13" fill="#526861" text-anchor="start">两个写尚未送往 DRAM；R 不能将被覆盖的字节读成旧值。</text>
+<rect x="12" y="137" width="476" height="229" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="159" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Burst 内字节偏移</text>
+<text x="231" y="159" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">0</text>
+<text x="295" y="159" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">1</text>
+<text x="359" y="159" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">2</text>
+<text x="423" y="159" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">3</text>
+<text x="24" y="186" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">DRAM 中原有数据</text>
+<text x="24" y="201" font-size="11" fill="#526861" text-anchor="start">尚未更新</text>
+<rect x="203" y="170" width="56" height="37" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="231" y="193" font-size="16" fill="#527d91" text-anchor="middle" font-weight="650">10</text>
+<rect x="267" y="170" width="56" height="37" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="295" y="193" font-size="16" fill="#527d91" text-anchor="middle" font-weight="650">20</text>
+<rect x="331" y="170" width="56" height="37" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="359" y="193" font-size="16" fill="#527d91" text-anchor="middle" font-weight="650">30</text>
+<rect x="395" y="170" width="56" height="37" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="423" y="193" font-size="16" fill="#527d91" text-anchor="middle" font-weight="650">40</text>
+<text x="24" y="232" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">W0 缓冲数据</text>
+<text x="24" y="247" font-size="11" fill="#526861" text-anchor="start">较早，掩码 1 1 0 0</text>
+<rect x="203" y="216" width="56" height="37" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="231" y="239" font-size="16" fill="#39735b" text-anchor="middle" font-weight="650">A0</text>
+<rect x="267" y="216" width="56" height="37" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="295" y="239" font-size="16" fill="#39735b" text-anchor="middle" font-weight="650">B0</text>
+<rect x="331" y="216" width="56" height="37" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="359" y="239" font-size="16" fill="#c9d3c7" text-anchor="middle" font-weight="650">—</text>
+<rect x="395" y="216" width="56" height="37" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="423" y="239" font-size="16" fill="#c9d3c7" text-anchor="middle" font-weight="650">—</text>
+<text x="24" y="278" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">W1 缓冲数据</text>
+<text x="24" y="293" font-size="11" fill="#526861" text-anchor="start">较晚，掩码 0 1 0 0</text>
+<rect x="203" y="262" width="56" height="37" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="231" y="285" font-size="16" fill="#c9d3c7" text-anchor="middle" font-weight="650">—</text>
+<rect x="267" y="262" width="56" height="37" rx="5" fill="#f1ebf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="295" y="285" font-size="16" fill="#76568c" text-anchor="middle" font-weight="650">B1</text>
+<rect x="331" y="262" width="56" height="37" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="359" y="285" font-size="16" fill="#c9d3c7" text-anchor="middle" font-weight="650">—</text>
+<rect x="395" y="262" width="56" height="37" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="423" y="285" font-size="16" fill="#c9d3c7" text-anchor="middle" font-weight="650">—</text>
+<path d="M24 309L475 309" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="24" y="332" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">R 应得到的数据</text>
+<text x="24" y="349" font-size="11" fill="#526861" text-anchor="start">每字节匹配最新前序写</text>
+<rect x="203" y="316" width="56" height="42" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="231" y="335" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">A0</text>
+<text x="231" y="350" font-size="11" fill="#39735b" text-anchor="middle" font-weight="650">W0</text>
+<rect x="267" y="316" width="56" height="42" rx="5" fill="#f1ebf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="295" y="335" font-size="15" fill="#76568c" text-anchor="middle" font-weight="650">B1</text>
+<text x="295" y="350" font-size="11" fill="#76568c" text-anchor="middle" font-weight="650">W1</text>
+<rect x="331" y="316" width="56" height="42" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="359" y="335" font-size="15" fill="#527d91" text-anchor="middle" font-weight="650">30</text>
+<text x="359" y="350" font-size="11" fill="#527d91" text-anchor="middle" font-weight="650">DRAM</text>
+<rect x="395" y="316" width="56" height="42" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="423" y="335" font-size="15" fill="#527d91" text-anchor="middle" font-weight="650">40</text>
+<text x="423" y="350" font-size="11" fill="#527d91" text-anchor="middle" font-weight="650">DRAM</text>
+<text x="18" y="388" font-size="13" fill="#526861" text-anchor="start">— 表示该写的掩码为 0，不覆盖此字节。</text>
+<text x="18" y="409" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">可以按此规则转发；不支持时应等待相关写完成。</text>
+</g>
+</svg>

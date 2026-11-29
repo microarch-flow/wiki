@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="551" viewBox="0 0 500 551" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">写队列占用量决定何时开始及停止集中写入</title><desc id="desc">事件顺序示意，不代表时钟周期。写缓冲 5 槽，高水位 4，低水位 1。初始读模式，W0、W1 已缓存。接纳 W2 后占用 3，接纳 W3 后达到 4，进入写模式，接纳 W4 后占用 5 且暂不能接纳新写。发出 WR W0 不释放该槽位；W0 的 DQ 窗口结束才释放，随后 W1、W2、W3 各自数据传输完成，队列剩 W4、占用 1。若有合格待服务读，切回读模式；停止安排新的写不撤销此前已发命令和 DQ 窗口。其他实现可能采用不同的槽位回收边界。</desc>
+<rect x="1" y="1" width="498" height="549" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="29" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">写缓冲怎样触发一轮集中写入？</text>
+<text x="18" y="51" font-size="13" fill="#526861" text-anchor="start">容量 5 槽 · 高水位 4 · 低水位 1（教学设定）</text>
+<rect x="12" y="63" width="476" height="407" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="87" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">事件（非等比例时间轴）</text>
+<text x="183" y="87" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">缓冲中的写（逻辑顺序）</text>
+<text x="365" y="87" font-size="12" fill="#173d35" text-anchor="middle" font-weight="650">占用</text>
+<text x="438" y="87" font-size="12" fill="#173d35" text-anchor="middle" font-weight="650">模式</text>
+<path d="M24 96L474 96" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="115" font-size="13" fill="#173d35" text-anchor="start">开始：已有 W0、W1</text>
+<rect x="183" y="100" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="197.5" y="117" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W0</text>
+<rect x="215" y="100" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="229.5" y="117" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W1</text>
+<rect x="247" y="100" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="279" y="100" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="311" y="100" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<text x="365" y="117" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">2 / 5</text>
+<rect x="404" y="100" width="70" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="439" y="117" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">READ</text>
+<path d="M24 134L474 134" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="153" font-size="13" fill="#173d35" text-anchor="start">接纳 W2</text>
+<rect x="183" y="138" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="197.5" y="155" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W0</text>
+<rect x="215" y="138" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="229.5" y="155" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W1</text>
+<rect x="247" y="138" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="261.5" y="155" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W2</text>
+<rect x="279" y="138" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="311" y="138" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<text x="365" y="155" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">3 / 5</text>
+<rect x="404" y="138" width="70" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="439" y="155" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">READ</text>
+<path d="M24 172L474 172" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="191" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">接纳 W3</text>
+<text x="24" y="205" font-size="11" fill="#927740" text-anchor="start" font-weight="650">高水位</text>
+<rect x="183" y="176" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="197.5" y="193" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W0</text>
+<rect x="215" y="176" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="229.5" y="193" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W1</text>
+<rect x="247" y="176" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="261.5" y="193" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W2</text>
+<rect x="279" y="176" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="293.5" y="193" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W3</text>
+<rect x="311" y="176" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<text x="365" y="193" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">4 / 5</text>
+<rect x="404" y="176" width="70" height="26" rx="4" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="439" y="193" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">WRITE</text>
+<path d="M24 210L474 210" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="229" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">接纳 W4</text>
+<text x="24" y="243" font-size="11" fill="#a45545" text-anchor="start" font-weight="650">已满</text>
+<rect x="183" y="214" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="197.5" y="231" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W0</text>
+<rect x="215" y="214" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="229.5" y="231" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W1</text>
+<rect x="247" y="214" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="261.5" y="231" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W2</text>
+<rect x="279" y="214" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="293.5" y="231" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W3</text>
+<rect x="311" y="214" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="325.5" y="231" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W4</text>
+<text x="365" y="231" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">5 / 5</text>
+<rect x="404" y="214" width="70" height="26" rx="4" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="439" y="231" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">WRITE</text>
+<path d="M24 248L474 248" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="267" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">发 WR W0</text>
+<rect x="183" y="252" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#a45545" stroke-width="2"/>
+<text x="197.5" y="269" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W0</text>
+<rect x="215" y="252" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="229.5" y="269" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W1</text>
+<rect x="247" y="252" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="261.5" y="269" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W2</text>
+<rect x="279" y="252" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="293.5" y="269" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W3</text>
+<rect x="311" y="252" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="325.5" y="269" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W4</text>
+<text x="365" y="269" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">5 / 5</text>
+<rect x="404" y="252" width="70" height="26" rx="4" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="439" y="269" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">WRITE</text>
+<path d="M24 286L474 286" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="305" font-size="13" fill="#173d35" text-anchor="start">W0 的 DQ 结束</text>
+<rect x="183" y="290" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="197.5" y="307" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W1</text>
+<rect x="215" y="290" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="229.5" y="307" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W2</text>
+<rect x="247" y="290" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="261.5" y="307" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W3</text>
+<rect x="279" y="290" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="293.5" y="307" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W4</text>
+<rect x="311" y="290" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<text x="365" y="307" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">4 / 5</text>
+<rect x="404" y="290" width="70" height="26" rx="4" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="439" y="307" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">WRITE</text>
+<path d="M24 324L474 324" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="343" font-size="13" fill="#173d35" text-anchor="start">W1 的 DQ 结束</text>
+<rect x="183" y="328" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="197.5" y="345" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W2</text>
+<rect x="215" y="328" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="229.5" y="345" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W3</text>
+<rect x="247" y="328" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="261.5" y="345" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W4</text>
+<rect x="279" y="328" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="311" y="328" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<text x="365" y="345" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">3 / 5</text>
+<rect x="404" y="328" width="70" height="26" rx="4" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="439" y="345" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">WRITE</text>
+<path d="M24 362L474 362" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="381" font-size="13" fill="#173d35" text-anchor="start">W2 的 DQ 结束</text>
+<rect x="183" y="366" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="197.5" y="383" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W3</text>
+<rect x="215" y="366" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="229.5" y="383" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W4</text>
+<rect x="247" y="366" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="279" y="366" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="311" y="366" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<text x="365" y="383" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">2 / 5</text>
+<rect x="404" y="366" width="70" height="26" rx="4" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="439" y="383" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">WRITE</text>
+<path d="M24 400L474 400" fill="none" stroke="#c9d3c7" stroke-width="0.8" stroke-linecap="round"/>
+<text x="24" y="419" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">W3 的 DQ 结束</text>
+<text x="24" y="433" font-size="11" fill="#39735b" text-anchor="start" font-weight="650">低水位</text>
+<rect x="183" y="404" width="29" height="26" rx="3" fill="#f0e4cc" stroke="#927740" stroke-width="1"/>
+<text x="197.5" y="421" font-size="11" fill="#927740" text-anchor="middle" font-weight="650">W4</text>
+<rect x="215" y="404" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="247" y="404" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="279" y="404" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<rect x="311" y="404" width="29" height="26" rx="3" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<text x="365" y="421" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">1 / 5</text>
+<rect x="404" y="404" width="70" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="439" y="421" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">READ</text>
+<text x="24" y="457" font-size="12" fill="#173d35" text-anchor="start" font-weight="650">达到高水位→WRITE；降至低水位且有合格待服务读→READ。</text>
+<rect x="12" y="480" width="476" height="57" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="500" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">已发 WR 的 W0 仍占槽，直到 DQ 结束才释放。</text>
+<text x="24" y="518" font-size="12" fill="#526861" text-anchor="start">中间发令或 DQ 开始等事件省略；已预约的 DQ 窗口仍须履行。</text>
+<text x="24" y="532" font-size="12" fill="#526861" text-anchor="start">未提供槽位时，后续写请求需等待控制器接纳。</text>
+</g>
+</svg>
