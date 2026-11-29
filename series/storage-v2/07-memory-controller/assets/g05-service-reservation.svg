@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="522" viewBox="0 0 500 522" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">提高优先级还需要为预充留出机会</title><desc id="desc">CK5 发出 DMA 的第二条 RD D1；同 Bank 至少间隔 6 CK 才能 PRE，故 CPU C 的预充最早在 CK11；同方向列读间隔 5 CK，下一条 DMA RD D2 最早 CK10。未限制列读时 CK10 发 D2，再次将 PRE 推到 CK16。若从 CK5 请求 C 的服务机会，在 CK10 暂停新的同 Bank 冲突列读，CK11 允许 PRE，CK22 ACT 新行，CK33 RD C；已发出的 D0、D1 的数据传输窗口不撤销。图按事件顺序，距离非时钟比例。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="520" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="29" font-size="19" fill="#173d35" font-weight="650" text-anchor="start">为什么提高优先级还不够？</text>
+<text x="18" y="51" font-size="13" fill="#526861" font-weight="400" text-anchor="start">同 Bank：下一次 RD 至少隔 5 CK，PRE 至少隔 6 CK。</text>
+<rect x="12" y="66" width="476" height="68" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="88" font-size="16" fill="#173d35" font-weight="650" text-anchor="start">CK5：RD D1 已发出</text>
+<text x="24" y="108" font-size="13" fill="#39735b" font-weight="650" text-anchor="start">下一条 RD D2 最早 CK10；</text>
+<text x="24" y="124" font-size="13" fill="#76568c" font-weight="650" text-anchor="start">为 C 发 PRE 最早 CK11。</text>
+<rect x="12" y="144" width="232" height="34" rx="6" fill="#f5e6e1" stroke="#a34e49" stroke-width="1.2"/>
+<text x="24" y="166" font-size="16" fill="#a34e49" font-weight="650" text-anchor="start">不限制冲突列读</text>
+<rect x="256" y="144" width="232" height="34" rx="6" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="268" y="166" font-size="16" fill="#39735b" font-weight="650" text-anchor="start">为 C 保留服务机会</text>
+<rect x="12" y="188" width="232" height="55" rx="5" fill="#f5e6e1" stroke="#a34e49" stroke-width="1.2"/>
+<text x="24" y="210" font-size="14" fill="#a34e49" font-weight="650" text-anchor="start">CK10：发 RD D2</text>
+<text x="24" y="230" font-size="12" fill="#526861" font-weight="400" text-anchor="start">PRE C 此刻还不合法。</text>
+<rect x="256" y="188" width="232" height="55" rx="5" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="268" y="210" font-size="14" fill="#927740" font-weight="650" text-anchor="start">CK10：暂不发 RD D2</text>
+<text x="268" y="230" font-size="12" fill="#526861" font-weight="400" text-anchor="start">即使该列读合法，也暂缓。</text>
+<path d="M128 246L128 264" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M372 246L372 264" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="12" y="268" width="232" height="55" rx="5" fill="#f5e6e1" stroke="#a34e49" stroke-width="1.2"/>
+<text x="24" y="290" font-size="14" fill="#a34e49" font-weight="650" text-anchor="start">CK11：仍不能 PRE</text>
+<text x="24" y="310" font-size="12" fill="#526861" font-weight="400" text-anchor="start">D2 延后 PRE 至 CK16。</text>
+<rect x="256" y="268" width="232" height="55" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="268" y="290" font-size="14" fill="#39735b" font-weight="650" text-anchor="start">CK11：发 PRE</text>
+<text x="268" y="310" font-size="12" fill="#526861" font-weight="400" text-anchor="start">关闭 Row 0，等待 tRP。</text>
+<path d="M128 326L128 344" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M372 326L372 344" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="12" y="348" width="232" height="55" rx="5" fill="#f5e6e1" stroke="#a34e49" stroke-width="1.2"/>
+<text x="24" y="370" font-size="14" fill="#a34e49" font-weight="650" text-anchor="start">CK15：发 RD D3</text>
+<text x="24" y="390" font-size="12" fill="#526861" font-weight="400" text-anchor="start">PRE 再推迟至 CK21。</text>
+<rect x="256" y="348" width="232" height="55" rx="5" fill="#f1ebf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="268" y="370" font-size="14" fill="#76568c" font-weight="650" text-anchor="start">CK22：ACT Row 1</text>
+<text x="268" y="390" font-size="12" fill="#526861" font-weight="400" text-anchor="start">继续保护 C，等待 tRCD。</text>
+<path d="M128 406L128 424" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M372 406L372 424" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="12" y="428" width="232" height="55" rx="5" fill="#fffdf7" stroke="#526861" stroke-width="1.2"/>
+<text x="24" y="450" font-size="14" fill="#526861" font-weight="650" text-anchor="start">CK21：发 PRE</text>
+<text x="24" y="470" font-size="12" fill="#526861" font-weight="400" text-anchor="start">本例 DMA 仅四笔。</text>
+<rect x="256" y="428" width="232" height="55" rx="5" fill="#f1ebf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="268" y="450" font-size="14" fill="#76568c" font-weight="650" text-anchor="start">CK33：RD C</text>
+<text x="268" y="470" font-size="12" fill="#526861" font-weight="400" text-anchor="start">至此 C 的列读已发出。</text>
+<text x="18" y="504" font-size="12" fill="#526861" font-weight="650" text-anchor="start">只限制新发的冲突命令；已发 RD 的 DQ 窗口仍须履行。</text>
+<text x="18" y="517" font-size="11" fill="#526861" font-weight="400" text-anchor="start">图按事件顺序绘制，纵向间距不代表 CK 长度。</text>
+</g>
+</svg>
