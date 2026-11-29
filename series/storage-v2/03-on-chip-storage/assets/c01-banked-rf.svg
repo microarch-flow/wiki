@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 557" role="img" aria-labelledby="title desc">
+<title id="title">奇偶交错的两个单读口 Bank</title><desc id="desc">Bank0保存偶数编号，Bank1保存奇数编号，Bank内编号为全局编号整除2。假设各Bank每拍只接纳一个读请求，输入和返回路径足够。x1、x2分属不同Bank可同拍接纳；x1、x3同属Bank1，仲裁选择x1，x3等待，Bank0空闲。</desc>
+<defs>
+<marker id="ink-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker>
+<marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker>
+<marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker>
+<marker id="light-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="568" height="555" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="18" y="35" font-size="22" text-anchor="start" font-weight="700" fill="#213c36">分成两个 Bank，哪些读取能并行？</text>
+<rect x="14" y="53" width="542" height="180" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="27" y="82" font-size="20" text-anchor="start" font-weight="700" fill="#213c36">按寄存器编号的奇偶分配</text>
+<text x="28" y="108" font-size="15" text-anchor="start" font-weight="600" fill="#526860">Bank 内编号</text>
+<text x="210" y="108" font-size="16" text-anchor="middle" font-weight="600" fill="#526860">0</text>
+<text x="286" y="108" font-size="16" text-anchor="middle" font-weight="600" fill="#526860">1</text>
+<text x="362" y="108" font-size="16" text-anchor="middle" font-weight="600" fill="#526860">2</text>
+<text x="438" y="108" font-size="16" text-anchor="middle" font-weight="600" fill="#526860">…</text>
+<text x="514" y="108" font-size="16" text-anchor="middle" font-weight="600" fill="#526860">15</text>
+<rect x="26" y="120" width="144" height="38" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="98" y="136" font-size="15" text-anchor="middle" font-weight="700" fill="#09677b">Bank 0（偶）</text>
+<text x="98" y="152" font-size="13" text-anchor="middle" font-weight="500" fill="#09677b">16 条目 / 1R</text>
+<rect x="177" y="120" width="66" height="38" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="210.0" y="144.1" font-size="15" text-anchor="middle" font-weight="650" fill="#213c36">x0</text>
+<rect x="253" y="120" width="66" height="38" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="286.0" y="144.1" font-size="15" text-anchor="middle" font-weight="650" fill="#09677b">x2 = 3</text>
+<rect x="329" y="120" width="66" height="38" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="362.0" y="144.1" font-size="15" text-anchor="middle" font-weight="650" fill="#213c36">x4</text>
+<rect x="405" y="120" width="66" height="38" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="438.0" y="144.1" font-size="15" text-anchor="middle" font-weight="650" fill="#213c36">…</text>
+<rect x="481" y="120" width="66" height="38" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="514.0" y="144.1" font-size="15" text-anchor="middle" font-weight="650" fill="#213c36">x30</text>
+<rect x="26" y="163" width="144" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="98" y="179" font-size="15" text-anchor="middle" font-weight="700" fill="#39735b">Bank 1（奇）</text>
+<text x="98" y="195" font-size="13" text-anchor="middle" font-weight="500" fill="#39735b">16 条目 / 1R</text>
+<rect x="177" y="163" width="66" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="210.0" y="187.1" font-size="15" text-anchor="middle" font-weight="650" fill="#39735b">x1 = 2</text>
+<rect x="253" y="163" width="66" height="38" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="286.0" y="187.1" font-size="15" text-anchor="middle" font-weight="650" fill="#39735b">x3 = 1</text>
+<rect x="329" y="163" width="66" height="38" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="362.0" y="187.1" font-size="15" text-anchor="middle" font-weight="650" fill="#213c36">x5</text>
+<rect x="405" y="163" width="66" height="38" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="438.0" y="187.1" font-size="15" text-anchor="middle" font-weight="650" fill="#213c36">…</text>
+<rect x="481" y="163" width="66" height="38" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="514.0" y="187.1" font-size="15" text-anchor="middle" font-weight="650" fill="#213c36">x31</text>
+<text x="285" y="224" font-size="15" text-anchor="middle" font-weight="600" fill="#526860">Bank 编号 = i mod 2；Bank 内编号 = ⌊i / 2⌋</text>
+<rect x="14" y="245" width="542" height="122" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="27" y="274" font-size="20" text-anchor="start" font-weight="700" fill="#213c36">① 同拍：读 x1 和 x2（不同 Bank）</text>
+<rect x="28" y="287" width="115" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="85.5" y="308.44" font-size="16" text-anchor="middle" font-weight="650" fill="#39735b">读 x1</text>
+<path d="M143 303H174" fill="none" stroke="#39735b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<rect x="183" y="287" width="206" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="286.0" y="308.1" font-size="15" text-anchor="middle" font-weight="650" fill="#39735b">Bank 1 / 内编号 0</text>
+<path d="M389 303H418" fill="none" stroke="#39735b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<rect x="427" y="287" width="113" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="483.5" y="308.44" font-size="16" text-anchor="middle" font-weight="650" fill="#39735b">接纳</text>
+<rect x="28" y="325" width="115" height="32" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="85.5" y="346.44" font-size="16" text-anchor="middle" font-weight="650" fill="#09677b">读 x2</text>
+<path d="M143 341H174" fill="none" stroke="#09677b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<rect x="183" y="325" width="206" height="32" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="286.0" y="346.1" font-size="15" text-anchor="middle" font-weight="650" fill="#09677b">Bank 0 / 内编号 1</text>
+<path d="M389 341H418" fill="none" stroke="#09677b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<rect x="427" y="325" width="113" height="32" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="483.5" y="346.44" font-size="16" text-anchor="middle" font-weight="650" fill="#09677b">接纳</text>
+<rect x="14" y="379" width="542" height="138" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="27" y="408" font-size="20" text-anchor="start" font-weight="700" fill="#213c36">② 同拍：读 x1 和 x3（同一个 Bank）</text>
+<rect x="28" y="421" width="115" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="85.5" y="442.44" font-size="16" text-anchor="middle" font-weight="650" fill="#39735b">读 x1</text>
+<path d="M143 437H179" fill="none" stroke="#39735b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<rect x="187" y="420" width="202" height="72" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="288" y="440" font-size="18" text-anchor="middle" font-weight="700" fill="#39735b">Bank 1</text>
+<text x="288" y="460" font-size="15" text-anchor="middle" font-weight="550" fill="#39735b">内编号 0 或 1</text>
+<text x="288" y="480" font-size="15" text-anchor="middle" font-weight="550" fill="#39735b">每拍仅一笔读</text>
+<path d="M389 437H419" fill="none" stroke="#39735b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<rect x="427" y="421" width="113" height="32" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="483.5" y="442.44" font-size="16" text-anchor="middle" font-weight="650" fill="#39735b">接纳 x1</text>
+<rect x="28" y="460" width="115" height="32" rx="5" fill="#f8e0dc" stroke="#a03934" stroke-width="1.25"/>
+<text x="85.5" y="481.44" font-size="16" text-anchor="middle" font-weight="650" fill="#a03934">读 x3</text>
+<path d="M143 476H179" fill="none" stroke="#a03934" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#red-arrow)" stroke-dasharray="5 4"/>
+<rect x="427" y="460" width="113" height="32" rx="5" fill="#f8e0dc" stroke="#a03934" stroke-width="1.25"/>
+<text x="483.5" y="481" font-size="16" text-anchor="middle" font-weight="700" fill="#a03934">x3 等待</text>
+<text x="285" y="509" font-size="15" text-anchor="middle" font-weight="600" fill="#526860">Bank 0 空闲；假设仲裁先选择 x1</text>
+<text x="285" y="541" font-size="16" text-anchor="middle" font-weight="600" fill="#526860">假设请求与返回路径的带宽均足够</text>
+</g>
+</svg>

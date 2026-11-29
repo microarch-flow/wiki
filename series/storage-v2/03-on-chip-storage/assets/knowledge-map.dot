@@ -2,13 +2,13 @@ digraph knowledge {
   graph [rankdir=TB, bgcolor="#f5f6ef", pad="0.18", nodesep="0.24", ranksep="0.42", splines=polyline, outputorder=edgesfirst];
   node [shape=box, style="rounded,filled", color="#82a18e", fillcolor="#e0ebe3", fontcolor="#173d35", penwidth=1.3, fontname="Noto Sans CJK SC", fontsize=15, margin="0.13,0.10"];
   edge [color="#396b55", penwidth=1.4, arrowsize=.65];
-  A14 [label="A01、A04\n请求与存储层次", fillcolor="#edf1df"];
-  A02 [label="A02\n可寻址阵列", fillcolor="#edf1df"];
-  A03 [label="A03\n端口与 Bank", fillcolor="#edf1df"];
-  B04 [label="B04\nSRAM 端口组织", fillcolor="#edf1df"];
-  C01 [label="C01\n寄存器文件"];
-  C02 [label="C02\n显式数据放置"];
-  C03 [label="C03\n共享与资源竞争"];
+  A14 [label="请求与存储层次", fillcolor="#edf1df"];
+  A02 [label="可寻址阵列", fillcolor="#edf1df"];
+  A03 [label="端口与 Bank", fillcolor="#edf1df"];
+  B04 [label="SRAM 端口组织", fillcolor="#edf1df"];
+  C01 [label="寄存器文件\n初稿完成", fillcolor="#c9dfcf", color="#59826c"];
+  C02 [label="显式数据放置"];
+  C03 [label="共享与资源竞争"];
   { rank=same; C01; C02; }
   A02 -> C01;
   A03 -> C01;
