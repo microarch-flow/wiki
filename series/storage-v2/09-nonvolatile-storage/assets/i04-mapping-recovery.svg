@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="913" viewBox="0 0 480 913" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">三个掉电时刻：根据已提交的恢复记录找到数据</title>
+  <desc id="desc">教学模型以 Block 13 Page 0 为旧版 A 版本 2（0x3C），Block 12 Page 0 为新版 A 版本 3（0x5A）的目标页；B 位于 13/1，始终不变。设备使用一种带可验证提交记录的恢复设计，只有在新版数据、对应恢复元数据均已可靠保存并且新提交记录有效时，重启才恢复新版。第一种掉电时刻：12/0 的编程被中断，不假定可用；有效恢复记录仍指向 13/0，恢复旧版 A。第二种：12/0 编程成功，但尚无有效的新版提交记录，即使正常运行的查找映射已指向 12/0，恢复仍指向 13/0 的旧版。第三种：新版数据和对应恢复元数据已持久化且提交记录有效，重启恢复 12/0 的新版 A。此模型假设其他数据与恢复记录没有物理错误，且在恢复不再需要旧 A 之前不丢弃它。三种状态是三个独立的掉电例子，不是三次连续掉电。</desc>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="911" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">掉电后，怎样找到可恢复的 A？</text>
+    <text x="20" y="54" font-size="13.2" fill="#526861">同一 Channel 1 / Die 0 / Plane 0；每页 4 KiB</text>
+    <text x="20" y="73" font-size="13" fill="#526861">13/0 = Block 13 / Page 0；三个独立的掉电时刻</text>
+    <text x="20" y="92" font-size="13" fill="#526861">教学设计：根据有效的持久化提交记录恢复映射。</text>
+    <!-- Independent crash point 1 -->
+    <rect x="12" y="105" width="456" height="234" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="128" font-size="17" fill="#173d35" font-weight="700">① 新页正在编程时掉电</text>
+    <text x="24" y="148" font-size="13.2" fill="#526861">编程尚未完成时掉电，不能假定新页可用。</text>
+    <rect x="24" y="157" width="210" height="72" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="36" y="177" font-size="14.5" fill="#09677b" font-weight="700">13/0：旧 A</text>
+    <text x="36" y="196" font-size="14" fill="#09677b">v2，0x3C</text>
+    <text x="36" y="214" font-size="13" fill="#09677b">旧副本仍保留</text>
+    <rect x="246" y="157" width="210" height="72" rx="5" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="258" y="177" font-size="14" fill="#934735" font-weight="700">12/0：新版 A：编程中断</text>
+    <text x="258" y="198" font-size="13" fill="#934735">不能作为有效数据使用</text>
+    <rect x="24" y="239" width="432" height="50" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.2"/>
+    <text x="36" y="257" font-size="13.5" fill="#173d35" font-weight="700">有效的持久化提交记录</text>
+    <text x="36" y="278" font-size="14" fill="#09677b" font-weight="700">LBA 100 v2 → 13/0</text>
+    <text x="444" y="278" font-size="12.5" fill="#526861" text-anchor="end">旧版本的提交记录仍有效。</text>
+    <rect x="24" y="299" width="104" height="28" rx="4" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="76" y="318" font-size="14" fill="#934735" font-weight="700" text-anchor="middle">重启恢复</text>
+    <text x="143" y="318" font-size="19" fill="#526861" font-weight="700">→</text>
+    <rect x="169" y="299" width="287" height="28" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="312.5" y="318" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">恢复旧 A（v2，0x3C）</text>
+    <!-- Independent crash point 2 -->
+    <rect x="12" y="352" width="456" height="234" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="375" font-size="17" fill="#173d35" font-weight="700">② 新页写好，恢复记录还未提交</text>
+    <text x="24" y="395" font-size="13.2" fill="#526861">运行时映射可能已指向 12/0。</text>
+    <rect x="24" y="404" width="210" height="72" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="36" y="424" font-size="14.5" fill="#09677b" font-weight="700">13/0：旧 A</text>
+    <text x="36" y="443" font-size="14" fill="#09677b">v2，0x3C</text>
+    <text x="36" y="461" font-size="13" fill="#09677b">旧副本仍保留</text>
+    <rect x="246" y="404" width="210" height="72" rx="5" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="258" y="424" font-size="14" fill="#805c22" font-weight="700">12/0：新版 A：编程成功</text>
+    <text x="258" y="445" font-size="13" fill="#805c22">v3，0x5A</text>
+    <rect x="24" y="486" width="432" height="50" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.2"/>
+    <text x="36" y="504" font-size="13.5" fill="#173d35" font-weight="700">有效的持久化提交记录</text>
+    <text x="36" y="525" font-size="14" fill="#09677b" font-weight="700">LBA 100 v2 → 13/0</text>
+    <text x="444" y="525" font-size="12.5" fill="#526861" text-anchor="end">新版提交记录尚未生效。</text>
+    <rect x="24" y="546" width="104" height="28" rx="4" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="76" y="565" font-size="14" fill="#934735" font-weight="700" text-anchor="middle">重启恢复</text>
+    <text x="143" y="565" font-size="19" fill="#526861" font-weight="700">→</text>
+    <rect x="169" y="546" width="287" height="28" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="312.5" y="565" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">恢复旧 A（v2，0x3C）</text>
+    <!-- Independent crash point 3 -->
+    <rect x="12" y="599" width="456" height="234" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="622" font-size="17" fill="#173d35" font-weight="700">③ 新数据与恢复记录均已提交</text>
+    <text x="24" y="642" font-size="13.2" fill="#526861">先可靠保存数据，再可靠提交对应的恢复元数据。</text>
+    <rect x="24" y="651" width="210" height="72" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="36" y="671" font-size="14.5" fill="#09677b" font-weight="700">13/0：旧 A</text>
+    <text x="36" y="690" font-size="14" fill="#09677b">v2，0x3C</text>
+    <text x="36" y="708" font-size="13" fill="#09677b">旧副本仍保留</text>
+    <rect x="246" y="651" width="210" height="72" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="258" y="671" font-size="14" fill="#09677b" font-weight="700">12/0：新版 A：编程成功</text>
+    <text x="258" y="692" font-size="13" fill="#09677b">v3，0x5A</text>
+    <rect x="24" y="733" width="432" height="50" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.2"/>
+    <text x="36" y="751" font-size="13.5" fill="#173d35" font-weight="700">有效的持久化提交记录</text>
+    <text x="36" y="772" font-size="14" fill="#09677b" font-weight="700">LBA 100 v3 → 12/0</text>
+    <text x="444" y="772" font-size="12.5" fill="#526861" text-anchor="end">新版提交记录已生效。</text>
+    <rect x="24" y="793" width="104" height="28" rx="4" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="76" y="812" font-size="14" fill="#934735" font-weight="700" text-anchor="middle">重启恢复</text>
+    <text x="143" y="812" font-size="19" fill="#526861" font-weight="700">→</text>
+    <rect x="169" y="793" width="287" height="28" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="312.5" y="812" font-size="14.5" fill="#39735b" font-weight="700" text-anchor="middle">恢复新 A（v3，0x5A）</text>
+    <rect x="12" y="846" width="456" height="55" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="866" font-size="14" fill="#39735b" font-weight="700">B：LBA 101 → 13/1 始终不变。</text>
+    <text x="24" y="884" font-size="13" fill="#526861">在恢复不再依赖旧 A 之前，保留其旧副本。</text>
+  </g>
+</svg>

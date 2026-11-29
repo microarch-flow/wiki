@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="692" viewBox="0 0 480 692" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">一次普通写命令成功完成，但掉电后新版 A 丢失</title>
+  <desc id="desc">教学模型继承前文回收后的数据位置：LBA 100 的旧版 A（版本 2，目标字节 0x3C）已可从 Block 13 Page 0 恢复，B 位于 13/1，Block 12 已擦除。在启用普通易失写缓存、命令 9 的 FUA 为 0 且没有掉电保护的条件下，假设控制器已收到新版 A（版本 3，目标字节 0x5A，4 KiB），保存在易失写缓存里并报告命令成功。正常工作时，按顺序在写入之后读取 LBA 100，可从缓存返回新版 A。此时 NAND 和可恢复映射仍保存旧版 A。若此刻突然断电，易失缓存丢失；本例假设旧数据及其恢复记录没有其他损坏，重启后读取 A 返回旧版 A，B 不变。这不是对任意设备掉电后必然返回旧版本的保证。</desc>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="690" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">成功完成，为什么还会丢数据？</text>
+    <text x="20" y="54" font-size="13.3" fill="#526861">教学假设：易失写缓存已启用，FUA = 0，无掉电保护</text>
+    <text x="20" y="74" font-size="13" fill="#526861">13/0 表示 Block 13 / Page 0；每页 4 KiB</text>
+    <rect x="12" y="87" width="456" height="284" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="110" font-size="17" fill="#173d35" font-weight="700">① 仍在通电：写入已成功完成</text>
+    <rect x="24" y="122" width="432" height="45" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="36" y="141" font-size="14.5" fill="#173d35" font-weight="700">主机：写命令 9，LBA 100</text>
+    <text x="444" y="141" font-size="14.5" fill="#76568c" font-weight="700" text-anchor="end">CQ：成功</text>
+    <text x="36" y="158" font-size="13.5" fill="#526861">后续按顺序读取 A，可得到新版 A。</text>
+    <rect x="24" y="178" width="432" height="66" rx="5" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="36" y="197" font-size="14.5" fill="#805c22" font-weight="700">控制器易失写缓存</text>
+    <rect x="36" y="205" width="408" height="29" rx="4" fill="#fffdf7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="48" y="225" font-size="15" fill="#805c22" font-weight="700">LBA 100：新版 A，版本 3，0x5A</text>
+    <rect x="24" y="255" width="432" height="104" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.2"/>
+    <text x="36" y="274" font-size="14.5" fill="#173d35" font-weight="700">NAND 数据与可恢复映射</text>
+    <rect x="36" y="282" width="198" height="43" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="46" y="300" font-size="13.5" fill="#09677b" font-weight="700">LBA 100 → 13/0</text>
+    <text x="46" y="316" font-size="13" fill="#09677b" font-weight="700">旧 A，版本 2，0x3C</text>
+    <rect x="246" y="282" width="198" height="43" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="256" y="300" font-size="13.5" fill="#39735b" font-weight="700">LBA 101 → 13/1</text>
+    <text x="256" y="316" font-size="13" fill="#39735b" font-weight="700">B（有效）</text>
+    <text x="36" y="346" font-size="13.5" fill="#526861">Block 12 已擦除；此时新版 A 尚未持久化。</text>
+    <rect x="12" y="381" width="456" height="40" rx="5" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="240" y="406" font-size="16" fill="#934735" font-weight="700" text-anchor="middle">突然断电 → 易失缓存中的新版 A 丢失</text>
+    <rect x="12" y="431" width="456" height="210" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="454" font-size="17" fill="#173d35" font-weight="700">② 重启：按可恢复的记录找到旧版 A</text>
+    <rect x="24" y="467" width="432" height="30" rx="4" fill="#fffdf7" stroke="#89978e" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="240" y="487" font-size="14" fill="#526861" text-anchor="middle">易失写缓存：没有之前保存的新版 A</text>
+    <rect x="24" y="507" width="432" height="93" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.2"/>
+    <text x="36" y="525" font-size="14.5" fill="#173d35" font-weight="700">NAND 数据与可恢复映射未变</text>
+    <rect x="36" y="535" width="198" height="42" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="46" y="553" font-size="13.5" fill="#09677b" font-weight="700">LBA 100 → 13/0</text>
+    <text x="46" y="569" font-size="13" fill="#09677b" font-weight="700">旧 A，版本 2，0x3C</text>
+    <rect x="246" y="535" width="198" height="42" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="256" y="553" font-size="13.5" fill="#39735b" font-weight="700">LBA 101 → 13/1</text>
+    <text x="256" y="569" font-size="13" fill="#39735b" font-weight="700">B（有效）</text>
+    <text x="36" y="593" font-size="13" fill="#526861">本例假设旧数据及恢复记录未发生其他损坏。</text>
+    <text x="24" y="625" font-size="14.5" fill="#934735" font-weight="700">重启后读取 A，得到旧版 A，而不是新版 A。</text>
+    <text x="20" y="665" font-size="14.2" fill="#173d35" font-weight="700">成功完成记录与可见数据，并不单独证明持久化。</text>
+    <text x="20" y="682" font-size="12.5" fill="#526861">本图为教学反例，不是对所有 SSD 断电结果的保证。</text>
+  </g>
+</svg>
