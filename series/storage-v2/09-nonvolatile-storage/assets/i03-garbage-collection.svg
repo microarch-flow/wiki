@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1000" viewBox="0 0 480 1000" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">垃圾回收：搬迁有效页并擦除旧块</title>
+  <desc id="desc">教学模型位于 Channel 1、Die 0、Plane 0，两块各有四个 4 KiB 数据页。起初 Block 12 的 Page 0 旧 A 与 Page 2、3 已失效，Page 1 B 仍有效；Block 13 的 Page 0 保存新 A，Page 1 至 3 空闲。LBA 100 指向 13/0，LBA 101 指向 12/1。回收时，控制器读出 B 并纠错，成功编程到 13/1；在映射切换之前，原 B 仍有效，B 副本待映射。随后 LBA 101 切换到 13/1，原 B 失效。确认不再有访问依赖 Block 12 后擦除整块。擦除成功后，两块共有六个可编程空闲页，较回收前的三个净增加三个。LBA 100 映射始终不变，B 的逻辑数据不变。真实 NAND 的块页数量与器件相关，此图的四页只用于说明。</desc>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="998" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">垃圾回收：先搬 B，再擦除旧块</text>
+    <text x="20" y="54" font-size="14" fill="#526861">Channel 1 / Die 0 / Plane 0</text>
+    <text x="20" y="73" font-size="12.5" fill="#526861">教学模型：每块 4 页，每页 4 KiB；13/1 即 Block 13 / Page 1</text>
+    <!-- Stage 1 -->
+    <rect x="12" y="86" width="456" height="202" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="109" font-size="17" fill="#173d35" font-weight="700">① 开始回收</text>
+    <rect x="359" y="93" width="97" height="24" rx="4" fill="#f5f6ef" stroke="#89978e" stroke-width="1"/>
+    <text x="407.5" y="110" font-size="13" fill="#173d35" font-weight="700" text-anchor="middle">两块空闲：3</text>
+    <text x="26" y="129" font-size="14" fill="#09677b" font-weight="700">FTL：LBA 100 → 13/0</text>
+    <text x="250" y="129" font-size="14" fill="#39735b" font-weight="700">LBA 101 → 12/1</text>
+    <rect x="24" y="135" width="214" height="129" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="33" y="153" font-size="14" fill="#173d35" font-weight="700">Block 12</text>
+    <rect x="32" y="158" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="174" font-size="13.5" fill="#934735" font-weight="700">Page 0  旧 A（失效）</text>
+    <rect x="32" y="183" width="198" height="23" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="40" y="199" font-size="13.5" fill="#39735b" font-weight="700">Page 1  B（有效）</text>
+    <rect x="32" y="208" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="224" font-size="13.5" fill="#934735" font-weight="700">Page 2  先前失效</text>
+    <rect x="32" y="233" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="249" font-size="13.5" fill="#934735" font-weight="700">Page 3  先前失效</text>
+    <rect x="242" y="135" width="214" height="129" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="251" y="153" font-size="14" fill="#173d35" font-weight="700">Block 13</text>
+    <rect x="250" y="158" width="198" height="23" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="258" y="174" font-size="13.5" fill="#09677b" font-weight="700">Page 0  新 A（有效）</text>
+    <rect x="250" y="183" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="199" font-size="13.5" fill="#526861">Page 1  空闲</text>
+    <rect x="250" y="208" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="224" font-size="13.5" fill="#526861">Page 2  空闲</text>
+    <rect x="250" y="233" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="249" font-size="13.5" fill="#526861">Page 3  空闲</text>
+    <text x="26" y="280" font-size="13" fill="#526861">Block 12 还有有效 B，不能直接擦除。</text>
+    <!-- Stage 2 -->
+    <rect x="12" y="297" width="456" height="202" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="320" font-size="17" fill="#173d35" font-weight="700">② B 搬迁已编程成功</text>
+    <rect x="359" y="304" width="97" height="24" rx="4" fill="#f5f6ef" stroke="#89978e" stroke-width="1"/>
+    <text x="407.5" y="321" font-size="13" fill="#173d35" font-weight="700" text-anchor="middle">两块空闲：2</text>
+    <text x="26" y="340" font-size="14" fill="#09677b" font-weight="700">FTL：LBA 100 → 13/0</text>
+    <text x="250" y="340" font-size="14" fill="#39735b" font-weight="700">LBA 101 → 12/1</text>
+    <rect x="24" y="346" width="214" height="129" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="33" y="364" font-size="14" fill="#173d35" font-weight="700">Block 12</text>
+    <rect x="32" y="369" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="385" font-size="13.5" fill="#934735" font-weight="700">Page 0  旧 A（失效）</text>
+    <rect x="32" y="394" width="198" height="23" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="40" y="410" font-size="13.5" fill="#39735b" font-weight="700">Page 1  原 B（有效）</text>
+    <rect x="32" y="419" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="435" font-size="13.5" fill="#934735" font-weight="700">Page 2  先前失效</text>
+    <rect x="32" y="444" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="460" font-size="13.5" fill="#934735" font-weight="700">Page 3  先前失效</text>
+    <rect x="242" y="346" width="214" height="129" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="251" y="364" font-size="14" fill="#173d35" font-weight="700">Block 13</text>
+    <rect x="250" y="369" width="198" height="23" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="258" y="385" font-size="13.5" fill="#09677b" font-weight="700">Page 0  新 A（有效）</text>
+    <rect x="250" y="394" width="198" height="23" rx="3" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="258" y="410" font-size="13.5" fill="#805c22" font-weight="700">Page 1  B 副本（待映射）</text>
+    <rect x="250" y="419" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="435" font-size="13.5" fill="#526861">Page 2  空闲</text>
+    <rect x="250" y="444" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="460" font-size="13.5" fill="#526861">Page 3  空闲</text>
+    <text x="26" y="491" font-size="13" fill="#526861">读出 B、纠错并编程 13/1；当前映射未变。</text>
+    <!-- Stage 3 -->
+    <rect x="12" y="508" width="456" height="202" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="531" font-size="17" fill="#173d35" font-weight="700">③ 切换映射</text>
+    <rect x="359" y="515" width="97" height="24" rx="4" fill="#f5f6ef" stroke="#89978e" stroke-width="1"/>
+    <text x="407.5" y="532" font-size="13" fill="#173d35" font-weight="700" text-anchor="middle">两块空闲：2</text>
+    <text x="26" y="551" font-size="14" fill="#09677b" font-weight="700">FTL：LBA 100 → 13/0</text>
+    <text x="250" y="551" font-size="14" fill="#39735b" font-weight="700">LBA 101 → 13/1</text>
+    <rect x="24" y="557" width="214" height="129" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="33" y="575" font-size="14" fill="#173d35" font-weight="700">Block 12</text>
+    <rect x="32" y="580" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="596" font-size="13.5" fill="#934735" font-weight="700">Page 0  旧 A（失效）</text>
+    <rect x="32" y="605" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="621" font-size="13.5" fill="#934735" font-weight="700">Page 1  原 B（失效）</text>
+    <rect x="32" y="630" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="646" font-size="13.5" fill="#934735" font-weight="700">Page 2  先前失效</text>
+    <rect x="32" y="655" width="198" height="23" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="40" y="671" font-size="13.5" fill="#934735" font-weight="700">Page 3  先前失效</text>
+    <rect x="242" y="557" width="214" height="129" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="251" y="575" font-size="14" fill="#173d35" font-weight="700">Block 13</text>
+    <rect x="250" y="580" width="198" height="23" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="258" y="596" font-size="13.5" fill="#09677b" font-weight="700">Page 0  新 A（有效）</text>
+    <rect x="250" y="605" width="198" height="23" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="258" y="621" font-size="13.5" fill="#39735b" font-weight="700">Page 1  B（有效）</text>
+    <rect x="250" y="630" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="646" font-size="13.5" fill="#526861">Page 2  空闲</text>
+    <rect x="250" y="655" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="671" font-size="13.5" fill="#526861">Page 3  空闲</text>
+    <text x="26" y="702" font-size="13" fill="#526861">Block 12 全部失效，确认没有访问仍依赖它。</text>
+    <!-- Stage 4 -->
+    <rect x="12" y="719" width="456" height="202" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="742" font-size="17" fill="#173d35" font-weight="700">④ Block 12 擦除成功</text>
+    <rect x="359" y="726" width="97" height="24" rx="4" fill="#f5f6ef" stroke="#89978e" stroke-width="1"/>
+    <text x="407.5" y="743" font-size="13" fill="#173d35" font-weight="700" text-anchor="middle">两块空闲：6</text>
+    <text x="26" y="762" font-size="14" fill="#09677b" font-weight="700">FTL：LBA 100 → 13/0</text>
+    <text x="250" y="762" font-size="14" fill="#39735b" font-weight="700">LBA 101 → 13/1</text>
+    <rect x="24" y="768" width="214" height="129" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="33" y="786" font-size="14" fill="#173d35" font-weight="700">Block 12</text>
+    <rect x="32" y="791" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="40" y="807" font-size="13.5" fill="#526861">Page 0  空闲</text>
+    <rect x="32" y="816" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="40" y="832" font-size="13.5" fill="#526861">Page 1  空闲</text>
+    <rect x="32" y="841" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="40" y="857" font-size="13.5" fill="#526861">Page 2  空闲</text>
+    <rect x="32" y="866" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="40" y="882" font-size="13.5" fill="#526861">Page 3  空闲</text>
+    <rect x="242" y="768" width="214" height="129" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1"/>
+    <text x="251" y="786" font-size="14" fill="#173d35" font-weight="700">Block 13</text>
+    <rect x="250" y="791" width="198" height="23" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="258" y="807" font-size="13.5" fill="#09677b" font-weight="700">Page 0  新 A（有效）</text>
+    <rect x="250" y="816" width="198" height="23" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="258" y="832" font-size="13.5" fill="#39735b" font-weight="700">Page 1  B（有效）</text>
+    <rect x="250" y="841" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="857" font-size="13.5" fill="#526861">Page 2  空闲</text>
+    <rect x="250" y="866" width="198" height="23" rx="3" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="258" y="882" font-size="13.5" fill="#526861">Page 3  空闲</text>
+    <text x="26" y="913" font-size="13" fill="#526861">Block 12 的 4 页重新可编程；两块共 6 空闲页。</text>
+    <rect x="12" y="932" width="456" height="55" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="953" font-size="17" fill="#39735b" font-weight="700">回收净增加空闲页：6 − 3 = 3</text>
+    <text x="24" y="974" font-size="13.5" fill="#526861">搬迁消耗 1 页，擦除释放 4 页；GC 不修改 A、B 内容。</text>
+  </g>
+</svg>

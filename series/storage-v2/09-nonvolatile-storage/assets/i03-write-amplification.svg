@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="447" viewBox="0 0 480 447" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">主机写入 4 KiB，NAND 编程 8 KiB</title>
+  <desc id="desc">统计时间范围从本次主机写 A 之前开始，到包含 B 搬迁的 Block 12 垃圾回收完成之后。主机提交一次 4 KiB 逻辑块写入。NAND 将新 A 的 4 KiB 编程到 Block 13 Page 0，并将 B 的 4 KiB 搬迁到 Block 13 Page 1，合计编程有效载荷 8 KiB。因此本教学窗口的写放大系数为 8 除以 4，等于 2。读取 B 与擦除 Block 12 消耗设备资源，但不算编程字节数。此例不计 ECC、备用区、元数据和其他写入。</desc>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="445" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">写放大：同一时间窗口的两本账</text>
+    <text x="20" y="54" font-size="13" fill="#526861">统计起点：主机更新 A 之前；终点：Block 12 回收成功</text>
+    <rect x="12" y="70" width="456" height="80" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="94" font-size="16" fill="#173d35" font-weight="700">主机写入量（分母）</text>
+    <rect x="24" y="108" width="172" height="30" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="110" y="128" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">更新 A：4 KiB</text>
+    <text x="218" y="128" font-size="15" fill="#09677b" font-weight="700">合计 4 KiB</text>
+    <rect x="12" y="160" width="456" height="112" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="184" font-size="16" fill="#173d35" font-weight="700">NAND 实际编程量（分子）</text>
+    <rect x="24" y="198" width="172" height="32" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="110" y="219" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">写新 A：4 KiB</text>
+    <rect x="202" y="198" width="172" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="288" y="219" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">搬迁 B：4 KiB</text>
+    <text x="24" y="251" font-size="13" fill="#526861">13/0 与 13/1</text>
+    <text x="449" y="251" font-size="15" fill="#39735b" font-weight="700" text-anchor="end">合计 8 KiB</text>
+    <rect x="12" y="282" width="456" height="59" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="303" font-size="14" fill="#173d35" font-weight="700">另有介质操作：</text>
+    <text x="24" y="324" font-size="13.5" fill="#526861">读取 B（4 KiB）、擦除 Block 12；均不是编程字节。</text>
+    <rect x="12" y="351" width="456" height="53" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="24" y="383" font-size="20" fill="#39735b" font-weight="700">写放大（WAF）= 8 KiB ÷ 4 KiB = 2</text>
+    <text x="20" y="426" font-size="13" fill="#526861">仅计数据有效载荷，不计 ECC、备用区、元数据及其他写入。</text>
+  </g>
+</svg>
