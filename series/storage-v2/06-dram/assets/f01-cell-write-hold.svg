@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="586" viewBox="0 0 440 586" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">写入数据，再隔离存储节点</title><desc id="desc">两次写入实验。从 S=0V 写 1 时位线被驱动到 1V，WL 足够高，电子从 S 移向位线；从 S=1V 写 0 时位线被驱动至 0V，电子反向转移。随后关断 WL，存储节点隔离。</desc>
+<defs><marker id="electron" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#09677b"/></marker><marker id="step" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker></defs>
+<rect x="1" y="1" width="438" height="584" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">写入数据，再隔离存储节点</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">教学电路：高、低存储电平分别为 1 V、0 V。</text>
+<rect x="12" y="65" width="416" height="155" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① 写 1：驱动 BL = 1 V</text>
+<g transform="translate(0 98)">
+<text x="64" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">S 0 → 1 V</text>
+<text x="260" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">BL 1 V</text>
+<path d="M64 39H130" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#39735b"/>
+<circle cx="260" cy="39" r="3.3" fill="#39735b"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H203" fill="none" stroke="#39735b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">WL 高</text>
+<text x="166" y="115" font-size="13" fill="#39735b" text-anchor="middle">访问管导通</text>
+<path d="M138 28H198" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#electron)"/>
+<text x="166" y="23" font-size="12" fill="#09677b" text-anchor="middle" font-weight="650">电子</text>
+<path d="M260 39V50" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="12" y="229" width="416" height="155" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="254" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② 写 0：驱动 BL = 0 V</text>
+<g transform="translate(0 262)">
+<text x="64" y="12" font-size="15" fill="#76568c" text-anchor="middle" font-weight="650">S 1 → 0 V</text>
+<text x="260" y="12" font-size="15" fill="#76568c" text-anchor="middle" font-weight="650">BL 0 V</text>
+<path d="M64 39H130" fill="none" stroke="#76568c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#76568c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#76568c"/>
+<circle cx="260" cy="39" r="3.3" fill="#76568c"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H203" fill="none" stroke="#39735b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">WL 高</text>
+<text x="166" y="115" font-size="13" fill="#39735b" text-anchor="middle">访问管导通</text>
+<path d="M198 28H138" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#electron)"/>
+<text x="166" y="23" font-size="12" fill="#09677b" text-anchor="middle" font-weight="650">电子</text>
+<path d="M260 39V50" fill="none" stroke="#76568c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="12" y="393" width="416" height="156" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="418" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">③ 写完后：关断 WL</text>
+<g transform="translate(0 426)">
+<text x="64" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">S ≈ 1 或 0 V</text>
+<text x="260" y="12" font-size="15" fill="#526861" text-anchor="middle" font-weight="650">BL 可变化</text>
+<path d="M64 39H130" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#39735b"/>
+<circle cx="260" cy="39" r="3.3" fill="#526861"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H151M182 39H203" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="151" cy="39" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="182" cy="39" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">WL 低</text>
+<text x="166" y="115" font-size="13" fill="#526861" text-anchor="middle">访问管关断</text>
+<path d="M260 39V50" fill="none" stroke="#526861" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="18" y="571" font-size="14" fill="#09677b" text-anchor="start">WL 只控制沟道；箭头表示写入期间的电子净转移。</text>
+</g>
+</svg>

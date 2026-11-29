@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="508" viewBox="0 0 440 508" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">感测与恢复：利用正反馈放大差值</title><desc id="desc">以存 1 为例。字线仍导通，S 与 BL 从约0.545V逐渐升至1V，BLref从0.5V降至0V。感放内两个交叉耦合的反相器，A 输入 BLref 输出 BL；B 输入 BL 输出 BLref。感放由电源供能。存0时变化方向相反。</desc>
+<defs><marker id="electron" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#09677b"/></marker><marker id="step" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker></defs>
+<rect x="1" y="1" width="438" height="506" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">感测与恢复：利用正反馈放大差值</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">存 1 的例子：先有 BL 比 BLref 高约 45 mV。</text>
+<rect x="12" y="65" width="416" height="362" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">WL 保持高电平；存储节点仍接在 BL 上</text>
+<g transform="translate(0 110)">
+<text x="64" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">S 0.545→1 V</text>
+<text x="260" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">BL 0.545→1 V</text>
+<path d="M64 39H130" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#39735b"/>
+<circle cx="260" cy="39" r="3.3" fill="#39735b"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H203" fill="none" stroke="#39735b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">WL 高</text>
+<text x="166" y="115" font-size="13" fill="#39735b" text-anchor="middle">访问管导通</text>
+<path d="M260 39V50" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="12" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">BLref 0.5→0 V</text>
+<circle cx="366" cy="39" r="3.3" fill="#76568c"/>
+<path d="M366 39V50" fill="none" stroke="#76568c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M260 160V371" fill="none" stroke="#39735b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 160V371" fill="none" stroke="#76568c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="19" y="232" width="402" height="154" rx="7" fill="none" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="26" y="237" width="193" height="141" rx="7" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="38" y="258" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">感放启用</text>
+<text x="38" y="281" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">VDD = 1 V</text>
+<text x="38" y="304" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">VSS = 0 V</text>
+<text x="38" y="328" font-size="13" fill="#526861" text-anchor="start">由电源提供恢复能量</text>
+<text x="38" y="349" font-size="14" fill="#526861" text-anchor="start" font-weight="650">A：BLref → BL</text>
+<text x="38" y="368" font-size="14" fill="#526861" text-anchor="start" font-weight="650">B：BL → BLref</text>
+<path d="M366 266H335M292 266H260" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M335 247L300 266L335 285Z" fill="#fffdf7" stroke="#53675b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="296" cy="266" r="4" fill="#fffdf7" stroke="#53675b" stroke-width="2"/>
+<circle cx="260" cy="266" r="3.3" fill="#39735b"/>
+<circle cx="366" cy="266" r="3.3" fill="#76568c"/>
+<text x="318" y="242" font-size="15" fill="#526861" text-anchor="middle" font-weight="650">A</text>
+<text x="313" y="300" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">BL ↑</text>
+<path d="M260 341H291M334 341H366" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 322L326 341L291 360Z" fill="#fffdf7" stroke="#53675b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="330" cy="341" r="4" fill="#fffdf7" stroke="#53675b" stroke-width="2"/>
+<circle cx="260" cy="341" r="3.3" fill="#39735b"/>
+<circle cx="366" cy="341" r="3.3" fill="#76568c"/>
+<text x="309" y="316" font-size="15" fill="#526861" text-anchor="middle" font-weight="650">B</text>
+<text x="313" y="378" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">BLref ↓</text>
+<text x="220" y="401" font-size="14" fill="#173d35" text-anchor="middle" font-weight="650">反相器的输出又是对方的输入：差值继续扩大。</text>
+<text x="18" y="447" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">BL 升高，单元的 S 随之恢复到接近 1 V。</text>
+<text x="18" y="470" font-size="15" fill="#76568c" text-anchor="start" font-weight="650">存 0 时方向相反，S 恢复到接近 0 V。</text>
+<text x="18" y="493" font-size="14" fill="#526861" text-anchor="start">图中省略感放使能管和预充电路。</text>
+</g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="595" viewBox="0 0 440 595" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">先隔离单元，再准备位线</title><desc id="desc">以存1为例。恢复时 WL 高，S与 BL 为1V且 BLref为0V；关断 WL 后单元隔离，感放随后关闭并预充两根位线至0.5V，S仍约1V。</desc>
+<defs><marker id="electron" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#09677b"/></marker><marker id="step" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker></defs>
+<rect x="1" y="1" width="438" height="593" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">先隔离单元，再准备位线</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">存 1；完成恢复以后再改变位线的电压。</text>
+<rect x="12" y="65" width="416" height="157" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① 恢复完成，感放仍驱动位线</text>
+<g transform="translate(0 101)">
+<text x="64" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">S ≈ 1 V</text>
+<text x="260" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">BL 1 V</text>
+<path d="M64 39H130" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#39735b"/>
+<circle cx="260" cy="39" r="3.3" fill="#39735b"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H203" fill="none" stroke="#39735b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">WL 高</text>
+<text x="166" y="115" font-size="13" fill="#39735b" text-anchor="middle">访问管导通</text>
+<path d="M260 39V50" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="12" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">BLref 0 V</text>
+<circle cx="366" cy="39" r="3.3" fill="#76568c"/>
+<path d="M366 39V50" fill="none" stroke="#76568c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="12" y="232" width="416" height="157" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="257" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② 先降低 WL：单元与位线隔离</text>
+<g transform="translate(0 268)">
+<text x="64" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">S ≈ 1 V</text>
+<text x="260" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">BL 1 V</text>
+<path d="M64 39H130" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#39735b"/>
+<circle cx="260" cy="39" r="3.3" fill="#39735b"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H151M182 39H203" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="151" cy="39" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="182" cy="39" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">WL 低</text>
+<text x="166" y="115" font-size="13" fill="#526861" text-anchor="middle">访问管关断</text>
+<path d="M260 39V50" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="12" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">BLref 0 V</text>
+<circle cx="366" cy="39" r="3.3" fill="#76568c"/>
+<path d="M366 39V50" fill="none" stroke="#76568c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="12" y="399" width="416" height="157" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="424" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">③ 关闭感放，预充并均衡位线</text>
+<g transform="translate(0 435)">
+<text x="64" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">S ≈ 1 V</text>
+<text x="260" y="12" font-size="15" fill="#53675b" text-anchor="middle" font-weight="650">BL 0.5 V</text>
+<path d="M64 39H130" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#39735b"/>
+<circle cx="260" cy="39" r="3.3" fill="#53675b"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H151M182 39H203" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="151" cy="39" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="182" cy="39" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">WL 低</text>
+<text x="166" y="115" font-size="13" fill="#526861" text-anchor="middle">访问管关断</text>
+<path d="M260 39V50" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="12" font-size="13" fill="#53675b" text-anchor="middle" font-weight="650">BLref 0.5 V</text>
+<circle cx="366" cy="39" r="3.3" fill="#53675b"/>
+<path d="M366 39V50" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="18" y="581" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">关断访问管后，位线的变化不会直接改写 S。</text>
+</g>
+</svg>

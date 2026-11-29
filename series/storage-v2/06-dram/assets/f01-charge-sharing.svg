@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="718" viewBox="0 0 440 718" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">电荷共享：位线只有小幅变化</title><desc id="desc">预充电路先将 BL 与 BLref 都置于 0.5V，单元隔离；释放预充，感放不驱动，WL 导通。初始 S 为 1V 时，BL 到 S 净转移电子，S 和 BL 都趋于约 0.545V；初始 S 为 0V 时反向，二者都趋于约 0.455V。BLref 暂保持 0.5V。</desc>
+<defs><marker id="electron" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#09677b"/></marker><marker id="step" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker></defs>
+<rect x="1" y="1" width="438" height="716" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">电荷共享：位线只有小幅变化</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">Cₛ = 30 fF，C_BL = 300 fF；Vₚ 保持 0.5 V。</text>
+<rect x="12" y="65" width="416" height="194" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① 准备：预充并均衡两根位线</text>
+<g transform="translate(0 103)">
+<text x="64" y="12" font-size="15" fill="#53675b" text-anchor="middle" font-weight="650">S 1 或 0 V</text>
+<text x="260" y="12" font-size="15" fill="#53675b" text-anchor="middle" font-weight="650">BL 0.5 V</text>
+<path d="M64 39H130" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#53675b"/>
+<circle cx="260" cy="39" r="3.3" fill="#53675b"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H151M182 39H203" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="151" cy="39" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="182" cy="39" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">WL 低</text>
+<text x="166" y="115" font-size="13" fill="#526861" text-anchor="middle">访问管关断</text>
+<path d="M260 39V69M247 69H273M247 79H273M260 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">C_BL</text>
+<path d="M247 95H273" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">0 V</text>
+<text x="366" y="12" font-size="13" fill="#53675b" text-anchor="middle" font-weight="650">BLref 0.5 V</text>
+<circle cx="366" cy="39" r="3.3" fill="#53675b"/>
+<path d="M366 39V69M353 69H379M353 79H379M366 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="386" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650"></text>
+<path d="M353 95H379" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">0 V</text>
+</g>
+<text x="220" y="245" font-size="13" fill="#526861" text-anchor="middle">预充开启，感放不驱动。</text>
+<rect x="12" y="268" width="416" height="194" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="293" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② 存 1：释放预充后接通 WL</text>
+<g transform="translate(0 305)">
+<text x="64" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">S 1→0.545 V</text>
+<text x="260" y="12" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">BL 0.545 V</text>
+<path d="M64 39H130" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#39735b"/>
+<circle cx="260" cy="39" r="3.3" fill="#39735b"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H203" fill="none" stroke="#39735b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">WL 高</text>
+<text x="166" y="115" font-size="13" fill="#39735b" text-anchor="middle">访问管导通</text>
+<path d="M198 28H138" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#electron)"/>
+<text x="166" y="23" font-size="12" fill="#09677b" text-anchor="middle" font-weight="650">电子</text>
+<path d="M260 39V69M247 69H273M247 79H273M260 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">C_BL</text>
+<path d="M247 95H273" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">0 V</text>
+<text x="366" y="12" font-size="13" fill="#53675b" text-anchor="middle" font-weight="650">BLref 0.5 V</text>
+<circle cx="366" cy="39" r="3.3" fill="#53675b"/>
+<path d="M366 39V69M353 69H379M353 79H379M366 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="386" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650"></text>
+<path d="M353 95H379" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">0 V</text>
+</g>
+<text x="220" y="448" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">感放尚未驱动：BL 升高约 45 mV。</text>
+<rect x="12" y="471" width="416" height="194" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="496" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">③ 存 0：释放预充后接通 WL</text>
+<g transform="translate(0 508)">
+<text x="64" y="12" font-size="15" fill="#76568c" text-anchor="middle" font-weight="650">S 0→0.455 V</text>
+<text x="260" y="12" font-size="15" fill="#76568c" text-anchor="middle" font-weight="650">BL 0.455 V</text>
+<path d="M64 39H130" fill="none" stroke="#76568c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203 39H260" fill="none" stroke="#76568c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="3.3" fill="#76568c"/>
+<circle cx="260" cy="39" r="3.3" fill="#76568c"/>
+<path d="M64 39V69M51 69H77M51 79H77M64 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">Cₛ</text>
+<path d="M51 95H77" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<path d="M130 39H203" fill="none" stroke="#39735b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 52H190M166 52V77" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="98" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">WL 高</text>
+<text x="166" y="115" font-size="13" fill="#39735b" text-anchor="middle">访问管导通</text>
+<path d="M138 28H198" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#electron)"/>
+<text x="166" y="23" font-size="12" fill="#09677b" text-anchor="middle" font-weight="650">电子</text>
+<path d="M260 39V69M247 69H273M247 79H273M260 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650">C_BL</text>
+<path d="M247 95H273" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">0 V</text>
+<text x="366" y="12" font-size="13" fill="#53675b" text-anchor="middle" font-weight="650">BLref 0.5 V</text>
+<circle cx="366" cy="39" r="3.3" fill="#53675b"/>
+<path d="M366 39V69M353 69H379M353 79H379M366 79V95" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="386" y="78" font-size="13" fill="#526861" text-anchor="start" font-weight="650"></text>
+<path d="M353 95H379" fill="none" stroke="#53675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="113" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">0 V</text>
+</g>
+<text x="220" y="650" font-size="14" fill="#76568c" text-anchor="middle" font-weight="650">感放尚未驱动：BL 下降约 45 mV。</text>
+<text x="18" y="687" font-size="14" fill="#09677b" text-anchor="start">两个共享实验相互独立；箭头仅表示电子净转移。</text>
+<text x="18" y="705" font-size="13" fill="#526861" text-anchor="start">图中省略位线预充与感放电路。</text>
+</g>
+</svg>
