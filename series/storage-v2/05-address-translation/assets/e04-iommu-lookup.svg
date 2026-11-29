@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 414" role="img" aria-labelledby="title desc">
+  <title id="title">IOMMU 依据设备请求身份翻译地址并检查权限</title>
+  <desc id="desc">D0 请求读取 IOVA 0x30000004 的 4 字节。请求身份选择已授权的域甲，页号是 0x30000，页内偏移是 4。若有有效的 IOTLB 翻译结果，可以复用其中的映射和权限信息；否则查询页表。本例中的有效映射为物理页号 1、只读，访问许可满足条件。组合物理页号和页内偏移得到主机物理地址 0x1004，实际读取后返回整数 20。图仅表示逻辑依赖，不规定内部实现。</desc>
+  <defs>
+    <marker id="blueArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="greenArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="414" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">一笔设备读请求怎样取得数据？</text>
+    <rect x="15" y="42" width="370" height="47" rx="6" fill="#dce9e1" stroke="#39735b"/>
+    <text x="200" y="61" font-weight="bold">D0：读取 IOVA 0x30000004</text>
+    <text x="200" y="79" font-size="13">访问类型：读，长度：4 B</text>
+    <path d="M200 89V104" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#greenArrow)"/>
+    <rect x="15" y="108" width="370" height="64" rx="7" fill="#eef2f2" stroke="#9db1b4"/>
+    <text x="200" y="126" font-size="13" font-weight="bold" fill="#345b72">设备请求身份选择域甲</text>
+    <rect x="28" y="133" width="215" height="30" rx="4" fill="#e4edf0" stroke="#527d91"/>
+    <text x="135.5" y="152" font-size="13">设备页号 0x30000</text>
+    <rect x="250" y="133" width="122" height="30" rx="4" fill="#f0ebdc" stroke="#b58b5b"/>
+    <text x="311" y="152" font-size="13">页内偏移 4</text>
+    <path d="M135.5 172V187" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#blueArrow)"/>
+    <path d="M311 172V285" fill="none" stroke="#b58b5b" stroke-width="1.7" stroke-dasharray="4 3"/>
+    <rect x="15" y="191" width="280" height="75" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="155" y="210" font-size="14" font-weight="bold" fill="#345b72">IOTLB 命中则复用翻译</text>
+    <text x="155" y="228" font-size="13">未命中则查询页表</text>
+    <text x="155" y="251" font-size="14" font-weight="bold">有效映射：PPN 1，只读</text>
+    <path d="M155 266V281" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#blueArrow)"/>
+    <path d="M311 285V300H299" fill="none" stroke="#b58b5b" stroke-width="1.7" marker-end="url(#blueArrow)"/>
+    <rect x="15" y="285" width="280" height="49" rx="6" fill="#dce9e1" stroke="#39735b"/>
+    <text x="155" y="303" font-size="14" font-weight="bold">本次读取获得许可</text>
+    <text x="155" y="322" font-size="13">PA = 0x1000 + 4 = 0x1004</text>
+    <path d="M155 334V349" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#greenArrow)"/>
+    <rect x="15" y="353" width="370" height="35" rx="6" fill="#f0ebdc" stroke="#b58b5b"/>
+    <text x="175" y="375" font-size="14" font-weight="bold">实际读取主机物理地址 0x1004</text>
+    <rect x="329" y="357" width="44" height="26" rx="4" fill="#39735b"/>
+    <text x="351" y="375" font-weight="bold" fill="#fff">20</text>
+    <text x="200" y="404" font-size="12" fill="#526e64">图示逻辑依赖，不规定具体电路或时序。</text>
+  </g>
+</svg>

@@ -30,7 +30,7 @@ E01、E02 只追踪地址翻译和权限，以普通存储读取表示查找页�
 | E01 | [两个程序访问相同的地址，为什么可以得到不同的数据？](e01-address-spaces-and-page-tables.md) | 地址空间、页、页表、多级翻译、权限、Page Fault | A01 | 初稿完成 |
 | E02 | [每次读取之前，都需要重新遍历页表吗？](e02-tlb-and-invalidation.md) | TLB、Page Walker、ASID、翻译失效、大页 | E01 | 初稿完成 |
 | E03 | [地址翻译还没有结束，为什么 L1 Cache 已经可以开始查找？](e03-cache-and-translation.md) | PIPT、VIPT、VIVT、地址别名、翻译与查找并行 | E01、E02、D01 | 初稿完成 |
-| E04 | 为什么不能总是将 CPU 使用的地址直接交给计算设备？ | 设备地址空间、IOMMU、设备 MMU、地址保护 | E01、E02 | 未发布 |
+| E04 | [为什么不能总是将 CPU 使用的地址直接交给计算设备？](e04-device-address-translation.md) | 设备地址空间、IOMMU、设备 MMU、地址保护 | E01、E02 | 初稿完成 |
 | E05 | 虚拟机中的一次访存，为什么有时需要两级地址翻译？ | 嵌套页表、Guest PA、Host PA、VMID | E01、E02 | 未发布（深化） |
 
 ## 从哪里来，接下来往哪读

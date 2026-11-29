@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 343" role="img" aria-labelledby="title desc">
+  <title id="title">CPU 和设备使用不同地址访问同一主机物理页</title>
+  <desc id="desc">甲的 CPU 使用虚拟地址 0x00403000 和 0x00403004，经过 CPU MMU 翻译。设备 D0 的 DMA 使用 IOVA 0x30000000 和 0x30000004，经过 IOMMU 翻译。两组地址均对应主机物理地址 0x1000 和 0x1004，分别保存 A[0] 为 10 与 A[1] 为 20。在两条受授权的地址访问路径中，映射建立的是对应关系，并不复制数据。</desc>
+  <defs>
+    <marker id="blueArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="greenArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="343" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">两种地址，同一份主机数据</text>
+    <rect x="15" y="43" width="180" height="93" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="105" y="64" font-weight="bold" fill="#345b72">CPU 访问（甲）</text>
+    <text x="105" y="84" font-size="13">CPU 虚拟地址</text>
+    <text x="105" y="105" font-size="13">0x00403000（A[0]）</text>
+    <text x="105" y="123" font-size="13">0x00403004（A[1]）</text>
+    <rect x="205" y="43" width="180" height="93" rx="6" fill="#dce9e1" stroke="#39735b"/>
+    <text x="295" y="64" font-weight="bold" fill="#39735b">D0 的 DMA</text>
+    <text x="295" y="84" font-size="13">设备地址（IOVA）</text>
+    <text x="295" y="105" font-size="13">0x30000000（A[0]）</text>
+    <text x="295" y="123" font-size="13">0x30000004（A[1]）</text>
+    <path d="M105 136V150" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#blueArrow)"/>
+    <path d="M295 136V150" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#greenArrow)"/>
+    <rect x="35" y="154" width="140" height="45" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="105" y="172" font-size="14" font-weight="bold">CPU MMU</text>
+    <text x="105" y="190" font-size="12">VPN 0x403 → PPN 1</text>
+    <rect x="225" y="154" width="140" height="45" rx="6" fill="#dce9e1" stroke="#39735b"/>
+    <text x="295" y="172" font-size="14" font-weight="bold">IOMMU</text>
+    <text x="295" y="190" font-size="12">页号 0x30000 → PPN 1</text>
+    <path d="M105 199V214H200V229" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#blueArrow)"/>
+    <path d="M295 199V214H200" fill="none" stroke="#39735b" stroke-width="1.8"/>
+    <rect x="15" y="233" width="370" height="83" rx="6" fill="#f0ebdc" stroke="#b58b5b"/>
+    <text x="200" y="251" font-weight="bold">主机物理页 PPN 1，基址 0x1000</text>
+    <rect x="26" y="261" width="168" height="45" rx="4" fill="#fffdf5" stroke="#b58b5b"/>
+    <text x="110" y="278" font-size="13">PA 0x1000～0x1003</text>
+    <text x="110" y="295" font-weight="bold">A[0] = 10</text>
+    <rect x="206" y="261" width="168" height="45" rx="4" fill="#fffdf5" stroke="#b58b5b"/>
+    <text x="290" y="278" font-size="13">PA 0x1004～0x1007</text>
+    <text x="290" y="295" font-weight="bold">A[1] = 20</text>
+    <text x="200" y="333" font-size="13" font-weight="bold" fill="#39735b">箭头表示映射关系，不表示实际数据搬运。</text>
+  </g>
+</svg>
