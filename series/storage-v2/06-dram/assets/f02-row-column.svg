@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="560" viewBox="0 0 440 560" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">打开 128 位，只读出其中 32 位</title><desc id="desc">四行四组逻辑阵列共64B。WL0高，R0的128个单元分别经位线接入对应感放，W0到W3数据被感测到行缓冲。选择G1时，将其32位感放的数据11 22 33 44通过共享读写通路输出。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="558" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">打开 128 位，只读出其中 32 位</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">例：读取地址 4～7 所对应的 W1。</text>
+<rect x="12" y="65" width="416" height="228" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① 选择 R0：128 位单元一起接入</text>
+<text x="121" y="112" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">G0</text>
+<text x="203" y="112" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">G1</text>
+<text x="285" y="112" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">G2</text>
+<text x="367" y="112" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">G3</text>
+<text x="22" y="136" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">R0</text>
+<text x="22" y="150" font-size="11" fill="#39735b" text-anchor="start">WL0 高</text>
+<rect x="83" y="121" width="76" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="121.0" y="141.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W0</text>
+<rect x="165" y="121" width="76" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="203.0" y="141.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W1</text>
+<rect x="247" y="121" width="76" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="285.0" y="141.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W2</text>
+<rect x="329" y="121" width="76" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="367.0" y="141.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W3</text>
+<text x="22" y="174" font-size="14" fill="#526861" text-anchor="start" font-weight="650">R1</text>
+<text x="22" y="188" font-size="11" fill="#526861" text-anchor="start">WL1 低</text>
+<rect x="83" y="159" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="121.0" y="179.25" font-size="15" fill="#526861" text-anchor="middle">W4</text>
+<rect x="165" y="159" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="203.0" y="179.25" font-size="15" fill="#526861" text-anchor="middle">W5</text>
+<rect x="247" y="159" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="285.0" y="179.25" font-size="15" fill="#526861" text-anchor="middle">W6</text>
+<rect x="329" y="159" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="367.0" y="179.25" font-size="15" fill="#526861" text-anchor="middle">W7</text>
+<text x="22" y="212" font-size="14" fill="#526861" text-anchor="start" font-weight="650">R2</text>
+<text x="22" y="226" font-size="11" fill="#526861" text-anchor="start">WL2 低</text>
+<rect x="83" y="197" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="121.0" y="217.25" font-size="15" fill="#526861" text-anchor="middle">W8</text>
+<rect x="165" y="197" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="203.0" y="217.25" font-size="15" fill="#526861" text-anchor="middle">W9</text>
+<rect x="247" y="197" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="285.0" y="217.25" font-size="15" fill="#526861" text-anchor="middle">W10</text>
+<rect x="329" y="197" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="367.0" y="217.25" font-size="15" fill="#526861" text-anchor="middle">W11</text>
+<text x="22" y="250" font-size="14" fill="#526861" text-anchor="start" font-weight="650">R3</text>
+<text x="22" y="264" font-size="11" fill="#526861" text-anchor="start">WL3 低</text>
+<rect x="83" y="235" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="121.0" y="255.25" font-size="15" fill="#526861" text-anchor="middle">W12</text>
+<rect x="165" y="235" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="203.0" y="255.25" font-size="15" fill="#526861" text-anchor="middle">W13</text>
+<rect x="247" y="235" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="285.0" y="255.25" font-size="15" fill="#526861" text-anchor="middle">W14</text>
+<rect x="329" y="235" width="76" height="30" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="367.0" y="255.25" font-size="15" fill="#526861" text-anchor="middle">W15</text>
+<text x="220" y="282" font-size="13" fill="#526861" text-anchor="middle">每个字组代表 32 个 bit 单元。</text>
+<path d="M220 293V321" fill="none" stroke="#39735b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<text x="233" y="312" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">感测，开始恢复</text>
+<rect x="12" y="325" width="416" height="188" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="350" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② 行缓冲：感放锁存 R0 的全部数据</text>
+<text x="121" y="374" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G0</text>
+<text x="203" y="374" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G1</text>
+<text x="285" y="374" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G2</text>
+<text x="367" y="374" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G3</text>
+<rect x="83" y="383" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="121.0" y="403" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W0</text>
+<text x="121.0" y="421" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="165" y="383" width="76" height="52" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="203.0" y="403" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">W1</text>
+<text x="203.0" y="421" font-size="13" fill="#ffffff" text-anchor="middle">11 22 33 44</text>
+<rect x="247" y="383" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="285.0" y="403" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W2</text>
+<text x="285.0" y="421" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="329" y="383" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="367.0" y="403" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W3</text>
+<text x="367.0" y="421" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<path d="M203 435V460" fill="none" stroke="#39735b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<text x="217" y="454" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">列组选择 G1</text>
+<rect x="89" y="465" width="308" height="35" rx="7" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="243" y="488" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">共享 32 位读写通路：11 22 33 44</text>
+<text x="18" y="532" font-size="13" fill="#526861" text-anchor="start">每组感放负责 32 个 bit；此时未选择其他列组。</text>
+<text x="18" y="550" font-size="13" fill="#526861" text-anchor="start">在感测结果可靠后，恢复过程可以与列访问重叠。</text>
+</g>
+</svg>

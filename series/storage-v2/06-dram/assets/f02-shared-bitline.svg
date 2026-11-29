@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="739" viewBox="0 0 440 739" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">四行单元共用一根位线</title><desc id="desc">同一代表性 bit 列：S0至S3通过各自行字线控制的访问管接到共用位线BL，并经单元电容连接固定极板。未开行时各访问管关断、位线对均预充0.5V。打开R0后仅WL0为高，感放驱动BL至接近1V、BLref至接近0V，S1、S2、S3仍隔离。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="737" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">四行单元共用一根位线</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">每行只画同一个 bit 位置；参考位线用于比较。</text>
+<rect x="12" y="65" width="416" height="313" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① 未开行：所有单元与 BL 隔离</text>
+<g transform="translate(0 65)">
+<text x="42" y="53" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<text x="291" y="53" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">BL 0.5 V</text>
+<text x="370" y="53" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">BLref 0.5 V</text>
+<path d="M42 61V237" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 61V265" fill="none" stroke="#53675b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 61V265" fill="none" stroke="#53675b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="14" y="85" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R0</text>
+<path d="M42 81H76M76 70V92M86 70V92M86 81H169" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="81" r="3.3" fill="#53675b"/>
+<circle cx="122" cy="81" r="3.3" fill="#39735b"/>
+<text x="122" y="72" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">S0 1 V</text>
+<path d="M169 81H191M215 81H237" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="191" cy="81" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="215" cy="81" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M237 81H291" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="81" r="3.3" fill="#53675b"/>
+<path d="M183 90H223M203 90V98" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="114" font-size="13" fill="#526861" text-anchor="middle">WL0 低</text>
+<text x="14" y="137" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R1</text>
+<path d="M42 133H76M76 122V144M86 122V144M86 133H169" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="133" r="3.3" fill="#53675b"/>
+<circle cx="122" cy="133" r="3.3" fill="#76568c"/>
+<text x="122" y="124" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">S1 0 V</text>
+<path d="M169 133H191M215 133H237" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="191" cy="133" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="215" cy="133" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M237 133H291" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="133" r="3.3" fill="#53675b"/>
+<path d="M183 142H223M203 142V150" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="166" font-size="13" fill="#526861" text-anchor="middle">WL1 低</text>
+<text x="14" y="189" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R2</text>
+<path d="M42 185H76M76 174V196M86 174V196M86 185H169" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="185" r="3.3" fill="#53675b"/>
+<circle cx="122" cy="185" r="3.3" fill="#39735b"/>
+<text x="122" y="176" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">S2 1 V</text>
+<path d="M169 185H191M215 185H237" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="191" cy="185" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="215" cy="185" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M237 185H291" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="185" r="3.3" fill="#53675b"/>
+<path d="M183 194H223M203 194V202" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="218" font-size="13" fill="#526861" text-anchor="middle">WL2 低</text>
+<text x="14" y="241" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R3</text>
+<path d="M42 237H76M76 226V248M86 226V248M86 237H169" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="237" r="3.3" fill="#53675b"/>
+<circle cx="122" cy="237" r="3.3" fill="#76568c"/>
+<text x="122" y="228" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">S3 0 V</text>
+<path d="M169 237H191M215 237H237" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="191" cy="237" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="215" cy="237" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M237 237H291" fill="none" stroke="#53675b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="237" r="3.3" fill="#53675b"/>
+<path d="M183 246H223M203 246V254" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="270" font-size="13" fill="#526861" text-anchor="middle">WL3 低</text>
+<rect x="260" y="265" width="143" height="30" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="331.5" y="285" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">感放不驱动</text>
+</g>
+<rect x="12" y="390" width="416" height="313" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="415" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② 打开 R0：仅 WL0 为高</text>
+<g transform="translate(0 390)">
+<text x="42" y="53" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">Vₚ = 0.5 V</text>
+<text x="291" y="53" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">BL ≈ 1 V</text>
+<text x="370" y="53" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">BLref ≈ 0 V</text>
+<path d="M42 61V237" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 61V265" fill="none" stroke="#39735b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 61V265" fill="none" stroke="#76568c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="14" y="85" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R0</text>
+<path d="M42 81H76M76 70V92M86 70V92M86 81H169" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="81" r="3.3" fill="#53675b"/>
+<circle cx="122" cy="81" r="3.3" fill="#39735b"/>
+<text x="122" y="72" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">S0 ≈ 1 V</text>
+<path d="M169 81H237" fill="none" stroke="#39735b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M237 81H291" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="81" r="3.3" fill="#39735b"/>
+<path d="M183 90H223M203 90V98" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="114" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">WL0 高</text>
+<text x="14" y="137" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R1</text>
+<path d="M42 133H76M76 122V144M86 122V144M86 133H169" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="133" r="3.3" fill="#53675b"/>
+<circle cx="122" cy="133" r="3.3" fill="#76568c"/>
+<text x="122" y="124" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">S1 0 V</text>
+<path d="M169 133H191M215 133H237" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="191" cy="133" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="215" cy="133" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M237 133H291" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="133" r="3.3" fill="#39735b"/>
+<path d="M183 142H223M203 142V150" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="166" font-size="13" fill="#526861" text-anchor="middle">WL1 低</text>
+<text x="14" y="189" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R2</text>
+<path d="M42 185H76M76 174V196M86 174V196M86 185H169" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="185" r="3.3" fill="#53675b"/>
+<circle cx="122" cy="185" r="3.3" fill="#39735b"/>
+<text x="122" y="176" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">S2 1 V</text>
+<path d="M169 185H191M215 185H237" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="191" cy="185" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="215" cy="185" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M237 185H291" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="185" r="3.3" fill="#39735b"/>
+<path d="M183 194H223M203 194V202" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="218" font-size="13" fill="#526861" text-anchor="middle">WL2 低</text>
+<text x="14" y="241" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R3</text>
+<path d="M42 237H76M76 226V248M86 226V248M86 237H169" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="237" r="3.3" fill="#53675b"/>
+<circle cx="122" cy="237" r="3.3" fill="#76568c"/>
+<text x="122" y="228" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">S3 0 V</text>
+<path d="M169 237H191M215 237H237" fill="none" stroke="#526861" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="191" cy="237" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<circle cx="215" cy="237" r="3.3" fill="#fffdf7" stroke="#526861" stroke-width="1.5"/>
+<path d="M237 237H291" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="237" r="3.3" fill="#39735b"/>
+<path d="M183 246H223M203 246V254" fill="none" stroke="#53675b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="270" font-size="13" fill="#526861" text-anchor="middle">WL3 低</text>
+<rect x="260" y="265" width="143" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="331.5" y="285" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">感放启用</text>
+</g>
+<text x="18" y="722" font-size="13" fill="#526861" text-anchor="start">横向栅极短线与导通通路隔离；省略外围电路。</text>
+</g>
+</svg>

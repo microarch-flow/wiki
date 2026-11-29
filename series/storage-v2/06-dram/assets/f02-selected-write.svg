@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="579" viewBox="0 0 440 579" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">只修改被选中的 32 位字组</title><desc id="desc">R0已打开时行缓冲内W1原值11 22 33 44。通过共享写通路选通G1并写AA BB CC DD，W0、W2和W3继续保持原值；WL0仍高，W1的32个存储单元通过访问管随对应位线更新，其它行的访问管关断。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="577" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">只修改被选中的 32 位字组</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">完整写入 W1；仍使用已经打开的 R0。</text>
+<rect x="12" y="65" width="416" height="126" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① 写入前：行缓冲保存 R0 的数据</text>
+<text x="121" y="112" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G0</text>
+<text x="203" y="112" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G1</text>
+<text x="285" y="112" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G2</text>
+<text x="367" y="112" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G3</text>
+<rect x="83" y="120" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="121.0" y="140" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W0</text>
+<text x="121.0" y="158" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="165" y="120" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="203.0" y="140" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W1</text>
+<text x="203.0" y="158" font-size="13" fill="#526861" text-anchor="middle">11 22 33 44</text>
+<rect x="247" y="120" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="285.0" y="140" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W2</text>
+<text x="285.0" y="158" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="329" y="120" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="367.0" y="140" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W3</text>
+<text x="367.0" y="158" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="120" y="210" width="200" height="36" rx="5" fill="#f1ebf7" stroke="#527d91" stroke-width="1.2"/>
+<text x="220.0" y="233.25" font-size="15" fill="#527d91" text-anchor="middle" font-weight="650">写数据 AA BB CC DD</text>
+<path d="M220 246V257H203V281" fill="none" stroke="#527d91" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#write)"/>
+<text x="235" y="270" font-size="13" fill="#527d91" text-anchor="start" font-weight="650">只选 G1</text>
+<rect x="12" y="285" width="416" height="127" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="310" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② 写入后：只有 W1 的感放改变</text>
+<text x="121" y="333" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G0</text>
+<text x="203" y="333" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G1</text>
+<text x="285" y="333" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G2</text>
+<text x="367" y="333" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">G3</text>
+<rect x="83" y="342" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="121.0" y="362" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W0</text>
+<text x="121.0" y="380" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="165" y="342" width="76" height="52" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="203.0" y="362" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">W1</text>
+<text x="203.0" y="380" font-size="13" fill="#ffffff" text-anchor="middle">AA BB CC DD</text>
+<rect x="247" y="342" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="285.0" y="362" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W2</text>
+<text x="285.0" y="380" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="329" y="342" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="367.0" y="362" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W3</text>
+<text x="367.0" y="380" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<text x="27" y="375" font-size="13" fill="#526861" text-anchor="start" font-weight="650">感放</text>
+<path d="M121 394V470" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<path d="M203 394V470" fill="none" stroke="#527d91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#write)"/>
+<path d="M285 394V470" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<path d="M367 394V470" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="44" y="420" width="361" height="24" rx="2" fill="#f5f6ef" stroke="#f5f6ef" stroke-width="0"/>
+<text x="224" y="437" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">WL0 高：感放继续驱动对应位线与单元</text>
+<rect x="83" y="475" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="121.0" y="495" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W0</text>
+<text x="121.0" y="513" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="165" y="475" width="76" height="52" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="203.0" y="495" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">W1</text>
+<text x="203.0" y="513" font-size="13" fill="#ffffff" text-anchor="middle">AA BB CC DD</text>
+<rect x="247" y="475" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="285.0" y="495" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W2</text>
+<text x="285.0" y="513" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<rect x="329" y="475" width="76" height="52" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="367.0" y="495" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W3</text>
+<text x="367.0" y="513" font-size="13" fill="#526861" text-anchor="middle">32 bit</text>
+<text x="27" y="507" font-size="13" fill="#526861" text-anchor="start" font-weight="650">单元</text>
+<text x="18" y="551" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">W0、W2、W3 保持原值；其他行仍隔离。</text>
+<text x="18" y="568" font-size="12" fill="#526861" text-anchor="start">绿色/蓝色箭头表示数据状态的保持/更新。</text>
+</g>
+</svg>

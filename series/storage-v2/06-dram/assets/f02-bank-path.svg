@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="522" viewBox="0 0 440 522" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">两个 Bank：行状态独立，数据通路共享</title><desc id="desc">简化组织中Bank0打开本地R0，Bank1同时打开本地R1；各自有对应行缓冲。两笔访问分别可能选择各自的G1、G2，但均需经过共享的下游数据通路，实际传输必须服从接口和资源约束。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="520" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">两个 Bank：行状态独立，数据通路共享</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">两个 Bank 可以保持各自的打开行。</text>
+<rect x="14" y="66" width="199" height="290" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="113.5" y="91" font-size="17" fill="#173d35" text-anchor="middle" font-weight="650">Bank 0</text>
+<text x="113.5" y="113" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">当前打开 R0</text>
+<rect x="26" y="126" width="175" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="34" y="144" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">R0：WL 高</text>
+<rect x="26" y="157" width="175" height="26" rx="4" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="34" y="175" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R1：WL 低</text>
+<text x="113.5" y="202" font-size="12" fill="#526861" text-anchor="middle">…（其他行省略）</text>
+<path d="M113.5 211V229" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<text x="113.5" y="250" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">各自的行缓冲（感放）</text>
+<rect x="24" y="261" width="43" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="45.5" y="282.05" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">G0</text>
+<rect x="69" y="261" width="43" height="33" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="90.5" y="282.05" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="650">G1</text>
+<rect x="114" y="261" width="43" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="135.5" y="282.05" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">G2</text>
+<rect x="159" y="261" width="43" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="180.5" y="282.05" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">G3</text>
+<path d="M90.5 294V308H113.5V324" fill="none" stroke="#39735b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<text x="113.5" y="345" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">选择 G1</text>
+<rect x="227" y="66" width="199" height="290" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="326.5" y="91" font-size="17" fill="#173d35" text-anchor="middle" font-weight="650">Bank 1</text>
+<text x="326.5" y="113" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">当前打开 R1</text>
+<rect x="239" y="126" width="175" height="26" rx="4" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="247" y="144" font-size="13" fill="#526861" text-anchor="start" font-weight="650">R0：WL 低</text>
+<rect x="239" y="157" width="175" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="247" y="175" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">R1：WL 高</text>
+<text x="326.5" y="202" font-size="12" fill="#526861" text-anchor="middle">…（其他行省略）</text>
+<path d="M326.5 211V229" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<text x="326.5" y="250" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">各自的行缓冲（感放）</text>
+<rect x="237" y="261" width="43" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="258.5" y="282.05" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">G0</text>
+<rect x="282" y="261" width="43" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="303.5" y="282.05" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">G1</text>
+<rect x="327" y="261" width="43" height="33" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="348.5" y="282.05" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="650">G2</text>
+<rect x="372" y="261" width="43" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="393.5" y="282.05" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">G3</text>
+<path d="M348.5 294V308H326.5V324" fill="none" stroke="#39735b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<text x="326.5" y="345" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">选择 G2</text>
+<path d="M113.5 356V378H159V397" fill="none" stroke="#39735b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<path d="M326.5 356V378H281V397" fill="none" stroke="#39735b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="66" y="398" width="308" height="36" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="220" y="421" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">共享数据通路的访问选择</text>
+<path d="M220 434V449" fill="none" stroke="#39735b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="90" y="451" width="260" height="31" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="220.0" y="471.75" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">共享的下游读写数据通路</text>
+<text x="18" y="508" font-size="13" fill="#526861" text-anchor="start">两笔内部操作可能重叠；共享通路仍受资源约束。</text>
+</g>
+</svg>

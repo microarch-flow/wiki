@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="645" viewBox="0 0 440 645" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">三笔读取：行状态怎样改变？</title><desc id="desc">初始未开行且位线预充。请求A地址4，选择R0后选G1，行缓冲保存W0到W3；请求B地址8，R0仍开行，只选G2，不重新开行；请求C地址20，隔离已恢复的R0并预充位线，再打开R1，选择G1，此时行缓冲保存W4到W7。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="643" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">三笔读取：行状态怎样改变？</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">每组请求按顺序处理；状态变化不按时间比例绘制。</text>
+<rect x="70" y="65" width="300" height="35" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="220.0" y="87.75" font-size="15" fill="#526861" text-anchor="middle" font-weight="650">起点：未开行，位线已预充</text>
+<path d="M220 100V119" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="12" y="122" width="416" height="133" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="147" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① A：地址 4，R0 / G1</text>
+<text x="26" y="172" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">开行并感测 R0 → 选择 G1</text>
+<rect x="83" y="186" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="121.0" y="208.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W0</text>
+<rect x="165" y="186" width="76" height="34" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="203.0" y="208.25" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">W1</text>
+<rect x="247" y="186" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="285.0" y="208.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W2</text>
+<rect x="329" y="186" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="367.0" y="208.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W3</text>
+<text x="26" y="207" font-size="13" fill="#526861" text-anchor="start" font-weight="650">缓冲</text>
+<text x="26" y="240" font-size="14" fill="#173d35" text-anchor="start">取得 W1（4 B）；R0 保持打开。</text>
+<path d="M220 255V274" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="12" y="277" width="416" height="133" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="302" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② B：地址 8，R0 / G2</text>
+<text x="26" y="327" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">R0 仍打开 → 直接选择 G2</text>
+<rect x="83" y="341" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="121.0" y="363.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W0</text>
+<rect x="165" y="341" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="203.0" y="363.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W1</text>
+<rect x="247" y="341" width="76" height="34" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="285.0" y="363.25" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">W2</text>
+<rect x="329" y="341" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="367.0" y="363.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W3</text>
+<text x="26" y="362" font-size="13" fill="#526861" text-anchor="start" font-weight="650">缓冲</text>
+<text x="26" y="395" font-size="14" fill="#173d35" text-anchor="start">取得 W2（4 B）；无需重新感测 R0。</text>
+<path d="M220 410V429" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="12" y="432" width="416" height="155" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="457" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">③ C：地址 20，R1 / G1</text>
+<text x="26" y="482" font-size="15" fill="#76568c" text-anchor="start" font-weight="650">隔离已恢复的 R0 → 预充位线</text>
+<text x="26" y="505" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">开行并感测 R1 → 选择 G1</text>
+<rect x="83" y="517" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="121.0" y="539.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W4</text>
+<rect x="165" y="517" width="76" height="34" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="203.0" y="539.25" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">W5</text>
+<rect x="247" y="517" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="285.0" y="539.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W6</text>
+<rect x="329" y="517" width="76" height="34" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="367.0" y="539.25" font-size="15" fill="#173d35" text-anchor="middle" font-weight="650">W7</text>
+<text x="26" y="538" font-size="13" fill="#526861" text-anchor="start" font-weight="650">缓冲</text>
+<text x="26" y="573" font-size="14" fill="#173d35" text-anchor="start">取得 W5（4 B）；行缓冲现在属于 R1。</text>
+<text x="18" y="610" font-size="13" fill="#526861" text-anchor="start">深色格表示本次选出的字组。</text>
+<text x="18" y="630" font-size="13" fill="#526861" text-anchor="start">感测可靠后，恢复可与列访问重叠；隔离前须充分恢复。</text>
+</g>
+</svg>
