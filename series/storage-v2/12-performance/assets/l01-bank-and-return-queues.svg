@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 675" role="img" aria-labelledby="title desc">
+<title id="title">四个请求的等待发生在哪里？</title>
+<desc id="desc">四笔读请求都在时刻0提出。上图均匀分布，0时刻接纳，2时刻交付。中图全部指向Bank0，分别在0到3接纳、2到5交付，外部接口峰值仍相同。下图均匀分布，0时刻接纳，均在2就绪，出口只能每拍交付两笔，因此两笔在3交付。限制出口改变外部接口的峰值。虚线表示接纳前等待，棕色实线表示返回通路等待，绿色至蓝色间为在途服务时间。</desc>
+<rect width="460" height="675" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#173d35">
+<text x="230" y="28" font-size="19" text-anchor="middle" fill="#173d35" font-weight="bold">不同资源限制下的四笔请求</text>
+<text x="230" y="50" font-size="13" text-anchor="middle" fill="#536b60">四笔均在 0 ns 提出；每笔读取 4 B</text>
+<rect x="9" y="65" width="442" height="162" rx="8" fill="#f9faf5" stroke="#c4d0c6"/>
+<text x="18" y="87" font-size="16" text-anchor="start" fill="#173d35" font-weight="bold">分散到四个 Bank</text>
+<text x="14" y="110" font-size="13" text-anchor="start" fill="#536b60">时间 / ns</text>
+<text x="130" y="110" font-size="13" text-anchor="middle" fill="#536b60">0</text>
+<path d="M130 117L130 200" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="189" y="110" font-size="13" text-anchor="middle" fill="#536b60">1</text>
+<path d="M189 117L189 200" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="248" y="110" font-size="13" text-anchor="middle" fill="#536b60">2</text>
+<path d="M248 117L248 200" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="307" y="110" font-size="13" text-anchor="middle" fill="#536b60">3</text>
+<path d="M307 117L307 200" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="366" y="110" font-size="13" text-anchor="middle" fill="#536b60">4</text>
+<path d="M366 117L366 200" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="425" y="110" font-size="13" text-anchor="middle" fill="#536b60">5</text>
+<path d="M425 117L425 200" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="19" y="132" font-size="14" text-anchor="start" fill="#173d35">0 / B0</text>
+<path d="M130 127L248 127" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="127" r="5.7" fill="#39735b"/>
+<rect x="242.5" y="121.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="155" font-size="14" text-anchor="start" fill="#173d35">4 / B1</text>
+<path d="M130 150L248 150" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="150" r="5.7" fill="#39735b"/>
+<rect x="242.5" y="144.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="178" font-size="14" text-anchor="start" fill="#173d35">8 / B2</text>
+<path d="M130 173L248 173" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="173" r="5.7" fill="#39735b"/>
+<rect x="242.5" y="167.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="201" font-size="14" text-anchor="start" fill="#173d35">12 / B3</text>
+<path d="M130 196L248 196" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="196" r="5.7" fill="#39735b"/>
+<rect x="242.5" y="190.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="230" y="216" font-size="13" text-anchor="middle" fill="#39735b" font-weight="bold">峰值 16 GB/s；最后一笔在 2 ns 交付</text>
+<rect x="9" y="234" width="442" height="162" rx="8" fill="#f9faf5" stroke="#c4d0c6"/>
+<text x="18" y="256" font-size="16" text-anchor="start" fill="#173d35" font-weight="bold">四笔都指向 Bank 0</text>
+<text x="14" y="279" font-size="13" text-anchor="start" fill="#536b60">时间 / ns</text>
+<text x="130" y="279" font-size="13" text-anchor="middle" fill="#536b60">0</text>
+<path d="M130 286L130 369" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="189" y="279" font-size="13" text-anchor="middle" fill="#536b60">1</text>
+<path d="M189 286L189 369" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="248" y="279" font-size="13" text-anchor="middle" fill="#536b60">2</text>
+<path d="M248 286L248 369" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="307" y="279" font-size="13" text-anchor="middle" fill="#536b60">3</text>
+<path d="M307 286L307 369" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="366" y="279" font-size="13" text-anchor="middle" fill="#536b60">4</text>
+<path d="M366 286L366 369" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="425" y="279" font-size="13" text-anchor="middle" fill="#536b60">5</text>
+<path d="M425 286L425 369" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="19" y="301" font-size="14" text-anchor="start" fill="#173d35">0 / B0</text>
+<path d="M130 296L248 296" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="296" r="5.7" fill="#39735b"/>
+<rect x="242.5" y="290.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="324" font-size="14" text-anchor="start" fill="#173d35">16 / B0</text>
+<path d="M130 319L189 319" fill="none" stroke="#ad702d" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M189 319L307 319" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="189" cy="319" r="5.7" fill="#39735b"/>
+<rect x="301.5" y="313.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="347" font-size="14" text-anchor="start" fill="#173d35">32 / B0</text>
+<path d="M130 342L248 342" fill="none" stroke="#ad702d" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M248 342L366 342" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="248" cy="342" r="5.7" fill="#39735b"/>
+<rect x="360.5" y="336.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="370" font-size="14" text-anchor="start" fill="#173d35">48 / B0</text>
+<path d="M130 365L307 365" fill="none" stroke="#ad702d" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M307 365L425 365" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="307" cy="365" r="5.7" fill="#39735b"/>
+<rect x="419.5" y="359.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="230" y="385" font-size="13" text-anchor="middle" fill="#39735b" font-weight="bold">峰值仍为 16 GB/s；最后一笔在 5 ns 交付</text>
+<rect x="9" y="403" width="442" height="162" rx="8" fill="#f9faf5" stroke="#c4d0c6"/>
+<text x="18" y="425" font-size="16" text-anchor="start" fill="#173d35" font-weight="bold">四个 Bank 共用较窄出口</text>
+<text x="14" y="448" font-size="13" text-anchor="start" fill="#536b60">时间 / ns</text>
+<text x="130" y="448" font-size="13" text-anchor="middle" fill="#536b60">0</text>
+<path d="M130 455L130 538" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="189" y="448" font-size="13" text-anchor="middle" fill="#536b60">1</text>
+<path d="M189 455L189 538" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="248" y="448" font-size="13" text-anchor="middle" fill="#536b60">2</text>
+<path d="M248 455L248 538" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="307" y="448" font-size="13" text-anchor="middle" fill="#536b60">3</text>
+<path d="M307 455L307 538" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="366" y="448" font-size="13" text-anchor="middle" fill="#536b60">4</text>
+<path d="M366 455L366 538" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="425" y="448" font-size="13" text-anchor="middle" fill="#536b60">5</text>
+<path d="M425 455L425 538" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="19" y="470" font-size="14" text-anchor="start" fill="#173d35">0 / B0</text>
+<path d="M130 465L248 465" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="465" r="5.7" fill="#39735b"/>
+<rect x="242.5" y="459.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="493" font-size="14" text-anchor="start" fill="#173d35">4 / B1</text>
+<path d="M130 488L248 488" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="488" r="5.7" fill="#39735b"/>
+<rect x="242.5" y="482.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="516" font-size="14" text-anchor="start" fill="#173d35">8 / B2</text>
+<path d="M130 511L248 511" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="511" r="5.7" fill="#39735b"/>
+<path d="M248 511L307 511" fill="none" stroke="#ad702d" stroke-width="2.5"/>
+<path d="M248 505l6 6 -6 6 -6 -6z" fill="#ad702d"/>
+<rect x="301.5" y="505.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="19" y="539" font-size="14" text-anchor="start" fill="#173d35">12 / B3</text>
+<path d="M130 534L248 534" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="534" r="5.7" fill="#39735b"/>
+<path d="M248 534L307 534" fill="none" stroke="#ad702d" stroke-width="2.5"/>
+<path d="M248 528l6 6 -6 6 -6 -6z" fill="#ad702d"/>
+<rect x="301.5" y="528.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="230" y="554" font-size="13" text-anchor="middle" fill="#39735b" font-weight="bold">出口峰值降至 8 GB/s；最后一笔在 3 ns 交付</text>
+<text x="230" y="583" font-size="13" text-anchor="middle" fill="#536b60">行标签：字节起始地址 / 目标 Bank</text>
+<circle cx="25" cy="608" r="5.7" fill="#39735b"/>
+<text x="36" y="613" font-size="13" text-anchor="start" fill="#173d35">接纳</text>
+<rect x="98.5" y="602.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="116" y="613" font-size="13" text-anchor="start" fill="#173d35">响应交付</text>
+<path d="M221 602l6 6 -6 6 -6 -6z" fill="#ad702d"/>
+<text x="234" y="613" font-size="13" text-anchor="start" fill="#173d35">结果就绪但未交付</text>
+<path d="M24 633L50 633" fill="none" stroke="#ad702d" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="58" y="638" font-size="13" text-anchor="start" fill="#173d35">接纳前等待</text>
+<path d="M175 633L201 633" fill="none" stroke="#82a18e" stroke-width="3"/>
+<text x="209" y="638" font-size="13" text-anchor="start" fill="#173d35">接纳至就绪</text>
+<path d="M327 633L353 633" fill="none" stroke="#ad702d" stroke-width="2.5"/>
+<text x="361" y="638" font-size="13" text-anchor="start" fill="#173d35">出口等待</text>
+<text x="230" y="661" font-size="13" text-anchor="middle" fill="#536b60">等待位置不同，决定了应当修改的资源不同。</text>
+</g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 392" role="img" aria-labelledby="title desc">
+<title id="title">不同响应延迟，相同接纳间隔</title>
+<desc id="desc">每批四笔独立的 4 B 读请求平均映射到四个 Bank；快模型两拍返回，慢模型四拍返回；两组均可每拍接纳四笔，流满后均每拍返回 16 B。圆点表示接纳，方块表示交付。</desc>
+<rect width="460" height="392" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#173d35">
+<text x="230" y="28" font-size="19" text-anchor="middle" fill="#173d35" font-weight="bold">响应延迟长，接纳间隔也长吗？</text>
+<text x="230" y="50" font-size="13" text-anchor="middle" fill="#536b60">每批访问四个独立 Bank，共读取 16 B</text>
+<rect x="9" y="64" width="442" height="132" rx="8" fill="#f9faf5" stroke="#c4d0c6"/>
+<text x="19" y="87" font-size="16" text-anchor="start" fill="#173d35" font-weight="bold">存储器甲：延迟 2 ns</text>
+<text x="14" y="108" font-size="13" text-anchor="start" fill="#536b60">时间 / ns</text>
+<text x="130" y="108" font-size="13" text-anchor="middle" fill="#536b60">0</text>
+<path d="M130 115L130 164" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="189" y="108" font-size="13" text-anchor="middle" fill="#536b60">1</text>
+<path d="M189 115L189 164" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="248" y="108" font-size="13" text-anchor="middle" fill="#536b60">2</text>
+<path d="M248 115L248 164" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="307" y="108" font-size="13" text-anchor="middle" fill="#536b60">3</text>
+<path d="M307 115L307 164" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="366" y="108" font-size="13" text-anchor="middle" fill="#536b60">4</text>
+<path d="M366 115L366 164" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="425" y="108" font-size="13" text-anchor="middle" fill="#536b60">5</text>
+<path d="M425 115L425 164" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="21" y="136" font-size="14" text-anchor="start" fill="#173d35">第 1 批</text>
+<path d="M130 131L248 131" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="131" r="5.7" fill="#39735b"/>
+<rect x="242.5" y="125.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="189.0" y="124" font-size="12" text-anchor="middle" fill="#536b60">2 ns</text>
+<text x="21" y="165" font-size="14" text-anchor="start" fill="#173d35">第 2 批</text>
+<path d="M189 160L307 160" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="189" cy="160" r="5.7" fill="#39735b"/>
+<rect x="301.5" y="154.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="248.0" y="153" font-size="12" text-anchor="middle" fill="#536b60">2 ns</text>
+<text x="230" y="184" font-size="13" text-anchor="middle" fill="#39735b" font-weight="bold">相邻批的接纳与交付均相隔 1 ns</text>
+<rect x="9" y="204" width="442" height="132" rx="8" fill="#f9faf5" stroke="#c4d0c6"/>
+<text x="19" y="227" font-size="16" text-anchor="start" fill="#173d35" font-weight="bold">存储器乙：延迟 4 ns</text>
+<text x="14" y="248" font-size="13" text-anchor="start" fill="#536b60">时间 / ns</text>
+<text x="130" y="248" font-size="13" text-anchor="middle" fill="#536b60">0</text>
+<path d="M130 255L130 304" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="189" y="248" font-size="13" text-anchor="middle" fill="#536b60">1</text>
+<path d="M189 255L189 304" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="248" y="248" font-size="13" text-anchor="middle" fill="#536b60">2</text>
+<path d="M248 255L248 304" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="307" y="248" font-size="13" text-anchor="middle" fill="#536b60">3</text>
+<path d="M307 255L307 304" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="366" y="248" font-size="13" text-anchor="middle" fill="#536b60">4</text>
+<path d="M366 255L366 304" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="425" y="248" font-size="13" text-anchor="middle" fill="#536b60">5</text>
+<path d="M425 255L425 304" fill="none" stroke="#c4d0c6" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="21" y="276" font-size="14" text-anchor="start" fill="#173d35">第 1 批</text>
+<path d="M130 271L366 271" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="130" cy="271" r="5.7" fill="#39735b"/>
+<rect x="360.5" y="265.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="248.0" y="264" font-size="12" text-anchor="middle" fill="#536b60">4 ns</text>
+<text x="21" y="305" font-size="14" text-anchor="start" fill="#173d35">第 2 批</text>
+<path d="M189 300L425 300" fill="none" stroke="#82a18e" stroke-width="3"/>
+<circle cx="189" cy="300" r="5.7" fill="#39735b"/>
+<rect x="419.5" y="294.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="307.0" y="293" font-size="12" text-anchor="middle" fill="#536b60">4 ns</text>
+<text x="230" y="324" font-size="13" text-anchor="middle" fill="#39735b" font-weight="bold">相邻批的接纳与交付均相隔 1 ns</text>
+<circle cx="24" cy="351" r="5.7" fill="#39735b"/>
+<text x="36" y="356" font-size="13" text-anchor="start" fill="#173d35">接纳一批</text>
+<rect x="125.5" y="345.5" width="11" height="11" rx="2" fill="#527d91" stroke="none"/>
+<text x="143" y="356" font-size="13" text-anchor="start" fill="#173d35">交付一批</text>
+<path d="M247 351L274 351" fill="none" stroke="#82a18e" stroke-width="3"/>
+<text x="281" y="356" font-size="13" text-anchor="start" fill="#173d35">在途时间</text>
+<text x="230" y="379" font-size="14" text-anchor="middle" fill="#39735b" font-weight="bold">持续有独立请求时，两者均可每 ns 交付 16 B</text>
+</g>
+</svg>
