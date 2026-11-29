@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 416" role="img" aria-labelledby="title desc">
+<title id="title">一次读请求从提出到交付</title><desc id="desc">0ns提出，1ns接纳，2ns后准备读响应，3ns收到读数据。请求者等待存储器允许接收，再等待响应。</desc>
+<rect width="400" height="416" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" fill="#173d35">
+<text x="200" y="29" text-anchor="middle" font-weight="bold" font-size="19">从提出请求到取得数据</text>
+<path d="M70 80V362" stroke="#82a18e" stroke-width="3" fill="none"/>
+<g stroke="#396b55" stroke-width="2" fill="#f5f6ef">
+<circle cx="70" cy="80" r="6"/><circle cx="70" cy="167" r="6"/><circle cx="70" cy="254" r="6"/><circle cx="70" cy="341" r="6"/>
+</g>
+<g text-anchor="end" font-size="15" font-weight="bold">
+<text x="56" y="85">0 ns</text><text x="56" y="172">1 ns</text><text x="56" y="259">2 ns</text><text x="56" y="346">3 ns</text>
+</g>
+<g>
+<rect x="87" y="56" width="299" height="64" rx="8" fill="#f0e4cc" stroke="#b8a783"/>
+<text x="100" y="80" font-weight="bold">提出请求，存储器忙</text><text x="100" y="103" font-size="14">读地址 4 开始的 4 B，仍在等待</text>
+<rect x="87" y="143" width="299" height="64" rx="8" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="100" y="167" font-weight="bold">存储器接纳请求</text><text x="100" y="190" font-size="14">记住地址与大小，安排读取</text>
+<rect x="87" y="230" width="299" height="64" rx="8" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="100" y="254" font-weight="bold">取数，形成有效响应</text><text x="100" y="277" font-size="14">随后准备好 AA  22  CC  44</text>
+<rect x="87" y="317" width="299" height="64" rx="8" fill="#39735b"/>
+<text x="100" y="341" font-weight="bold" fill="#ffffff">处理器接收成功响应</text><text x="100" y="364" font-size="14" fill="#ffffff">取得 AA  22  CC  44</text>
+</g>
+<text x="200" y="401" font-size="13" text-anchor="middle">教学时序：每隔 1 ns 有一次交接机会</text>
+</g></svg>
