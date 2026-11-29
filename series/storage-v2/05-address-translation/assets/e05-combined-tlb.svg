@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 363" role="img" aria-labelledby="title desc">
+  <title id="title">两阶段翻译可缓存组合后的地址映射</title>
+  <desc id="desc">虚拟机 M 与 N 的 VMID 分别为 1 和 2。两个虚拟机中的当前 Guest ASID 都为 5，同一个客户机虚拟页号 VPN 0x403 通过两阶段翻译分别对应主机物理页号 0x10 和 0x20。教学模型中的 TLB 保存两条组合翻译与权限。虚拟机 M 读取 GVA 0x00403004 时，匹配 VMID 1、Guest ASID 5 和 VPN 0x403，并确保访问的适用检查均通过，再用主机物理页号及页内偏移组成 HPA 0x10004，取得整数 20。图示逻辑匹配，不规定硬件实际格式。</desc>
+  <defs>
+    <marker id="tableArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="dataArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="363" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">组合翻译：复用两个阶段的结果</text>
+    <rect x="15" y="43" width="370" height="67" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="200" y="63" font-weight="bold" fill="#345b72">M 中读取 GVA 0x00403004</text>
+    <text x="200" y="83" font-size="13">当前 VMID = 1，Guest ASID = 5</text>
+    <text x="200" y="101" font-size="13">VPN = 0x403，页内偏移 = 4</text>
+    <path d="M200 110V127" stroke="#527d91" stroke-width="1.8" fill="none" marker-end="url(#tableArrow)"/>
+    <rect x="15" y="131" width="370" height="132" rx="8" fill="#eef2f2" stroke="#527d91"/>
+    <text x="200" y="151" font-weight="bold" fill="#345b72">TLB 中的两条组合翻译（逻辑示意）</text>
+    <g font-size="11" fill="#345b72">
+      <text x="54" y="172">VMID</text><text x="122" y="172">Guest ASID</text><text x="190" y="172">VPN</text><text x="268" y="172">HPA 页号</text><text x="342" y="172">匹配结果</text>
+    </g>
+    <rect x="24" y="180" width="352" height="32" rx="4" fill="#dce9e1" stroke="#39735b" stroke-width="1.5"/>
+    <g font-weight="bold" font-size="13" fill="#39735b">
+      <text x="54" y="201">1（M）</text><text x="122" y="201">5</text><text x="190" y="201">0x403</text><text x="268" y="201">0x10</text><text x="342" y="201">匹配</text>
+    </g>
+    <rect x="24" y="218" width="352" height="32" rx="4" fill="#f0f1ed" stroke="#9db1b4"/>
+    <g font-size="13" fill="#526e64">
+      <text x="54" y="239">2（N）</text><text x="122" y="239">5</text><text x="190" y="239">0x403</text><text x="268" y="239">0x20</text><text x="342" y="239" fill="#795331">不匹配</text>
+    </g>
+    <text x="200" y="259" font-size="11" fill="#526e64">本例为非全局映射；翻译记录还需保存有关权限。</text>
+    <path d="M200 263V282" stroke="#39735b" stroke-width="1.8" fill="none" marker-end="url(#dataArrow)"/>
+    <rect x="15" y="286" width="370" height="52" rx="6" fill="#e0ebe3" stroke="#82a18e"/>
+    <text x="25" y="306" text-anchor="start" font-size="13" font-weight="bold">适用访问检查通过，读 HPA 0x10004</text>
+    <text x="25" y="326" text-anchor="start" font-size="13">页号 0x10 × 0x1000 + 偏移 4</text>
+    <rect x="307" y="300" width="66" height="25" rx="4" fill="#39735b"/>
+    <text x="340" y="318" fill="#fff" font-weight="bold">20</text>
+    <text x="200" y="355" font-size="12" fill="#526e64">仅表示逻辑匹配关系，不规定硬件记录的位域。</text>
+  </g>
+</svg>
