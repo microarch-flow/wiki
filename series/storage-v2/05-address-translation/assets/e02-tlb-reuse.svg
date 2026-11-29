@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 648" role="img" aria-labelledby="title desc">
+  <title id="title">相邻两次读取可以复用同一页的地址翻译</title>
+  <desc id="desc">进程甲第一次读取 A[0]，TLB 中没有对应的记录。硬件逐级读取根表项 0x8004 和叶表项 0x900C，获得虚拟页号 0x403 到物理页号 1 的映射及读权限。保存翻译结果后，由物理地址 0x1000 读取整数 10。第二次读取 A[1]，虚拟地址 0x00403004 属于同一页，可以复用 TLB 中的映射和权限，使用偏移 4 合成物理地址 0x1004，读取整数 20。</desc>
+  <defs>
+    <marker id="tableArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="dataArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="648" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">第一次查表，第二次复用翻译</text>
+    <rect x="15" y="42" width="370" height="348" rx="8" fill="#eef2f2" stroke="#9db1b4"/>
+    <text x="200" y="66" font-size="16" font-weight="bold" fill="#345b72">① 甲读取 A[0]</text>
+    <rect x="27" y="79" width="346" height="49" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="200" y="99" font-weight="bold">VA 0x00403000，读 4 B</text>
+    <text x="200" y="118" font-size="13" fill="#345b72">VPN = 0x403，偏移 = 0</text>
+    <path d="M200 128V140" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <rect x="27" y="144" width="346" height="35" rx="6" fill="#f6e6d4" stroke="#b58b5b"/>
+    <text x="200" y="166" font-weight="bold" fill="#795331">TLB 空：未命中（Miss）</text>
+    <path d="M200 179V191" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <rect x="27" y="195" width="346" height="63" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="200" y="213" font-weight="bold" fill="#345b72">硬件逐级遍历页表</text>
+    <text x="200" y="233" font-size="14">读根表项 PA 0x8004</text>
+    <text x="200" y="250" font-size="14">再读叶表项 PA 0x900C</text>
+    <path d="M200 258V270" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <rect x="27" y="274" width="346" height="49" rx="6" fill="#dce9e1" stroke="#39735b"/>
+    <text x="200" y="293" font-weight="bold" fill="#39735b">填入 TLB：VPN 0x403 → PPN 1</text>
+    <text x="200" y="313" font-size="13">映射有效，允许用户读取</text>
+    <path d="M200 323V335" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#dataArrow)"/>
+    <rect x="27" y="339" width="346" height="39" rx="6" fill="#e0ebe3" stroke="#82a18e"/>
+    <text x="40" y="363" font-weight="bold" text-anchor="start">读 PA 0x1000 + 0x000</text>
+    <rect x="301" y="346" width="59" height="25" rx="4" fill="#39735b"/>
+    <text x="330" y="363" font-weight="bold" fill="#fff">10</text>
+
+    <rect x="15" y="402" width="370" height="205" rx="8" fill="#eef2f2" stroke="#9db1b4"/>
+    <text x="200" y="426" font-size="16" font-weight="bold" fill="#345b72">② 甲读取 A[1]</text>
+    <rect x="27" y="439" width="346" height="49" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="200" y="459" font-weight="bold">VA 0x00403004，读 4 B</text>
+    <text x="200" y="478" font-size="13" fill="#345b72">VPN = 0x403，偏移 = 4</text>
+    <path d="M200 488V501" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#dataArrow)"/>
+    <rect x="27" y="506" width="346" height="45" rx="6" fill="#dce9e1" stroke="#39735b"/>
+    <text x="200" y="524" font-weight="bold" fill="#39735b">TLB 命中（Hit）：PPN 1，检查权限</text>
+    <text x="200" y="543" font-size="13">复用记录，不再读取两级页表</text>
+    <path d="M200 551V564" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#dataArrow)"/>
+    <rect x="27" y="568" width="346" height="29" rx="6" fill="#e0ebe3" stroke="#82a18e"/>
+    <text x="40" y="588" font-weight="bold" text-anchor="start">读 PA 0x1000 + 0x004</text>
+    <rect x="301" y="572" width="59" height="21" rx="4" fill="#39735b"/>
+    <text x="330" y="588" font-weight="bold" fill="#fff">20</text>
+    <text x="200" y="626" font-size="14" font-weight="bold" fill="#39735b">复用的是页的映射和权限，不是整数值。</text>
+    <text x="200" y="641" font-size="12" fill="#526e64">本图仅表示逻辑路径，不表示外存请求次数。</text>
+  </g>
+</svg>

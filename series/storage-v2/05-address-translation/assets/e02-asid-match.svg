@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 397" role="img" aria-labelledby="title desc">
+  <title id="title">地址空间标识与虚拟页号共同确定翻译记录</title>
+  <desc id="desc">同一个硬件线程中，TLB 保留了甲与乙读权限满足的翻译记录。甲的 ASID 为 5，虚拟页号 0x403 映射到物理页号 1。乙的 ASID 为 7，同一个虚拟页号映射到物理页号 2。当乙读取虚拟地址 0x00403004 时，ASID 7 与虚拟页号 0x403 同时匹配乙的记录，甲的记录不匹配。因此得到物理地址 0x2004，读取整数 80。ASID 数字为本硬件线程内的教学示例。</desc>
+  <defs>
+    <marker id="tableArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="dataArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="397" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">同一个 VPN，不同的地址空间</text>
+    <rect x="15" y="42" width="370" height="57" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="200" y="64" font-weight="bold" fill="#345b72">乙读取 VA 0x00403004</text>
+    <text x="200" y="85" font-size="14">当前 ASID = 7，VPN = 0x403，偏移 = 4</text>
+    <path d="M200 99V122" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <rect x="15" y="127" width="370" height="157" rx="8" fill="#eef2f2" stroke="#527d91"/>
+    <text x="200" y="149" font-size="15" font-weight="bold" fill="#345b72">同一硬件线程（hart）中的 TLB</text>
+    <g font-size="12" fill="#345b72">
+      <text x="55" y="169">ASID</text><text x="120" y="169">VPN</text><text x="196" y="169">PPN</text><text x="260" y="169">权限</text><text x="332" y="169">匹配结果</text>
+    </g>
+    <rect x="24" y="181" width="352" height="38" rx="4" fill="#f0f1ed" stroke="#9db1b4"/>
+    <g font-size="14" fill="#526e64"><text x="55" y="204">5（甲）</text><text x="120" y="204">0x403</text><text x="196" y="204">1</text><text x="260" y="204">可读</text><text x="332" y="204" fill="#795331">不匹配</text></g>
+    <rect x="24" y="226" width="352" height="38" rx="4" fill="#dce9e1" stroke="#39735b" stroke-width="1.5"/>
+    <g font-size="14" font-weight="bold" fill="#39735b"><text x="55" y="249">7（乙）</text><text x="120" y="249">0x403</text><text x="196" y="249">2</text><text x="260" y="249">可读</text><text x="332" y="249">匹配</text></g>
+    <text x="200" y="277" font-size="12" fill="#526e64">本例为非全局映射：ASID、VPN 均须匹配。</text>
+    <path d="M200 284V312" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#dataArrow)"/>
+    <rect x="15" y="316" width="370" height="46" rx="6" fill="#e0ebe3" stroke="#82a18e"/>
+    <text x="27" y="335" text-anchor="start" font-size="14" font-weight="bold">权限检查通过，读取 PA 0x2004</text>
+    <text x="27" y="352" text-anchor="start" font-size="12">PPN 2 × 0x1000 + 偏移 4</text>
+    <rect x="307" y="326" width="65" height="25" rx="4" fill="#39735b"/>
+    <text x="339" y="344" font-weight="bold" fill="#fff">80</text>
+    <text x="200" y="385" font-size="13" fill="#526e64">ASID 5、7 仅示意本硬件线程内的标识。</text>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 517" role="img" aria-labelledby="title desc">
+  <title id="title">更新映射后，需要同步失效旧翻译</title>
+  <desc id="desc">进程甲的虚拟页号 0x403 原映射到物理页号 1，两个核心曾经缓存这一记录。新页准备就绪后操作系统更新页表，使虚拟页号 0x403 映射到物理页号 3，但两个核心的旧翻译可能仍然存在。操作系统使可能使用旧映射的核心完成相应的翻译失效并确认同步完成，满足相关访问完成等条件后才允许重用原物理页。后续访问重新查表可获得 PPN 3。图中的步骤为教学逻辑顺序，不等同于数据缓存清空。</desc>
+  <defs>
+    <marker id="tableArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="dataArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="517" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">修改页表 ≠ 自动更新所有 TLB</text>
+    <rect x="15" y="42" width="370" height="124" rx="8" fill="#eef2f2" stroke="#9db1b4"/>
+    <text x="200" y="63" font-size="15" font-weight="bold">① 原映射：甲的 VPN 0x403 → PPN 1</text>
+    <rect x="31" y="75" width="338" height="26" rx="4" fill="#e4edf0" stroke="#527d91"/>
+    <text x="200" y="93" font-size="14">页表：PPN 1</text>
+    <path d="M200 101V112M111 112H289M111 112V121M289 112V121" fill="none" stroke="#527d91" stroke-width="1.5"/>
+    <rect x="31" y="121" width="160" height="35" rx="4" fill="#f6e6d4" stroke="#b58b5b"/>
+    <rect x="209" y="121" width="160" height="35" rx="4" fill="#f6e6d4" stroke="#b58b5b"/>
+    <text x="111" y="134" font-size="11">核心 0 的 TLB（ASID 5）</text><text x="111" y="150" font-weight="bold" fill="#795331">PPN 1</text>
+    <text x="289" y="134" font-size="11">核心 1 的 TLB（ASID 5）</text><text x="289" y="150" font-weight="bold" fill="#795331">PPN 1</text>
+
+    <path d="M200 166V177" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <rect x="15" y="181" width="370" height="114" rx="8" fill="#eef2f2" stroke="#9db1b4"/>
+    <text x="200" y="202" font-weight="bold">② 新页就绪，操作系统修改页表</text>
+    <rect x="31" y="210" width="338" height="26" rx="4" fill="#dce9e1" stroke="#39735b"/>
+    <text x="200" y="228" font-weight="bold" fill="#39735b">页表：PPN 3</text>
+    <rect x="31" y="245" width="160" height="37" rx="4" fill="#f6e6d4" stroke="#b58b5b"/>
+    <rect x="209" y="245" width="160" height="37" rx="4" fill="#f6e6d4" stroke="#b58b5b"/>
+    <text x="111" y="259" font-size="11">核心 0 的旧翻译</text><text x="111" y="275" font-weight="bold" fill="#795331">仍为 PPN 1</text>
+    <text x="289" y="259" font-size="11">核心 1 的旧翻译</text><text x="289" y="275" font-weight="bold" fill="#795331">仍为 PPN 1</text>
+    <path d="M200 295V307" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <rect x="15" y="311" width="370" height="100" rx="8" fill="#eef2f2" stroke="#9db1b4"/>
+    <text x="200" y="331" font-weight="bold">③ 使涉及的核心完成翻译失效</text>
+    <rect x="31" y="340" width="160" height="35" rx="4" fill="#e4edf0" stroke="#9db1b4"/>
+    <rect x="209" y="340" width="160" height="35" rx="4" fill="#e4edf0" stroke="#9db1b4"/>
+    <text x="111" y="353" font-size="11">核心 0 的旧翻译</text><text x="111" y="369" font-size="14" font-weight="bold">已失效</text>
+    <text x="289" y="353" font-size="11">核心 1 的旧翻译</text><text x="289" y="369" font-size="14" font-weight="bold">已失效</text>
+    <text x="200" y="393" font-size="13">确认同步完成且必要的旧访问已完成，</text>
+    <text x="200" y="406" font-size="13" font-weight="bold" fill="#39735b">原页框 1 才能安全重用。</text>
+    <path d="M200 411V425" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#dataArrow)"/>
+    <rect x="15" y="429" width="370" height="53" rx="8" fill="#dce9e1" stroke="#39735b"/>
+    <text x="200" y="450" font-weight="bold" fill="#39735b">④ 后续请求：重新查表取得 PPN 3</text>
+    <text x="200" y="470" font-size="14">VA 0x00403004 → PA 0x3004</text>
+    <text x="200" y="504" font-size="13" fill="#526e64">失效的是地址翻译记录，不是清空数据 Cache。</text>
+  </g>
+</svg>
