@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 607" role="img" aria-labelledby="title desc">
+<title id="title">从外层存储复制到片上，再按本地地址读取</title><desc id="desc">外层存储 W 第0列连续存于0x1000至0x1003，分别为3、5、2、1。复制前片上X行在0x2000至0x2003，权重槽0x2004至0x2007尚未就绪。复制成功且可见后权重槽含3、5、2、1；计算请求读取0x2005得到W[1,0]的值5。每格一个字节。其他8字节省略。</desc>
+<defs>
+<marker id="ink-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker>
+<marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker>
+<marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+<marker id="light-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker>
+<marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="568" height="605" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="18" y="34" font-size="22" text-anchor="start" font-weight="700" fill="#213c36">从外层存储复制到片上，再按本地地址读取</text>
+<rect x="14" y="50" width="542" height="138" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="27" y="78" font-size="20" text-anchor="start" font-weight="700" fill="#213c36">① 外层存储：已保存 W 的第 0 列</text>
+<text x="96" y="105" font-size="15" text-anchor="middle" font-weight="550" fill="#526860">0x1000</text>
+<rect x="42" y="113" width="108" height="36" rx="4" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="96.0" y="137.93" font-size="21" text-anchor="middle" font-weight="650" fill="#09677b">3</text>
+<text x="221" y="105" font-size="15" text-anchor="middle" font-weight="550" fill="#526860">0x1001</text>
+<rect x="167" y="113" width="108" height="36" rx="4" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="221.0" y="137.93" font-size="21" text-anchor="middle" font-weight="650" fill="#09677b">5</text>
+<text x="346" y="105" font-size="15" text-anchor="middle" font-weight="550" fill="#526860">0x1002</text>
+<rect x="292" y="113" width="108" height="36" rx="4" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="346.0" y="137.93" font-size="21" text-anchor="middle" font-weight="650" fill="#09677b">2</text>
+<text x="471" y="105" font-size="15" text-anchor="middle" font-weight="550" fill="#526860">0x1003</text>
+<rect x="417" y="113" width="108" height="36" rx="4" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="471.0" y="137.93" font-size="21" text-anchor="middle" font-weight="650" fill="#09677b">1</text>
+<text x="285" y="173" font-size="15" text-anchor="middle" font-weight="550" fill="#526860">4 B 源数据保持不变；每个元素占 1 B</text>
+<rect x="14" y="199" width="542" height="261" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="27" y="227" font-size="20" text-anchor="start" font-weight="700" fill="#213c36">② 复制 4 B 至 0x2004，观察本地存储</text>
+<text x="148" y="252" font-size="17" text-anchor="middle" font-weight="700" fill="#213c36">复制前</text>
+<text x="422" y="252" font-size="17" text-anchor="middle" font-weight="700" fill="#213c36">完成且对计算可见后</text>
+<rect x="27" y="262" width="242" height="181" rx="8" fill="#f7f8f4" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="148" y="281" font-size="15" text-anchor="middle" font-weight="700" fill="#39735b">X：0x2000–0x2003</text>
+<rect x="37" y="288" width="51" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="62.5" y="309.94" font-size="18" text-anchor="middle" font-weight="650" fill="#39735b">2</text>
+<rect x="92" y="288" width="51" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="117.5" y="309.94" font-size="18" text-anchor="middle" font-weight="650" fill="#39735b">1</text>
+<rect x="147" y="288" width="51" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="172.5" y="309.94" font-size="18" text-anchor="middle" font-weight="650" fill="#39735b">3</text>
+<rect x="202" y="288" width="51" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="227.5" y="309.94" font-size="18" text-anchor="middle" font-weight="650" fill="#39735b">4</text>
+<text x="148" y="341" font-size="15" text-anchor="middle" font-weight="700" fill="#09677b">W：0x2004–0x2007</text>
+<rect x="37" y="347" width="51" height="32" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="62.5" y="368.94" font-size="18" text-anchor="middle" font-weight="650" fill="#526860">—</text>
+<rect x="92" y="347" width="51" height="32" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="117.5" y="368.94" font-size="18" text-anchor="middle" font-weight="650" fill="#526860">—</text>
+<rect x="147" y="347" width="51" height="32" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="172.5" y="368.94" font-size="18" text-anchor="middle" font-weight="650" fill="#526860">—</text>
+<rect x="202" y="347" width="51" height="32" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="227.5" y="368.94" font-size="18" text-anchor="middle" font-weight="650" fill="#526860">—</text>
+<rect x="37" y="389" width="216" height="39" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="145" y="405" font-size="14" text-anchor="middle" font-weight="650" fill="#526860">0x2008–0x200F</text>
+<text x="145" y="420" font-size="13" text-anchor="middle" font-weight="550" fill="#526860">其余 8 B 内容省略</text>
+<rect x="300" y="262" width="242" height="181" rx="8" fill="#f7f8f4" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="421" y="281" font-size="15" text-anchor="middle" font-weight="700" fill="#39735b">X：0x2000–0x2003</text>
+<rect x="310" y="288" width="51" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="335.5" y="309.94" font-size="18" text-anchor="middle" font-weight="650" fill="#39735b">2</text>
+<rect x="365" y="288" width="51" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="390.5" y="309.94" font-size="18" text-anchor="middle" font-weight="650" fill="#39735b">1</text>
+<rect x="420" y="288" width="51" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="445.5" y="309.94" font-size="18" text-anchor="middle" font-weight="650" fill="#39735b">3</text>
+<rect x="475" y="288" width="51" height="32" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="500.5" y="309.94" font-size="18" text-anchor="middle" font-weight="650" fill="#39735b">4</text>
+<text x="421" y="341" font-size="15" text-anchor="middle" font-weight="700" fill="#09677b">W：0x2004–0x2007</text>
+<rect x="310" y="347" width="51" height="32" rx="4" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="335.5" y="368.94" font-size="18" text-anchor="middle" font-weight="650" fill="#09677b">3</text>
+<rect x="365" y="347" width="51" height="32" rx="4" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.25"/>
+<text x="390.5" y="368.94" font-size="18" text-anchor="middle" font-weight="650" fill="#9f5b2b">5</text>
+<rect x="420" y="347" width="51" height="32" rx="4" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="445.5" y="368.94" font-size="18" text-anchor="middle" font-weight="650" fill="#09677b">2</text>
+<rect x="475" y="347" width="51" height="32" rx="4" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="500.5" y="368.94" font-size="18" text-anchor="middle" font-weight="650" fill="#09677b">1</text>
+<rect x="310" y="389" width="216" height="39" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="418" y="405" font-size="14" text-anchor="middle" font-weight="650" fill="#526860">0x2008–0x200F</text>
+<text x="418" y="420" font-size="13" text-anchor="middle" font-weight="550" fill="#526860">其余 8 B 内容省略</text>
+<path d="M273 363 H295" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="285" y="387" font-size="13" text-anchor="middle" font-weight="700" fill="#09677b">复制</text>
+<text x="285" y="452" font-size="13" text-anchor="middle" font-weight="550" fill="#526860">— 表示当前数据未准备，不表示存储内容为零</text>
+<rect x="14" y="471" width="542" height="122" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="27" y="499" font-size="20" text-anchor="start" font-weight="700" fill="#213c36">③ 计算单元读本地地址</text>
+<rect x="30" y="516" width="240" height="45" rx="6" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="150" y="535" font-size="17" text-anchor="middle" font-weight="700" fill="#09677b">读请求：0x2005</text>
+<text x="150" y="553" font-size="14" text-anchor="middle" font-weight="550" fill="#09677b">W[1,0] 的本地位置</text>
+<path d="M270 538 H318" fill="none" stroke="#9f5b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<rect x="329" y="516" width="211" height="45" rx="4" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.25"/>
+<text x="434.5" y="545.43" font-size="21" text-anchor="middle" font-weight="650" fill="#9f5b2b">返回值 5</text>
+<text x="285" y="580" font-size="15" text-anchor="middle" font-weight="550" fill="#526860">不再从外层存储读取 W[1,0] 的原地址</text>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 512" role="img" aria-labelledby="title desc">
+<title id="title">CPU 可以经紧耦合接口访问 TCM</title><desc id="desc">示意处理器根据目标地址选择访问路径。映射至TCM区域的访问经紧耦合接口，系统地址在该区域内形成偏移并访问本地存储条目。普通内存访问可经普通接口、配置的缓存和互连访问下层存储。其他请求者只有硬件提供可达接口才能访问TCM。本图不规定固定时钟拍数。</desc>
+<defs>
+<marker id="ink-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker>
+<marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker>
+<marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+<marker id="light-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker>
+<marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="568" height="510" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="18" y="34" font-size="22" text-anchor="start" font-weight="700" fill="#213c36">TCM：一条与处理器紧耦合的存储路径</text>
+<rect x="131" y="54" width="308" height="58" rx="8" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="285" y="77" font-size="23" text-anchor="middle" font-weight="700" fill="#213c36">CPU 核心</text>
+<text x="285" y="100" font-size="16" text-anchor="middle" font-weight="550" fill="#526860">按目标地址及属性选择访问路径</text>
+<path d="M220 112 V125 H142 V142" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M350 112 V125 H428 V142" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="14" y="145" width="260" height="281" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<rect x="296" y="145" width="260" height="281" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="144" y="174" font-size="18" text-anchor="middle" font-weight="700" fill="#39735b">映射到 TCM 区域</text>
+<text x="426" y="174" font-size="18" text-anchor="middle" font-weight="700" fill="#09677b">其他内存区域</text>
+<rect x="26" y="185" width="236" height="49" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="144" y="205" font-size="18" text-anchor="middle" font-weight="700" fill="#39735b">紧耦合存储接口</text>
+<text x="144" y="225" font-size="15" text-anchor="middle" font-weight="550" fill="#39735b">局部访问路径</text>
+<rect x="308" y="185" width="236" height="49" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="426" y="205" font-size="17" text-anchor="middle" font-weight="700" fill="#09677b">普通内存访问通路</text>
+<text x="426" y="225" font-size="14" text-anchor="middle" font-weight="550" fill="#09677b">可经过 Cache 等结构</text>
+<path d="M144 234 V263" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M426 234 V263" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="26" y="266" width="236" height="118" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="144" y="286" font-size="21" text-anchor="middle" font-weight="700" fill="#39735b">TCM</text>
+<text x="144" y="307" font-size="15" text-anchor="middle" font-weight="650" fill="#39735b">目标地址 → 区域内偏移</text>
+<rect x="47" y="318" width="194" height="50" rx="5" fill="#f8faf7" stroke="#39735b" stroke-width="1.25"/>
+<text x="144" y="339" font-size="16" text-anchor="middle" font-weight="700" fill="#39735b">选择所需存储条目</text>
+<text x="144" y="358" font-size="15" text-anchor="middle" font-weight="550" fill="#39735b">读取或写入数据</text>
+<rect x="308" y="266" width="236" height="118" rx="8" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="426" y="286" font-size="17" text-anchor="middle" font-weight="700" fill="#09677b">系统互连／下层存储</text>
+<text x="426" y="314" font-size="16" text-anchor="middle" font-weight="550" fill="#09677b">按系统实际连接</text>
+<text x="426" y="335" font-size="16" text-anchor="middle" font-weight="550" fill="#09677b">完成请求</text>
+<text x="426" y="361" font-size="14" text-anchor="middle" font-weight="550" fill="#09677b">（可含其他缓存或主存）</text>
+<text x="144" y="410" font-size="14" text-anchor="middle" font-weight="550" fill="#39735b">减少访问其他层级的依赖</text>
+<text x="426" y="410" font-size="14" text-anchor="middle" font-weight="550" fill="#09677b">实际服务路径取决于配置</text>
+<rect x="26" y="447" width="236" height="46" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="144" y="467" font-size="17" text-anchor="middle" font-weight="700" fill="#526860">外部请求者</text>
+<text x="144" y="485" font-size="14" text-anchor="middle" font-weight="550" fill="#526860">如支持该路径的 DMA</text>
+<path d="M262 470 H280 V326 H265" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#light-arrow)"/>
+<text x="423" y="456" font-size="15" text-anchor="middle" font-weight="650" fill="#526860">虚线：可选连接</text>
+<text x="423" y="477" font-size="14" text-anchor="middle" font-weight="550" fill="#526860">未必对所有请求者可达</text>
+<text x="423" y="497" font-size="14" text-anchor="middle" font-weight="550" fill="#526860">不规定固定访问拍数</text>
+</g>
+</svg>
