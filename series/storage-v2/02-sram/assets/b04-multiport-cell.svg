@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="548" viewBox="0 0 600 548" role="img" aria-labelledby="title desc">
+<title id="title">两个差分读写口，共享同一个存储状态</title><desc id="desc">在原来的4个存储晶体管交叉反相器上，两组各2只访问NMOS分开连接 Q 与 QB。A 与 B 使用各自独立的字线与位线，两个通路接触同一对存储节点，同址操作必须查约束。</desc>
+<defs>
+<marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker>
+<marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#795591"/></marker>
+<marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker>
+<marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="546" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" fill="#213c36" text-anchor="start" font-weight="700">增加访问通路，存储状态仍只有一份</text>
+<text x="20" y="62" font-size="17" fill="#526860" text-anchor="start" font-weight="500">示意：两组差分访问通路（可分别读或写）。</text>
+<rect x="15" y="80" width="570" height="369" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+<text x="300" y="109" font-size="17" fill="#39735b" text-anchor="middle" font-weight="700">WL_A：控制端口 A 的两只访问管</text>
+<path d="M132 123H468M132 123V142M468 123V142" stroke="#39735b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="151" font-size="17" fill="#39735b" text-anchor="middle" font-weight="700">BL_A</text>
+<text x="556" y="151" font-size="17" fill="#39735b" text-anchor="middle" font-weight="700">BLB_A</text>
+<path d="M44 160H108M156 160H220M380 160H444M492 160H556" stroke="#39735b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 160H121M121 160H143M143 160H156" stroke="#39735b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 142H145" stroke="#39735b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122 155V165M142 155V165" stroke="#39735b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="185" font-size="14" fill="#39735b" text-anchor="middle" font-weight="600">访问管 A</text>
+<path d="M444 160H457M457 160H479M479 160H492" stroke="#39735b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M455 142H481" stroke="#39735b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M458 155V165M478 155V165" stroke="#39735b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="468" y="185" font-size="14" fill="#39735b" text-anchor="middle" font-weight="600">访问管 A</text>
+<rect x="191" y="198" width="218" height="130" rx="9" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.3"/>
+<text x="300" y="190" font-size="16" fill="#213c36" text-anchor="middle" font-weight="700">共享：交叉耦合的两个反相器</text>
+<path d="M220 160V360M380 160V360" stroke="#213c36" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M220 227H270M335 227H380M380 298H330M265 298H220" stroke="#213c36" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 206L270 248L324 227Z" fill="#edf0eb" stroke="#213c36" stroke-width="1.8"/>
+<circle cx="330" cy="227" r="5" fill="#fffdf7" stroke="#213c36" stroke-width="1.8"/>
+<path d="M330 277L330 319L276 298Z" fill="#edf0eb" stroke="#213c36" stroke-width="1.8"/>
+<circle cx="270" cy="298" r="5" fill="#fffdf7" stroke="#213c36" stroke-width="1.8"/>
+<circle cx="220" cy="227" r="4" fill="#213c36" stroke="none" stroke-width="1"/>
+<circle cx="380" cy="227" r="4" fill="#213c36" stroke="none" stroke-width="1"/>
+<circle cx="220" cy="298" r="4" fill="#213c36" stroke="none" stroke-width="1"/>
+<circle cx="380" cy="298" r="4" fill="#213c36" stroke="none" stroke-width="1"/>
+<text x="208" y="264" font-size="20" fill="#213c36" text-anchor="end" font-weight="700">Q</text>
+<text x="392" y="264" font-size="20" fill="#213c36" text-anchor="start" font-weight="700">QB</text>
+<text x="300" y="267" font-size="15" fill="#526860" text-anchor="middle" font-weight="600">4 只存储 MOS</text>
+<path d="M44 360H108M156 360H220M380 360H444M492 360H556" stroke="#09677b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 360H121M121 360H143M143 360H156" stroke="#09677b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 378H145" stroke="#09677b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122 355V365M142 355V365" stroke="#09677b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M444 360H457M457 360H479M479 360H492" stroke="#09677b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M455 378H481" stroke="#09677b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M458 355V365M478 355V365" stroke="#09677b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="350" font-size="17" fill="#09677b" text-anchor="middle" font-weight="700">BL_B</text>
+<text x="556" y="350" font-size="17" fill="#09677b" text-anchor="middle" font-weight="700">BLB_B</text>
+<text x="132" y="344" font-size="14" fill="#09677b" text-anchor="middle" font-weight="600">访问管 B</text>
+<text x="468" y="344" font-size="14" fill="#09677b" text-anchor="middle" font-weight="600">访问管 B</text>
+<path d="M132 378V402H468V378" stroke="#09677b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="430" font-size="17" fill="#09677b" text-anchor="middle" font-weight="700">WL_B：单独控制端口 B 的两只访问管</text>
+<text x="20" y="477" font-size="17" fill="#213c36" text-anchor="start" font-weight="700">该拓扑：4 + 2 + 2 = 8 只 MOS；每口有自己的线。</text>
+<text x="20" y="503" font-size="17" fill="#526860" text-anchor="start" font-weight="600">访问路径独立，不代表同址操作的结果有保证。</text>
+<text x="20" y="527" font-size="15" fill="#526860" text-anchor="start" font-weight="500">省略电源、体端等连接；图中访问管为功能示意。</text>
+</g>
+</svg>

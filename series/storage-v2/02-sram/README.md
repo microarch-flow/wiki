@@ -8,7 +8,7 @@ SRAM（Static Random-Access Memory，静态随机存取存储器）常用于芯�
 
 先跟着字地址 5 对应的字的最低位，理解[一个 6T 单元怎样保存、读取和修改一个 bit](b01-6t-sram-cell.md)，再看[32 个 bit 怎样从阵列送到接口](b02-sram-array.md)。假设四个 Word 共享一根字线，读出时怎样只选出目标字？
 
-接着观察[接口采样、读数据稳定及写入掩码](b03-sram-macro-interface.md)。如果两个请求到达同一个只有一个读写端口的 Macro（存储宏），它们怎样等待？若增加端口，或将奇偶字地址交给不同的 Bank，有哪些操作可以并发，哪些仍会争用共同通路？
+接着观察[接口采样、读数据稳定及写入掩码](b03-sram-macro-interface.md)。如果两个请求到达同一个只有一个读写端口的 Macro（存储宏），它们怎样等待？若[增加端口，或将奇偶字地址交给不同的 Bank](b04-sram-ports-and-banks.md)，有哪些操作可以并发，哪些仍会争用共同通路？
 
 以上是教学配置，不代表具体存储 IP 的组织或时序。宏的接口规则、读写并发与同址行为须由目标实例规定。本专题关注存储单元、阵列与宏的实现；寄存器文件、片上缓冲和 Cache 如何管理数据，交给片上存储组织与 Cache 专题。
 
@@ -16,7 +16,7 @@ SRAM（Static Random-Access Memory，静态随机存取存储器）常用于芯�
 
 <figure class="micro-v2-map" markdown="1">
 
-[![6T 单元（初稿完成）→ SRAM 阵列（初稿完成）→ 宏接口（初稿完成）→ 多端口与 Bank；寄存器文件按需参考多端口机制](assets/knowledge-map.svg)](assets/knowledge-map.svg)
+[![6T 单元（初稿完成）→ SRAM 阵列（初稿完成）→ 宏接口（初稿完成）→ 多端口与 Bank（初稿完成）；寄存器文件按需参考多端口机制](assets/knowledge-map.svg)](assets/knowledge-map.svg)
 
 <figcaption>深绿色节点表示已完成初稿；实线表示主要前置知识，虚线表示按需参考。跨专题的主要前置知识见下表。点击可查看大图。</figcaption>
 
@@ -24,7 +24,7 @@ SRAM（Static Random-Access Memory，静态随机存取存储器）常用于芯�
 
 ## 阅读顺序 {#计划阅读顺序}
 
-本专题规划 4 篇正文，其中前三篇初稿已完成。阅读从一个存储单元走到一块阵列，再建立宏的访问契约；最后讨论增加并发需要哪些电路与资源。
+本专题四篇正文均已完成初稿。阅读从一个存储单元走到一块阵列，再建立宏的访问契约；最后讨论增加并发需要哪些电路与资源。
 
 若只想了解寄存器文件、Scratchpad 或 Cache 的管理方式，可先学习共同基础，再进入相关系统角色，不必先掌握全部电路细节。
 
@@ -33,7 +33,7 @@ SRAM（Static Random-Access Memory，静态随机存取存储器）常用于芯�
 | B01 | [六个 MOS 管怎样保存、读取和修改一个 bit？](b01-6t-sram-cell.md) | 6T SRAM、双稳态、读扰动、写入及保持 | 半导体与电路基础；A01 的 bit 概念 | 初稿完成 |
 | B02 | [SRAM 打开一整行单元，为什么只返回一个 Word？](b02-sram-array.md) | 字线、位线、预充、感测、行列译码、局部阵列 | B01、A02 | 初稿完成 |
 | B03 | [SRAM 在哪一拍接纳请求，数据又在哪一拍可用？](b03-sram-macro-interface.md) | Macro 接口、时序、读写掩码、同址读写 | B02 | 初稿完成 |
-| B04 | 怎样让一块 SRAM 同时支持更多读写请求？ | 多端口、Banking、复制、时分复用及物理代价 | B03、A03 | 未发布 |
+| B04 | [怎样让一块 SRAM 同时支持更多读写请求？](b04-sram-ports-and-banks.md) | 多端口、Banking、复制、时分复用及物理代价 | B03、A03 | 初稿完成 |
 
 ## 从哪里来，接下来往哪读
 
@@ -42,6 +42,6 @@ SRAM（Static Random-Access Memory，静态随机存取存储器）常用于芯�
 - [片上存储组织与显式管理](../03-on-chip-storage/README.md)和[Cache 与多级缓存](../04-cache/README.md)：将存储宏提供的能力用于寄存器文件、显式放置的片上缓冲和缓存等系统角色。
 - [数据完整性与存储可靠性](../11-reliability/README.md)与[性能分析、建模与设计权衡](../12-performance/README.md)：进一步讨论错误检测、测试修复及系统级面积、能耗和吞吐权衡。
 
-新版正文正在分篇建设，已有原理推导和实现细节可按需查阅[原 SRAM 资料](../../storage/02-sram/foundations/README.md)。
+四篇初稿之外，工艺缩放、低功耗保持及其他实现细节可按需查阅[原 SRAM 资料](../../storage/02-sram/foundations/README.md)。
 
 [返回新版存储系统总览](../README.md)

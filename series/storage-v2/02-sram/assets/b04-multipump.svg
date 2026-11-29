@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="530" viewBox="0 0 600 530" role="img" aria-labelledby="title desc">
+<title id="title">用更快的内部时隙复用一套物理端口</title><desc id="desc">外部每2ns一个周期，宏外控制先准备两笔请求，再在假设的1ns内部时隙分别接纳R5和W6。两笔操作不在同一个内部时隙同时发生。必须满足内部宏的最小周期、输入及输出时序和结果缓冲约束。</desc>
+<defs>
+<marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker>
+<marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#795591"/></marker>
+<marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker>
+<marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="528" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" fill="#213c36" text-anchor="start" font-weight="700">用更快的时隙复用同一个物理端口</text>
+<text x="20" y="62" font-size="17" fill="#526860" text-anchor="start" font-weight="500">假设另一个 SRAM 宏能够满足 1 ns 的内部接纳周期。</text>
+<rect x="15" y="80" width="570" height="95" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+<text x="300" y="108" font-size="18" fill="#213c36" text-anchor="middle" font-weight="700">周期开始前，控制逻辑已准备两笔请求</text>
+<rect x="40" y="123" width="246" height="38" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="163.0" y="147.78" font-size="17" fill="#39735b" text-anchor="middle" font-weight="600">读 W5 → 时隙 1</text>
+<rect x="314" y="123" width="246" height="38" rx="8" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.3"/>
+<text x="437.0" y="147.78" font-size="17" fill="#9f5b2b" text-anchor="middle" font-weight="600">写 W6 → 时隙 2</text>
+<rect x="15" y="190" width="570" height="255" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+<text x="28" y="217" font-size="21" fill="#213c36" text-anchor="start" font-weight="700">外部周期为 2 ns，内部划分为两个 1 ns 时隙</text>
+<path d="M126 250H572" stroke="#213c36" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126 242V256" stroke="#213c36" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126" y="238" font-size="16" fill="#526860" text-anchor="middle" font-weight="600">0 ns</text>
+<path d="M349 242V256" stroke="#213c36" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="349" y="238" font-size="16" fill="#526860" text-anchor="middle" font-weight="600">1 ns</text>
+<path d="M572 242V256" stroke="#213c36" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="572" y="238" font-size="16" fill="#526860" text-anchor="middle" font-weight="600">2 ns</text>
+<text x="26" y="280" font-size="16" fill="#526860" text-anchor="start" font-weight="600">内部时隙</text>
+<rect x="128" y="264" width="218" height="40" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="237.0" y="290.12" font-size="18" fill="#39735b" text-anchor="middle" font-weight="600">时隙 1 / 读 W5</text>
+<rect x="351" y="264" width="218" height="40" rx="8" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.3"/>
+<text x="460.0" y="290.12" font-size="18" fill="#9f5b2b" text-anchor="middle" font-weight="600">时隙 2 / 写 W6</text>
+<text x="26" y="335" font-size="16" fill="#526860" text-anchor="start" font-weight="600">接纳边沿</text>
+<path d="M126 309V350M349 309V350" stroke="#795591" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<circle cx="126" cy="329" r="4" fill="#795591" stroke="none" stroke-width="1"/>
+<circle cx="349" cy="329" r="4" fill="#795591" stroke="none" stroke-width="1"/>
+<text x="139" y="335" font-size="17" fill="#39735b" text-anchor="start" font-weight="700">R5 接纳</text>
+<text x="362" y="335" font-size="17" fill="#9f5b2b" text-anchor="start" font-weight="700">W6 接纳</text>
+<path d="M126 365V378H572V365" stroke="#795591" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="349.0" y="404" font-size="18" fill="#795591" text-anchor="middle" font-weight="700">一套端口，分两次使用</text>
+<text x="300" y="430" font-size="15" fill="#526860" text-anchor="middle" font-weight="600">能否交付结果，要按实际返回时序和接口检查。</text>
+<text x="20" y="474" font-size="16" fill="#213c36" text-anchor="start" font-weight="700">每一槽的输入必须在对应内部采样沿前准备并稳定。</text>
+<text x="20" y="499" font-size="15" fill="#526860" text-anchor="start" font-weight="500">读结果需要适当暂存与匹配；不能套用上一文的 2 ns 宏。</text>
+</g>
+</svg>
