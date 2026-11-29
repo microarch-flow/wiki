@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 699" role="img" aria-labelledby="title desc">
+  <title id="title">脏行写回与新行填充可以重叠</title>
+  <desc id="desc">第0组第0路是脏Tag1，行0x1000保存A[0]=100，第1路是干净Tag2。读0x3000缺失，选择第0路，先把旧行64B和原地址安全交给写回缓冲。预留位置不再是有效命中，MSHR记录要取得0x3000。下级写回旧行与读取新行可以重叠，不保证同拍发生，并取决于接口能力和缓存资源。新行返回可暂存于填充缓冲，等待阵列端口可写时安装Tag3有效干净行。如果旧行还没有被下级接管，写回缓冲必须继续保管数据；期间若读取旧地址，不得从下一级直接返回过期值。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="699" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">脏行写回与新行填充可以重叠</text>
+    <text x="220" y="51" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">沿用写回 Cache 的同组替换例子</text>
+    <text x="18" y="81" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">① 读 0x3000 缺失，选中第 0 路</text>
+    <text x="220" y="104" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">第 0 组（两路）</text>
+    <rect x="18" y="113" width="196" height="72" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="116" y="134" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">Way 0 · Tag 1 · 0x1000</text>
+    <text x="116" y="154" font-size="12" fill="#925b3d" font-weight="normal" text-anchor="middle">Dirty = 1 · Valid = 1</text>
+    <text x="116" y="173" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">A[0] = 100</text>
+    <rect x="226" y="113" width="196" height="72" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="134" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">Way 1 · Tag 2 · 0x2000</text>
+    <text x="324" y="154" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">Dirty = 0 · Valid = 1</text>
+    <text x="324" y="173" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">保留原行</text>
+    <path d="M116 185V212" stroke="#925b3d" stroke-width="2" fill="none" marker-end="url(#write)"/>
+    <text x="128" y="203" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="start">原地址 + 64 B 数据</text>
+    <text x="18" y="228" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">② 安全保存旧行，预留位置给新行</text>
+    <rect x="18" y="241" width="196" height="64" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="116" y="262" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">写回缓冲（保存数据）</text>
+    <text x="116" y="281" font-size="12" fill="#925b3d" font-weight="normal" text-anchor="middle">0x1000，64 B，A[0] = 100</text>
+    <text x="116" y="296" font-size="12" fill="#925b3d" font-weight="normal" text-anchor="middle">等待下一级接手</text>
+    <rect x="226" y="241" width="196" height="64" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="324" y="262" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">MSHR（跟踪缺失）</text>
+    <text x="324" y="281" font-size="13" fill="#527d91" font-weight="normal" text-anchor="middle">新行 0x3000</text>
+    <text x="324" y="296" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">Set 0 · Way 0 已预留</text>
+    <rect x="18" y="316" width="196" height="30" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="116" y="336" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">Way 0：预留，非有效行</text>
+    <rect x="226" y="316" width="196" height="30" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="336" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">Way 1：Tag 2 不变</text>
+    <path d="M18 361H422" stroke="#82a18e" stroke-width="1.5" fill="none"/>
+    <text x="18" y="384" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">③ 两类跨层事务可以重叠</text>
+    <rect x="18" y="396" width="196" height="38" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="116" y="419" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">旧行写回 0x1000</text>
+    <rect x="226" y="396" width="196" height="38" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="324" y="419" font-size="14" fill="#527d91" font-weight="bold" text-anchor="middle">新行读取 0x3000</text>
+    <path d="M116 434V464" stroke="#925b3d" stroke-width="2" fill="none" marker-end="url(#write)"/>
+    <path d="M324 434V464" stroke="#527d91" stroke-width="2" fill="none" marker-end="url(#request)"/>
+    <rect x="18" y="467" width="404" height="37" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="490" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">下一级存储系统（是否重叠取决于资源）</text>
+    <path d="M324 504V526" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="226" y="530" width="196" height="44" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="324" y="548" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">填充缓冲（保存数据）</text>
+    <text x="324" y="565" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">新行 0x3000 · 64 B</text>
+    <rect x="18" y="530" width="196" height="44" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="116" y="548" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="middle">若旧写回尚未被接手</text>
+    <text x="116" y="565" font-size="12" fill="#925b3d" font-weight="normal" text-anchor="middle">仍保留写回数据</text>
+    <path d="M324 574V591H116V598" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <text x="212" y="586" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">阵列端口可用</text>
+    <rect x="18" y="599" width="196" height="45" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="116" y="617" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">Way 0 · Tag 3 · 0x3000</text>
+    <text x="116" y="635" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">Dirty = 0 · Valid = 1</text>
+    <rect x="226" y="599" width="196" height="45" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="617" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">Way 1 · Tag 2 · 0x2000</text>
+    <text x="324" y="635" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">Dirty = 0 · Valid = 1</text>
+    <text x="220" y="667" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">再次访问 0x1000 时，不能返回下一级的旧值</text>
+    <text x="220" y="686" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">本例只表示允许的依赖关系，不表示固定周期</text>
+  </g>
+</svg>

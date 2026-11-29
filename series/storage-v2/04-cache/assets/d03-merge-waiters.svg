@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 645" role="img" aria-labelledby="title desc">
+  <title id="title">两笔读请求，共用一次整行填充</title>
+  <desc id="desc">R0读取0x1000的4B时缺失，登记MSHR行地址0x1000，预留第0组第0路，等待者R0的偏移为0，向下一级只发一次64B的读请求。数据尚未返回时，R1读取0x1004的4B，按64B对齐也是0x1000，合并进这条记录，偏移4。整行返回后写入缓存，将其设为有效，分别交付R0和R1的4B响应，两笔响应交付后释放MSHR。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="645" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">两笔读请求，共用一次整行填充</text>
+    <text x="220" y="51" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">每次读取 4 B，缓存行 64 B</text>
+    <text x="18" y="83" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">① R0 到达：读 A[0]（0x1000）</text>
+    <rect x="18" y="95" width="264" height="118" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="30" y="116" font-size="14" fill="#527d91" font-weight="bold" text-anchor="start">MSHR：行地址 0x1000</text>
+    <text x="30" y="137" font-size="13" fill="#173d35" font-weight="normal" text-anchor="start">预留 Set 0 · Way 0</text>
+    <rect x="29" y="148" width="242" height="30" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="150" y="168" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">R0：偏移 0，长度 4 B</text>
+    <text x="150" y="198" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">本地缓存行尚未有效</text>
+    <rect x="316" y="116" width="106" height="76" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="369" y="139" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">下一级</text>
+    <text x="369" y="159" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">取整行</text>
+    <text x="369" y="178" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">64 B</text>
+    <path d="M282 154H315" stroke="#527d91" stroke-width="2" fill="none" marker-end="url(#request)"/>
+    <text x="299" y="146" font-size="11" fill="#527d91" font-weight="bold" text-anchor="middle">请求</text>
+    <path d="M18 227H422" stroke="#82a18e" stroke-width="1.5" fill="none"/>
+    <text x="18" y="251" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">② 数据未返回，R1 读 A[1]（0x1004）</text>
+    <text x="18" y="272" font-size="13" fill="#173d35" font-weight="normal" text-anchor="start">对齐到缓存行后，仍是地址 0x1000</text>
+    <rect x="18" y="283" width="264" height="108" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="30" y="304" font-size="14" fill="#527d91" font-weight="bold" text-anchor="start">同一项 MSHR：0x1000</text>
+    <rect x="29" y="314" width="242" height="28" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="150" y="333" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">R0：偏移 0，长度 4 B</text>
+    <rect x="29" y="350" width="242" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="150" y="369" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">R1：偏移 4，长度 4 B</text>
+    <rect x="316" y="298" width="106" height="78" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="369" y="319" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">合并等待者</text>
+    <text x="369" y="340" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">不重复发起</text>
+    <text x="369" y="358" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">下级请求</text>
+    <path d="M316 354H282" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <path d="M18 405H422" stroke="#82a18e" stroke-width="1.5" fill="none"/>
+    <text x="18" y="430" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">③ 数据返回：同一行满足两笔读取</text>
+    <rect x="18" y="442" width="404" height="34" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="464" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">下一级返回 0x1000 起的 64 B 数据</text>
+    <path d="M220 477V492" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="18" y="495" width="404" height="45" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="220" y="513" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">第 0 组 · 第 0 路：Tag 1，Valid = 1</text>
+    <text x="220" y="532" font-size="13" fill="#39735b" font-weight="normal" text-anchor="middle">整行已填充</text>
+    <path d="M220 540V549H114V559" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <path d="M220 549H326V559" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="18" y="562" width="192" height="37" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <rect x="230" y="562" width="192" height="37" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="114" y="585" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">R0 响应 · 4 B（A[0]）</text>
+    <text x="326" y="585" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">R1 响应 · 4 B（A[1]）</text>
+    <text x="220" y="621" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">两笔响应均交付后，释放本项 MSHR</text>
+  </g>
+</svg>

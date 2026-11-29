@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 606" role="img" aria-labelledby="title desc">
+  <title id="title">两项 MSHR 怎样容纳多笔在途请求</title>
+  <desc id="desc">示例初始只有0x1040缓存行有效，其他行都不在缓存中。两项MSHR，每项至少能容纳两位等待者；下一级从接纳读请求到返回整行为6拍，命中响应延后一拍。t0 R0读取0x1000缺失，占记录0；t1 R1读取0x1004合并。t2 R2读取0x1040命中，t3返回，同时R3读取0x1080缺失，占记录1。t4 R4读取0x10C0不能分配MSHR，在外等待。t6填充0x1000并响应R0，t7响应R1后释放记录0。t8 R4重试成功并占记录0。t9 R3返回，释放记录1；t14 R4返回，释放记录0。表中记录该时刻事件完成后的状态。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="606" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">缺失尚在进行，其他读取可以继续</text>
+    <text x="220" y="52" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">初始仅 0x1040 有效；2 项 MSHR，每项至少容纳 2 个等待者</text>
+    <text x="220" y="71" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">命中 1 拍；下级接纳整行读后 6 拍返回</text>
+    <rect x="14" y="87" width="412" height="30" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="107" font-size="12" fill="#173d35" font-weight="bold" text-anchor="middle">时刻</text>
+    <text x="146" y="107" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">发生的事件</text>
+    <text x="283" y="107" font-size="12" fill="#173d35" font-weight="bold" text-anchor="middle">MSHR 0</text>
+    <text x="378" y="107" font-size="12" fill="#173d35" font-weight="bold" text-anchor="middle">MSHR 1</text>
+    <rect x="14" y="119" width="220" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="143" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">t0</text>
+    <text x="61" y="135" font-size="12" fill="#173d35" font-weight="bold" text-anchor="start">R0：0x1000 缺失</text>
+    <text x="61" y="150" font-size="12" fill="#173d35" font-weight="normal" text-anchor="start">下级接纳整行读</text>
+    <rect x="237" y="119" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="283.5" y="135" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1000</text>
+    <text x="283.5" y="150" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R0</text>
+    <rect x="332" y="119" width="93" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="378.5" y="143" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <rect x="14" y="161" width="220" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="185" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">t1</text>
+    <text x="61" y="177" font-size="12" fill="#173d35" font-weight="bold" text-anchor="start">R1：0x1004 缺失</text>
+    <text x="61" y="192" font-size="12" fill="#173d35" font-weight="normal" text-anchor="start">合并到同一项</text>
+    <rect x="237" y="161" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="283.5" y="177" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1000</text>
+    <text x="283.5" y="192" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R0、R1</text>
+    <rect x="332" y="161" width="93" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="378.5" y="185" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <rect x="14" y="203" width="220" height="39" rx="4" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="227" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">t2</text>
+    <text x="61" y="227" font-size="12" fill="#39735b" font-weight="bold" text-anchor="start">R2：0x1040 命中</text>
+    <rect x="237" y="203" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="283.5" y="219" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1000</text>
+    <text x="283.5" y="234" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R0、R1</text>
+    <rect x="332" y="203" width="93" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="378.5" y="227" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <rect x="14" y="245" width="220" height="39" rx="4" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="269" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">t3</text>
+    <text x="61" y="261" font-size="12" fill="#39735b" font-weight="bold" text-anchor="start">R2 返回；R3：0x1080</text>
+    <text x="61" y="276" font-size="12" fill="#39735b" font-weight="normal" text-anchor="start">缺失，下级接纳</text>
+    <rect x="237" y="245" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="283.5" y="261" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1000</text>
+    <text x="283.5" y="276" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R0、R1</text>
+    <rect x="332" y="245" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="378.5" y="261" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1080</text>
+    <text x="378.5" y="276" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R3</text>
+    <rect x="14" y="287" width="220" height="39" rx="4" fill="#f1e4d9" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="311" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">t4</text>
+    <text x="61" y="303" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="start">R4：0x10C0 缺失</text>
+    <text x="61" y="318" font-size="12" fill="#925b3d" font-weight="normal" text-anchor="start">无空项，外部等待</text>
+    <rect x="237" y="287" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="283.5" y="303" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1000</text>
+    <text x="283.5" y="318" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R0、R1</text>
+    <rect x="332" y="287" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="378.5" y="303" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1080</text>
+    <text x="378.5" y="318" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R3</text>
+    <rect x="14" y="329" width="220" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="353" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">t6</text>
+    <text x="61" y="345" font-size="12" fill="#173d35" font-weight="bold" text-anchor="start">0x1000 整行返回</text>
+    <text x="61" y="360" font-size="12" fill="#173d35" font-weight="normal" text-anchor="start">填充并响应 R0</text>
+    <rect x="237" y="329" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="283.5" y="345" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1000</text>
+    <text x="283.5" y="360" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">等 R1</text>
+    <rect x="332" y="329" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="378.5" y="345" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1080</text>
+    <text x="378.5" y="360" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R3</text>
+    <rect x="14" y="371" width="220" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="395" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">t7</text>
+    <text x="61" y="395" font-size="12" fill="#173d35" font-weight="bold" text-anchor="start">响应 R1，释放 MSHR 0</text>
+    <rect x="237" y="371" width="93" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="283.5" y="395" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <rect x="332" y="371" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="378.5" y="387" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1080</text>
+    <text x="378.5" y="402" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R3</text>
+    <rect x="14" y="413" width="220" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="437" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">t8</text>
+    <text x="61" y="429" font-size="12" fill="#173d35" font-weight="bold" text-anchor="start">R4 重试成功</text>
+    <text x="61" y="444" font-size="12" fill="#173d35" font-weight="normal" text-anchor="start">下级接纳 0x10C0</text>
+    <rect x="237" y="413" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="283.5" y="429" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x10C0</text>
+    <text x="283.5" y="444" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R4</text>
+    <rect x="332" y="413" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="378.5" y="429" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1080</text>
+    <text x="378.5" y="444" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R3</text>
+    <rect x="14" y="455" width="220" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="479" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">t9</text>
+    <text x="61" y="479" font-size="12" fill="#173d35" font-weight="bold" text-anchor="start">R3 返回，释放 MSHR 1</text>
+    <rect x="237" y="455" width="93" height="39" rx="4" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="283.5" y="471" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x10C0</text>
+    <text x="283.5" y="486" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">R4</text>
+    <rect x="332" y="455" width="93" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="378.5" y="479" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <rect x="14" y="497" width="220" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="35" y="521" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">t14</text>
+    <text x="61" y="521" font-size="12" fill="#173d35" font-weight="bold" text-anchor="start">R4 返回，释放 MSHR 0</text>
+    <rect x="237" y="497" width="93" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="283.5" y="521" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <rect x="332" y="497" width="93" height="39" rx="4" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="378.5" y="521" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <text x="220" y="550" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">表格记录本时刻事件完成后的状态</text>
+    <text x="220" y="572" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">绿色：其他行命中可继续；棕色：新缺失被阻塞</text>
+    <text x="220" y="590" font-size="12" fill="#527d91" font-weight="normal" text-anchor="middle">蓝色：仍占用 MSHR 的行及等待者</text>
+  </g>
+</svg>
