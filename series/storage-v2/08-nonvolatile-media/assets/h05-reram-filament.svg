@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="498" viewBox="0 0 480 498" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">ReRAM：导电通路的形状就是状态</title>
+<desc id="desc">典型氧化物价态变化型阻变器件中，金属电极之间的氧化物内部形成富含氧空位的局部导电细丝。SET 连接或延伸导电细丝，降低电阻；RESET 使一处局部通路中断或缺陷重新分布，提高电阻。小读电压用于探测电流差异。图中圆圈表示缺氧位置而非电子或实际原子数。</desc>
+<defs>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-cyan" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+<marker id="arrow-red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#a05240"/></marker>
+<marker id="arrow-gold" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#96763c"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="496" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">ReRAM：导电通路的形状就是状态</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">以氧化物价态变化型（VCM）的一类阻变单元为例</text>
+<rect x="12" y="68" width="456" height="219" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="93" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">① 富含氧空位的通路可在断电后保持</text>
+<text x="127" y="115" font-size="14" fill="#39735b" text-anchor="middle" font-weight="700">LRS：低电阻</text>
+<rect x="25" y="125" width="204" height="24" rx="2" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="127" y="141" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">上电极</text>
+<rect x="25" y="149" width="204" height="88" rx="2" fill="#f2dfb2" stroke="#96763c" stroke-width="1"/>
+<text x="38" y="166" font-size="12" fill="#96763c" text-anchor="start" font-weight="700">氧化物</text>
+<rect x="25" y="237" width="204" height="24" rx="2" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="127" y="253" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">下电极</text>
+<path d="M142 151L132 169L144 186L136 203L149 220L143 235" fill="none" stroke="#93bec5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="142" cy="151" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="132" cy="169" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="144" cy="186" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="136" cy="203" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="149" cy="220" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="143" cy="235" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<text x="156" y="191" font-size="11.5" fill="#09677b" text-anchor="start" font-weight="700">导电</text>
+<text x="156" y="207" font-size="11.5" fill="#09677b" text-anchor="start" font-weight="700">细丝</text>
+<text x="353" y="115" font-size="14" fill="#76568c" text-anchor="middle" font-weight="700">HRS：高电阻</text>
+<rect x="251" y="125" width="204" height="24" rx="2" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="353" y="141" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">上电极</text>
+<rect x="251" y="149" width="204" height="88" rx="2" fill="#f2dfb2" stroke="#96763c" stroke-width="1"/>
+<text x="264" y="166" font-size="12" fill="#96763c" text-anchor="start" font-weight="700">氧化物</text>
+<rect x="251" y="237" width="204" height="24" rx="2" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="353" y="253" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">下电极</text>
+<path d="M368 151L358 169L370 186" fill="none" stroke="#93bec5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M375 220L369 235" fill="none" stroke="#93bec5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="368" cy="151" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="358" cy="169" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="370" cy="186" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="375" cy="220" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<circle cx="369" cy="235" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<path d="M372 203L398 203" fill="none" stroke="#a05240" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="402" y="207" font-size="11.5" fill="#a05240" text-anchor="start" font-weight="700">缺口</text>
+<circle cx="32" cy="276" r="4" fill="#fffdf7" stroke="#09677b" stroke-width="1.5"/>
+<text x="44" y="280" font-size="12" fill="#526861" text-anchor="start" font-weight="400">空位示意：晶格中缺氧的位置，不是电子。</text>
+<rect x="12" y="296" width="456" height="110" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="321" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">② 写入：脉冲改变局部缺陷分布和导电通路</text>
+<text x="25" y="359" font-size="13.5" fill="#39735b" text-anchor="start" font-weight="700">低阻</text>
+<text x="455" y="359" font-size="13.5" fill="#76568c" text-anchor="end" font-weight="700">高阻</text>
+<path d="M70 349L403 349" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="238" y="343" font-size="12.5" fill="#76568c" text-anchor="middle" font-weight="700">RESET：局部断开或重排</text>
+<path d="M403 368L70 368" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<text x="238" y="384" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">SET：形成或连接通路</text>
+<text x="25" y="398" font-size="11.5" fill="#526861" text-anchor="start" font-weight="400">电场及温升等可能参与过程，图中不规定电压极性。</text>
+<rect x="12" y="415" width="456" height="57" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="440" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">③ 读出：施加小电压，比较电流</text>
+<text x="25" y="459" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">低阻 → 电流较大</text>
+<text x="251" y="459" font-size="13" fill="#76568c" text-anchor="start" font-weight="700">高阻 → 电流较小</text>
+<text x="20" y="490" font-size="11.5" fill="#526861" text-anchor="start" font-weight="400">细丝形态与实际氧空位数均为示意；其他 ReRAM 机制可不同。</text>
+</g>
+</svg>

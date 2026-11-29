@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="501" viewBox="0 0 480 501" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">MRAM：磁化方向本身就是状态</title>
+<desc id="desc">磁性隧道结由磁化方向保持稳定的参考层、绝缘隧穿势垒与可翻转的自由层组成。对于常见正隧穿磁阻，平行磁化为低电阻，反平行为高电阻。STT 写入通过电流转移自旋角动量使自由层磁化翻转；两种电流方向可写不同状态，但不在图中指定对应关系。读出施加相同小偏置，比较电流。</desc>
+<defs>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-cyan" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+<marker id="arrow-red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#a05240"/></marker>
+<marker id="arrow-gold" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#96763c"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="499" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">MRAM：磁化方向本身就是状态</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">以自旋转移力矩（STT）MRAM 的磁性隧道结为例</text>
+<rect x="12" y="68" width="456" height="206" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="93" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">① 断电时，磁性隧道结（MTJ）仍保持磁化</text>
+<text x="127" y="115" font-size="14" fill="#39735b" text-anchor="middle" font-weight="700">P：平行</text>
+<rect x="25" y="125" width="204" height="36" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.1"/>
+<text x="38" y="147" font-size="12.5" fill="#39735b" text-anchor="start" font-weight="700">自由层</text>
+<rect x="25" y="161" width="204" height="23" rx="3" fill="#f2dfb2" stroke="#96763c" stroke-width="1.1"/>
+<text x="38" y="176.5" font-size="12.5" fill="#96763c" text-anchor="start" font-weight="700">绝缘隧穿势垒</text>
+<rect x="25" y="184" width="204" height="36" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.1"/>
+<text x="38" y="206" font-size="12.5" fill="#09677b" text-anchor="start" font-weight="700">参考层</text>
+<path d="M137 143L203 143" fill="none" stroke="#39735b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M137 202L203 202" fill="none" stroke="#09677b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<text x="127" y="240" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">低电阻</text>
+<text x="353" y="115" font-size="14" fill="#76568c" text-anchor="middle" font-weight="700">AP：反平行</text>
+<rect x="251" y="125" width="204" height="36" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.1"/>
+<text x="264" y="147" font-size="12.5" fill="#39735b" text-anchor="start" font-weight="700">自由层</text>
+<rect x="251" y="161" width="204" height="23" rx="3" fill="#f2dfb2" stroke="#96763c" stroke-width="1.1"/>
+<text x="264" y="176.5" font-size="12.5" fill="#96763c" text-anchor="start" font-weight="700">绝缘隧穿势垒</text>
+<rect x="251" y="184" width="204" height="36" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.1"/>
+<text x="264" y="206" font-size="12.5" fill="#09677b" text-anchor="start" font-weight="700">参考层</text>
+<path d="M429 143L363 143" fill="none" stroke="#39735b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M363 202L429 202" fill="none" stroke="#09677b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<text x="353" y="240" font-size="15" fill="#76568c" text-anchor="middle" font-weight="700">高电阻</text>
+<text x="240" y="260" font-size="12" fill="#526861" text-anchor="middle" font-weight="400">箭头表示磁化方向；这里不画电子运动。</text>
+<rect x="12" y="283" width="456" height="97" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="308" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">② 写入：电流驱动自由层磁化改变</text>
+<rect x="31" y="319" width="45" height="9" rx="1" fill="#dcebe0" stroke="#39735b" stroke-width="0.9"/>
+<rect x="31" y="328" width="45" height="9" rx="1" fill="#f2dfb2" stroke="#96763c" stroke-width="0.9"/>
+<rect x="31" y="337" width="45" height="9" rx="1" fill="#c7e0e4" stroke="#09677b" stroke-width="0.9"/>
+<path d="M53.5 313L53.5 352" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<rect x="100" y="319" width="45" height="9" rx="1" fill="#dcebe0" stroke="#39735b" stroke-width="0.9"/>
+<rect x="100" y="328" width="45" height="9" rx="1" fill="#f2dfb2" stroke="#96763c" stroke-width="0.9"/>
+<rect x="100" y="337" width="45" height="9" rx="1" fill="#c7e0e4" stroke="#09677b" stroke-width="0.9"/>
+<path d="M122.5 352L122.5 313" fill="none" stroke="#76568c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="162" y="326" font-size="13" fill="#173d35" text-anchor="start" font-weight="700">反向写电流可选择不同稳定磁化。</text>
+<text x="162" y="347" font-size="12" fill="#526861" text-anchor="start" font-weight="400">电流方向与 P/AP 的对应由器件决定。</text>
+<text x="25" y="370" font-size="12" fill="#526861" text-anchor="start" font-weight="400">翻转磁化需跨过能垒；撤去写电流后，磁化方向仍可保持。</text>
+<rect x="12" y="389" width="456" height="89" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="414" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">③ 读出：同一个小偏置下比较电流</text>
+<text x="25" y="435" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">P</text>
+<rect x="60" y="422" width="125" height="15" rx="3" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+<text x="60" y="455" font-size="12.5" fill="#39735b" text-anchor="start" font-weight="700">电流较大</text>
+<text x="251" y="435" font-size="13" fill="#76568c" text-anchor="start" font-weight="700">AP</text>
+<rect x="286" y="422" width="44" height="15" rx="3" fill="#76568c" stroke="#76568c" stroke-width="1"/>
+<text x="286" y="455" font-size="12.5" fill="#76568c" text-anchor="start" font-weight="700">电流较小</text>
+<text x="20" y="493" font-size="12" fill="#526861" text-anchor="start" font-weight="400">采用常见正隧穿磁阻（正 TMR）的情形；不指定写电流极性。</text>
+</g>
+</svg>

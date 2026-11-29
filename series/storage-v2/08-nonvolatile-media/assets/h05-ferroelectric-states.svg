@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="650" viewBox="0 0 480 650" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">铁电存储：两种剩余极化状态</title>
+<desc id="desc">铁电材料撤去外电场后仍可保留不同剩余极化方向。足够强的相反电场可写入不同极化。在典型1T1C FeRAM的常规读法中，对两种初态施加同向电场，原本同向极化无需翻转；原本反向极化翻转，产生额外的极化位移电荷。通过位线响应判决，因极化可能已改变，需恢复状态。FeFET将铁电层纳入栅堆栈，极化改变阈值；选在两个阈值之间的读栅压，并施加小漏源电压，比较沟道电流而不主动翻转极化。</desc>
+<defs>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-cyan" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+<marker id="arrow-red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#a05240"/></marker>
+<marker id="arrow-gold" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#96763c"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="648" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">铁电存储：两种剩余极化状态</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">极化不是电荷跨过绝缘层后存进一个浮栅</text>
+<rect x="12" y="68" width="456" height="133" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="93" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">① 两种极化方向：撤去电场，仍保留状态</text>
+<text x="127" y="115" font-size="13.5" fill="#76568c" text-anchor="middle" font-weight="700">剩余极化向上</text>
+<rect x="60" y="122" width="134" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<rect x="60" y="132" width="134" height="33" rx="1" fill="#e5dced" stroke="#76568c" stroke-width="0.9"/>
+<rect x="60" y="165" width="134" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<path d="M93.5 160L93.5 137" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M127 160L127 137" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M160.5 160L160.5 137" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="353" y="115" font-size="13.5" fill="#76568c" text-anchor="middle" font-weight="700">剩余极化向下</text>
+<rect x="286" y="122" width="134" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<rect x="286" y="132" width="134" height="33" rx="1" fill="#e5dced" stroke="#76568c" stroke-width="0.9"/>
+<rect x="286" y="165" width="134" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<path d="M319.5 137L319.5 160" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M353 137L353 160" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M386.5 137L386.5 160" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="25" y="193" font-size="12.5" fill="#526861" text-anchor="start" font-weight="400">足够强的相反方向电场可分别写入极化；撤去仍能保持。</text>
+<rect x="12" y="210" width="456" height="226" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="235" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">② 1T1C FeRAM：用翻转时的额外电荷读取</text>
+<text x="25" y="256" font-size="12.5" fill="#526861" text-anchor="start" font-weight="400">对两种初态施加同方向读电场（图例向下）。</text>
+<text x="127" y="278" font-size="13.5" fill="#39735b" text-anchor="middle" font-weight="700">同向：不翻转</text>
+<rect x="29" y="287" width="62" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<rect x="29" y="297" width="62" height="29" rx="1" fill="#e5dced" stroke="#76568c" stroke-width="0.9"/>
+<rect x="29" y="326" width="62" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<path d="M44.5 302L44.5 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M60 302L60 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M75.5 302L75.5 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M99 311L146 311" fill="none" stroke="#09677b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<text x="123" y="301" font-size="11.5" fill="#09677b" text-anchor="middle" font-weight="700">读</text>
+<rect x="154" y="287" width="62" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<rect x="154" y="297" width="62" height="29" rx="1" fill="#e5dced" stroke="#76568c" stroke-width="0.9"/>
+<rect x="154" y="326" width="62" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<path d="M169.5 302L169.5 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M185 302L185 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M200.5 302L200.5 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="127" y="352" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">普通电容响应</text>
+<text x="353" y="278" font-size="13.5" fill="#a05240" text-anchor="middle" font-weight="700">反向：发生翻转</text>
+<rect x="255" y="287" width="62" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<rect x="255" y="297" width="62" height="29" rx="1" fill="#e5dced" stroke="#76568c" stroke-width="0.9"/>
+<rect x="255" y="326" width="62" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<path d="M270.5 321L270.5 302" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M286 321L286 302" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M301.5 321L301.5 302" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M325 311L372 311" fill="none" stroke="#09677b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<text x="349" y="301" font-size="11.5" fill="#09677b" text-anchor="middle" font-weight="700">读</text>
+<rect x="380" y="287" width="62" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<rect x="380" y="297" width="62" height="29" rx="1" fill="#e5dced" stroke="#76568c" stroke-width="0.9"/>
+<rect x="380" y="326" width="62" height="10" rx="1" fill="#b6cfb7" stroke="#39735b" stroke-width="0.9"/>
+<path d="M395.5 302L395.5 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M411 302L411 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M426.5 302L426.5 321" fill="none" stroke="#76568c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<text x="353" y="352" font-size="12.5" fill="#a05240" text-anchor="middle" font-weight="700">另有极化翻转电荷</text>
+<text x="29" y="375" font-size="11.8" fill="#39735b" text-anchor="start" font-weight="700">响应电荷</text>
+<rect x="87" y="362" width="53" height="16" rx="3" fill="#39735b" stroke="#39735b" stroke-width="0.8"/>
+<text x="255" y="375" font-size="11.8" fill="#a05240" text-anchor="start" font-weight="700">响应电荷</text>
+<rect x="313" y="362" width="116" height="16" rx="3" fill="#a05240" stroke="#a05240" stroke-width="0.8"/>
+<text x="25" y="400" font-size="12.7" fill="#173d35" text-anchor="start" font-weight="700">BL 的电荷/电压变化不同，感测电路据此判决。</text>
+<text x="25" y="421" font-size="12.2" fill="#526861" text-anchor="start" font-weight="400">常规翻转式读取会改变原状态，读后需恢复保存的数据。</text>
+<rect x="12" y="445" width="456" height="178" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="470" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">③ FeFET：让极化改变 MOS 管的导通阈值</text>
+<text x="127" y="489" font-size="13.5" fill="#09677b" text-anchor="middle" font-weight="700">例：较低阈值</text>
+<rect x="31" y="497" width="192" height="16" rx="2" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="127" y="509" font-size="10.5" fill="#39735b" text-anchor="middle" font-weight="700">栅电极</text>
+<rect x="31" y="513" width="192" height="28" rx="2" fill="#e5dced" stroke="#76568c" stroke-width="1"/>
+<text x="40" y="530" font-size="11" fill="#76568c" text-anchor="start" font-weight="700">铁电层</text>
+<path d="M125 518L125 536" fill="none" stroke="#76568c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M162 518L162 536" fill="none" stroke="#76568c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M199 518L199 536" fill="none" stroke="#76568c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<rect x="31" y="541" width="192" height="22" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+<path d="M64 552L190 552" fill="none" stroke="#09677b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<text x="127" y="580" font-size="12.5" fill="#09677b" text-anchor="middle" font-weight="700">沟道电流较大</text>
+<text x="353" y="489" font-size="13.5" fill="#76568c" text-anchor="middle" font-weight="700">例：较高阈值</text>
+<rect x="257" y="497" width="192" height="16" rx="2" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="353" y="509" font-size="10.5" fill="#39735b" text-anchor="middle" font-weight="700">栅电极</text>
+<rect x="257" y="513" width="192" height="28" rx="2" fill="#e5dced" stroke="#76568c" stroke-width="1"/>
+<text x="266" y="530" font-size="11" fill="#76568c" text-anchor="start" font-weight="700">铁电层</text>
+<path d="M351 536L351 518" fill="none" stroke="#76568c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M388 536L388 518" fill="none" stroke="#76568c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<path d="M425 536L425 518" fill="none" stroke="#76568c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+<rect x="257" y="541" width="192" height="22" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+<path d="M290 552L321 552" fill="none" stroke="#76568c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#arrow-purple)"/>
+<text x="353" y="580" font-size="12.5" fill="#76568c" text-anchor="middle" font-weight="700">沟道电流较小</text>
+<text x="25" y="600" font-size="12.5" fill="#173d35" text-anchor="start" font-weight="700">选取两阈值之间的读栅压，施加小漏源偏压。</text>
+<text x="25" y="615" font-size="12" fill="#526861" text-anchor="start" font-weight="400">读取时不主动翻转极化。图中略去选择管和界面层。</text>
+<text x="20" y="642" font-size="12" fill="#526861" text-anchor="start" font-weight="400">紫色竖箭头表示极化方向；FeRAM 与 FeFET 结构不同。</text>
+</g>
+</svg>
