@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 463" role="img" aria-labelledby="title desc">
+  <title id="title">虚拟地址选组与地址翻译可以并行进行</title>
+  <desc id="desc">甲读取虚拟地址 0x00403004。地址的低 12 位在翻译中保持不变，Cache 根据组索引 0 读出该组的 Tag、有效位和候选数据。同时 TLB 查找虚拟页号 0x403，取得物理页号 1 及权限信息。两条路径汇合，物理 Tag 1 匹配有效 Way 0，且访问许可和数据就绪检查通过，才选取偏移 4 至 7 的字节，返回整数 20。图示逻辑依赖，不规定具体电路时序。</desc>
+  <defs>
+    <marker id="blueArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="greenArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="463" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">VIPT：两条路径同时开始</text>
+    <rect x="15" y="42" width="370" height="46" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="200" y="62" font-weight="bold">甲读取 VA 0x00403004</text>
+    <text x="200" y="80" font-size="13" fill="#345b72">读 4 B，VPN 0x403，页内偏移 4</text>
+    <path d="M200 88V102H105V115" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#blueArrow)"/>
+    <path d="M200 102H295V115" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#greenArrow)"/>
+    <rect x="15" y="119" width="180" height="165" rx="7" fill="#eef2f2" stroke="#9db1b4"/>
+    <text x="105" y="141" font-size="16" font-weight="bold" fill="#345b72">地址翻译</text>
+    <rect x="23" y="152" width="164" height="49" rx="5" fill="#e4edf0" stroke="#527d91"/>
+    <text x="105" y="171" font-weight="bold" font-size="14">TLB 命中</text>
+    <text x="105" y="189" font-size="13">VPN 0x403 → PPN 1</text>
+    <path d="M105 201V216" fill="none" stroke="#527d91" stroke-width="1.7" marker-end="url(#blueArrow)"/>
+    <rect x="23" y="220" width="164" height="55" rx="5" fill="#dce9e1" stroke="#39735b"/>
+    <text x="105" y="239" font-size="14" font-weight="bold">PA 的 Tag = 1</text>
+    <text x="105" y="256" font-size="13">检查访问权限</text>
+    <text x="105" y="270" font-size="12" fill="#39735b">本例允许读取</text>
+
+    <rect x="205" y="119" width="180" height="165" rx="7" fill="#eef2f2" stroke="#9db1b4"/>
+    <text x="295" y="141" font-weight="bold" font-size="16" fill="#39735b">Cache 候选读取</text>
+    <rect x="213" y="152" width="164" height="32" rx="5" fill="#dce9e1" stroke="#39735b"/>
+    <text x="295" y="173" font-weight="bold" font-size="14">用位 [11:6] 读第 0 组</text>
+    <rect x="213" y="190" width="164" height="44" rx="5" fill="#e4edf0" stroke="#527d91"/>
+    <text x="295" y="207" font-size="13" font-weight="bold">Way 0：Tag 1，Valid 1</text>
+    <text x="295" y="224" font-size="13">候选数据含偏移 4～7</text>
+    <rect x="213" y="239" width="164" height="32" rx="5" fill="#f6e6d4" stroke="#b58b5b"/>
+    <text x="295" y="259" font-size="13" font-weight="bold" fill="#795331">Way 1：Valid 0</text>
+    <path d="M105 284V298H200V313" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#blueArrow)"/>
+    <path d="M295 284V298H200" fill="none" stroke="#39735b" stroke-width="1.8"/>
+    <rect x="15" y="317" width="370" height="61" rx="6" fill="#dce9e1" stroke="#39735b"/>
+    <text x="200" y="338" font-size="15" font-weight="bold" fill="#39735b">物理 Tag 匹配有效 Way 0</text>
+    <text x="200" y="356" font-size="13">访问许可、数据就绪等条件满足</text>
+    <text x="200" y="371" font-size="13">才使用该候选数据</text>
+    <path d="M200 378V391" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#greenArrow)"/>
+    <rect x="15" y="395" width="370" height="36" rx="6" fill="#e0ebe3" stroke="#82a18e"/>
+    <text x="190" y="418" font-size="14" font-weight="bold">选偏移 4～7 的字节，返回 A[1]</text>
+    <rect x="329" y="400" width="44" height="26" rx="4" fill="#39735b"/>
+    <text x="351" y="418" font-weight="bold" fill="#fff">20</text>
+    <text x="200" y="447" font-weight="bold" font-size="13" fill="#39735b">先读候选数据，不等于访问已经完成。</text>
+    <text x="200" y="459" font-size="11" fill="#526e64">逻辑依赖示意，不规定具体电路或时序。</text>
+  </g>
+</svg>

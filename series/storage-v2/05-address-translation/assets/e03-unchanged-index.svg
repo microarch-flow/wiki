@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" role="img" aria-labelledby="title desc">
+  <title id="title">页内偏移包含 Cache 的组索引和行内偏移</title>
+  <desc id="desc">4 KiB 页的低 12 位页内偏移在翻译前后保持不变。对 64 B 缓存行、64 组的低位索引 Cache，位 11 至 6 是组索引，位 5 至 0 是行内偏移。虚拟地址 0x00403004 的 VPN 为 0x403，组索引为 0，行内偏移为 4。翻译得到物理页号 1，组索引仍为 0，行内偏移仍为 4，物理地址为 0x1004。</desc>
+  <defs>
+    <marker id="blueArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="greenArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="340" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">选组所需的地址位不变</text>
+    <text x="200" y="49" font-size="13" fill="#526e64">4 KiB 页 · 64 B 缓存行 · 64 组</text>
+    <text x="200" y="74" font-weight="bold" fill="#345b72">虚拟地址 VA 0x00403004</text>
+    <g font-size="13">
+      <text x="101" y="95">[31:12]</text>
+      <text x="242" y="95">[11:6]</text>
+      <text x="337" y="95">[5:0]</text>
+    </g>
+    <rect x="14" y="100" width="174" height="65" rx="4" fill="#e4edf0" stroke="#527d91"/>
+    <rect x="188" y="100" width="106" height="65" rx="4" fill="#dce9e1" stroke="#39735b"/>
+    <rect x="294" y="100" width="92" height="65" rx="4" fill="#f0e4cc" stroke="#b5a17a"/>
+    <text x="101" y="119" font-size="13">虚拟页号 VPN</text>
+    <text x="241" y="119" font-size="13">组索引</text>
+    <text x="340" y="119" font-size="13">行内偏移</text>
+    <g font-weight="bold" font-size="17">
+      <text x="101" y="147">0x403</text>
+      <text x="241" y="147">0</text>
+      <text x="340" y="147">4</text>
+    </g>
+    <path d="M101 165V182" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#blueArrow)"/>
+    <rect x="23" y="186" width="156" height="37" rx="5" fill="#e4edf0" stroke="#527d91"/>
+    <text x="101" y="209" font-weight="bold" font-size="14">翻译：0x403 → 1</text>
+    <path d="M101 223V246" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#blueArrow)"/>
+    <path d="M188 169V174H386V169M241 174V246M340 174V246" fill="none" stroke="#39735b" stroke-width="1.6" marker-end="url(#greenArrow)"/>
+    <rect x="218" y="191" width="139" height="36" rx="5" fill="#f5f6ef"/>
+    <text x="287" y="205" font-weight="bold" font-size="14" fill="#39735b">低 12 位保持不变</text>
+    <text x="287" y="221" font-size="12" fill="#526e64">页内偏移 = 4 B</text>
+    <rect x="14" y="250" width="174" height="56" rx="4" fill="#e4edf0" stroke="#527d91"/>
+    <rect x="188" y="250" width="106" height="56" rx="4" fill="#dce9e1" stroke="#39735b"/>
+    <rect x="294" y="250" width="92" height="56" rx="4" fill="#f0e4cc" stroke="#b5a17a"/>
+    <text x="101" y="268" font-size="13">物理高位 Tag</text>
+    <text x="241" y="268" font-size="13">组索引</text>
+    <text x="340" y="268" font-size="13">行内偏移</text>
+    <g font-weight="bold" font-size="17">
+      <text x="101" y="294">1</text>
+      <text x="241" y="294">0</text>
+      <text x="340" y="294">4</text>
+    </g>
+    <text x="200" y="326" font-weight="bold" fill="#39735b">物理地址 PA 0x1004</text>
+  </g>
+</svg>

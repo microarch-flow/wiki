@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 315" role="img" aria-labelledby="title desc">
+  <title id="title">比较串行选组与翻译、并行选组与翻译的理想延迟</title>
+  <desc id="desc">用统一的教学假设：TLB 地址翻译及相关权限判断 2 拍，读取相应组的候选 Tag 与数据 2 拍，最终核对物理 Tag、有效状态及数据就绪，结合已取得的许可结果，选择数据并返回 1 拍。串行 PIPT 查找需要 5 拍。VIPT 从第 0 拍同时开始翻译及选组读取，两者都在第 2 拍结束，再用 1 拍核对和返回，共 3 拍。假设两种方案都命中，数据就绪且访问许可等检查通过，这些不是实际测量周期数。</desc>
+  <rect width="400" height="315" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">让选组与翻译重叠</text>
+    <text x="200" y="49" font-size="13" fill="#526e64">相同假设：翻译 2 拍，读组 2 拍，核对返回 1 拍</text>
+
+    <text x="105" y="83" text-anchor="start" font-size="15" font-weight="bold">PIPT：串行，共 5 拍</text>
+    <g stroke="#a8b9b0" stroke-width="1" stroke-dasharray="2 3">
+      <path d="M100 94V173M155 94V173M210 94V173M265 94V173M320 94V173M375 94V173"/>
+    </g>
+    <text x="92" y="110" text-anchor="end" font-size="12">翻译</text>
+    <text x="92" y="134" text-anchor="end" font-size="12">读组</text>
+    <text x="92" y="158" text-anchor="end" font-size="12">核对返回</text>
+    <rect x="100" y="95" width="110" height="23" rx="3" fill="#e4edf0" stroke="#527d91"/>
+    <text x="155" y="111" font-size="12" font-weight="bold" fill="#345b72">2 拍</text>
+    <rect x="210" y="119" width="110" height="23" rx="3" fill="#dce9e1" stroke="#39735b"/>
+    <text x="265" y="135" font-size="12" font-weight="bold" fill="#39735b">2 拍</text>
+    <rect x="320" y="143" width="55" height="23" rx="3" fill="#f0e4cc" stroke="#b5a17a"/>
+    <text x="347.5" y="159" font-size="12" font-weight="bold">1 拍</text>
+
+    <text x="105" y="194" text-anchor="start" font-size="15" font-weight="bold">VIPT：并行，共 3 拍</text>
+    <g stroke="#a8b9b0" stroke-width="1" stroke-dasharray="2 3">
+      <path d="M100 204V274M155 204V274M210 204V274M265 204V274M320 204V274M375 204V274"/>
+    </g>
+    <text x="92" y="220" text-anchor="end" font-size="12">翻译</text>
+    <text x="92" y="244" text-anchor="end" font-size="12">读组</text>
+    <text x="92" y="268" text-anchor="end" font-size="12">核对返回</text>
+    <rect x="100" y="205" width="110" height="23" rx="3" fill="#e4edf0" stroke="#527d91"/>
+    <text x="155" y="221" font-size="12" font-weight="bold" fill="#345b72">2 拍</text>
+    <rect x="100" y="229" width="110" height="23" rx="3" fill="#dce9e1" stroke="#39735b"/>
+    <text x="155" y="245" font-size="12" font-weight="bold" fill="#39735b">2 拍</text>
+    <rect x="210" y="253" width="55" height="23" rx="3" fill="#f0e4cc" stroke="#b5a17a"/>
+    <text x="237.5" y="269" font-size="12" font-weight="bold">1 拍</text>
+    <g font-size="12" fill="#526e64">
+      <text x="100" y="291">0</text><text x="155" y="291">1</text><text x="210" y="291">2</text><text x="265" y="291">3</text><text x="320" y="291">4</text><text x="375" y="291">5</text>
+    </g>
+    <text x="200" y="307" font-size="12" fill="#526e64">均命中，权限和数据就绪等条件通过；非实测周期数。</text>
+  </g>
+</svg>
