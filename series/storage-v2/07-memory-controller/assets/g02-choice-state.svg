@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="462" viewBox="0 0 500 462" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">同一 Bank 的三个命令仲裁时刻</title><desc id="desc">映射 X 中 C 是先到的块32读取，位于 Row 1、列组0；A 是后到的块1读取，位于 Row 0、列组1；B 在 CK6 到达，位于 Row 0、列组2。三笔在 Channel 0、Rank 0、Bank 0，初始 Row 0 已打开且满足旧时序。CK0，C 的 PRE 与 A 的 RD 同时合法，选择 RD A；CK5 B 未到，C 的 PRE 仍未满足六拍 tRTP；CK6 B 到达，RD B 与 PRE C 都合法，选择 RD B，最早 PRE 从 CK6 推至 CK12。仅表示关键仲裁时刻。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="460" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="31" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">同一 Bank 的三个命令仲裁时刻</text>
+<text x="18" y="55" font-size="13" fill="#526861" text-anchor="start">Channel 0 / Rank 0 / Bank 0；初始 Row 0 已打开</text>
+<rect x="12" y="69" width="154" height="77" rx="6" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="25" y="91" font-size="15" fill="#927740" text-anchor="start" font-weight="650">C：最早到达</text>
+<text x="25" y="112" font-size="14" fill="#173d35" text-anchor="start">块 32 · Row 1</text>
+<text x="25" y="132" font-size="13" fill="#526861" text-anchor="start">列组 0</text>
+<rect x="173" y="69" width="154" height="77" rx="6" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="186" y="91" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">A：随后到达</text>
+<text x="186" y="112" font-size="14" fill="#173d35" text-anchor="start">块 1 · Row 0</text>
+<text x="186" y="132" font-size="13" fill="#526861" text-anchor="start">列组 1</text>
+<rect x="334" y="69" width="154" height="77" rx="6" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="347" y="91" font-size="15" fill="#527d91" text-anchor="start" font-weight="650">B：CK6 到达</text>
+<text x="347" y="112" font-size="14" fill="#173d35" text-anchor="start">块 2 · Row 0</text>
+<text x="347" y="132" font-size="13" fill="#526861" text-anchor="start">列组 2</text>
+<rect x="12" y="160" width="476" height="83" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="185" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">CK 0</text>
+<path d="M83 173L83 208" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="95" y="182" font-size="14" fill="#927740" text-anchor="start" font-weight="650">C：PRE 合法</text>
+<text x="95" y="204" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">A：RD 合法</text>
+<rect x="372" y="172" width="102" height="35" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="423" y="194" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">发 RD A</text>
+<text x="25" y="228" font-size="13" fill="#526861" text-anchor="start">B 尚未到达；RD A 将最早 PRE 推到 CK6。</text>
+<rect x="12" y="253" width="476" height="83" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="278" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">CK 5</text>
+<path d="M83 266L83 301" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="95" y="275" font-size="14" fill="#927740" text-anchor="start" font-weight="650">C：PRE 不合法</text>
+<text x="95" y="297" font-size="14" fill="#527d91" text-anchor="start" font-weight="650">B：尚未到达</text>
+<rect x="372" y="265" width="102" height="35" rx="5" fill="#f5f6ef" stroke="#526861" stroke-width="1.2"/>
+<text x="423" y="287" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">不发命令</text>
+<text x="25" y="321" font-size="13" fill="#526861" text-anchor="start">RD A 后还没有满足 6 CK 的读后预充间隔。</text>
+<rect x="12" y="346" width="476" height="83" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="371" font-size="16" fill="#173d35" text-anchor="start" font-weight="650">CK 6</text>
+<path d="M83 359L83 394" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="95" y="368" font-size="14" fill="#927740" text-anchor="start" font-weight="650">C：PRE 合法</text>
+<text x="95" y="390" font-size="14" fill="#527d91" text-anchor="start" font-weight="650">B：RD 合法</text>
+<rect x="372" y="358" width="102" height="35" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="423" y="380" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">发 RD B</text>
+<text x="25" y="414" font-size="13" fill="#526861" text-anchor="start">B 当拍进入仲裁；RD B 将最早 PRE 推到 CK12。</text>
+<text x="18" y="449" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">先判断命令是否合法，再从合法命令中选择。</text>
+</g>
+</svg>

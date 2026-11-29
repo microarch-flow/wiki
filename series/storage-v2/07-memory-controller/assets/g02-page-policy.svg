@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="429" viewBox="0 0 500 429" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">暂时没有请求，保留打开行还是提前预充</title><desc id="desc">独立实验：Row 0 已打开，队列暂时空；最早 CK12 可以 PRE，预充和激活到 RD 都需 11 CK，下一笔请求在 CK30 到达。保留行策略 CK12 不发 PRE，CK30 到达的同行请求可发 RD30，异行请求要 PRE30、ACT41、RD52。提前关行策略 PRE12，CK23 预充就绪，CK30 任何行的新请求均可 ACT30、RD41。因此提前关行使同行 RD 晚 11 CK，使异行 RD 早 11 CK。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="427" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="30" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">暂时没有请求，留着这行还是提前关掉？</text>
+<rect x="12" y="45" width="476" height="59" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="69" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">Row 0 已打开，队列暂时空</text>
+<text x="24" y="90" font-size="13" fill="#526861" text-anchor="start">最早 CK12 可以 PRE；下一笔请求在 CK30 到达。</text>
+<rect x="103" y="115" width="190" height="99" rx="6" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<rect x="298" y="115" width="190" height="99" rx="6" fill="#f1ebf7" stroke="#76568c" stroke-width="1.2"/>
+<text x="115" y="139" font-size="16" fill="#39735b" text-anchor="start" font-weight="650">保留行 0</text>
+<text x="115" y="161" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">CK12：不发 PRE</text>
+<text x="115" y="182" font-size="13" fill="#173d35" text-anchor="start">CK30：Row 0 仍打开</text>
+<text x="310" y="139" font-size="16" fill="#76568c" text-anchor="start" font-weight="650">提前关行</text>
+<text x="310" y="161" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">CK12：发 PRE</text>
+<text x="310" y="182" font-size="13" fill="#173d35" text-anchor="start">CK23：预充就绪</text>
+<text x="310" y="201" font-size="13" fill="#173d35" text-anchor="start">CK30：Bank 未开行</text>
+<rect x="12" y="225" width="86" height="62" rx="6" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="55" y="249" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">下一笔</text>
+<text x="55" y="269" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">读 Row 0</text>
+<rect x="103" y="225" width="190" height="62" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="115" y="249" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">RD  CK30</text>
+<text x="115" y="270" font-size="13" fill="#526861" text-anchor="start">无需再次激活</text>
+<rect x="298" y="225" width="190" height="62" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="310" y="249" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">ACT CK30 → RD CK41</text>
+<text x="310" y="270" font-size="13" fill="#526861" text-anchor="start">列读晚 11 CK</text>
+<rect x="12" y="297" width="86" height="75" rx="6" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="55" y="326" font-size="12" fill="#927740" text-anchor="middle" font-weight="650">下一笔</text>
+<text x="55" y="346" font-size="13" fill="#927740" text-anchor="middle" font-weight="650">读 Row 1</text>
+<rect x="103" y="297" width="190" height="75" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="115" y="321" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">PRE CK30 → ACT CK41</text>
+<text x="115" y="342" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">→ RD CK52</text>
+<text x="115" y="360" font-size="13" fill="#526861" text-anchor="start">需要先关旧行</text>
+<rect x="298" y="297" width="190" height="75" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="310" y="321" font-size="14" fill="#76568c" text-anchor="start" font-weight="650">ACT CK30 → RD CK41</text>
+<text x="310" y="342" font-size="13" fill="#526861" text-anchor="start">列读早 11 CK</text>
+<text x="310" y="360" font-size="13" fill="#526861" text-anchor="start">预充已提前完成</text>
+<text x="18" y="397" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">相同关行决策，同行请求受损，异行请求受益。</text>
+<text x="18" y="416" font-size="12" fill="#526861" text-anchor="start">此处比较 RD 发射时刻；假定其余时序条件均满足。</text>
+</g>
+</svg>

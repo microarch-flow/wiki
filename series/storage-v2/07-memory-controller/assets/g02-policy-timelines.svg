@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="546" viewBox="0 0 500 546" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">同一批读取，两种命令调度的执行轨迹</title><desc id="desc">按事件起点排序，两列纵向位置不表示等比例时长。老请求优先（FCFS）：PRE C 0；ACT C 11；RD C 22；C DQ [33,37)；PRE A 39；ACT A 50；RD A 61；RD B 66；A DQ [72,76)；B DQ [77,81)。列命令优先（FR-FCFS 教学变体）：RD A 0；RD B 6；A DQ [11,15)；PRE C 12；B DQ [17,21)；ACT C 23；RD C 34；C DQ [45,49)。命令发射与 DQ 传输可重叠，只要满足实际约束。两种策略分别于 CK81 和 CK49 完成全部读数据的 DQ 窗口。</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="498" height="544" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#173d35" font-size="14">
+<text x="18" y="29" font-size="19" fill="#173d35" text-anchor="start" font-weight="650">同一批读取，两种命令调度的执行轨迹</text>
+<text x="18" y="52" font-size="13" fill="#526861" text-anchor="start">两列按事件起点排序，纵向距离不表示等比例时长。</text>
+<rect x="12" y="65" width="230" height="431" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="24" y="87" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">FCFS（老请求优先）</text>
+<text x="24" y="108" font-size="12" fill="#526861" text-anchor="start">先处理 C 所需的换行操作</text>
+<text x="25" y="132" font-size="12" fill="#526861" text-anchor="start" font-weight="650">CK</text>
+<text x="73" y="132" font-size="12" fill="#526861" text-anchor="start" font-weight="650">发命令 / DQ 窗口</text>
+<path d="M24 138L230 138" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="52" y="161" font-size="13" fill="#526861" text-anchor="end" font-weight="650">0</text>
+<text x="78" y="161" font-size="14" fill="#927740" text-anchor="start" font-weight="650">PRE C</text>
+<path d="M24 170L230 170" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="190" font-size="13" fill="#526861" text-anchor="end" font-weight="650">11</text>
+<text x="78" y="190" font-size="14" fill="#927740" text-anchor="start" font-weight="650">ACT C / Row 1</text>
+<path d="M24 199L230 199" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="219" font-size="13" fill="#526861" text-anchor="end" font-weight="650">22</text>
+<text x="78" y="219" font-size="14" fill="#927740" text-anchor="start" font-weight="650">RD C</text>
+<path d="M24 228L230 228" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="248" font-size="13" fill="#526861" text-anchor="end" font-weight="650">33</text>
+<rect x="71" y="231" width="157" height="24" rx="4" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="78" y="247" font-size="13" fill="#927740" text-anchor="start" font-weight="650">C DQ [33,37)</text>
+<path d="M24 257L230 257" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="277" font-size="13" fill="#526861" text-anchor="end" font-weight="650">39</text>
+<text x="78" y="277" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">PRE A</text>
+<path d="M24 286L230 286" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="306" font-size="13" fill="#526861" text-anchor="end" font-weight="650">50</text>
+<text x="78" y="306" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">ACT A / Row 0</text>
+<path d="M24 315L230 315" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="335" font-size="13" fill="#526861" text-anchor="end" font-weight="650">61</text>
+<text x="78" y="335" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">RD A</text>
+<path d="M24 344L230 344" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="364" font-size="13" fill="#526861" text-anchor="end" font-weight="650">66</text>
+<text x="78" y="364" font-size="14" fill="#527d91" text-anchor="start" font-weight="650">RD B</text>
+<path d="M24 373L230 373" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="393" font-size="13" fill="#526861" text-anchor="end" font-weight="650">72</text>
+<rect x="71" y="376" width="157" height="24" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="78" y="392" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">A DQ [72,76)</text>
+<path d="M24 402L230 402" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="52" y="422" font-size="13" fill="#526861" text-anchor="end" font-weight="650">77</text>
+<rect x="71" y="405" width="157" height="24" rx="4" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="78" y="421" font-size="13" fill="#527d91" text-anchor="start" font-weight="650">B DQ [77,81)</text>
+<rect x="24" y="443" width="206" height="40" rx="4" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="34" y="460" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">DQ 数据顺序：C → A → B</text>
+<text x="34" y="476" font-size="12" fill="#526861" text-anchor="start" font-weight="650">全部 DQ 结束：CK81</text>
+<rect x="258" y="65" width="230" height="431" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="270" y="87" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">FR-FCFS（列读优先）</text>
+<text x="270" y="108" font-size="12" fill="#526861" text-anchor="start">先复用 Row 0，再换到 Row 1</text>
+<text x="271" y="132" font-size="12" fill="#526861" text-anchor="start" font-weight="650">CK</text>
+<text x="319" y="132" font-size="12" fill="#526861" text-anchor="start" font-weight="650">发命令 / DQ 窗口</text>
+<path d="M270 138L476 138" fill="none" stroke="#c9d3c7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="298" y="161" font-size="13" fill="#526861" text-anchor="end" font-weight="650">0</text>
+<text x="324" y="161" font-size="14" fill="#39735b" text-anchor="start" font-weight="650">RD A</text>
+<path d="M270 170L476 170" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="298" y="190" font-size="13" fill="#526861" text-anchor="end" font-weight="650">6</text>
+<text x="324" y="190" font-size="14" fill="#527d91" text-anchor="start" font-weight="650">RD B</text>
+<path d="M270 199L476 199" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="298" y="219" font-size="13" fill="#526861" text-anchor="end" font-weight="650">11</text>
+<rect x="317" y="202" width="157" height="24" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="324" y="218" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">A DQ [11,15)</text>
+<path d="M270 228L476 228" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="298" y="248" font-size="13" fill="#526861" text-anchor="end" font-weight="650">12</text>
+<text x="324" y="248" font-size="14" fill="#927740" text-anchor="start" font-weight="650">PRE C</text>
+<path d="M270 257L476 257" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="298" y="277" font-size="13" fill="#526861" text-anchor="end" font-weight="650">17</text>
+<rect x="317" y="260" width="157" height="24" rx="4" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="324" y="276" font-size="13" fill="#527d91" text-anchor="start" font-weight="650">B DQ [17,21)</text>
+<path d="M270 286L476 286" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="298" y="306" font-size="13" fill="#526861" text-anchor="end" font-weight="650">23</text>
+<text x="324" y="306" font-size="14" fill="#927740" text-anchor="start" font-weight="650">ACT C / Row 1</text>
+<path d="M270 315L476 315" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="298" y="335" font-size="13" fill="#526861" text-anchor="end" font-weight="650">34</text>
+<text x="324" y="335" font-size="14" fill="#927740" text-anchor="start" font-weight="650">RD C</text>
+<path d="M270 344L476 344" fill="none" stroke="#c9d3c7" stroke-width="0.7" stroke-linecap="round"/>
+<text x="298" y="364" font-size="13" fill="#526861" text-anchor="end" font-weight="650">45</text>
+<rect x="317" y="347" width="157" height="24" rx="4" fill="#f0e4cc" stroke="#927740" stroke-width="1.2"/>
+<text x="324" y="363" font-size="13" fill="#927740" text-anchor="start" font-weight="650">C DQ [45,49)</text>
+<rect x="270" y="443" width="206" height="40" rx="4" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="280" y="460" font-size="13" fill="#173d35" text-anchor="start" font-weight="650">DQ 数据顺序：A → B → C</text>
+<text x="280" y="476" font-size="12" fill="#526861" text-anchor="start" font-weight="650">全部 DQ 结束：CK49</text>
+<text x="18" y="520" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">CK12 发 PRE 时，A 的 DQ 窗口仍在进行。</text>
+<text x="18" y="538" font-size="12" fill="#526861" text-anchor="start">括号区间含起点、不含终点；仅比较 DRAM 侧数据交付。</text>
+</g>
+</svg>
