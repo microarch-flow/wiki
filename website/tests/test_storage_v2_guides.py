@@ -1,6 +1,7 @@
 """Verify the storage reconstruction coexists with the published storage series."""
 
 from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -87,6 +88,53 @@ class StorageV2GuideTests(unittest.TestCase):
         mapped = set(re.findall(r"\]\(\.\./series/storage/([^#)]+\.md)(?:#[^)]*)?\)", plan))
         self.assertEqual(existing - mapped, set())
         self.assertTrue(all((legacy / path).is_file() for path in mapped))
+
+    def test_foundations_articles_have_navigation_search_diagrams_and_links(self):
+        route = "01-foundations"
+        directory = SOURCE / route
+        guide = (directory / "README.md").read_text(encoding="utf-8")
+        rows = re.findall(r"^\| A0[1-4] \| \[([^\]]+)\]\(([^)]+\.md)\) \|", guide, re.M)
+        self.assertEqual(len(rows), 4)
+        entries = json.loads((SITE / "search/search_index.json").read_text())["docs"]
+        guide_relative = PREFIX + route + "/"
+        guide_url = "https://site.invalid/" + guide_relative
+        body = GuideContent((SITE / guide_relative / "index.html").read_text(encoding="utf-8"))
+        for title, filename in rows:
+            relative = guide_relative + Path(filename).stem + "/"
+            url = "https://site.invalid/" + relative
+            with self.subTest(article=filename):
+                page = (SITE / relative / "index.html").read_text(encoding="utf-8")
+                self.assertIn(url, [urljoin(guide_url, link) for link in body.links])
+                self.assertIn(f'<link rel="canonical" href="https://microarch-flow.github.io/wiki/{relative}">', page)
+                indexed = [item for item in entries if unquote(item["location"]) == relative]
+                self.assertEqual(len(indexed), 1)
+                self.assertEqual(indexed[0]["title"].replace("\u200b", ""), title)
+
+                primary = page.split('<div class="md-sidebar md-sidebar--primary"', 1)[1].split(
+                    '<div class="md-sidebar md-sidebar--secondary"', 1)[0]
+                active = re.findall(r'<a\b[^>]*class="[^"]*\bmd-nav__link--active\b[^"]*"[^>]*>', primary)
+                self.assertEqual(len(active), 1)
+                self.assertIn('aria-current="page"', active[0])
+                self.assertEqual(urljoin(url, unescape(re.search(r'href="([^"]+)"', active[0])[1])), url)
+                crumb = re.search(r'<nav class="site-breadcrumbs"[^>]*>(.*?)</nav>', page, re.S)[1]
+                self.assertIn(f'<span aria-current="page">{title}</span>', crumb)
+                self.assertIn(guide_url, [urljoin(url, unescape(href)) for href in re.findall(r'href="([^"]+)"', crumb)])
+
+                content = GuideContent(page)
+                self.assertTrue(any(src.endswith(".svg") and alt for src, alt in content.images))
+                for link in [*content.links, *(src for src, _ in content.images)]:
+                    target = urlsplit(urljoin(url, link))
+                    if target.netloc != "site.invalid":
+                        continue
+                    path = SITE / unquote(target.path).lstrip("/")
+                    if path.is_dir():
+                        path /= "index.html"
+                    self.assertTrue(path.is_file(), (relative, link))
+                    if path.suffix == ".svg":
+                        self.assertEqual(ElementTree.parse(path).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+                    if path.suffix == ".html" and target.fragment:
+                        self.assertIn(f'id="{unquote(target.fragment)}"', path.read_text(encoding="utf-8"),
+                                      (relative, link))
 
     def test_existing_storage_series_stays_the_primary_entry(self):
         entries = json.loads((ROOT / "website/series.json").read_text())["series"]
