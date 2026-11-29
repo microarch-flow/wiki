@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 481" role="img" aria-labelledby="title desc">
+<title id="title">只交换 C、D 的地址，就能区分两种模型的逐请求预测</title>
+<desc id="desc">构造的留出教学参考，非真实硬件实测。全部请求在t=0 入队，A地址0映射Bank0，B地址4映射Bank1，C地址20映射Bank1，D地址16映射Bank0。Bank接纳间隔1ns，内部延迟2ns，返回每拍一笔，最早就绪和ID决定返回顺序，同拍先交付后接纳；Bank接纳依编号遍历。跟踪项至少4时，A、B、C、D依次在2、3、4、5ns交付。跟踪项为2时，t=2交付A并释放一项，Bank0的D先于Bank1的C接纳；t=3交付B并释放一项，C接纳。随后D在t=4交付，C在t=5交付。构造参考与跟踪项为2的预测一致；两种模型的批次结束时间同为5ns。</desc>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="0.6" y="0.6" width="458.8" height="479.8" rx="12" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230" y="29" font-size="19" fill="#173d35" text-anchor="middle" font-weight="700">留出轨迹：总时间相同，顺序不同</text>
+<text x="230" y="51" font-size="13" fill="#526860" text-anchor="middle">构造的教学参考；不再调参</text>
+<text x="230" y="72" font-size="13" fill="#526860" text-anchor="middle">仅交换 C、D 的地址，四笔仍在 t = 0 入队</text>
+<rect x="12" y="85" width="436" height="96" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<rect x="20" y="96" width="99" height="73" rx="6" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="69.5" y="117" font-size="17" fill="#39735b" text-anchor="middle" font-weight="700">A</text>
+<text x="69.5" y="138" font-size="14" fill="#173d35" text-anchor="middle">地址 0</text>
+<text x="69.5" y="156" font-size="13" fill="#526860" text-anchor="middle">Bank 0</text>
+<rect x="127" y="96" width="99" height="73" rx="6" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="176.5" y="117" font-size="17" fill="#39735b" text-anchor="middle" font-weight="700">B</text>
+<text x="176.5" y="138" font-size="14" fill="#173d35" text-anchor="middle">地址 4</text>
+<text x="176.5" y="156" font-size="13" fill="#526860" text-anchor="middle">Bank 1</text>
+<rect x="234" y="96" width="99" height="73" rx="6" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.1"/>
+<text x="283.5" y="117" font-size="17" fill="#925b3d" text-anchor="middle" font-weight="700">C</text>
+<text x="283.5" y="138" font-size="14" fill="#173d35" text-anchor="middle">地址 20</text>
+<text x="283.5" y="156" font-size="13" fill="#526860" text-anchor="middle">Bank 1</text>
+<rect x="341" y="96" width="99" height="73" rx="6" fill="#e0eef0" stroke="#09677b" stroke-width="1.1"/>
+<text x="390.5" y="117" font-size="17" fill="#09677b" text-anchor="middle" font-weight="700">D</text>
+<text x="390.5" y="138" font-size="14" fill="#173d35" text-anchor="middle">地址 16</text>
+<text x="390.5" y="156" font-size="13" fill="#526860" text-anchor="middle">Bank 0</text>
+<rect x="12" y="191" width="436" height="155" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="26" y="215" font-size="14" fill="#526860" text-anchor="start" font-weight="700">完整交付时刻 / ns</text>
+<text x="112" y="239" font-size="14" fill="#526860" text-anchor="middle">0</text>
+<path d="M112 246 L112 331" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="172" y="239" font-size="14" fill="#526860" text-anchor="middle">1</text>
+<path d="M172 246 L172 331" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="232" y="239" font-size="14" fill="#526860" text-anchor="middle">2</text>
+<path d="M232 246 L232 331" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="292" y="239" font-size="14" fill="#526860" text-anchor="middle">3</text>
+<path d="M292 246 L292 331" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="352" y="239" font-size="14" fill="#526860" text-anchor="middle">4</text>
+<path d="M352 246 L352 331" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="412" y="239" font-size="14" fill="#526860" text-anchor="middle">5</text>
+<path d="M412 246 L412 331" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="25" y="272" font-size="14" fill="#173d35" text-anchor="start" font-weight="700">M ≥ 4</text>
+<path d="M112 267 L412 267" fill="none" stroke="#bbc9bd" stroke-width="1.2"/>
+<rect x="214" y="255" width="36" height="24" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4"/>
+<text x="232" y="272" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">A</text>
+<rect x="274" y="255" width="36" height="24" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4"/>
+<text x="292" y="272" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">B</text>
+<rect x="334" y="255" width="36" height="24" rx="4" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.4"/>
+<text x="352" y="272" font-size="15" fill="#925b3d" text-anchor="middle" font-weight="700">C</text>
+<rect x="394" y="255" width="36" height="24" rx="4" fill="#e0eef0" stroke="#09677b" stroke-width="1.4"/>
+<text x="412" y="272" font-size="15" fill="#09677b" text-anchor="middle" font-weight="700">D</text>
+<text x="25" y="315" font-size="14" fill="#173d35" text-anchor="start" font-weight="700">M = 2</text>
+<path d="M112 310 L412 310" fill="none" stroke="#bbc9bd" stroke-width="1.2"/>
+<rect x="214" y="298" width="36" height="24" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4"/>
+<text x="232" y="315" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">A</text>
+<rect x="274" y="298" width="36" height="24" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.4"/>
+<text x="292" y="315" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">B</text>
+<rect x="334" y="298" width="36" height="24" rx="4" fill="#e0eef0" stroke="#09677b" stroke-width="1.4"/>
+<text x="352" y="315" font-size="15" fill="#09677b" text-anchor="middle" font-weight="700">D</text>
+<rect x="394" y="298" width="36" height="24" rx="4" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.4"/>
+<text x="412" y="315" font-size="15" fill="#925b3d" text-anchor="middle" font-weight="700">C</text>
+<rect x="12" y="356" width="436" height="113" rx="7" fill="#e0eef0" stroke="#abc4c6" stroke-width="1.1"/>
+<text x="26" y="380" font-size="16" fill="#09677b" text-anchor="start" font-weight="700">构造参考与 M = 2 的预测一致</text>
+<text x="26" y="403" font-size="13.5" fill="#173d35" text-anchor="start">t = 2：A 交付，释放一项；Bank 0 的 D 先接纳。</text>
+<text x="26" y="425" font-size="13.5" fill="#173d35" text-anchor="start">t = 3：B 交付，释放一项；Bank 1 的 C 再接纳。</text>
+<text x="26" y="449" font-size="14" fill="#173d35" text-anchor="start" font-weight="700">两种模型都在 5 ns 结束，但 C、D 顺序不同。</text>
+</g>
+</svg>

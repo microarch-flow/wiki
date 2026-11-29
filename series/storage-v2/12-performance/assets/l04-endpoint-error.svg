@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 505" role="img" aria-labelledby="title desc">
+<title id="title">逐请求完成时刻与仅拟合批次整体时间的区别</title>
+<desc id="desc">构造的教学参考，非真实硬件测量。A、B、C、D 均在 t=0 入队，地址分别为 0、4、16、20。原始模型返回每拍两笔，跟踪项 M 至少为4，预测交付时刻分别2、2、3、3 ns；参考交付时刻分别2、3、4、5 ns，参考减原预测的残差分别0、1、1、2 ns。把每笔预测直接加2 ns后得到4、4、5、5 ns，最后一笔完成时间与参考相同，但 A、B、C 的时刻不对齐。</desc>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="0.6" y="0.6" width="458.8" height="503.8" rx="12" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230" y="29" font-size="19" fill="#173d35" text-anchor="middle" font-weight="700">最后完成时间一样，逐笔结果呢？</text>
+<text x="230" y="51" font-size="13" fill="#526860" text-anchor="middle">构造的教学参考，非真实硬件测量</text>
+<text x="230" y="70" font-size="13" fill="#526860" text-anchor="middle">A / B / C / D 均在 t = 0 入队</text>
+<circle cx="25" cy="89" r="6" fill="#39735b" stroke="#fffdf7" stroke-width="1.4"/>
+<text x="36" y="94" font-size="14" fill="#39735b" text-anchor="start" font-weight="700">原始预测</text>
+<path d="M172 82 L179 89 L172 96 L165 89 Z" fill="#09677b" stroke="#fffdf7" stroke-width="1.2"/>
+<text x="184" y="94" font-size="14" fill="#09677b" text-anchor="start" font-weight="700">参考观测</text>
+<rect x="310" y="83" width="12" height="12" rx="1.5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.6"/>
+<text x="329" y="94" font-size="14" fill="#925b3d" text-anchor="start" font-weight="700">预测 + 2 ns</text>
+<rect x="12" y="108" width="436" height="294" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="22" y="135" font-size="13" fill="#526860" text-anchor="start">ID / 地址</text>
+<text x="229" y="135" font-size="13" fill="#526860" text-anchor="middle">完整交付时刻 / ns</text>
+<text x="413" y="128" font-size="12.5" fill="#526860" text-anchor="middle">参考 −</text>
+<text x="413" y="143" font-size="12.5" fill="#526860" text-anchor="middle">原预测</text>
+<text x="86" y="154" font-size="14" fill="#526860" text-anchor="middle">0</text>
+<path d="M86 162 L86 386" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="143" y="154" font-size="14" fill="#526860" text-anchor="middle">1</text>
+<path d="M143 162 L143 386" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="200" y="154" font-size="14" fill="#526860" text-anchor="middle">2</text>
+<path d="M200 162 L200 386" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="257" y="154" font-size="14" fill="#526860" text-anchor="middle">3</text>
+<path d="M257 162 L257 386" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="314" y="154" font-size="14" fill="#526860" text-anchor="middle">4</text>
+<path d="M314 162 L314 386" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="371" y="154" font-size="14" fill="#526860" text-anchor="middle">5</text>
+<path d="M371 162 L371 386" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="23" y="185" font-size="15" fill="#173d35" text-anchor="start" font-weight="700">A</text>
+<text x="23" y="202" font-size="12.5" fill="#526860" text-anchor="start">@0</text>
+<path d="M85 186 L373 186" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<circle cx="200" cy="173" r="6" fill="#39735b" stroke="#fffdf7" stroke-width="1.4"/>
+<path d="M200 179 L207 186 L200 193 L193 186 Z" fill="#09677b" stroke="#fffdf7" stroke-width="1.2"/>
+<rect x="308" y="193" width="12" height="12" rx="1.5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.6"/>
+<text x="413" y="191" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">+0</text>
+<text x="23" y="241" font-size="15" fill="#173d35" text-anchor="start" font-weight="700">B</text>
+<text x="23" y="258" font-size="12.5" fill="#526860" text-anchor="start">@4</text>
+<path d="M85 242 L373 242" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<circle cx="200" cy="229" r="6" fill="#39735b" stroke="#fffdf7" stroke-width="1.4"/>
+<path d="M257 235 L264 242 L257 249 L250 242 Z" fill="#09677b" stroke="#fffdf7" stroke-width="1.2"/>
+<rect x="308" y="249" width="12" height="12" rx="1.5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.6"/>
+<text x="413" y="247" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">+1</text>
+<text x="23" y="297" font-size="15" fill="#173d35" text-anchor="start" font-weight="700">C</text>
+<text x="23" y="314" font-size="12.5" fill="#526860" text-anchor="start">@16</text>
+<path d="M85 298 L373 298" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<circle cx="257" cy="285" r="6" fill="#39735b" stroke="#fffdf7" stroke-width="1.4"/>
+<path d="M314 291 L321 298 L314 305 L307 298 Z" fill="#09677b" stroke="#fffdf7" stroke-width="1.2"/>
+<rect x="365" y="305" width="12" height="12" rx="1.5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.6"/>
+<text x="413" y="303" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">+1</text>
+<text x="23" y="353" font-size="15" fill="#173d35" text-anchor="start" font-weight="700">D</text>
+<text x="23" y="370" font-size="12.5" fill="#526860" text-anchor="start">@20</text>
+<path d="M85 354 L373 354" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<circle cx="257" cy="341" r="6" fill="#39735b" stroke="#fffdf7" stroke-width="1.4"/>
+<path d="M371 347 L378 354 L371 361 L364 354 Z" fill="#09677b" stroke="#fffdf7" stroke-width="1.2"/>
+<rect x="365" y="361" width="12" height="12" rx="1.5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.6"/>
+<text x="413" y="359" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">+2</text>
+<path d="M385 161 L385 386" fill="none" stroke="#bbc9bd" stroke-width="1"/>
+<rect x="12" y="412" width="436" height="81" rx="7" fill="#e0eef0" stroke="#abc4c6" stroke-width="1.1"/>
+<text x="26" y="435" font-size="16" fill="#09677b" text-anchor="start" font-weight="700">原始模型 3 ns，参考观测 5 ns</text>
+<text x="26" y="456" font-size="14" fill="#173d35" text-anchor="start">直接给每笔预测增加 2 ns，也会得到 5 ns，</text>
+<text x="26" y="477" font-size="14" fill="#173d35" text-anchor="start">但 A、B、C 的交付时刻均未对齐。</text>
+</g>
+</svg>
