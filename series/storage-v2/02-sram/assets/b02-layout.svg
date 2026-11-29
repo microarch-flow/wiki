@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="589" viewBox="0 0 600 589" role="img" aria-labelledby="title desc">
+<title id="title">相同容量，两种阵列形状</title><desc id="desc">64 行×32 列每行一字和 16 行×128 列每行四字都保存 2048 bit；字地址5等于 000101，后者高四位选择第1行，低两位选择第1组，实际目标为 W5、C32~C63。蓝紫色线示意相同列的位线共享范围，非版图比例。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="587" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" text-anchor="start" fill="#213c36" font-weight="700">相同的 64 个字，两种排布方式</text>
+<text x="20" y="63" font-size="17" text-anchor="start" fill="#526860" font-weight="400">256 B = 64 × 32 bit = 2,048 bit。</text>
+<rect x="14" y="82" width="212" height="310" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<rect x="238" y="82" width="348" height="310" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="25" y="110" font-size="20" text-anchor="start" fill="#213c36" font-weight="700">每行一个字</text>
+<text x="25" y="135" font-size="17" text-anchor="start" fill="#526860" font-weight="600">64 行 × 32 列</text>
+<text x="250" y="110" font-size="20" text-anchor="start" fill="#213c36" font-weight="700">每行四个字</text>
+<text x="250" y="135" font-size="17" text-anchor="start" fill="#526860" font-weight="600">16 行 × 128 列</text>
+<text x="29" y="166" font-size="15" text-anchor="start" fill="#526860" font-weight="500">行 0</text>
+<rect x="84" y="147" width="108" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="138" y="167" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W0</text>
+<text x="29" y="197" font-size="15" text-anchor="start" fill="#526860" font-weight="500">行 1</text>
+<rect x="84" y="178" width="108" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="138" y="198" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W1</text>
+<text x="29" y="228" font-size="15" text-anchor="start" fill="#526860" font-weight="500">…</text>
+<rect x="84" y="209" width="108" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="138" y="229" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">…</text>
+<text x="29" y="259" font-size="15" text-anchor="start" fill="#526860" font-weight="500">行 5</text>
+<rect x="84" y="240" width="108" height="28" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="2"/>
+<text x="138" y="260" font-size="17" text-anchor="middle" fill="#315b49" font-weight="650">W5</text>
+<text x="29" y="290" font-size="15" text-anchor="start" fill="#526860" font-weight="500">…</text>
+<rect x="84" y="271" width="108" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="138" y="291" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">…</text>
+<text x="29" y="321" font-size="15" text-anchor="start" fill="#526860" font-weight="500">行 63</text>
+<rect x="84" y="302" width="108" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="138" y="322" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W63</text>
+<path d="M207 149V329" stroke="#795591" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196 149L218 149" stroke="#795591" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196 329L218 329" stroke="#795591" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25" y="357" font-size="16" text-anchor="start" fill="#526860" font-weight="400">每条位线连接</text>
+<text x="25" y="378" font-size="18" text-anchor="start" fill="#795591" font-weight="700">64 个单元</text>
+<text x="342.5" y="154" font-size="15" text-anchor="middle" fill="#526860" font-weight="600">组0</text>
+<text x="405.5" y="154" font-size="15" text-anchor="middle" fill="#526860" font-weight="600">组1</text>
+<text x="468.5" y="154" font-size="15" text-anchor="middle" fill="#526860" font-weight="600">组2</text>
+<text x="531.5" y="154" font-size="15" text-anchor="middle" fill="#526860" font-weight="600">组3</text>
+<text x="251" y="180" font-size="15" text-anchor="start" fill="#526860" font-weight="500">行 0</text>
+<rect x="311" y="161" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="341.5" y="181" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W0</text>
+<rect x="374" y="161" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="404.5" y="181" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W1</text>
+<rect x="437" y="161" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="467.5" y="181" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W2</text>
+<rect x="500" y="161" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="530.5" y="181" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W3</text>
+<text x="251" y="211" font-size="15" text-anchor="start" fill="#526860" font-weight="500">行 1</text>
+<rect x="311" y="192" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="341.5" y="212" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W4</text>
+<rect x="374" y="192" width="61" height="28" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="2"/>
+<text x="404.5" y="212" font-size="17" text-anchor="middle" fill="#315b49" font-weight="650">W5</text>
+<rect x="437" y="192" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="467.5" y="212" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W6</text>
+<rect x="500" y="192" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="530.5" y="212" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W7</text>
+<text x="251" y="242" font-size="15" text-anchor="start" fill="#526860" font-weight="500">行 2</text>
+<rect x="311" y="223" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="341.5" y="243" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W8</text>
+<rect x="374" y="223" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="404.5" y="243" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W9</text>
+<rect x="437" y="223" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="467.5" y="243" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W10</text>
+<rect x="500" y="223" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="530.5" y="243" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W11</text>
+<text x="251" y="273" font-size="15" text-anchor="start" fill="#526860" font-weight="500">…</text>
+<rect x="311" y="254" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="341.5" y="274" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">…</text>
+<rect x="374" y="254" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="404.5" y="274" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">…</text>
+<rect x="437" y="254" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="467.5" y="274" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">…</text>
+<rect x="500" y="254" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="530.5" y="274" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">…</text>
+<text x="251" y="304" font-size="15" text-anchor="start" fill="#526860" font-weight="500">行 15</text>
+<rect x="311" y="285" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="341.5" y="305" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W60</text>
+<rect x="374" y="285" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="404.5" y="305" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W61</text>
+<rect x="437" y="285" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="467.5" y="305" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W62</text>
+<rect x="500" y="285" width="61" height="28" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="530.5" y="305" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">W63</text>
+<path d="M576 162V315" stroke="#795591" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M567 162L582 162" stroke="#795591" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M567 315L582 315" stroke="#795591" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="357" font-size="17" text-anchor="start" fill="#795591" font-weight="700">每条位线连接 16 个单元</text>
+<text x="250" y="378" font-size="16" text-anchor="start" fill="#526860" font-weight="400">但须额外选择哪一个字组</text>
+<rect x="14" y="406" width="572" height="140" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="28" y="433" font-size="20" text-anchor="start" fill="#213c36" font-weight="700">现在读取字地址 5（W5）</text>
+<rect x="28" y="448" width="126" height="43" rx="6" fill="#eee4f3" stroke="#795591" stroke-width="1.3"/>
+<text x="91.0" y="476.98" font-size="22" text-anchor="middle" fill="#795591" font-weight="650">0001</text>
+<rect x="163" y="448" width="75" height="43" rx="6" fill="#dcebe0" stroke="#315b49" stroke-width="1.3"/>
+<text x="200.5" y="476.98" font-size="22" text-anchor="middle" fill="#315b49" font-weight="650">01</text>
+<path d="M91 492L91 508" stroke="#795591" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M200 492L200 508" stroke="#315b49" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="91" y="532" font-size="19" text-anchor="middle" fill="#795591" font-weight="700">行 1</text>
+<text x="199" y="532" font-size="19" text-anchor="middle" fill="#315b49" font-weight="700">组 1</text>
+<text x="267" y="466" font-size="18" text-anchor="start" fill="#795591" font-weight="600">WL1 选中一行</text>
+<text x="267" y="492" font-size="19" text-anchor="start" fill="#315b49" font-weight="700">目标为列 C32～C63</text>
+<text x="267" y="518" font-size="17" text-anchor="start" fill="#526860" font-weight="400">（一组 32 个 bit）</text>
+<text x="20" y="569" font-size="16" text-anchor="start" fill="#526860" font-weight="400">每格代表 32 个 bit；省略部分行，不按版图比例绘制。</text>
+</g>
+</svg>

@@ -3,7 +3,7 @@ digraph knowledge {
   node [shape=box, style="rounded,filled", color="#82a18e", fillcolor="#e0ebe3", fontcolor="#173d35", penwidth=1.3, fontname="Noto Sans CJK SC", fontsize=15, margin="0.13,0.10"];
   edge [color="#396b55", penwidth=1.4, arrowsize=.65];
   B01 [label="6T 单元：保持、读写\n初稿完成", fillcolor="#c9dfcf", color="#59826c"];
-  B02 [label="SRAM 阵列"];
+  B02 [label="SRAM 阵列：行列选择\n初稿完成", fillcolor="#c9dfcf", color="#59826c"];
   B03 [label="宏接口"];
   B04 [label="多端口与 Bank"];
   C01 [label="寄存器文件", fillcolor="#edece3", color="#a2aa9e"];

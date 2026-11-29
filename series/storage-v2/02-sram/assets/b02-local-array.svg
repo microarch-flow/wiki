@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="528" viewBox="0 0 600 528" role="img" aria-labelledby="title desc">
+<title id="title">固定容量的阵列分割可缩短各局部位线</title><desc id="desc">单个16×128阵列，每个位线对连接16个单元。另一组织将相同容量划为两个8×128局部阵列，局部位线对只连接8个单元，各自有局部外围，随后共享字输出；只表示线路组织，不承诺独立并发。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="526" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" text-anchor="start" fill="#213c36" font-weight="700">缩短位线：把同样的容量分成小阵列</text>
+<text x="20" y="63" font-size="17" text-anchor="start" fill="#526860" font-weight="400">此例仍为 2,048 bit，外部仍可只有一条 32 bit 输出通路。</text>
+<rect x="14" y="82" width="230" height="368" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<rect x="256" y="82" width="330" height="368" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="28" y="111" font-size="20" text-anchor="start" fill="#213c36" font-weight="700">一个局部阵列</text>
+<text x="270" y="111" font-size="20" text-anchor="start" fill="#213c36" font-weight="700">两个局部阵列</text>
+<rect x="32" y="136" width="194" height="186" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<path d="M32 147.625L226 147.625" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 159.25L226 159.25" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 170.875L226 170.875" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 182.5L226 182.5" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 194.125L226 194.125" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 205.75L226 205.75" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 217.375L226 217.375" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 229.0L226 229.0" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 240.625L226 240.625" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 252.25L226 252.25" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 263.875L226 263.875" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 275.5L226 275.5" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 287.125L226 287.125" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 298.75L226 298.75" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 310.375L226 310.375" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 138L66 319" stroke="#795591" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87 138L87 319" stroke="#795591" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="119" y="199" font-size="19" text-anchor="middle" fill="#315b49" font-weight="700">16 × 128</text>
+<text x="129" y="226" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">每对位线</text>
+<text x="129" y="250" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">挂接 16 个单元</text>
+<path d="M66 322L66 337" stroke="#795591" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87 322L87 337" stroke="#795591" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="338" width="194" height="48" rx="6" fill="#edf0eb" stroke="#315b49" stroke-width="1.3"/>
+<text x="129.0" y="368.12" font-size="18" text-anchor="middle" fill="#315b49" font-weight="650">一套局部外围</text>
+<path d="M129 387L129 414" stroke="#315b49" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="129" y="438" font-size="17" text-anchor="middle" fill="#315b49" font-weight="650">32 bit 输出</text>
+<rect x="270" y="136" width="147" height="105" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<path d="M270 149.125L417 149.125" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 162.25L417 162.25" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 175.375L417 175.375" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 188.5L417 188.5" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 201.625L417 201.625" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 214.75L417 214.75" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 227.875L417 227.875" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 138L290 239" stroke="#795591" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M306 138L306 239" stroke="#795591" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="357" y="171" font-size="19" text-anchor="middle" fill="#315b49" font-weight="700">8 × 128</text>
+<text x="357" y="199" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">挂接 8 个</text>
+<text x="357" y="220" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">单元</text>
+<path d="M290 241L290 260" stroke="#795591" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M306 241L306 260" stroke="#795591" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="262" width="147" height="47" rx="6" fill="#edf0eb" stroke="#315b49" stroke-width="1.3"/>
+<text x="343.5" y="291.28" font-size="17" text-anchor="middle" fill="#315b49" font-weight="650">局部外围</text>
+<path d="M343 309V327H421V342" stroke="#315b49" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" />
+<rect x="425" y="136" width="147" height="105" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<path d="M425 149.125L572 149.125" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 162.25L572 162.25" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 175.375L572 175.375" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 188.5L572 188.5" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 201.625L572 201.625" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 214.75L572 214.75" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 227.875L572 227.875" stroke="#bbc9bd" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M445 138L445 239" stroke="#795591" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M461 138L461 239" stroke="#795591" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="512" y="171" font-size="19" text-anchor="middle" fill="#315b49" font-weight="700">8 × 128</text>
+<text x="512" y="199" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">挂接 8 个</text>
+<text x="512" y="220" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">单元</text>
+<path d="M445 241L445 260" stroke="#795591" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M461 241L461 260" stroke="#795591" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="425" y="262" width="147" height="47" rx="6" fill="#edf0eb" stroke="#315b49" stroke-width="1.3"/>
+<text x="498.5" y="291.28" font-size="17" text-anchor="middle" fill="#315b49" font-weight="650">局部外围</text>
+<path d="M498 309V327H421V342" stroke="#315b49" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" />
+<rect x="323" y="344" width="196" height="42" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<text x="421" y="372" font-size="18" text-anchor="middle" fill="#315b49" font-weight="700">共享输出选择</text>
+<path d="M421 386L421 413" stroke="#315b49" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="421" y="438" font-size="17" text-anchor="middle" fill="#315b49" font-weight="650">32 bit 输出</text>
+<text x="20" y="480" font-size="17" text-anchor="start" fill="#795591" font-weight="650">收益：每条局部位线挂接更少的单元，电容负载可能降低。</text>
+<text x="20" y="505" font-size="16" text-anchor="start" fill="#526860" font-weight="400">代价：需要更多局部外围和跨块选择线路；不代表自动支持并发。</text>
+</g>
+</svg>

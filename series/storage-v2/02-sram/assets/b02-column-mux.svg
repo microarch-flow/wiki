@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="675" viewBox="0 0 600 675" role="img" aria-labelledby="title desc">
+<title id="title">用同一个组选控制32路列选择器</title><desc id="desc">组1同时选择每个输出位对应的C(32+j)；示例SA0接C32，SA1接C33，SA31接C63。放大SA0的四选一位线对开关，只连接C32的BL与BLB，感测放大器比较两者输出1。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="673" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" text-anchor="start" fill="#213c36" font-weight="700">组 1 选中 32 对位线，再分别感测</text>
+<text x="20" y="63" font-size="17" text-anchor="start" fill="#526860" font-weight="400">每个输出位 j，从 Cj、C(32+j)、C(64+j)、C(96+j) 中选一列。</text>
+<rect x="14" y="80" width="572" height="251" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="128.5" y="119" font-size="17" text-anchor="middle" fill="#526860" font-weight="700">组 0</text>
+<rect x="170" y="96" width="71" height="207" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.5"/>
+<text x="205.5" y="119" font-size="17" text-anchor="middle" fill="#315b49" font-weight="700">组 1</text>
+<text x="282.5" y="119" font-size="17" text-anchor="middle" fill="#526860" font-weight="700">组 2</text>
+<text x="359.5" y="119" font-size="17" text-anchor="middle" fill="#526860" font-weight="700">组 3</text>
+<text x="32" y="120" font-size="17" text-anchor="start" fill="#526860" font-weight="600">位</text>
+<text x="432" y="120" font-size="17" text-anchor="middle" fill="#526860" font-weight="600">感放</text>
+<text x="550" y="120" font-size="17" text-anchor="middle" fill="#526860" font-weight="600">输出</text>
+<text x="35" y="170" font-size="19" text-anchor="start" fill="#213c36" font-weight="700">0</text>
+<rect x="96" y="146" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="128.5" y="170" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C0</text>
+<rect x="173" y="146" width="65" height="37" rx="4" fill="#f1f8ee" stroke="#39735b" stroke-width="2"/>
+<text x="205.5" y="170" font-size="17" text-anchor="middle" fill="#315b49" font-weight="700">C32</text>
+<rect x="250" y="146" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="282.5" y="170" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C64</text>
+<rect x="327" y="146" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="359.5" y="170" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C96</text>
+<rect x="409" y="146" width="68" height="37" rx="6" fill="#dceff2" stroke="#09677b" stroke-width="1.3"/>
+<text x="443.0" y="169.94" font-size="16" text-anchor="middle" fill="#09677b" font-weight="650">SA0</text>
+<path d="M477 165L500 165" stroke="#09677b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="508" y="171" font-size="17" text-anchor="start" fill="#09677b" font-weight="600">DQ0</text>
+<text x="35" y="223" font-size="19" text-anchor="start" fill="#213c36" font-weight="700">1</text>
+<rect x="96" y="199" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="128.5" y="223" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C1</text>
+<rect x="173" y="199" width="65" height="37" rx="4" fill="#f1f8ee" stroke="#39735b" stroke-width="2"/>
+<text x="205.5" y="223" font-size="17" text-anchor="middle" fill="#315b49" font-weight="700">C33</text>
+<rect x="250" y="199" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="282.5" y="223" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C65</text>
+<rect x="327" y="199" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="359.5" y="223" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C97</text>
+<rect x="409" y="199" width="68" height="37" rx="6" fill="#dceff2" stroke="#09677b" stroke-width="1.3"/>
+<text x="443.0" y="222.94" font-size="16" text-anchor="middle" fill="#09677b" font-weight="650">SA1</text>
+<path d="M477 218L500 218" stroke="#09677b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="508" y="224" font-size="17" text-anchor="start" fill="#09677b" font-weight="600">DQ1</text>
+<text x="34" y="261" font-size="17" text-anchor="start" fill="#526860" font-weight="400">…</text>
+<text x="443" y="261" font-size="17" text-anchor="start" fill="#526860" font-weight="middle">…</text>
+<text x="550" y="261" font-size="17" text-anchor="start" fill="#526860" font-weight="middle">…</text>
+<text x="35" y="286" font-size="19" text-anchor="start" fill="#213c36" font-weight="700">31</text>
+<rect x="96" y="262" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="128.5" y="286" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C31</text>
+<rect x="173" y="262" width="65" height="37" rx="4" fill="#f1f8ee" stroke="#39735b" stroke-width="2"/>
+<text x="205.5" y="286" font-size="17" text-anchor="middle" fill="#315b49" font-weight="700">C63</text>
+<rect x="250" y="262" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="282.5" y="286" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C95</text>
+<rect x="327" y="262" width="65" height="37" rx="4" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1"/>
+<text x="359.5" y="286" font-size="17" text-anchor="middle" fill="#213c36" font-weight="500">C127</text>
+<rect x="409" y="262" width="68" height="37" rx="6" fill="#dceff2" stroke="#09677b" stroke-width="1.3"/>
+<text x="443.0" y="285.94" font-size="16" text-anchor="middle" fill="#09677b" font-weight="650">SA31</text>
+<path d="M477 281L500 281" stroke="#09677b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="508" y="287" font-size="17" text-anchor="start" fill="#09677b" font-weight="600">DQ31</text>
+<text x="24" y="324" font-size="16" text-anchor="start" fill="#526860" font-weight="400">深绿色表示组选为 1 时，这一通道接入的那一对位线。</text>
+<rect x="14" y="343" width="572" height="291" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="28" y="374" font-size="20" text-anchor="start" fill="#213c36" font-weight="700">放大第 0 位的四选一电路</text>
+<text x="28" y="399" font-size="16" text-anchor="start" fill="#526860" font-weight="400">每个输入由 BL、BLB 两根导线组成。</text>
+<rect x="243" y="420" width="103" height="162" rx="9" fill="#e6efea" stroke="#39735b" stroke-width="1.8"/>
+<text x="294" y="455" font-size="19" text-anchor="middle" fill="#315b49" font-weight="700">4 选 1</text>
+<text x="294" y="480" font-size="17" text-anchor="middle" fill="#315b49" font-weight="650">成对选择</text>
+<text x="294" y="556" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">组选 = 01</text>
+<text x="29" y="442" font-size="18" text-anchor="start" fill="#526860" font-weight="700">C0</text>
+<path d="M97 433L243 433" stroke="#89978e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97 441L243 441" stroke="#89978e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="109" y="426" font-size="14" text-anchor="start" fill="#526860" font-weight="500">不选</text>
+<text x="29" y="484" font-size="18" text-anchor="start" fill="#315b49" font-weight="700">C32</text>
+<path d="M97 475L243 475" stroke="#39735b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97 483L243 483" stroke="#39735b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="467" font-size="15" text-anchor="start" fill="#315b49" font-weight="650">BL 高 / BLB 下降</text>
+<text x="29" y="526" font-size="18" text-anchor="start" fill="#526860" font-weight="700">C64</text>
+<path d="M97 517L243 517" stroke="#89978e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97 525L243 525" stroke="#89978e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="109" y="510" font-size="14" text-anchor="start" fill="#526860" font-weight="500">不选</text>
+<text x="29" y="568" font-size="18" text-anchor="start" fill="#526860" font-weight="700">C96</text>
+<path d="M97 559L243 559" stroke="#89978e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97 567L243 567" stroke="#89978e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="109" y="552" font-size="14" text-anchor="start" fill="#526860" font-weight="500">不选</text>
+<path d="M346 493L408 493" stroke="#39735b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M346 501L408 501" stroke="#39735b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="375" y="482" font-size="14" text-anchor="middle" fill="#315b49" font-weight="600">BL/BLB</text>
+<rect x="408" y="469" width="84" height="57" rx="6" fill="#dceff2" stroke="#09677b" stroke-width="1.3"/>
+<text x="450.0" y="504.3" font-size="20" text-anchor="middle" fill="#09677b" font-weight="650">SA0</text>
+<path d="M492 497L522 497" stroke="#09677b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="548" y="505" font-size="24" text-anchor="middle" fill="#09677b" font-weight="700">1</text>
+<text x="548" y="531" font-size="15" text-anchor="middle" fill="#09677b" font-weight="600">DQ0</text>
+<text x="27" y="610" font-size="16" text-anchor="start" fill="#526860" font-weight="400">组选由地址低两位译出；放大器只判决被选中的位线对。</text>
+<text x="20" y="656" font-size="17" text-anchor="start" fill="#213c36" font-weight="650">其余 96 对位线仍可能产生差分，但不会接入此组感放。</text>
+</g>
+</svg>

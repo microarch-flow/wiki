@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="683" viewBox="0 0 600 683" role="img" aria-labelledby="title desc">
+<title id="title">写入只有组选中的字；同行未选字也会遇到读扰动</title><desc id="desc">例：W5从1写到0。组1的32对位线由写驱动持续驱动BL=0和BLB=1；其他三组的位线双高预充并释放，不接写驱动。WL1为高，同行W4 W6 W7的访问管接入位线，但读扰动不致翻转时保持原值。WL0及其他未选行字线为低，不接入位线。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="598" height="681" rx="14" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="20" y="35" font-size="24" text-anchor="start" fill="#213c36" font-weight="700">写 W5 = 0：拉高 WL1，只驱动组 1</text>
+<text x="20" y="63" font-size="17" text-anchor="start" fill="#526860" font-weight="400">同行的其他字也被选通，但它们的位线上没有写数据。</text>
+<rect x="14" y="82" width="572" height="351" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="152.5" y="113" font-size="18" text-anchor="middle" fill="#526860" font-weight="700">组 0</text>
+<text x="152.5" y="136" font-size="15" text-anchor="middle" fill="#526860" font-weight="500">C0～31</text>
+<rect x="97" y="149" width="111" height="80" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="152.5" y="177" font-size="16" text-anchor="middle" fill="#526860" font-weight="650">双高预充</text>
+<text x="152.5" y="199" font-size="16" text-anchor="middle" fill="#526860" font-weight="650">后释放</text>
+<text x="152.5" y="221" font-size="14" text-anchor="middle" fill="#526860" font-weight="500">无写驱动</text>
+<path d="M148.5 229L148.5 401" stroke="#89978e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156.5 229L156.5 401" stroke="#89978e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="270.5" y="113" font-size="18" text-anchor="middle" fill="#315b49" font-weight="700">组 1</text>
+<text x="270.5" y="136" font-size="15" text-anchor="middle" fill="#526860" font-weight="500">C32～63</text>
+<rect x="215" y="149" width="111" height="80" rx="6" fill="#fbe7d7" stroke="#974622" stroke-width="1.5"/>
+<text x="270.5" y="174" font-size="16" text-anchor="middle" fill="#974622" font-weight="700">32 路写驱动</text>
+<text x="270.5" y="196" font-size="16" text-anchor="middle" fill="#974622" font-weight="650">BL = 0</text>
+<text x="270.5" y="216" font-size="16" text-anchor="middle" fill="#974622" font-weight="650">BLB = 1</text>
+<path d="M266.5 229L266.5 401" stroke="#974622" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274.5 229L274.5 401" stroke="#974622" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="388.5" y="113" font-size="18" text-anchor="middle" fill="#526860" font-weight="700">组 2</text>
+<text x="388.5" y="136" font-size="15" text-anchor="middle" fill="#526860" font-weight="500">C64～95</text>
+<rect x="333" y="149" width="111" height="80" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="388.5" y="177" font-size="16" text-anchor="middle" fill="#526860" font-weight="650">双高预充</text>
+<text x="388.5" y="199" font-size="16" text-anchor="middle" fill="#526860" font-weight="650">后释放</text>
+<text x="388.5" y="221" font-size="14" text-anchor="middle" fill="#526860" font-weight="500">无写驱动</text>
+<path d="M384.5 229L384.5 401" stroke="#89978e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392.5 229L392.5 401" stroke="#89978e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506.5" y="113" font-size="18" text-anchor="middle" fill="#526860" font-weight="700">组 3</text>
+<text x="506.5" y="136" font-size="15" text-anchor="middle" fill="#526860" font-weight="500">C96～127</text>
+<rect x="451" y="149" width="111" height="80" rx="6" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="506.5" y="177" font-size="16" text-anchor="middle" fill="#526860" font-weight="650">双高预充</text>
+<text x="506.5" y="199" font-size="16" text-anchor="middle" fill="#526860" font-weight="650">后释放</text>
+<text x="506.5" y="221" font-size="14" text-anchor="middle" fill="#526860" font-weight="500">无写驱动</text>
+<path d="M502.5 229L502.5 401" stroke="#89978e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510.5 229L510.5 401" stroke="#89978e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="243" width="64" height="47" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="54" y="262" font-size="16" text-anchor="middle" fill="#526860" font-weight="700">WL0</text>
+<text x="54" y="281" font-size="15" text-anchor="middle" fill="#526860" font-weight="700">低</text>
+<path d="M86 242L572 242" stroke="#89978e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" />
+<rect x="97" y="247" width="111" height="36" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="152.5" y="270" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">W0 保持</text>
+<rect x="215" y="247" width="111" height="36" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="270.5" y="270" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">W1 保持</text>
+<rect x="333" y="247" width="111" height="36" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="388.5" y="270" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">W2 保持</text>
+<rect x="451" y="247" width="111" height="36" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="506.5" y="270" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">W3 保持</text>
+<rect x="22" y="297" width="64" height="47" rx="5" fill="#eee4f3" stroke="#795591" stroke-width="1.2"/>
+<text x="54" y="316" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">WL1</text>
+<text x="54" y="335" font-size="15" text-anchor="middle" fill="#795591" font-weight="700">高</text>
+<path d="M86 296L572 296" stroke="#795591" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" />
+<rect x="97" y="301" width="111" height="36" rx="5" fill="#eee4f3" stroke="#795591" stroke-width="1.8"/>
+<text x="152.5" y="324" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">W4 保持</text>
+<rect x="215" y="301" width="111" height="36" rx="5" fill="#fbe7d7" stroke="#974622" stroke-width="1.8"/>
+<text x="270.5" y="324" font-size="16" text-anchor="middle" fill="#974622" font-weight="700">W5 改写</text>
+<rect x="333" y="301" width="111" height="36" rx="5" fill="#eee4f3" stroke="#795591" stroke-width="1.8"/>
+<text x="388.5" y="324" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">W6 保持</text>
+<rect x="451" y="301" width="111" height="36" rx="5" fill="#eee4f3" stroke="#795591" stroke-width="1.8"/>
+<text x="506.5" y="324" font-size="16" text-anchor="middle" fill="#795591" font-weight="700">W7 保持</text>
+<rect x="22" y="351" width="64" height="47" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="54" y="370" font-size="16" text-anchor="middle" fill="#526860" font-weight="700">WL2</text>
+<text x="54" y="389" font-size="15" text-anchor="middle" fill="#526860" font-weight="700">低</text>
+<path d="M86 350L572 350" stroke="#89978e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" />
+<rect x="97" y="355" width="111" height="36" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="152.5" y="378" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">W8 保持</text>
+<rect x="215" y="355" width="111" height="36" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="270.5" y="378" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">W9 保持</text>
+<rect x="333" y="355" width="111" height="36" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="388.5" y="378" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">W10 保持</text>
+<rect x="451" y="355" width="111" height="36" rx="5" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="506.5" y="378" font-size="16" text-anchor="middle" fill="#526860" font-weight="500">W11 保持</text>
+<text x="24" y="418" font-size="15" text-anchor="start" fill="#526860" font-weight="400">每个框代表 32 个单元；两条线代表该组的 32 对位线。</text>
+<rect x="14" y="448" width="572" height="190" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.5"/>
+<text x="29" y="478" font-size="20" text-anchor="start" fill="#213c36" font-weight="700">观察两类单元</text>
+<rect x="26" y="492" width="268" height="128" rx="7" fill="#fbe7d7" stroke="#974622" stroke-width="1.5"/>
+<rect x="307" y="492" width="267" height="128" rx="7" fill="#eee4f3" stroke="#795591" stroke-width="1.5"/>
+<text x="39" y="517" font-size="16" text-anchor="start" fill="#974622" font-weight="700">目标 C32（W5 的 bit 0）</text>
+<text x="39" y="542" font-size="16" text-anchor="start" fill="#213c36" font-weight="600">先 BL=0、BLB=1</text>
+<text x="39" y="565" font-size="15" text-anchor="start" fill="#213c36" font-weight="500">WL1 高，写驱动翻转单元</text>
+<rect x="39" y="578" width="240" height="29" rx="6" fill="#fffdf7" stroke="#974622" stroke-width="1.3"/>
+<text x="159.0" y="598.62" font-size="18" text-anchor="middle" fill="#974622" font-weight="650">Q：1 → 0</text>
+<text x="321" y="517" font-size="16" text-anchor="start" fill="#795591" font-weight="700">同行 C65（W6 的 bit 1）</text>
+<text x="321" y="542" font-size="16" text-anchor="start" fill="#213c36" font-weight="600">双高预充后释放位线</text>
+<text x="321" y="565" font-size="15" text-anchor="start" fill="#213c36" font-weight="500">WL1 高，可能出现读扰动</text>
+<rect x="321" y="578" width="240" height="29" rx="6" fill="#fffdf7" stroke="#795591" stroke-width="1.3"/>
+<text x="441.0" y="598.28" font-size="17" text-anchor="middle" fill="#795591" font-weight="650">Q：1 → 1（保持）</text>
+<text x="20" y="662" font-size="16" text-anchor="start" fill="#526860" font-weight="400">非目标单元须能承受选通期间的扰动；WL 低的行被隔离。</text>
+</g>
+</svg>
