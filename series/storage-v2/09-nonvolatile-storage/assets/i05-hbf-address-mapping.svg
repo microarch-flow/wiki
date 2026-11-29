@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="574" viewBox="0 0 480 574" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">16 个 host Channel 的 4 KiB 轮转条带映射</title>
+  <desc id="desc">这是人为构造的 host 侧映射，不是 OCP HBF 的强制地址位布局：假设 16 个 host Channel，分别编号 0 到 15，每 4 KiB 作为一个条带，以 channel 号依次轮转。前 64 KiB（全局地址 0x0000 至 0xFFFF）中的 16 个条带分散到全部 16 个 Channel，在各自 Channel 局部地址空间中的 page 序号均为 0。全局 0x5000 选择 channel 5，局部 page 0，页内偏移 0，局部字节地址 0x0000；全局 0x10000 选择 channel 0，局部 page 1，页内偏移 0，局部字节地址 0x1000。之后仍需由 base die 将局部地址映射到内部存储资源。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="572" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">全局地址怎样分到各 Channel？</text>
+    <text x="20" y="54" font-size="13.5" fill="#526861">教学假设：16 个 host Channel，每 4 KiB 轮转一次</text>
+    <rect x="12" y="68" width="456" height="250" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="92" font-size="16" fill="#173d35" font-weight="700">前 64 KiB：16 个连续条带</text>
+    <text x="24" y="111" font-size="13.5" fill="#526861">每个条带对应不同 Channel 的局部 page 0</text>
+    <rect x="24" y="121" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="75" y="136" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x0000</text>
+    <text x="75" y="151" font-size="13" fill="#09677b" text-anchor="middle">Channel 0</text>
+    <rect x="134" y="121" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="185" y="136" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x1000</text>
+    <text x="185" y="151" font-size="13" fill="#09677b" text-anchor="middle">Channel 1</text>
+    <rect x="244" y="121" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="295" y="136" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x2000</text>
+    <text x="295" y="151" font-size="13" fill="#09677b" text-anchor="middle">Channel 2</text>
+    <rect x="354" y="121" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="405" y="136" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x3000</text>
+    <text x="405" y="151" font-size="13" fill="#09677b" text-anchor="middle">Channel 3</text>
+    <rect x="24" y="166" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="75" y="181" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x4000</text>
+    <text x="75" y="196" font-size="13" fill="#09677b" text-anchor="middle">Channel 4</text>
+    <rect x="134" y="166" width="102" height="39" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="2"/>
+    <text x="185" y="181" font-size="12.8" fill="#39735b" font-weight="700" text-anchor="middle">0x5000</text>
+    <text x="185" y="196" font-size="13" fill="#39735b" text-anchor="middle">Channel 5</text>
+    <rect x="244" y="166" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="295" y="181" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x6000</text>
+    <text x="295" y="196" font-size="13" fill="#09677b" text-anchor="middle">Channel 6</text>
+    <rect x="354" y="166" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="405" y="181" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x7000</text>
+    <text x="405" y="196" font-size="13" fill="#09677b" text-anchor="middle">Channel 7</text>
+    <rect x="24" y="211" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="75" y="226" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x8000</text>
+    <text x="75" y="241" font-size="13" fill="#09677b" text-anchor="middle">Channel 8</text>
+    <rect x="134" y="211" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="185" y="226" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0x9000</text>
+    <text x="185" y="241" font-size="13" fill="#09677b" text-anchor="middle">Channel 9</text>
+    <rect x="244" y="211" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="295" y="226" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0xA000</text>
+    <text x="295" y="241" font-size="13" fill="#09677b" text-anchor="middle">Channel 10</text>
+    <rect x="354" y="211" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="405" y="226" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0xB000</text>
+    <text x="405" y="241" font-size="13" fill="#09677b" text-anchor="middle">Channel 11</text>
+    <rect x="24" y="256" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="75" y="271" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0xC000</text>
+    <text x="75" y="286" font-size="13" fill="#09677b" text-anchor="middle">Channel 12</text>
+    <rect x="134" y="256" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="185" y="271" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0xD000</text>
+    <text x="185" y="286" font-size="13" fill="#09677b" text-anchor="middle">Channel 13</text>
+    <rect x="244" y="256" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="295" y="271" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0xE000</text>
+    <text x="295" y="286" font-size="13" fill="#09677b" text-anchor="middle">Channel 14</text>
+    <rect x="354" y="256" width="102" height="39" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="405" y="271" font-size="12.8" fill="#09677b" font-weight="700" text-anchor="middle">0xF000</text>
+    <text x="405" y="286" font-size="13" fill="#09677b" text-anchor="middle">Channel 15</text>
+    <text x="24" y="309" font-size="13" fill="#526861">0x0000–0xFFFF：所有条带都分布到不同 Channel。</text>
+    <rect x="12" y="328" width="456" height="176" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="351" font-size="16" fill="#173d35" font-weight="700">观察两个地址的映射结果</text>
+    <rect x="24" y="364" width="202" height="115" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="36" y="385" font-size="15" fill="#39735b" font-weight="700">全局地址 0x5000</text>
+    <text x="36" y="408" font-size="15" fill="#39735b" font-weight="700">Channel 5</text>
+    <text x="36" y="429" font-size="14" fill="#39735b">局部 page 0</text>
+    <text x="36" y="450" font-size="13" fill="#39735b" font-weight="700">局部字节地址：0x0000</text>
+    <rect x="242" y="364" width="214" height="115" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="254" y="385" font-size="15" fill="#09677b" font-weight="700">全局地址 0x10000</text>
+    <text x="254" y="408" font-size="14.5" fill="#09677b" font-weight="700">Channel 0（重新轮转）</text>
+    <text x="254" y="429" font-size="14" fill="#09677b">局部 page 1</text>
+    <text x="254" y="450" font-size="13" fill="#09677b" font-weight="700">局部字节地址：0x1000</text>
+    <text x="24" y="493" font-size="13" fill="#526861">这两个地址都位于各自 4 KiB 页的起点。</text>
+    <rect x="12" y="516" width="456" height="47" rx="6" fill="#f0f2eb" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="535" font-size="13.5" fill="#173d35" font-weight="700">这里只是 host 侧地址布局，不是 OCP 强制映射。</text>
+    <text x="24" y="552" font-size="13" fill="#526861">base die 还须按局部地址查找内部存储资源。</text>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="660" viewBox="0 0 480 660" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">HBF 的分层结构与读取通路</title>
+  <desc id="desc">功能示意，基于 OCP HBF v0.7.0。xPU 一侧完成全局字节地址到 host channel 与该 channel 的局部地址的分配。host channel 0、5、15 等通过 UCIe 与 HBF 的 base die 通信；base die 处理各 channel 的请求，按局部地址调度内部存储资源并进行读取缓存和 ECC 处理。经内部通路与 TSV，命令传到多层堆叠的 NAND core die，数据和状态沿相反方向返回。图不规定控制、缓存、ECC 的实际物理分布和流水，也不规定每个 channel 与某一个 core die 一一对应；不是封装布线或固定物理布局。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="658" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">HBF：读取请求怎样到达 NAND？</text>
+    <text x="20" y="54" font-size="13" fill="#526861">功能示意，非芯片物理布局（以 OCP HBF v0.7 为例）</text>
+    <rect x="12" y="68" width="456" height="83" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="92" font-size="17" fill="#173d35" font-weight="700">计算芯片 / xPU</text>
+    <rect x="24" y="103" width="432" height="36" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="240" y="125" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">全局地址 → host Channel + 局部地址</text>
+    <text x="444" y="92" font-size="13.2" fill="#526861" font-weight="700" text-anchor="end">AXI over UCIe</text>
+    <path d="M74 151 V183" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <path d="M105 183 V151" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="26" y="185" width="128" height="34" rx="5" fill="#fffdf7" stroke="#09677b" stroke-width="1.2"/>
+    <text x="90" y="207" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">Channel 0</text>
+    <path d="M224 151 V183" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <path d="M255 183 V151" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="176" y="185" width="128" height="34" rx="5" fill="#fffdf7" stroke="#09677b" stroke-width="1.2"/>
+    <text x="240" y="207" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">Channel 5</text>
+    <path d="M374 151 V183" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <path d="M405 183 V151" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="326" y="185" width="128" height="34" rx="5" fill="#fffdf7" stroke="#09677b" stroke-width="1.2"/>
+    <text x="390" y="207" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">Channel 15</text>
+    <text x="163" y="207" font-size="13" fill="#526861" font-weight="700" text-anchor="middle">…</text>
+    <text x="313" y="207" font-size="13" fill="#526861" font-weight="700" text-anchor="middle">…</text>
+    <rect x="12" y="251" width="456" height="163" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="275" font-size="17" fill="#173d35" font-weight="700">HBF base die</text>
+    <text x="24" y="295" font-size="13.5" fill="#526861">按各 Channel 的局部地址管理内部存储资源</text>
+    <path d="M74 219 V249" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <path d="M105 249 V221" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="26" y="306" width="128" height="73" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="90" y="326" font-size="13" fill="#09677b" font-weight="700" text-anchor="middle">Channel 0</text>
+    <text x="90" y="348" font-size="13.5" fill="#09677b" font-weight="700" text-anchor="middle">处理 / 调度</text>
+    <text x="90" y="367" font-size="13.5" fill="#09677b" text-anchor="middle">缓存 / ECC</text>
+    <path d="M224 219 V249" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <path d="M255 249 V221" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="176" y="306" width="128" height="73" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="240" y="326" font-size="13" fill="#09677b" font-weight="700" text-anchor="middle">Channel 5</text>
+    <text x="240" y="348" font-size="13.5" fill="#09677b" font-weight="700" text-anchor="middle">处理 / 调度</text>
+    <text x="240" y="367" font-size="13.5" fill="#09677b" text-anchor="middle">缓存 / ECC</text>
+    <path d="M374 219 V249" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <path d="M405 249 V221" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="326" y="306" width="128" height="73" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="390" y="326" font-size="13" fill="#09677b" font-weight="700" text-anchor="middle">Channel 15</text>
+    <text x="390" y="348" font-size="13.5" fill="#09677b" font-weight="700" text-anchor="middle">处理 / 调度</text>
+    <text x="390" y="367" font-size="13.5" fill="#09677b" text-anchor="middle">缓存 / ECC</text>
+    <text x="163" y="346" font-size="13" fill="#526861" font-weight="700" text-anchor="middle">…</text>
+    <text x="313" y="346" font-size="13" fill="#526861" font-weight="700" text-anchor="middle">…</text>
+    <text x="240" y="399" font-size="13" fill="#526861" text-anchor="middle">逻辑功能划分，不规定实际共享或分布方式</text>
+    <path d="M214 414 V435" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <path d="M266 435 V414" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="12" y="436" width="456" height="37" rx="5" fill="#f0f2eb" stroke="#89978e" stroke-width="1.2"/>
+    <text x="240" y="459" font-size="14" fill="#173d35" font-weight="700" text-anchor="middle">内部目标选择与数据通路 / TSV 堆叠互连</text>
+    <path d="M214 473 V496" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <path d="M266 496 V473" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="12" y="497" width="456" height="112" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="519" font-size="15.5" fill="#173d35" font-weight="700">NAND core die stack（多层裸片）</text>
+    <rect x="32" y="529" width="404" height="20" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="234" y="544" font-size="13.5" fill="#39735b" font-weight="700" text-anchor="middle">Core die：阵列与读取外围电路</text>
+    <rect x="40" y="553" width="404" height="20" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="242" y="568" font-size="13.5" fill="#39735b" font-weight="700" text-anchor="middle">Core die：阵列与读取外围电路</text>
+    <rect x="48" y="577" width="404" height="20" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="250" y="592" font-size="13.5" fill="#39735b" text-anchor="middle">… 其余 NAND core die …</text>
+    <path d="M24 625 H48" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <text x="56" y="629" font-size="13" fill="#09677b">请求 / 命令</text>
+    <path d="M197 625 H221" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <text x="229" y="629" font-size="13" fill="#39735b">数据 / 状态返回</text>
+    <text x="20" y="648" font-size="13.5" fill="#526861" font-weight="700">Host Channel 与 core die 不必一一对应。</text>
+  </g>
+</svg>

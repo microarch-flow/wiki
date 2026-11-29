@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="917" viewBox="0 0 480 917" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">一次 4 KiB HBF 读取的请求、感测与返回</title>
+  <desc id="desc">教学模型假设 16 个 host channel、4 KiB 轮转条带；xPU 请求全局字节地址 0x5000～0x5FFF，在 Channel 5 局部字节地址 0～0xFFF。以 64 B 非 burst 读事务为例，首个请求 ID 0、地址 0，触发 base die 缓存未命中，base die 根据该 channel 的内部资源映射调度目标 NAND page；core die 感测 4 KiB 数据进入 NAND page buffer。内部数据经过 ECC 处理与 base die bank cache，base die 返回请求所需的 64 B、ID 和响应状态。随后的同页读 ID 1、地址 0x40 若命中 base die 缓存则可直接返回，无需再感测；在缓存仍保留、成功响应的本例中可继续复用，xPU 按各响应 ID 关联数据位置、检查状态并收齐 64×64 B 后完成。图不规定实际流水位置或缓存命中保证，也不表示 64 个请求必须同时在途。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="915" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">一次 4 KiB HBF 读取</text>
+    <text x="20" y="54" font-size="14" fill="#09677b" font-weight="700">全局 0x5000–0x5FFF → Channel 5 / 局部页 0</text>
+    <text x="20" y="73" font-size="13" fill="#526861">以 64 B 读事务为例：首请求 miss，后续同页命中</text>
+    <rect x="14" y="85" width="128" height="42" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <rect x="176" y="85" width="128" height="42" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <rect x="338" y="85" width="128" height="42" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="78" y="111" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">xPU</text>
+    <text x="240" y="111" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">Base die</text>
+    <text x="402" y="111" font-size="15" fill="#173d35" font-weight="700" text-anchor="middle">NAND core die</text>
+    <path d="M78 127 V789 M240 127 V789 M402 127 V789" fill="none" stroke="#89978e" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="159" y="146" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">① 读 64 B</text>
+    <path d="M78 156 H237" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <text x="159" y="176" font-size="13.3" fill="#09677b" text-anchor="middle">局部字节地址 0x0，ID 0</text>
+    <rect x="173" y="190" width="134" height="72" rx="6" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="240" y="210" font-size="14" fill="#805c22" font-weight="700" text-anchor="middle">② Cache miss</text>
+    <text x="240" y="232" font-size="13.5" fill="#805c22" text-anchor="middle">局部地址映射</text>
+    <text x="240" y="249" font-size="13.5" fill="#805c22" text-anchor="middle">与内部调度</text>
+    <text x="321" y="276" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">发出 NAND 读取</text>
+    <path d="M240 286 H399" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <rect x="338" y="305" width="128" height="81" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="402" y="326" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">③ 阵列感测</text>
+    <text x="402" y="348" font-size="13.5" fill="#39735b" font-weight="700" text-anchor="middle">4 KiB 数据页</text>
+    <text x="402" y="369" font-size="13.5" fill="#39735b" text-anchor="middle">Page buffer</text>
+    <text x="321" y="404" font-size="14" fill="#39735b" font-weight="700" text-anchor="middle">内部数据返回</text>
+    <path d="M402 415 H243" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <rect x="169" y="433" width="142" height="68" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="240" y="455" font-size="14.5" fill="#39735b" font-weight="700" text-anchor="middle">④ ECC 与缓存</text>
+    <text x="240" y="478" font-size="13.5" fill="#39735b" font-weight="700" text-anchor="middle">Bank cache</text>
+    <text x="159" y="519" font-size="14.5" fill="#39735b" font-weight="700" text-anchor="middle">⑤ 响应 64 B</text>
+    <path d="M240 529 H81" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <text x="159" y="549" font-size="13.5" fill="#39735b" text-anchor="middle">ID 0 + 状态</text>
+    <rect x="18" y="567" width="444" height="33" rx="5" fill="#f0f2eb" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="240" y="588" font-size="13" fill="#526861" font-weight="700" text-anchor="middle">若同页数据仍在缓存，可复用前面的阵列读取结果。</text>
+    <text x="159" y="619" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">⑥ 后续读 64 B</text>
+    <path d="M78 630 H237" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <text x="159" y="650" font-size="13" fill="#09677b" text-anchor="middle">局部字节地址 0x40，ID 1</text>
+    <rect x="173" y="666" width="134" height="54" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="240" y="686" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">Cache hit</text>
+    <text x="240" y="707" font-size="13.5" fill="#09677b" text-anchor="middle">无需再次感测</text>
+    <text x="159" y="739" font-size="14.5" fill="#39735b" font-weight="700" text-anchor="middle">⑦ 响应 64 B</text>
+    <path d="M240 749 H81" fill="none" stroke="#39735b" stroke-width="2.0" marker-end="url(#green)"/>
+    <text x="159" y="769" font-size="13.5" fill="#39735b" text-anchor="middle">ID 1 + 状态</text>
+    <rect x="12" y="791" width="456" height="83" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="813" font-size="16" fill="#173d35" font-weight="700">全部 64 个 64 B 事务完成</text>
+    <text x="24" y="835" font-size="13.5" fill="#526861">xPU 按 ID 关联数据位置，检查响应状态。</text>
+    <text x="24" y="855" font-size="13.5" fill="#526861">收齐 4 KiB 后，本次完整权重数据可供后续计算。</text>
+    <text x="20" y="891" font-size="13" fill="#526861">仅示意依赖关系；不要求所有事务同时在途。</text>
+    <text x="20" y="908" font-size="12.5" fill="#526861">假设缓存保留且读取成功，不限定真实实现的流水顺序。</text>
+  </g>
+</svg>
