@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 674" role="img" aria-labelledby="title desc">
+  <title id="title">两轮计算中的权重、激活、部分和及结果驻留</title>
+  <desc id="desc">P0 和 P1 各负责一行结果；当前共享权重槽 A 先保存 W 第 0 列 (3,5,2,1)，随后在两单元均完成当前列的最后一次使用后，被 W 第 1 列 (1,2,3,4) 覆盖。P0 与 P1 各自的 X 行跨两轮保留。第一轮各自清零累加器后，P0 依次得到 6、11、17、21，P1 依次得到 3、13、15、17；第二轮清零后分别得到 2、4、13、29 和 1、5、8、16。每个最终结果写入各自局部输出槽，第一轮完成一项，第二轮完成两项，每项 2 B、每单元最终保存 4 B，直到安全写回。本图仅标示先后关系，不代表固定执行拍数。</desc>
+  <defs>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="672" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="22" fill="#173d35" font-weight="700" text-anchor="start">不同数据何时还能被覆盖？</text>
+    <rect x="15" y="51" width="530" height="562" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="219" y="80" font-size="18" fill="#173d35" font-weight="700" text-anchor="middle">第 1 轮：j = 0</text>
+    <text x="427" y="80" font-size="18" fill="#173d35" font-weight="700" text-anchor="middle">第 2 轮：j = 1</text>
+    <text x="25" y="112" font-size="16" fill="#173d35" font-weight="700" text-anchor="start">私有激活</text>
+    <rect x="112" y="92" width="420" height="77" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="322" y="117" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">P0：[2, 1, 3, 4]；P1：[1, 2, 1, 2]</text>
+    <text x="322" y="143" font-size="16" fill="#39735b" text-anchor="middle">每个单元 4 B，跨两轮保留</text>
+    <text x="25" y="202" font-size="16" fill="#173d35" font-weight="700" text-anchor="start">共享权重</text>
+    <rect x="112" y="186" width="202" height="77" rx="8" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="213" y="208" font-size="15" fill="#925b3d" font-weight="700" text-anchor="middle">A：0x2004 ～ 0x2007</text>
+    <rect x="122.0" y="218" width="43.2" height="32" rx="5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="143.6" y="240.0" font-size="18" fill="#925b3d" font-weight="700" text-anchor="middle">3</text>
+    <rect x="168.2" y="218" width="43.2" height="32" rx="5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="189.9" y="240.0" font-size="18" fill="#925b3d" font-weight="700" text-anchor="middle">5</text>
+    <rect x="214.5" y="218" width="43.2" height="32" rx="5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="236.1" y="240.0" font-size="18" fill="#925b3d" font-weight="700" text-anchor="middle">2</text>
+    <rect x="260.8" y="218" width="43.2" height="32" rx="5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="282.4" y="240.0" font-size="18" fill="#925b3d" font-weight="700" text-anchor="middle">1</text>
+    <rect x="330" y="186" width="202" height="77" rx="8" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="431" y="208" font-size="15" fill="#925b3d" font-weight="700" text-anchor="middle">A：0x2004 ～ 0x2007</text>
+    <rect x="340.0" y="218" width="43.2" height="32" rx="5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="361.6" y="240.0" font-size="18" fill="#925b3d" font-weight="700" text-anchor="middle">1</text>
+    <rect x="386.2" y="218" width="43.2" height="32" rx="5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="407.9" y="240.0" font-size="18" fill="#925b3d" font-weight="700" text-anchor="middle">2</text>
+    <rect x="432.5" y="218" width="43.2" height="32" rx="5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="454.1" y="240.0" font-size="18" fill="#925b3d" font-weight="700" text-anchor="middle">3</text>
+    <rect x="478.8" y="218" width="43.2" height="32" rx="5" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="500.4" y="240.0" font-size="18" fill="#925b3d" font-weight="700" text-anchor="middle">4</text>
+    <path d="M314 237 H327" fill="none" stroke="#925b3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+    <text x="322" y="284" font-size="15" fill="#925b3d" font-weight="700" text-anchor="middle">两个单元都用完第 0 列后才允许覆盖 A</text>
+    <path d="M322 264 V268" fill="none" stroke="#925b3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="25" y="320" font-size="16" fill="#173d35" font-weight="700" text-anchor="start">P0 ACC</text>
+    <text x="25" y="368" font-size="16" fill="#173d35" font-weight="700" text-anchor="start">P1 ACC</text>
+    <rect x="112" y="304" width="202" height="37" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="213" y="328" font-size="15" fill="#39735b" font-weight="700" text-anchor="middle">0 → 6 → 11 → 17 → 21</text>
+    <rect x="330" y="304" width="202" height="37" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="431" y="328" font-size="15" fill="#39735b" font-weight="700" text-anchor="middle">0 → 2 → 4 → 13 → 29</text>
+    <rect x="112" y="352" width="202" height="37" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="213" y="376" font-size="15" fill="#09677b" font-weight="700" text-anchor="middle">0 → 3 → 13 → 15 → 17</text>
+    <rect x="330" y="352" width="202" height="37" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="431" y="376" font-size="15" fill="#09677b" font-weight="700" text-anchor="middle">0 → 1 → 5 → 8 → 16</text>
+    <text x="322" y="410" font-size="15" fill="#526860" text-anchor="middle">每轮先清零；部分和随 k 更新，最后一值才是结果</text>
+    <text x="25" y="457" font-size="16" fill="#173d35" font-weight="700" text-anchor="start">P0 输出</text>
+    <text x="25" y="524" font-size="16" fill="#173d35" font-weight="700" text-anchor="start">P1 输出</text>
+    <rect x="112" y="427" width="202" height="54" rx="7" fill="#fffdf7" stroke="#39735b" stroke-width="1.3"/>
+    <text x="124" y="445" font-size="14" fill="#39735b" font-weight="700" text-anchor="start">Y 第 0 行（4 B 槽）</text>
+    <rect x="135.0" y="450" width="76.5" height="24" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="173.2" y="468.0" font-size="18" fill="#39735b" font-weight="700" text-anchor="middle">21</text>
+    <rect x="214.5" y="450" width="76.5" height="24" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="252.8" y="468.0" font-size="18" fill="#39735b" font-weight="700" text-anchor="middle">—</text>
+    <rect x="330" y="427" width="202" height="54" rx="7" fill="#fffdf7" stroke="#39735b" stroke-width="1.3"/>
+    <text x="342" y="445" font-size="14" fill="#39735b" font-weight="700" text-anchor="start">Y 第 0 行（4 B 槽）</text>
+    <rect x="353.0" y="450" width="76.5" height="24" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="391.2" y="468.0" font-size="18" fill="#39735b" font-weight="700" text-anchor="middle">21</text>
+    <rect x="432.5" y="450" width="76.5" height="24" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="470.8" y="468.0" font-size="18" fill="#39735b" font-weight="700" text-anchor="middle">29</text>
+    <rect x="112" y="494" width="202" height="54" rx="7" fill="#fffdf7" stroke="#09677b" stroke-width="1.3"/>
+    <text x="124" y="512" font-size="14" fill="#09677b" font-weight="700" text-anchor="start">Y 第 1 行（4 B 槽）</text>
+    <rect x="135.0" y="517" width="76.5" height="24" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="173.2" y="535.0" font-size="18" fill="#09677b" font-weight="700" text-anchor="middle">17</text>
+    <rect x="214.5" y="517" width="76.5" height="24" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="252.8" y="535.0" font-size="18" fill="#09677b" font-weight="700" text-anchor="middle">—</text>
+    <rect x="330" y="494" width="202" height="54" rx="7" fill="#fffdf7" stroke="#09677b" stroke-width="1.3"/>
+    <text x="342" y="512" font-size="14" fill="#09677b" font-weight="700" text-anchor="start">Y 第 1 行（4 B 槽）</text>
+    <rect x="353.0" y="517" width="76.5" height="24" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="391.2" y="535.0" font-size="18" fill="#09677b" font-weight="700" text-anchor="middle">17</text>
+    <rect x="432.5" y="517" width="76.5" height="24" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="470.8" y="535.0" font-size="18" fill="#09677b" font-weight="700" text-anchor="middle">16</text>
+    <path d="M314 454 H327" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <path d="M314 521 H327" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <text x="322" y="572" font-size="15" fill="#526860" text-anchor="middle">两个单元各自保留已完成的 16 bit 结果</text>
+    <text x="322" y="595" font-size="15" fill="#526860" text-anchor="middle">直到后续消费者取走或安全写回</text>
+    <text x="280" y="640" font-size="15" fill="#526860" text-anchor="middle">图示为逻辑先后顺序，不代表具体时钟周期</text>
+    <text x="280" y="659" font-size="15" fill="#526860" text-anchor="middle">“—”表示尚未生成；位宽仅用于本例的输出槽</text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 638" role="img" aria-labelledby="title desc">
+  <title id="title">分段计算中部分和保留与额外保存恢复的路径</title>
+  <desc id="desc">第一轮的 k=0,1 完成后，P0、P1 的 ACC 分别为 11、13。如果后续仍可使用原 ACC，直接处理 k=2,3，得到输出 21、17。如果期间另一工作需要复用 ACC，则在覆盖前把 16 bit 教学部分和分别写到两个单元的本地 SRAM（各 2 B），允许中间任务使用 ACC，再读出恢复为 11、13，继续处理 k=2,3，同样得到 21、17。右侧保存和恢复是额外读写，仅在原部分和无法在 ACC 或其他可用寄存器中保持且需随后继续计算的这个示例中发生。箭头表示步骤先后，而不是固定时钟周期。</desc>
+  <defs>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="636" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="22" fill="#173d35" font-weight="700" text-anchor="start">部分和要留下来，还是先写走？</text>
+    <rect x="15" y="51" width="257" height="516" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <rect x="288" y="51" width="257" height="516" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="143.5" y="77" font-size="18" fill="#173d35" font-weight="700" text-anchor="middle">① 保留原 ACC</text>
+    <text x="416.5" y="77" font-size="17" fill="#173d35" font-weight="700" text-anchor="middle">② 中途另一任务复用 ACC</text>
+    <rect x="28" y="94" width="231" height="35" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="143.5" y="116.94" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">完成 k = 0, 1</text>
+    <path d="M143.5 129 V139" fill="none" stroke="#526860" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+    <rect x="28" y="143" width="231" height="55" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="143.5" y="165" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">当前部分和保留在 ACC</text>
+    <text x="143.5" y="187" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">P0：11　P1：13</text>
+    <rect x="301" y="94" width="231" height="35" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="416.5" y="116.94" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">完成 k = 0, 1</text>
+    <path d="M416.5 129 V139" fill="none" stroke="#526860" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+    <rect x="301" y="143" width="231" height="55" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="416.5" y="165" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">当前部分和保留在 ACC</text>
+    <text x="416.5" y="187" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">P0：11　P1：13</text>
+    <path d="M143.5 198 V253" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <text x="156" y="229" font-size="15" fill="#39735b" font-weight="700" text-anchor="start">无需写出</text>
+    <rect x="28" y="257" width="231" height="49" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="143.5" y="287.28" font-size="17" fill="#173d35" font-weight="700" text-anchor="middle">直接继续 k = 2, 3</text>
+    <path d="M143.5 306 V489" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <text x="156" y="380" font-size="15" fill="#39735b" text-anchor="start">原部分和仍在</text>
+    <rect x="28" y="493" width="231" height="58" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="143.5" y="516" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">完成第 0 列</text>
+    <text x="143.5" y="538" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">P0：21　P1：17</text>
+    <path d="M416.5 198 V216" fill="none" stroke="#925b3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+    <text x="430" y="212" font-size="15" fill="#925b3d" font-weight="700" text-anchor="start">写出</text>
+    <rect x="301" y="220" width="231" height="59" rx="8" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="416.5" y="242" font-size="15" fill="#925b3d" font-weight="700" text-anchor="middle">各自本地 SRAM 保存部分和</text>
+    <text x="416.5" y="264" font-size="15" fill="#925b3d" text-anchor="middle">P0：11（2 B）；P1：13（2 B）</text>
+    <path d="M416.5 279 V295" fill="none" stroke="#526860" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+    <rect x="301" y="299" width="231" height="40" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="416.5" y="324.78" font-size="17" fill="#173d35" font-weight="700" text-anchor="middle">另一任务使用 ACC</text>
+    <path d="M416.5 339 V356" fill="none" stroke="#925b3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+    <text x="430" y="352" font-size="15" fill="#925b3d" font-weight="700" text-anchor="start">恢复</text>
+    <rect x="301" y="360" width="231" height="48" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="416.5" y="380" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">读回并恢复 ACC</text>
+    <text x="416.5" y="399" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">P0：11　P1：13</text>
+    <path d="M416.5 408 V423" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <rect x="301" y="427" width="231" height="36" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="416.5" y="450.78" font-size="17" fill="#173d35" font-weight="700" text-anchor="middle">继续 k = 2, 3</text>
+    <path d="M416.5 463 V489" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <rect x="301" y="493" width="231" height="58" rx="8" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="416.5" y="516" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">完成第 0 列</text>
+    <text x="416.5" y="538" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">P0：21　P1：17</text>
+    <text x="280" y="590" font-size="15" fill="#526860" text-anchor="middle">箭头表示操作先后，只有右侧增加本地读写</text>
+    <text x="280" y="613" font-size="15" fill="#526860" font-weight="700" text-anchor="middle">仅因 k 被分段并不要求保存到 SRAM</text>
+  </g>
+</svg>
