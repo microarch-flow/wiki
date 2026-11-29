@@ -8,7 +8,7 @@ digraph knowledge {
   B04 [label="SRAM 端口组织", fillcolor="#edf1df"];
   C01 [label="寄存器文件\n初稿完成", fillcolor="#c9dfcf", color="#59826c"];
   C02 [label="显式数据放置\n初稿完成", fillcolor="#c9dfcf", color="#59826c"];
-  C03 [label="共享与资源竞争"];
+  C03 [label="共享与资源竞争\n初稿完成", fillcolor="#c9dfcf", color="#59826c"];
   { rank=same; C01; C02; }
   A02 -> C01;
   A03 -> C01;

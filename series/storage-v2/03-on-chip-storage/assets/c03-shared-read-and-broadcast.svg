@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 504" role="img" aria-labelledby="title desc">
+<title id="title">同址读取可以合并，但同 Bank 不同字不能用广播替代</title><desc id="desc">假设两个计算单元 P0/P1 均可访问共享存储。一次1 B同址请求，两个请求同读0x2004的W[0,0]=3；支持合并及广播时一次物理读，在存储器边界交付1 B有效数据，两个消费者合计接收2 B。另一个例子请求0x2005及0x200D，分别属于同一Bank的不同4 B字；该1R读口模型需要分两次接纳，分别交付5及2，无法以同址广播代替。</desc>
+<defs>
+<marker id="ink-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#213c36"/></marker>
+<marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+<marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+<marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9f5b2b"/></marker>
+<marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+<marker id="light-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#89978e"/></marker>
+<marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a03934"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="568" height="502" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="18" y="34" font-size="22" fill="#213c36" text-anchor="start" font-weight="700">同地址读取与同 Bank 不同地址读取</text>
+<rect x="14" y="50" width="542" height="212" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="27" y="77" font-size="18" fill="#213c36" text-anchor="start" font-weight="700">① 两个请求需要同一份数据（同址、同版本）</text>
+<rect x="97" y="90" width="376" height="49" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="285" y="109" font-size="17" fill="#09677b" text-anchor="middle" font-weight="700">共享 SRAM：一次读取 0x2004</text>
+<text x="285" y="128" font-size="14" fill="#09677b" text-anchor="middle" font-weight="550">W[0,0] = 3，输出 1 B 有效数据</text>
+<path d="M285 139 V153 H145 V171" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M285 153 H425 V171" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="285" y="166" font-size="13" fill="#526860" text-anchor="middle" font-weight="650">复制点</text>
+<rect x="35" y="175" width="220" height="43" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="145" y="193" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">P0 请求 0x2004</text>
+<text x="145" y="211" font-size="14" fill="#39735b" text-anchor="middle" font-weight="550">接收值 3（1 B）</text>
+<rect x="315" y="175" width="220" height="43" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.25"/>
+<text x="425" y="193" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">P1 请求 0x2004</text>
+<text x="425" y="211" font-size="14" fill="#39735b" text-anchor="middle" font-weight="550">接收值 3（1 B）</text>
+<text x="285" y="239" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">源端 1 B 有效数据；两消费者合计接收 2 B</text>
+<text x="285" y="254" font-size="13" fill="#526860" text-anchor="middle" font-weight="550">前提是硬件允许合并同址读取，并可向两个消费者分发</text>
+<rect x="14" y="273" width="542" height="216" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="27" y="300" font-size="18" fill="#213c36" text-anchor="start" font-weight="700">② 同一 Bank，不同字的两个请求</text>
+<rect x="33" y="312" width="504" height="80" rx="8" fill="#edf0eb" stroke="#bbc9bd" stroke-width="1.25"/>
+<text x="285" y="332" font-size="16" fill="#213c36" text-anchor="middle" font-weight="700">Bank 1：1RW 口，示意读请求接纳顺序</text>
+<rect x="43" y="342" width="239" height="37" rx="5" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="162.5" y="356" font-size="15" fill="#09677b" text-anchor="middle" font-weight="700">时隙 1：读 0x2005</text>
+<text x="162.5" y="373" font-size="13" fill="#09677b" text-anchor="middle" font-weight="550">A 中的 5（字 1）</text>
+<rect x="290" y="342" width="237" height="37" rx="5" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.25"/>
+<text x="408.5" y="356" font-size="15" fill="#9f5b2b" text-anchor="middle" font-weight="700">时隙 2：读 0x200D</text>
+<text x="408.5" y="373" font-size="13" fill="#9f5b2b" text-anchor="middle" font-weight="550">B 中的 2（字 3）</text>
+<path d="M162.5 379 V407" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M408.5 379 V407" fill="none" stroke="#9f5b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<rect x="48" y="410" width="229" height="38" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.25"/>
+<text x="162.5" y="434" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">P0：接收值 5</text>
+<rect x="294" y="410" width="229" height="38" rx="7" fill="#f6e8d5" stroke="#9f5b2b" stroke-width="1.25"/>
+<text x="408.5" y="434" font-size="16" fill="#9f5b2b" text-anchor="middle" font-weight="700">P1：接收值 2</text>
+<text x="285" y="469" font-size="15" fill="#a03934" text-anchor="middle" font-weight="700">两笔请求必须分别服务，不能靠广播补齐不同数据</text>
+<text x="285" y="484" font-size="13" fill="#526860" text-anchor="middle" font-weight="550">教学模型；响应的实际交付时刻以接口为准</text>
+</g>
+</svg>
