@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="558" viewBox="0 0 480 558" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">计算与预取的教学时间线：按需等待 6 ms、预取等待 2 ms、提前完成无等待</title>
+  <desc id="desc">教学模型，计算块 A 的计算时间是 t=0 到 4 ms；计算下一块 B 必须等待其数据到达。假设 B 的地址和数据版本已知，A 与 B 可用独立的缓冲区，搬运可与计算重叠；所有时间为演示数值而非产品测量。第一种按需搬运：t=4 ms 才发出 B 的请求，搬运需 6 ms，t=10 ms 才可用，计算从 4 到 10 ms 空等 6 ms。第二种仍需 6 ms，但从 t=0 开始预取 B，t=6 ms 可用，空等从 4 到 6 ms 的 2 ms，隐藏 4 ms 搬运等待。第三种假设搬运时间缩短为 3 ms，从 t=0 开始预取，t=3 ms 数据可用，暂存在独立缓冲中等待到 t=4 ms 消费，计算没有空等；与同样 3 ms 的按需搬运相比隐藏 3 ms 等待。图只画出 B 数据可用和可开始消费的时刻，不指定 B 后续计算持续多久。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+    <marker id="red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#a45a47"/></marker>
+    <marker id="gray" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#89978e"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="556" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">预取能隐藏多少搬运等待？</text>
+    <text x="20" y="54" font-size="13.5" fill="#526861">A 计算 0–4 ms，接着需要块 B（教学假设）</text>
+    <text x="20" y="73" font-size="13" fill="#526861">B 地址/版本已知；独立缓冲，计算与搬运可重叠。</text>
+    <rect x="12" y="87" width="456" height="142" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="110" font-size="16" fill="#173d35" font-weight="700">① 按需搬运：需要 6 ms</text>
+    <path d="M80 132 H440" fill="none" stroke="#89978e" stroke-width="1"/>
+    <path d="M80 128 V205" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="80" y="127" font-size="12.5" fill="#526861" text-anchor="middle">0</text>
+    <path d="M188 128 V205" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="188" y="127" font-size="12.5" fill="#526861" text-anchor="middle">3</text>
+    <path d="M224 128 V205" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="224" y="127" font-size="12.5" fill="#526861" text-anchor="middle">4</text>
+    <path d="M296 128 V205" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="296" y="127" font-size="12.5" fill="#526861" text-anchor="middle">6</text>
+    <path d="M440 128 V205" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="440" y="127" font-size="12.5" fill="#526861" text-anchor="middle">10</text>
+    <text x="454" y="127" font-size="11.5" fill="#526861">ms</text>
+    <text x="24" y="155" font-size="13" fill="#173d35" font-weight="700">计算</text>
+    <text x="24" y="184" font-size="13" fill="#173d35" font-weight="700">B 数据</text>
+    <rect x="80" y="140" width="144" height="22" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="152" y="156" font-size="13.5" fill="#39735b" font-weight="700" text-anchor="middle">计算 A</text>
+    <rect x="224" y="140" width="216" height="22" rx="3" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="332.0" y="155" font-size="12" fill="#805c22" font-weight="700" text-anchor="middle">空等 6 ms</text>
+    <rect x="224" y="169" width="216" height="22" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="332.0" y="184" font-size="13.2" fill="#09677b" font-weight="700" text-anchor="middle">搬运 B</text>
+    <path d="M440 194 V203" fill="none" stroke="#09677b" stroke-width="1.6"/>
+    <text x="24" y="219" font-size="13" fill="#526861">10 ms 可用，计算空等 6 ms。</text>
+    <rect x="12" y="240" width="456" height="142" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="263" font-size="16" fill="#173d35" font-weight="700">② 从 0 ms 预取：仍需 6 ms</text>
+    <path d="M80 285 H440" fill="none" stroke="#89978e" stroke-width="1"/>
+    <path d="M80 281 V358" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="80" y="280" font-size="12.5" fill="#526861" text-anchor="middle">0</text>
+    <path d="M188 281 V358" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="188" y="280" font-size="12.5" fill="#526861" text-anchor="middle">3</text>
+    <path d="M224 281 V358" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="224" y="280" font-size="12.5" fill="#526861" text-anchor="middle">4</text>
+    <path d="M296 281 V358" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="296" y="280" font-size="12.5" fill="#526861" text-anchor="middle">6</text>
+    <path d="M440 281 V358" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="440" y="280" font-size="12.5" fill="#526861" text-anchor="middle">10</text>
+    <text x="454" y="280" font-size="11.5" fill="#526861">ms</text>
+    <text x="24" y="308" font-size="13" fill="#173d35" font-weight="700">计算</text>
+    <text x="24" y="337" font-size="13" fill="#173d35" font-weight="700">B 数据</text>
+    <rect x="80" y="293" width="144" height="22" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="152" y="309" font-size="13.5" fill="#39735b" font-weight="700" text-anchor="middle">计算 A</text>
+    <rect x="224" y="293" width="72" height="22" rx="3" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="260.0" y="308" font-size="12" fill="#805c22" font-weight="700" text-anchor="middle">空等 2 ms</text>
+    <rect x="80" y="322" width="216" height="22" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="188.0" y="337" font-size="13.2" fill="#09677b" font-weight="700" text-anchor="middle">搬运 B</text>
+    <path d="M296 347 V356" fill="none" stroke="#09677b" stroke-width="1.6"/>
+    <text x="24" y="372" font-size="13" fill="#526861">6 ms 可用，空等 2 ms，较按需隐藏 4 ms。</text>
+    <rect x="12" y="393" width="456" height="142" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="416" font-size="16" fill="#173d35" font-weight="700">③ 从 0 ms 预取：假设仅需 3 ms</text>
+    <path d="M80 438 H440" fill="none" stroke="#89978e" stroke-width="1"/>
+    <path d="M80 434 V511" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="80" y="433" font-size="12.5" fill="#526861" text-anchor="middle">0</text>
+    <path d="M188 434 V511" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="188" y="433" font-size="12.5" fill="#526861" text-anchor="middle">3</text>
+    <path d="M224 434 V511" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="224" y="433" font-size="12.5" fill="#526861" text-anchor="middle">4</text>
+    <path d="M296 434 V511" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="296" y="433" font-size="12.5" fill="#526861" text-anchor="middle">6</text>
+    <path d="M440 434 V511" fill="none" stroke="#c9d3c7" stroke-width="0.9" stroke-dasharray="3 4"/>
+    <text x="440" y="433" font-size="12.5" fill="#526861" text-anchor="middle">10</text>
+    <text x="454" y="433" font-size="11.5" fill="#526861">ms</text>
+    <text x="24" y="461" font-size="13" fill="#173d35" font-weight="700">计算</text>
+    <text x="24" y="490" font-size="13" fill="#173d35" font-weight="700">B 数据</text>
+    <rect x="80" y="446" width="144" height="22" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="152" y="462" font-size="13.5" fill="#39735b" font-weight="700" text-anchor="middle">计算 A</text>
+    <rect x="80" y="475" width="108" height="22" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="134.0" y="490" font-size="13.2" fill="#09677b" font-weight="700" text-anchor="middle">搬运 B</text>
+    <rect x="188" y="475" width="36" height="22" rx="3" fill="#f0f2eb" stroke="#89978e" stroke-width="1.2"/>
+    <text x="206.0" y="490" font-size="12" fill="#526861" font-weight="700" text-anchor="middle">驻留</text>
+    <path d="M188 500 V509" fill="none" stroke="#09677b" stroke-width="1.6"/>
+    <text x="24" y="525" font-size="13" fill="#526861">3 ms 可用，驻留 1 ms，空等 0（较 3 ms 按需省 3 ms）。</text>
+    <text x="20" y="550" font-size="12.8" fill="#526861">时间单位均为 ms；示例数值并非产品实测。</text>
+  </g>
+</svg>

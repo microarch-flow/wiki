@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="667" viewBox="0 0 480 667" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">同样的 16 个 4 KiB 读取请求，可以均匀分散，也可以全部集中到一个 Channel</title>
+  <desc id="desc">教学映射为 16 个 Host Channel、4 KiB 条带的轮转映射，假设两组各读取 16 个不同的完整 4 KiB 页，均作为同一批请求，总共各 64 KiB。第一组全局地址连续，页起始地址从 0x0000、0x1000 到 0xF000；每个 Channel 接收一个页请求。第二组从 0x5000 开始，以 0x10000（64 KiB）为步长，地址为 0x5000、0x15000、0x25000 一直到 0xF5000；这 16 个页请求全部映射到 Channel 5，其余 Channel 在这一批没有请求。图中的柱长度按页数，第一组每个 Channel 1 页，第二组只有 Channel 5 为 16 页。Channel 5 内的这些地址仍可能分散到不同 Bank；仅凭 Host Channel 分布无法判断实际内部并行度、延迟或测量带宽。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+    <marker id="red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#a45a47"/></marker>
+    <marker id="gray" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#89978e"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="665" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="21" fill="#173d35" font-weight="700">同样 64 KiB，通道负载为何不同？</text>
+    <text x="20" y="54" font-size="13.5" fill="#526861">教学映射：16 个 Channel / 4 KiB 条带轮转</text>
+    <rect x="12" y="68" width="222" height="101" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="91" font-size="16" fill="#09677b" font-weight="700">组 1：连续 16 页</text>
+    <text x="24" y="114" font-size="13.5" fill="#526861">0x0000, 0x1000, …</text>
+    <text x="24" y="133" font-size="13.5" fill="#526861">0xF000，共 64 KiB</text>
+    <text x="24" y="155" font-size="13.5" fill="#09677b" font-weight="700">每个 Channel 1 页</text>
+    <rect x="246" y="68" width="222" height="101" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="258" y="91" font-size="16" fill="#805c22" font-weight="700">组 2：每隔 64 KiB</text>
+    <text x="258" y="114" font-size="13.5" fill="#526861">0x5000, 0x15000, …</text>
+    <text x="258" y="133" font-size="13.5" fill="#526861">0xF5000，共 64 KiB</text>
+    <text x="258" y="155" font-size="13.5" fill="#805c22" font-weight="700">仅 Channel 5 有 16 页</text>
+    <rect x="12" y="180" width="456" height="410" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="25" y="204" font-size="13.5" fill="#173d35" font-weight="700">Channel</text>
+    <text x="106" y="204" font-size="14" fill="#09677b" font-weight="700">组 1</text>
+    <text x="278" y="204" font-size="14" fill="#805c22" font-weight="700">组 2</text>
+    <text x="457" y="204" font-size="12.5" fill="#526861" text-anchor="end">页数</text>
+    <text x="30" y="232" font-size="13.2" fill="#173d35">0</text>
+    <rect x="106" y="219" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="232" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 232 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="232" font-size="13" fill="#526861">0</text>
+    <path d="M24 238 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="255" font-size="13.2" fill="#173d35">1</text>
+    <rect x="106" y="242" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="255" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 255 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="255" font-size="13" fill="#526861">0</text>
+    <path d="M24 261 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="278" font-size="13.2" fill="#173d35">2</text>
+    <rect x="106" y="265" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="278" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 278 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="278" font-size="13" fill="#526861">0</text>
+    <path d="M24 284 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="301" font-size="13.2" fill="#173d35">3</text>
+    <rect x="106" y="288" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="301" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 301 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="301" font-size="13" fill="#526861">0</text>
+    <path d="M24 307 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="324" font-size="13.2" fill="#173d35">4</text>
+    <rect x="106" y="311" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="324" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 324 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="324" font-size="13" fill="#526861">0</text>
+    <path d="M24 330 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <rect x="20" y="330" width="440" height="23" rx="3" fill="#f2e4c7" stroke="#f2e4c7" stroke-width="0.1"/>
+    <text x="30" y="347" font-size="13.2" fill="#805c22" font-weight="700">5</text>
+    <rect x="106" y="334" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="347" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <rect x="278" y="334" width="128" height="14" rx="3" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.4"/>
+    <text x="418" y="347" font-size="13.5" fill="#805c22" font-weight="700">16</text>
+    <path d="M24 353 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="370" font-size="13.2" fill="#173d35">6</text>
+    <rect x="106" y="357" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="370" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 370 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="370" font-size="13" fill="#526861">0</text>
+    <path d="M24 376 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="393" font-size="13.2" fill="#173d35">7</text>
+    <rect x="106" y="380" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="393" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 393 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="393" font-size="13" fill="#526861">0</text>
+    <path d="M24 399 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="416" font-size="13.2" fill="#173d35">8</text>
+    <rect x="106" y="403" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="416" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 416 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="416" font-size="13" fill="#526861">0</text>
+    <path d="M24 422 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="439" font-size="13.2" fill="#173d35">9</text>
+    <rect x="106" y="426" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="439" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 439 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="439" font-size="13" fill="#526861">0</text>
+    <path d="M24 445 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="462" font-size="13.2" fill="#173d35">10</text>
+    <rect x="106" y="449" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="462" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 462 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="462" font-size="13" fill="#526861">0</text>
+    <path d="M24 468 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="485" font-size="13.2" fill="#173d35">11</text>
+    <rect x="106" y="472" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="485" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 485 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="485" font-size="13" fill="#526861">0</text>
+    <path d="M24 491 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="508" font-size="13.2" fill="#173d35">12</text>
+    <rect x="106" y="495" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="508" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 508 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="508" font-size="13" fill="#526861">0</text>
+    <path d="M24 514 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="531" font-size="13.2" fill="#173d35">13</text>
+    <rect x="106" y="518" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="531" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 531 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="531" font-size="13" fill="#526861">0</text>
+    <path d="M24 537 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="554" font-size="13.2" fill="#173d35">14</text>
+    <rect x="106" y="541" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="554" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 554 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="554" font-size="13" fill="#526861">0</text>
+    <path d="M24 560 H456" fill="none" stroke="#c9d3c7" stroke-width="0.6"/>
+    <text x="30" y="577" font-size="13.2" fill="#173d35">15</text>
+    <rect x="106" y="564" width="8" height="14" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+    <text x="122" y="577" font-size="13.2" fill="#09677b" font-weight="700">1</text>
+    <path d="M278 577 H287" fill="none" stroke="#89978e" stroke-width="1"/>
+    <text x="294" y="577" font-size="13" fill="#526861">0</text>
+    <text x="20" y="610" font-size="13" fill="#526861">每组假设同批提出请求；柱长仅表示读取页数。</text>
+    <text x="20" y="631" font-size="14" fill="#173d35" font-weight="700">同一 Channel 内仍可能访问不同 Bank。</text>
+    <text x="20" y="650" font-size="12.7" fill="#526861">此图不是物理布局，也不代表实际延迟或带宽测量。</text>
+  </g>
+</svg>
