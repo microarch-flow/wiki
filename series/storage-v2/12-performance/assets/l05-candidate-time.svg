@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 548" role="img" aria-labelledby="title desc">
+<title id="title">不同存储候选在同一串行教学日程中的完成时间</title>
+<desc id="desc">四批任务计算时间共32 ns，外存数据与计算不重叠。A 权重区4 B，外存1 B/ns，搬运96 ns、总128 ns；B 权重区8 B，外存1 B/ns，搬运72 ns、总104 ns；C 权重区4 B，两个平衡通道共2 B/ns，搬运48 ns、总80 ns；D 权重区4 B，更宽接口抽象4 B/ns，搬运24 ns、总56 ns；E 权重区16 B，外存1 B/ns，搬运72 ns、总104 ns。截止110 ns，A超时，其余通过。带宽数值均为教学抽象，非器件规格；分段为累计时间，不表示先后顺序。</desc>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="0.6" y="0.6" width="458.8" height="546.8" rx="12" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230" y="29" fill="#173d35" font-size="19" text-anchor="middle" font-weight="700">同一组任务，不同候选的耗时</text>
+<text x="230" y="51" fill="#526860" font-size="13" text-anchor="middle" font-weight="400">无重叠日程：外存搬运与计算串行</text>
+<text x="230" y="70" fill="#526860" font-size="13" text-anchor="middle" font-weight="400">外存速率为教学抽象，不代表任何器件规格</text>
+<rect x="12" y="83" width="436" height="369" rx="4" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1"/>
+<rect x="26" y="98" width="14" height="13" rx="2" fill="#f2e7d4" stroke="#925b3d" stroke-width="1"/>
+<text x="47" y="109" fill="#925b3d" font-size="13" text-anchor="start" font-weight="700">外存累计耗时</text>
+<rect x="211" y="98" width="14" height="13" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1"/>
+<text x="232" y="109" fill="#39735b" font-size="13" text-anchor="start" font-weight="700">计算累计耗时</text>
+<path d="M97.0 132 L97.0 415" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="97.0" y="128" fill="#526860" font-size="12.5" text-anchor="middle" font-weight="400">0</text>
+<path d="M189.0 132 L189.0 415" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="189.0" y="128" fill="#526860" font-size="12.5" text-anchor="middle" font-weight="400">40</text>
+<path d="M281.0 132 L281.0 415" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="281.0" y="128" fill="#526860" font-size="12.5" text-anchor="middle" font-weight="400">80</text>
+<path d="M373.0 132 L373.0 415" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="373.0" y="128" fill="#526860" font-size="12.5" text-anchor="middle" font-weight="400">120</text>
+<text x="435" y="128" fill="#526860" font-size="12.5" text-anchor="end" font-weight="700">总 ns</text>
+<text x="25" y="159" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">A</text>
+<text x="43" y="159" fill="#526860" font-size="12.5" text-anchor="start" font-weight="400">W 4 B</text>
+<text x="25" y="177" fill="#526860" font-size="12" text-anchor="start" font-weight="400">外存 1 B/ns</text>
+<rect x="97" y="146" width="220.79999999999998" height="31" rx="1" fill="#f2e7d4" stroke="#925b3d" stroke-width="1"/>
+<rect x="317.79999999999995" y="146" width="73.6" height="31" rx="1" fill="#dcebe0" stroke="#39735b" stroke-width="1"/>
+<text x="207.39999999999998" y="166" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">96</text>
+<text x="368.59999999999997" y="166" fill="#39735b" font-size="14" text-anchor="middle" font-weight="700">32</text>
+<text x="435" y="166" fill="#ad5144" font-size="14" text-anchor="end" font-weight="700">128</text>
+<text x="25" y="214" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">B</text>
+<text x="43" y="214" fill="#526860" font-size="12.5" text-anchor="start" font-weight="400">W 8 B</text>
+<text x="25" y="232" fill="#526860" font-size="12" text-anchor="start" font-weight="400">外存 1 B/ns</text>
+<rect x="97" y="201" width="165.6" height="31" rx="1" fill="#f2e7d4" stroke="#925b3d" stroke-width="1"/>
+<rect x="262.6" y="201" width="73.6" height="31" rx="1" fill="#dcebe0" stroke="#39735b" stroke-width="1"/>
+<text x="179.8" y="221" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">72</text>
+<text x="299.40000000000003" y="221" fill="#39735b" font-size="14" text-anchor="middle" font-weight="700">32</text>
+<text x="435" y="221" fill="#173d35" font-size="14" text-anchor="end" font-weight="700">104</text>
+<text x="25" y="269" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">C</text>
+<text x="43" y="269" fill="#526860" font-size="12.5" text-anchor="start" font-weight="400">W 4 B</text>
+<text x="25" y="287" fill="#526860" font-size="12" text-anchor="start" font-weight="400">外存 2 B/ns</text>
+<rect x="97" y="256" width="110.39999999999999" height="31" rx="1" fill="#f2e7d4" stroke="#925b3d" stroke-width="1"/>
+<rect x="207.39999999999998" y="256" width="73.6" height="31" rx="1" fill="#dcebe0" stroke="#39735b" stroke-width="1"/>
+<text x="152.2" y="276" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">48</text>
+<text x="244.2" y="276" fill="#39735b" font-size="14" text-anchor="middle" font-weight="700">32</text>
+<text x="435" y="276" fill="#173d35" font-size="14" text-anchor="end" font-weight="700">80</text>
+<text x="25" y="324" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">D</text>
+<text x="43" y="324" fill="#526860" font-size="12.5" text-anchor="start" font-weight="400">W 4 B</text>
+<text x="25" y="342" fill="#526860" font-size="12" text-anchor="start" font-weight="400">外存 4 B/ns</text>
+<rect x="97" y="311" width="55.199999999999996" height="31" rx="1" fill="#f2e7d4" stroke="#925b3d" stroke-width="1"/>
+<rect x="152.2" y="311" width="73.6" height="31" rx="1" fill="#dcebe0" stroke="#39735b" stroke-width="1"/>
+<text x="124.6" y="331" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">24</text>
+<text x="189.0" y="331" fill="#39735b" font-size="14" text-anchor="middle" font-weight="700">32</text>
+<text x="435" y="331" fill="#173d35" font-size="14" text-anchor="end" font-weight="700">56</text>
+<text x="25" y="379" fill="#173d35" font-size="16" text-anchor="start" font-weight="700">E</text>
+<text x="43" y="379" fill="#526860" font-size="12.5" text-anchor="start" font-weight="400">W 16 B</text>
+<text x="25" y="397" fill="#526860" font-size="12" text-anchor="start" font-weight="400">外存 1 B/ns</text>
+<rect x="97" y="366" width="165.6" height="31" rx="1" fill="#f2e7d4" stroke="#925b3d" stroke-width="1"/>
+<rect x="262.6" y="366" width="73.6" height="31" rx="1" fill="#dcebe0" stroke="#39735b" stroke-width="1"/>
+<text x="179.8" y="386" fill="#925b3d" font-size="14" text-anchor="middle" font-weight="700">72</text>
+<text x="299.40000000000003" y="386" fill="#39735b" font-size="14" text-anchor="middle" font-weight="700">32</text>
+<text x="435" y="386" fill="#173d35" font-size="14" text-anchor="end" font-weight="700">104</text>
+<path d="M350.0 134 L350.0 417" fill="none" stroke="#ad5144" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="350.0" y="436" fill="#ad5144" font-size="13" text-anchor="middle" font-weight="700">110 ns 截止线</text>
+<rect x="12" y="463" width="436" height="73" rx="7" fill="#dcecf0" stroke="#abc4c6" stroke-width="1"/>
+<text x="25" y="486" fill="#09677b" font-size="15" text-anchor="start" font-weight="700">A 超时；B / C / D / E 满足此时限。</text>
+<text x="25" y="507" fill="#526860" font-size="13" text-anchor="start" font-weight="400">分段表示各类时间累计值，不表示执行先后。</text>
+<text x="25" y="526" fill="#526860" font-size="13" text-anchor="start" font-weight="400">所有候选均完成 64 MAC，计算耗时 32 ns。</text>
+</g>
+</svg>
