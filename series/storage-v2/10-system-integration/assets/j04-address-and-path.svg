@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 652" role="img" aria-labelledby="title desc">
+  <title id="title">连续虚拟页映射到不同的内存路径</title>
+  <desc id="desc">教学例子中，应用有相邻的两个 4 KiB 虚拟页：A 为 0x00403000 至 0x00403FFF，B 为 0x00404000 至 0x00404FFF。CPU MMU 将 A 映射到本地 DRAM 的物理页 0x1000，将 B 映射到 CXL 扩展的主机物理页 0x8000。仅当访问不能由 Cache 满足、需要下层内存供数时，A 的请求经本地内存控制器到 DRAM；B 经主机桥、CXL.mem 链路、Type 3 端点将 HPA 映射为 DPA 后，由设备内存控制器与 DRAM 服务。示例本地 DRAM 范围 0x0000 至 0x3FFF，CXL 扩展窗口 HPA 0x8000 至 0x9FFF，其中 0x9000 对应的页框仍空闲；B 对应设备物理地址 DPA 0x0000 至 0x0FFF。箭头表示映射与请求路径，省略数据返回。</desc>
+  <defs>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="650" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="22" fill="#173d35" font-weight="700" text-anchor="start">连续虚拟地址，不同内存路径</text>
+    <rect x="19" y="52" width="522" height="95" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="32" y="76" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">应用的两个连续虚拟页（各 4 KiB）</text>
+    <rect x="31" y="87" width="244" height="49" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="153.0" y="106.94" font-size="16" fill="#39735b" font-weight="400" text-anchor="middle">A：0x00403000</text>
+    <text x="153.0" y="126.94" font-size="16" fill="#39735b" font-weight="400" text-anchor="middle">～ 0x00403FFF</text>
+    <rect x="285" y="87" width="244" height="49" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="407.0" y="106.94" font-size="16" fill="#09677b" font-weight="400" text-anchor="middle">B：0x00404000</text>
+    <text x="407.0" y="126.94" font-size="16" fill="#09677b" font-weight="400" text-anchor="middle">～ 0x00404FFF</text>
+    <path d="M153 136 V166" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <path d="M407 136 V166" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <rect x="31" y="169" width="244" height="35" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="153.0" y="191.94" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">CPU MMU / 页表</text>
+    <rect x="285" y="169" width="244" height="35" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="407.0" y="191.94" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">CPU MMU / 页表</text>
+    <path d="M153 204 V221" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <path d="M407 204 V221" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <rect x="31" y="224" width="244" height="35" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="153.0" y="246.6" font-size="15" fill="#39735b" font-weight="700" text-anchor="middle">PA：0x1000 + 页内偏移</text>
+    <rect x="285" y="224" width="244" height="35" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="407.0" y="246.6" font-size="15" fill="#09677b" font-weight="700" text-anchor="middle">HPA：0x8000 + 页内偏移</text>
+    <rect x="31" y="271" width="498" height="31" rx="6" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="280" y="291" font-size="15" fill="#526860" font-weight="700" text-anchor="middle">仅在 Cache 未满足、需要下层内存时继续</text>
+    <path d="M153 259 V271" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M407 259 V271" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M153 302 V321" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <path d="M407 302 V321" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <rect x="19" y="325" width="256" height="272" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <rect x="285" y="325" width="256" height="272" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="348" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">本地内存路径</text>
+    <text x="297" y="348" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">CXL 扩展内存路径</text>
+    <rect x="33" y="360" width="228" height="35" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="147.0" y="382.94" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">本地内存控制器</text>
+    <path d="M147 395 V486" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <rect x="33" y="490" width="228" height="95" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="147.0" y="522.94" font-size="16" fill="#39735b" font-weight="400" text-anchor="middle">本地 DRAM</text>
+    <text x="147.0" y="542.94" font-size="16" fill="#39735b" font-weight="400" text-anchor="middle">0x0000 ～ 0x3FFF</text>
+    <text x="147.0" y="562.94" font-size="16" fill="#39735b" font-weight="400" text-anchor="middle">A 页：0x1000</text>
+    <rect x="299" y="360" width="228" height="35" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="413.0" y="382.94" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">主机桥 / 地址路由</text>
+    <path d="M413 395 V408" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <rect x="299" y="411" width="228" height="32" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="413.0" y="432.44" font-size="16" fill="#09677b" font-weight="700" text-anchor="middle">CXL.mem 链路</text>
+    <path d="M413 443 V456" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <rect x="299" y="459" width="228" height="55" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="413.0" y="481.6" font-size="15" fill="#09677b" font-weight="400" text-anchor="middle">Type 3 端点地址解码</text>
+    <text x="413.0" y="501.6" font-size="15" fill="#09677b" font-weight="400" text-anchor="middle">HPA 0x8000 → DPA 0</text>
+    <path d="M413 514 V525" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <rect x="299" y="528" width="228" height="57" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="413.0" y="551.6" font-size="15" fill="#09677b" font-weight="400" text-anchor="middle">设备控制器 / DRAM</text>
+    <text x="413.0" y="571.6" font-size="15" fill="#09677b" font-weight="400" text-anchor="middle">B 页 DPA：0 ～ 0x0FFF</text>
+    <text x="280" y="619" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">CXL HPA 窗口 0x8000 ～ 0x9FFF；0x9000 页框空闲</text>
+    <text x="280" y="638" font-size="15" fill="#526860" font-weight="400" text-anchor="middle">箭头表示地址映射 / 读取请求，省略数据返回</text>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 635" role="img" aria-labelledby="title desc">
+  <title id="title">通过腾出页框将热页迁入本地内存</title>
+  <desc id="desc">在教学例子中，应用虚拟页 A（虚拟页号 0x403）原映射本地页 0x1000，B（0x404）映射 CXL HPA 0x8000，另有空闲 CXL 页框 0x9000。访问模式变化后 A 变冷、B 变热。首先复制 A 到 0x9000，完成数据迁移及映射切换并保证无在途访问后才释放 0x1000。然后从 0x8000 复制 B 到 0x1000，完成映射切换、保证旧访问结束后才释放 0x8000。最后 A 映射 0x9000，B 映射 0x1000，而应用虚拟页号均不改变。每次迁移中源与目标可能短时占用两份物理空间；这是先后关系，不是周期图。</desc>
+  <defs>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="633" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="22" fill="#173d35" font-weight="700" text-anchor="start">相同虚拟页，改变实际驻留位置</text>
+    <rect x="19" y="52" width="522" height="549" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="32" y="76" font-size="16" fill="#173d35" font-weight="700" text-anchor="start">应用 VA 页号始终不变：A = 0x403，B = 0x404</text>
+    <text x="114" y="105" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">本地 DRAM</text>
+    <text x="365" y="105" font-size="16" fill="#09677b" font-weight="700" text-anchor="middle">CXL 扩展内存（HPA）</text>
+    <text x="112.0" y="128" font-size="16" fill="#526860" font-weight="700" text-anchor="middle">0x1000</text>
+    <text x="280.0" y="128" font-size="16" fill="#526860" font-weight="700" text-anchor="middle">0x8000</text>
+    <text x="448.0" y="128" font-size="16" fill="#526860" font-weight="700" text-anchor="middle">0x9000</text>
+    <text x="32" y="157" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">初始状态：访问模式发生变化</text>
+    <rect x="31" y="169" width="162" height="48" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="112.0" y="198.78" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">页 A（冷）</text>
+    <rect x="199" y="169" width="162" height="48" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="280.0" y="198.78" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">页 B（热）</text>
+    <rect x="367" y="169" width="162" height="48" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="448.0" y="198" font-size="17" fill="#526860" font-weight="400" text-anchor="middle">空闲</text>
+    <rect x="31" y="232" width="498" height="92" rx="8" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="42" y="251" font-size="16" fill="#925b3d" font-weight="700" text-anchor="start">第一步：A 由本地迁往扩展内存</text>
+    <text x="42" y="272" font-size="15" fill="#925b3d" font-weight="400" text-anchor="start">复制 0x1000 → 0x9000，再切换 A 的页映射</text>
+    <text x="42" y="294" font-size="15" fill="#925b3d" font-weight="400" text-anchor="start">复制期间两处同时占用；旧访问安全结束后</text>
+    <text x="42" y="314" font-size="15" fill="#925b3d" font-weight="400" text-anchor="start">回收 0x1000</text>
+    <text x="32" y="346" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">A 迁移完成后</text>
+    <rect x="31" y="358" width="162" height="48" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="112.0" y="387" font-size="17" fill="#526860" font-weight="400" text-anchor="middle">空闲</text>
+    <rect x="199" y="358" width="162" height="48" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="280.0" y="387.78" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">页 B（热）</text>
+    <rect x="367" y="358" width="162" height="48" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="448.0" y="387.78" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">页 A（冷）</text>
+    <rect x="31" y="420" width="498" height="92" rx="8" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="42" y="439" font-size="16" fill="#925b3d" font-weight="700" text-anchor="start">第二步：B 迁入已腾出的本地页框</text>
+    <text x="42" y="460" font-size="15" fill="#925b3d" font-weight="400" text-anchor="start">复制 0x8000 → 0x1000，再切换 B 的页映射</text>
+    <text x="42" y="481" font-size="15" fill="#925b3d" font-weight="400" text-anchor="start">复制期间两处同时占用；旧访问安全结束后</text>
+    <text x="42" y="502" font-size="15" fill="#925b3d" font-weight="400" text-anchor="start">回收 0x8000</text>
+    <text x="32" y="533" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">最终状态：热页更近，冷页位于扩展内存</text>
+    <rect x="31" y="545" width="162" height="48" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="112.0" y="574.78" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">页 B（热）</text>
+    <rect x="199" y="545" width="162" height="48" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="280.0" y="574" font-size="17" fill="#526860" font-weight="400" text-anchor="middle">空闲</text>
+    <rect x="367" y="545" width="162" height="48" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="448.0" y="574.78" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">页 A（冷）</text>
+    <text x="280" y="620" font-size="15" fill="#526860" font-weight="400" text-anchor="middle">只画迁移前后的稳定状态；不代表实际时序</text>
+  </g>
+</svg>

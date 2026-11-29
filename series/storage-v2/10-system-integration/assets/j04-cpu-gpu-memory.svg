@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 644" role="img" aria-labelledby="title desc">
+  <title id="title">物理共享、远端访问与数据迁移的区别</title>
+  <desc id="desc">三种教学情形。集成处理器中的 CPU 和 GPU 可以使用同一份物理 DRAM，但访问权限、一致性和软件同步仍需满足平台契约。独立 GPU 的 CPU 侧主存和 GPU 显存物理上不同；在支持相关访问方式的平台上，GPU 可以通过合法映射使用同一托管虚拟地址 Q 访问仍驻留在主存的页面，数据访问需经过主机设备之间的互连；也可先将该页迁移到显存，并由系统管理同一虚拟地址 Q 的映射，GPU 后续从显存读取。图仅示意数据所在层与访问路径，不规定迁移行为或缓存状态。</desc>
+  <defs>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="642" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="22" fill="#173d35" font-weight="700" text-anchor="start">同一地址，数据可能在不同位置</text>
+    <rect x="19" y="52" width="522" height="158" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="77" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">① 集成 CPU / GPU：物理内存可以共享</text>
+    <rect x="54" y="91" width="194" height="39" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="151.0" y="116.28" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">CPU</text>
+    <rect x="312" y="91" width="194" height="39" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="409.0" y="116.28" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">GPU</text>
+    <path d="M151 130 V141 H215 V151" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <path d="M409 130 V141 H345 V151" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <rect x="125" y="154" width="310" height="37" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="280.0" y="178.28" font-size="17" fill="#173d35" font-weight="700" text-anchor="middle">同一片 SoC DRAM</text>
+    <text x="280" y="201" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">仍需约定访问权限、可见性及同步</text>
+    <rect x="19" y="221" width="522" height="184" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="247" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">② 独立 GPU：同一托管 VA Q，页仍在主存</text>
+    <rect x="38" y="260" width="205" height="35" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="140.5" y="283.28" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">CPU</text>
+    <rect x="317" y="260" width="205" height="35" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="419.5" y="283.28" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">GPU 读取 Q</text>
+    <path d="M141 295 V319" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+    <rect x="38" y="322" width="205" height="55" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="140.5" y="344.94" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">主机 DRAM</text>
+    <text x="140.5" y="364.94" font-size="16" fill="#39735b" font-weight="700" text-anchor="middle">Q 的有效数据</text>
+    <rect x="317" y="322" width="205" height="55" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="419.5" y="344" font-size="16" fill="#526860" font-weight="400" text-anchor="middle">GPU 显存</text>
+    <text x="419.5" y="364" font-size="16" fill="#526860" font-weight="400" text-anchor="middle">Q 尚未迁入</text>
+    <path d="M420 295 V306 H249 V348 H246" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <text x="279" y="303" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">互连</text>
+    <text x="280" y="394" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">若平台支持该远端映射，GPU 可沿互连读取主存</text>
+    <rect x="19" y="416" width="522" height="192" rx="9" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="31" y="441" font-size="17" fill="#173d35" font-weight="700" text-anchor="start">③ 迁移后：VA Q 不变，GPU 从本地显存取数</text>
+    <rect x="38" y="455" width="205" height="35" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+    <text x="140.5" y="478.28" font-size="17" fill="#39735b" font-weight="700" text-anchor="middle">CPU</text>
+    <rect x="317" y="455" width="205" height="35" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="419.5" y="478.28" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">GPU 读取 Q</text>
+    <rect x="38" y="520" width="205" height="55" rx="7" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="140.5" y="542" font-size="16" fill="#526860" font-weight="400" text-anchor="middle">主机 DRAM</text>
+    <text x="140.5" y="562" font-size="16" fill="#526860" font-weight="400" text-anchor="middle">旧位置可回收</text>
+    <rect x="317" y="520" width="205" height="55" rx="7" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="419.5" y="542.94" font-size="16" fill="#09677b" font-weight="700" text-anchor="middle">GPU 显存</text>
+    <text x="419.5" y="562.94" font-size="16" fill="#09677b" font-weight="700" text-anchor="middle">Q 的有效数据</text>
+    <path d="M243 548 H313" fill="none" stroke="#925b3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#amber-arrow)"/>
+    <text x="280" y="511" font-size="14" fill="#925b3d" font-weight="700" text-anchor="middle">复制、再更新映射</text>
+    <path d="M419.5 490 V516" fill="none" stroke="#09677b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+    <text x="280" y="595" font-size="14" fill="#526860" font-weight="400" text-anchor="middle">示例选择迁移而非维持两份权威副本</text>
+    <text x="280" y="630" font-size="15" fill="#526860" font-weight="400" text-anchor="middle">实线：读取路径；虚线：迁移过程（非实际时序）</text>
+  </g>
+</svg>
