@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="570" viewBox="0 0 480 570" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">同一条字线，两种编程结果</title>
+<desc id="desc">所选字线对相邻两条串的控制栅施加相同编程脉冲。待编程位的位线较低，在合适串选择及通过偏置下保持沟道低电势，电子经隧穿绝缘层进入存储层。保持位的位线先充高，沟道随后隔离并提升电势，控制栅与沟道之间的电压差减小，抑制电荷转移。仅说明编程脉冲时的机理，省略具体电压和时序。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="568" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">同一条字线，两种编程结果</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">同一 Page 内，借助位线为不同串设置编程条件</text>
+<rect x="12" y="68" width="222" height="400" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="123" y="94" font-size="17" fill="#39735b" text-anchor="middle" font-weight="700">① 本次需编程</text>
+<rect x="38" y="108" width="170" height="34" rx="5" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="123" y="130" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">BL0：低电势</text>
+<path d="M123 142V156" fill="none" stroke="#39735b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<text x="123" y="173" font-size="13" fill="#526861" text-anchor="middle" font-weight="400">由串选择及通过偏置</text>
+<text x="123" y="191" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">保持串沟道低电势</text>
+<rect x="246" y="68" width="222" height="400" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="357" y="94" font-size="17" fill="#76568c" text-anchor="middle" font-weight="700">② 本次需抑制</text>
+<rect x="272" y="108" width="170" height="34" rx="5" fill="#e5dced" stroke="#76568c" stroke-width="1.3"/>
+<text x="357" y="130" font-size="15" fill="#76568c" text-anchor="middle" font-weight="700">BL1：先充高</text>
+<path d="M357 142V156" fill="none" stroke="#76568c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
+<text x="357" y="173" font-size="13" fill="#526861" text-anchor="middle" font-weight="400">沟道随后隔离</text>
+<text x="357" y="191" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">并通过耦合提升电势</text>
+<rect x="77" y="206" width="326" height="30" rx="4" fill="#b6cfb7" stroke="#39735b" stroke-width="1.5"/>
+<text x="240" y="226" font-size="16" fill="#39735b" text-anchor="middle" font-weight="700">所选 WL：相同的编程脉冲</text>
+<path d="M123 236V253" fill="none" stroke="#39735b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="43" y="253" width="160" height="29" rx="3" fill="#b6cfb7" stroke="#39735b" stroke-width="1.2"/>
+<text x="123" y="273" font-size="14" fill="#39735b" text-anchor="middle" font-weight="700">控制栅极</text>
+<rect x="43" y="282" width="160" height="85" rx="3" fill="#f2dfb2" stroke="#b19256" stroke-width="1.2"/>
+<rect x="50" y="295" width="146" height="49" rx="3" fill="#d2c4df" stroke="#76568c" stroke-width="1.2"/>
+<text x="123" y="311" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">电荷存储层</text>
+<text x="123" y="360" font-size="12" fill="#526861" text-anchor="middle" font-weight="400">隧穿绝缘层</text>
+<rect x="43" y="367" width="160" height="28" rx="3" fill="#93bec5" stroke="#09677b" stroke-width="1.2"/>
+<text x="123" y="386" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">硅沟道</text>
+<path d="M357 236V253" fill="none" stroke="#39735b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="277" y="253" width="160" height="29" rx="3" fill="#b6cfb7" stroke="#39735b" stroke-width="1.2"/>
+<text x="357" y="273" font-size="14" fill="#39735b" text-anchor="middle" font-weight="700">控制栅极</text>
+<rect x="277" y="282" width="160" height="85" rx="3" fill="#f2dfb2" stroke="#b19256" stroke-width="1.2"/>
+<rect x="284" y="295" width="146" height="49" rx="3" fill="#d2c4df" stroke="#76568c" stroke-width="1.2"/>
+<text x="357" y="311" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">电荷存储层</text>
+<text x="357" y="360" font-size="12" fill="#526861" text-anchor="middle" font-weight="400">隧穿绝缘层</text>
+<rect x="277" y="367" width="160" height="28" rx="3" fill="#93bec5" stroke="#09677b" stroke-width="1.2"/>
+<text x="357" y="386" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">硅沟道</text>
+<circle cx="75" cy="329" r="6" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M72.0 329h6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="105" cy="329" r="6" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M102.0 329h6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="131" cy="329" r="6" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M128.0 329h6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="182" cy="380" r="6" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M179.0 380h6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M182 371V328" fill="none" stroke="#09677b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="174" y="326" font-size="13" fill="#09677b" text-anchor="end" font-weight="700">e⁻</text>
+<circle cx="335" cy="329" r="6" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M332.0 329h6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="376" cy="329" r="6" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M373.0 329h6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123" y="414" font-size="14" fill="#39735b" text-anchor="middle" font-weight="700">沟道低：电势差大</text>
+<text x="123" y="433" font-size="13" fill="#173d35" text-anchor="middle" font-weight="400">隧穿场强，注入电子</text>
+<text x="123" y="451" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">Vₜ 升高</text>
+<text x="357" y="414" font-size="14" fill="#76568c" text-anchor="middle" font-weight="700">沟道高：电势差减小</text>
+<text x="357" y="433" font-size="13" fill="#173d35" text-anchor="middle" font-weight="400">场强减小，抑制注入</text>
+<text x="357" y="451" font-size="15" fill="#76568c" text-anchor="middle" font-weight="700">Vₜ 基本保持</text>
+<rect x="12" y="480" width="456" height="62" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<path d="M27 497H58" fill="none" stroke="#09677b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="69" y="502" font-size="14" fill="#09677b" text-anchor="start" font-weight="700">电子在编程时的净转移方向（示意）</text>
+<text x="27" y="524" font-size="14" fill="#526861" text-anchor="start" font-weight="400">实际字线、位线和选择管需按器件规则配合。</text>
+<text x="20" y="559" font-size="13" fill="#526861" text-anchor="start" font-weight="400">剖面、电子数量及偏置均为教学简化，非实际编程时序。</text>
+</g>
+</svg>

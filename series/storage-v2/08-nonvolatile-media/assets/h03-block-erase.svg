@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">擦除：为什么要同时处理多行单元？</title>
+<desc id="desc">上部简化显示同一选中 Block 内的两条串及多根字线，所选块多根字线均置于低电势。下部展开其中一条平面浮栅 NAND 串：控制栅低电势，共享 P 型体区升高电势，浮栅内额外电子经隧穿绝缘层移出，多个单元阈值一起降低。其他块需要不同偏置保护，未画出其控制电路。仅是一种平面浮栅例子，不代表 3D 电荷俘获单元的所有擦除机制。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="638" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">擦除：为什么要同时处理多行单元？</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">以一种平面浮栅 NAND 的块擦除为例</text>
+<rect x="12" y="68" width="456" height="214" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="92" font-size="16" fill="#39735b" text-anchor="start" font-weight="700">① 选中的 Block（局部阵列）</text>
+<text x="222" y="116" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">串 0</text>
+<path d="M222 123V253" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="354" y="116" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">串 1</text>
+<path d="M354 123V253" fill="none" stroke="#89978e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 151H446" fill="none" stroke="#39735b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="26" y="143" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">WL0 低电势</text>
+<rect x="184" y="136" width="76" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="222" y="156" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">均擦除</text>
+<rect x="316" y="136" width="76" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="354" y="156" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">均擦除</text>
+<path d="M32 194H446" fill="none" stroke="#39735b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="26" y="186" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">WL1 低电势</text>
+<rect x="184" y="179" width="76" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="222" y="199" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">均擦除</text>
+<rect x="316" y="179" width="76" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="354" y="199" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">均擦除</text>
+<path d="M32 237H446" fill="none" stroke="#39735b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="26" y="229" font-size="13" fill="#39735b" text-anchor="start" font-weight="700">WL2 低电势</text>
+<rect x="184" y="222" width="76" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="222" y="242" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">均擦除</text>
+<rect x="316" y="222" width="76" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.3"/>
+<text x="354" y="242" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">均擦除</text>
+<text x="25" y="271" font-size="13" fill="#526861" text-anchor="start" font-weight="400">这里只画出选中块的部分字线与串。</text>
+<path d="M240 284V302" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<rect x="12" y="310" width="456" height="238" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="334" font-size="14.5" fill="#39735b" text-anchor="start" font-weight="700">② 展开其中一条串：偏置共同作用于多个单元</text>
+<text x="84" y="358" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">WL0 低</text>
+<path d="M84 364V374" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="39" y="374" width="90" height="22" rx="3" fill="#b6cfb7" stroke="#39735b" stroke-width="1.2"/>
+<rect x="39" y="396" width="90" height="80" rx="2" fill="#f2dfb2" stroke="#b19256" stroke-width="1.2"/>
+<rect x="45" y="407" width="78" height="40" rx="2" fill="#d2c4df" stroke="#76568c" stroke-width="1.2"/>
+<text x="84" y="421" font-size="12" fill="#76568c" text-anchor="middle" font-weight="700">浮栅</text>
+<circle cx="61" cy="435" r="5.5" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M58.25 435h5.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="107" cy="435" r="5.5" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M104.25 435h5.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240" y="358" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">WL1 低</text>
+<path d="M240 364V374" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="195" y="374" width="90" height="22" rx="3" fill="#b6cfb7" stroke="#39735b" stroke-width="1.2"/>
+<rect x="195" y="396" width="90" height="80" rx="2" fill="#f2dfb2" stroke="#b19256" stroke-width="1.2"/>
+<rect x="201" y="407" width="78" height="40" rx="2" fill="#d2c4df" stroke="#76568c" stroke-width="1.2"/>
+<text x="240" y="421" font-size="12" fill="#76568c" text-anchor="middle" font-weight="700">浮栅</text>
+<circle cx="217" cy="435" r="5.5" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M214.25 435h5.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="263" cy="435" r="5.5" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M260.25 435h5.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="396" y="358" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">WL2 低</text>
+<path d="M396 364V374" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="351" y="374" width="90" height="22" rx="3" fill="#b6cfb7" stroke="#39735b" stroke-width="1.2"/>
+<rect x="351" y="396" width="90" height="80" rx="2" fill="#f2dfb2" stroke="#b19256" stroke-width="1.2"/>
+<rect x="357" y="407" width="78" height="40" rx="2" fill="#d2c4df" stroke="#76568c" stroke-width="1.2"/>
+<text x="396" y="421" font-size="12" fill="#76568c" text-anchor="middle" font-weight="700">浮栅</text>
+<circle cx="373" cy="435" r="5.5" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M370.25 435h5.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="419" cy="435" r="5.5" fill="#09677b" stroke="none" stroke-width="1"/>
+<path d="M416.25 435h5.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="476" width="428" height="57" rx="4" fill="#e5ded1" stroke="#526861" stroke-width="1.4"/>
+<rect x="26" y="476" width="20" height="18" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+<rect x="132" y="476" width="60" height="18" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+<rect x="288" y="476" width="60" height="18" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+<rect x="434" y="476" width="20" height="18" rx="2" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+<path d="M84 440V490" fill="none" stroke="#09677b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="95" y="465" font-size="13" fill="#09677b" text-anchor="start" font-weight="700">e⁻</text>
+<path d="M240 440V490" fill="none" stroke="#09677b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="251" y="465" font-size="13" fill="#09677b" text-anchor="start" font-weight="700">e⁻</text>
+<path d="M396 440V490" fill="none" stroke="#09677b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="407" y="465" font-size="13" fill="#09677b" text-anchor="start" font-weight="700">e⁻</text>
+<text x="240" y="522" font-size="16" fill="#526861" text-anchor="middle" font-weight="700">共享的 P 型体区升高电势</text>
+<rect x="12" y="560" width="456" height="52" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<path d="M28 578H59" fill="none" stroke="#09677b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="70" y="582" font-size="14" fill="#09677b" text-anchor="start" font-weight="700">电子离开浮栅：多个单元的阈值一起降低</text>
+<text x="28" y="601" font-size="13" fill="#526861" text-anchor="start" font-weight="400">其他块需用不同的偏置保护，控制电路未画出。</text>
+<text x="20" y="630" font-size="13" fill="#526861" text-anchor="start" font-weight="400">示意选中块的擦除机制，不代表所有 NAND 的结构与偏置。</text>
+</g>
+</svg>

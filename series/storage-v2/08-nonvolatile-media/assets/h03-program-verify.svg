@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="507" viewBox="0 0 480 507" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">逐轮编程与校验：达到目标就停止</title>
+<desc id="desc">两只 SLC 单元目标均为高阈值，初值 1 V。编程脉冲逐轮抬高；脉冲后切换到校验偏置。校验门限 2.9 V，读参考 2 V。第 1 轮快单元阈值 2.7 V、慢单元 1.9 V，均未达标；第 2 轮快单元 3.0 V 达标，慢单元 2.6 V 未达标；第 3 轮抑制快单元，慢单元达到 3.0 V。示例阈值和脉冲均为教学假设。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="505" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">逐轮编程与校验：达到目标就停止</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">两只单元都希望写成 0，但阈值变化速度不同</text>
+<rect x="12" y="68" width="456" height="151" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="92" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">① 逐轮升高编程脉冲，随后切换到校验条件</text>
+<text x="25" y="118" font-size="12" fill="#526861" text-anchor="start" font-weight="400">脉冲高度</text>
+<path d="M35 185V127 M35 185H446" fill="none" stroke="#89978e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 185H66V148H116V185H130" fill="none" stroke="#39735b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="140" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">脉冲 1</text>
+<rect x="131" y="168" width="41" height="20" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+<text x="151.5" y="182" font-size="11.5" fill="#09677b" text-anchor="middle" font-weight="700">校验</text>
+<path d="M174 185H188V132H238V185H252" fill="none" stroke="#39735b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="213" y="124" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">脉冲 2</text>
+<rect x="253" y="168" width="41" height="20" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+<text x="273.5" y="182" font-size="11.5" fill="#09677b" text-anchor="middle" font-weight="700">校验</text>
+<path d="M296 185H310V116H360V185H374" fill="none" stroke="#39735b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="335" y="108" font-size="12.5" fill="#39735b" text-anchor="middle" font-weight="700">脉冲 3</text>
+<rect x="375" y="168" width="41" height="20" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1"/>
+<text x="395.5" y="182" font-size="11.5" fill="#09677b" text-anchor="middle" font-weight="700">校验</text>
+<text x="446" y="208" font-size="12" fill="#526861" text-anchor="end" font-weight="400">时间 →</text>
+<rect x="12" y="230" width="456" height="206" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="254" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">② 每轮校验：与目标阈值门限比较</text>
+<text x="25" y="278" font-size="13" fill="#526861" text-anchor="start" font-weight="400">读参考 2 V；本例校验门限 2.9 V（Vₜ ≥ 2.9 V 达标）</text>
+<rect x="26" y="293" width="89" height="29" rx="0" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="70.5" y="312" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">单元</text>
+<rect x="115" y="293" width="84" height="29" rx="0" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="157.0" y="312" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">起始</text>
+<rect x="199" y="293" width="84" height="29" rx="0" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="241.0" y="312" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">脉冲 1 后</text>
+<rect x="283" y="293" width="84" height="29" rx="0" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="325.0" y="312" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">脉冲 2 后</text>
+<rect x="367" y="293" width="86" height="29" rx="0" fill="#b6cfb7" stroke="#39735b" stroke-width="1"/>
+<text x="410.0" y="312" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">脉冲 3 后</text>
+<rect x="26" y="322" width="89" height="49" rx="0" fill="#dcebe0" stroke="#c9d3c7" stroke-width="1"/>
+<text x="70.5" y="352" font-size="14" fill="#39735b" text-anchor="middle" font-weight="700">较快</text>
+<rect x="115" y="322" width="84" height="49" rx="0" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1"/>
+<text x="157.0" y="342" font-size="15" fill="#173d35" text-anchor="middle" font-weight="700">1.0 V</text>
+<text x="157.0" y="361" font-size="12" fill="#526861" text-anchor="middle" font-weight="400">擦除态</text>
+<rect x="199" y="322" width="84" height="49" rx="0" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1"/>
+<text x="241.0" y="342" font-size="15" fill="#173d35" text-anchor="middle" font-weight="700">2.7 V</text>
+<text x="241.0" y="361" font-size="12" fill="#526861" text-anchor="middle" font-weight="400">未达标</text>
+<rect x="283" y="322" width="84" height="49" rx="0" fill="#dcebe0" stroke="#c9d3c7" stroke-width="1"/>
+<text x="325.0" y="342" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">3.0 V</text>
+<text x="325.0" y="361" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">达标</text>
+<rect x="367" y="322" width="86" height="49" rx="0" fill="#dcebe0" stroke="#c9d3c7" stroke-width="1"/>
+<text x="410.0" y="342" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">3.0 V</text>
+<text x="410.0" y="361" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">已抑制</text>
+<rect x="26" y="371" width="89" height="49" rx="0" fill="#dcebe0" stroke="#c9d3c7" stroke-width="1"/>
+<text x="70.5" y="401" font-size="14" fill="#39735b" text-anchor="middle" font-weight="700">较慢</text>
+<rect x="115" y="371" width="84" height="49" rx="0" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1"/>
+<text x="157.0" y="391" font-size="15" fill="#173d35" text-anchor="middle" font-weight="700">1.0 V</text>
+<text x="157.0" y="410" font-size="12" fill="#526861" text-anchor="middle" font-weight="400">擦除态</text>
+<rect x="199" y="371" width="84" height="49" rx="0" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1"/>
+<text x="241.0" y="391" font-size="15" fill="#173d35" text-anchor="middle" font-weight="700">1.9 V</text>
+<text x="241.0" y="410" font-size="12" fill="#526861" text-anchor="middle" font-weight="400">未达标</text>
+<rect x="283" y="371" width="84" height="49" rx="0" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1"/>
+<text x="325.0" y="391" font-size="15" fill="#173d35" text-anchor="middle" font-weight="700">2.6 V</text>
+<text x="325.0" y="410" font-size="12" fill="#526861" text-anchor="middle" font-weight="400">未达标</text>
+<rect x="367" y="371" width="86" height="49" rx="0" fill="#dcebe0" stroke="#c9d3c7" stroke-width="1"/>
+<text x="410.0" y="391" font-size="15" fill="#39735b" text-anchor="middle" font-weight="700">3.0 V</text>
+<text x="410.0" y="410" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">达标</text>
+<text x="26" y="433" font-size="12.5" fill="#39735b" text-anchor="start" font-weight="700">轮 2 后抑制较快单元；轮 3 只继续调整较慢单元。</text>
+<rect x="12" y="446" width="456" height="37" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="470" font-size="14" fill="#173d35" text-anchor="start" font-weight="700">未达标 → 下一轮；达标 → 抑制；全部达标 → 完成。</text>
+<text x="20" y="498" font-size="13" fill="#526861" text-anchor="start" font-weight="400">脉冲幅度、门限及变化量仅为示意，不是实际器件参数。</text>
+</g>
+</svg>
