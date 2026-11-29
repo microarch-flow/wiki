@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 579" role="img" aria-labelledby="title desc">
+<title id="title">系统码字穿过器件内部的独立保护边界</title>
+<desc id="desc">从地址5的1011开始，控制器生成系统码字01100110。器件内部有独立编码、存储及解码，返回正确的系统码字。外部数据通路位置6出错后，控制器收到01100010并纠正输出1011。系统ECC保护编码和检查之间相应码字位，不覆盖后续路径；接口CRC仅在支持并启用的方向及受保护字段有效。此为教学模型，不是真实DDR码字布局。</desc>
+<rect width="400" height="579" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" text-anchor="middle" fill="#173d35">
+<text x="200" y="27" text-anchor="middle" font-size="19" font-weight="bold" fill="#173d35">不同层次的 ECC 保护哪一段？</text>
+<text x="200" y="50" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">教学模型，非真实 DDR 编码布局</text>
+<text x="126" y="77" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">地址 5</text>
+<rect x="137" y="57" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="154.0" y="78.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="175" y="57" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="192.0" y="78.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="213" y="57" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="230.0" y="78.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="251" y="57" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="268.0" y="78.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<path d="M211 90L211 114" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M207 112L211 119L215 112Z" fill="#637d6d"/>
+<text x="225" y="108" text-anchor="start" font-size="13" font-weight="normal" fill="#637d6d">控制器生成系统码字</text>
+<text x="93.0" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">1</text>
+<text x="131.0" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">2</text>
+<text x="169.0" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">3</text>
+<text x="207.0" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">4</text>
+<text x="245.0" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">5</text>
+<text x="283.0" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">6</text>
+<text x="321.0" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">7</text>
+<text x="359.0" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">8</text>
+<rect x="76" y="141" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="93.0" y="162.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="114" y="141" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="131.0" y="162.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="152" y="141" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="169.0" y="162.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="190" y="141" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="207.0" y="162.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="228" y="141" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="245.0" y="162.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="266" y="141" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="283.0" y="162.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="304" y="141" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="321.0" y="162.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="342" y="141" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="359.0" y="162.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<path d="M211 175L211 193" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M207 191L211 198L215 191Z" fill="#637d6d"/>
+<rect x="70" y="200" width="312" height="128" rx="7" fill="#edf1df" stroke="#82a18e"/>
+<text x="83" y="220" text-anchor="start" font-size="14" font-weight="bold" fill="#173d35">器件内部（on-die ECC）</text>
+<rect x="83" y="232" width="285" height="34" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="225" y="254" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">内部独立编码、存储及解码</text>
+<path d="M225 269L225 285" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M221 283L225 290L229 283Z" fill="#637d6d"/>
+<text x="239" y="283" text-anchor="start" font-size="13" font-weight="normal" fill="#637d6d">解码后仍是系统码字</text>
+<rect x="83" y="293" width="32" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="99.0" y="314.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="119" y="293" width="32" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="135.0" y="314.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="155" y="293" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="171.0" y="314.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="191" y="293" width="32" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="207.0" y="314.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="227" y="293" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="243.0" y="314.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="263" y="293" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="279.0" y="314.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="299" y="293" width="32" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="315.0" y="314.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="335" y="293" width="32" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="351.0" y="314.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<path d="M211 331L211 361" fill="none" stroke="#b96144" stroke-width="1.6"/>
+<path d="M207 359L211 366L215 359Z" fill="#b96144"/>
+<text x="225" y="343" text-anchor="start" font-size="13" font-weight="normal" fill="#637d6d">外部数据通路</text>
+<text x="225" y="359" text-anchor="start" font-size="13" font-weight="normal" fill="#843e25">位置 6 翻转</text>
+<rect x="76" y="370" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="93.0" y="391.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="114" y="370" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="131.0" y="391.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="152" y="370" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="169.0" y="391.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="190" y="370" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="207.0" y="391.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="228" y="370" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="245.0" y="391.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="266" y="370" width="34" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="283.0" y="391.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="304" y="370" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="321.0" y="391.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="342" y="370" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="359.0" y="391.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<path d="M211 404L211 428" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M207 426L211 433L215 426Z" fill="#637d6d"/>
+<text x="225" y="424" text-anchor="start" font-size="13" font-weight="normal" fill="#637d6d">控制器检查并纠正</text>
+<rect x="118" y="437" width="186" height="28" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="211" y="456" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">系统 ECC 结束检查</text>
+<path d="M34 141H25V465H34" fill="none" stroke="#637d6d" stroke-width="1.8"/>
+<text x="43" y="254" text-anchor="middle" font-size="13" font-weight="bold" fill="#637d6d">系统</text>
+<text x="43" y="273" text-anchor="middle" font-size="13" font-weight="bold" fill="#637d6d">ECC</text>
+<text x="43" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#637d6d">码字</text>
+<text x="43" y="311" text-anchor="middle" font-size="13" font-weight="bold" fill="#637d6d">保护</text>
+<text x="43" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="#637d6d">范围</text>
+<path d="M211 468L211 487" fill="none" stroke="#637d6d" stroke-width="1.6"/>
+<path d="M207 485L211 492L215 485Z" fill="#637d6d"/>
+<text x="126" y="516" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">输出</text>
+<rect x="137" y="496" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="154.0" y="517.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="175" y="496" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="192.0" y="517.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="213" y="496" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="230.0" y="517.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="251" y="496" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="268.0" y="517.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<text x="211" y="544" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">检查之后的路径不在本次保护范围</text>
+<text x="200" y="566" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">CRC 仅保护支持且启用方向的相应帧或字段</text>
+</g>
+</svg>

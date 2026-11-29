@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 326" role="img" aria-labelledby="title desc">
+<title id="title">错误报告粒度、请求粒度和隔离粒度不同</title>
+<desc id="desc">四个逻辑字地址4至7构成同一教学请求和受管页区域。只有地址5的码字报告不可纠正双错，地址4、6、7未报告错误。请求包含这个不可用字而失败；页级隔离可能使四字均不可继续访问，不代表它们均已损坏。此处仅为教学例，不是真实页大小。</desc>
+<rect width="400" height="326" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" text-anchor="middle" fill="#173d35">
+<text x="200" y="27" text-anchor="middle" font-size="19" font-weight="bold" fill="#173d35">一次错误报告会影响多少数据？</text>
+<rect x="16" y="42" width="368" height="92" rx="6" fill="#edf1df" stroke="#82a18e"/>
+<text x="200" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">本例：请求和受管页均覆盖 4 个逻辑字</text>
+<rect x="25" y="72" width="82" height="49" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="66" y="91" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">地址 4</text>
+<text x="66" y="111" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">未报告错</text>
+<rect x="113" y="72" width="82" height="49" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="154" y="91" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">地址 5</text>
+<text x="154" y="111" text-anchor="middle" font-size="13" font-weight="normal" fill="#843e25">报告 UE</text>
+<rect x="201" y="72" width="82" height="49" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="242" y="91" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">地址 6</text>
+<text x="242" y="111" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">未报告错</text>
+<rect x="289" y="72" width="82" height="49" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="330" y="91" text-anchor="middle" font-size="15" font-weight="bold" fill="#173d35">地址 7</text>
+<text x="330" y="111" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">未报告错</text>
+<path d="M154 135L154 152" fill="none" stroke="#b96144" stroke-width="1.6"/>
+<path d="M150 150L154 157L158 150Z" fill="#b96144"/>
+<text x="97.0" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">1</text>
+<text x="135.0" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">2</text>
+<text x="173.0" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">3</text>
+<text x="211.0" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">4</text>
+<text x="249.0" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">5</text>
+<text x="287.0" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">6</text>
+<text x="325.0" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">7</text>
+<text x="363.0" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#173d35">8</text>
+<text x="72" y="171" text-anchor="end" font-size="13" font-weight="normal" fill="#173d35">位置</text>
+<text x="72" y="200" text-anchor="end" font-size="14" font-weight="normal" fill="#173d35">地址 5</text>
+<rect x="80" y="180" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="97.0" y="201.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="118" y="180" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="135.0" y="201.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="156" y="180" width="34" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="173.0" y="201.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="194" y="180" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="211.0" y="201.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="232" y="180" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="249.0" y="201.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<rect x="270" y="180" width="34" height="30" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="287.0" y="201.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#843e25">0</text>
+<rect x="308" y="180" width="34" height="30" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="325.0" y="201.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">1</text>
+<rect x="346" y="180" width="34" height="30" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="363.0" y="201.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#173d35">0</text>
+<text x="200" y="229" text-anchor="middle" font-size="14" font-weight="bold" fill="#843e25">位置 3、6 出错：SECDED 检测双错</text>
+<path d="M18 242L382 242" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="18" y="261" text-anchor="start" font-size="14" font-weight="bold" fill="#173d35">码字：只有地址 5 报告不可纠正错误</text>
+<text x="18" y="280" text-anchor="start" font-size="14" font-weight="normal" fill="#173d35">请求：本例整笔失败，不直接使用其结果</text>
+<text x="18" y="299" text-anchor="start" font-size="14" font-weight="normal" fill="#173d35">隔离：四个字可能均不可访问，不等于均损坏</text>
+<text x="200" y="316" text-anchor="middle" font-size="12" font-weight="normal" fill="#637d6d">页大小为教学假设；未报告错误并非绝对无错</text>
+</g>
+</svg>

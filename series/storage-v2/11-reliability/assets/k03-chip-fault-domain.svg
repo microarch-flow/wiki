@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 317" role="img" aria-labelledby="title desc">
+<title id="title">一个x8器件的故障范围可能大于SECDED的纠错能力</title>
+<desc id="desc">教学DDR4式组织：每颗x8器件在本次传输贡献8 bit，其中8颗提供64个数据位，另1颗提供8个校验位，共72 bit组成系统码字。当其中一颗器件失效时，同一个码字可能有8位受影响；SECDED仅保证单bit纠正和双bit检测。</desc>
+<rect width="400" height="317" rx="12" fill="#f5f6ef"/>
+<g font-family="Noto Sans CJK SC,sans-serif" font-size="16" text-anchor="middle" fill="#173d35">
+<text x="200" y="27" text-anchor="middle" font-size="19" font-weight="bold" fill="#173d35">一颗器件失效，可能影响多少 bit？</text>
+<text x="200" y="49" text-anchor="middle" font-size="13" font-weight="normal" fill="#637d6d">教学 DDR4 式组织：一次数据传输为一个码字</text>
+<rect x="18" y="67" width="36" height="85" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="36" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">1</text>
+<rect x="24" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="37" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="24" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="37" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="24" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="37" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="24" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="37" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="36" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#637d6d">x8</text>
+<rect x="59" y="67" width="36" height="85" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="77" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">2</text>
+<rect x="65" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="78" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="65" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="78" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="65" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="78" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="65" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="78" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="77" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#637d6d">x8</text>
+<rect x="100" y="67" width="36" height="85" rx="4" fill="#f7dfd5" stroke="#b96144"/>
+<text x="118" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#843e25">3</text>
+<rect x="106" y="89" width="9" height="9" rx="1" fill="#f7dfd5" stroke="#b96144"/>
+<rect x="119" y="89" width="9" height="9" rx="1" fill="#f7dfd5" stroke="#b96144"/>
+<rect x="106" y="100" width="9" height="9" rx="1" fill="#f7dfd5" stroke="#b96144"/>
+<rect x="119" y="100" width="9" height="9" rx="1" fill="#f7dfd5" stroke="#b96144"/>
+<rect x="106" y="111" width="9" height="9" rx="1" fill="#f7dfd5" stroke="#b96144"/>
+<rect x="119" y="111" width="9" height="9" rx="1" fill="#f7dfd5" stroke="#b96144"/>
+<rect x="106" y="122" width="9" height="9" rx="1" fill="#f7dfd5" stroke="#b96144"/>
+<rect x="119" y="122" width="9" height="9" rx="1" fill="#f7dfd5" stroke="#b96144"/>
+<text x="118" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#843e25">x8</text>
+<rect x="141" y="67" width="36" height="85" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="159" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">4</text>
+<rect x="147" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="160" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="147" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="160" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="147" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="160" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="147" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="160" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="159" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#637d6d">x8</text>
+<rect x="182" y="67" width="36" height="85" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="200" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">5</text>
+<rect x="188" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="201" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="188" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="201" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="188" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="201" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="188" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="201" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="200" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#637d6d">x8</text>
+<rect x="223" y="67" width="36" height="85" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="241" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">6</text>
+<rect x="229" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="242" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="229" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="242" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="229" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="242" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="229" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="242" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="241" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#637d6d">x8</text>
+<rect x="264" y="67" width="36" height="85" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="282" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">7</text>
+<rect x="270" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="283" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="270" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="283" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="270" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="283" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="270" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="283" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="282" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#637d6d">x8</text>
+<rect x="305" y="67" width="36" height="85" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="323" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">8</text>
+<rect x="311" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="324" y="89" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="311" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="324" y="100" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="311" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="324" y="111" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="311" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<rect x="324" y="122" width="9" height="9" rx="1" fill="#e0ebe3" stroke="#82a18e"/>
+<text x="323" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#637d6d">x8</text>
+<rect x="346" y="67" width="36" height="85" rx="4" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="364" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#173d35">9</text>
+<rect x="352" y="89" width="9" height="9" rx="1" fill="#f0e4cc" stroke="#b79a67"/>
+<rect x="365" y="89" width="9" height="9" rx="1" fill="#f0e4cc" stroke="#b79a67"/>
+<rect x="352" y="100" width="9" height="9" rx="1" fill="#f0e4cc" stroke="#b79a67"/>
+<rect x="365" y="100" width="9" height="9" rx="1" fill="#f0e4cc" stroke="#b79a67"/>
+<rect x="352" y="111" width="9" height="9" rx="1" fill="#f0e4cc" stroke="#b79a67"/>
+<rect x="365" y="111" width="9" height="9" rx="1" fill="#f0e4cc" stroke="#b79a67"/>
+<rect x="352" y="122" width="9" height="9" rx="1" fill="#f0e4cc" stroke="#b79a67"/>
+<rect x="365" y="122" width="9" height="9" rx="1" fill="#f0e4cc" stroke="#b79a67"/>
+<text x="364" y="146" text-anchor="middle" font-size="10" font-weight="normal" fill="#637d6d">x8</text>
+<path d="M18 158L341 158" fill="none" stroke="#637d6d" stroke-width="1.4"/>
+<path d="M18 154L18 162" fill="none" stroke="#637d6d" stroke-width="1.4"/>
+<path d="M341 154L341 162" fill="none" stroke="#637d6d" stroke-width="1.4"/>
+<text x="180" y="177" text-anchor="middle" font-size="14" font-weight="normal" fill="#173d35">8 颗器件 × 8 bit = 64 个数据位</text>
+<path d="M346 158L382 158" fill="none" stroke="#b79a67" stroke-width="1.4"/>
+<path d="M346 154L346 162" fill="none" stroke="#b79a67" stroke-width="1.4"/>
+<path d="M382 154L382 162" fill="none" stroke="#b79a67" stroke-width="1.4"/>
+<text x="364" y="177" text-anchor="middle" font-size="12" font-weight="bold" fill="#173d35">8 bit</text>
+<text x="364" y="192" text-anchor="middle" font-size="12" font-weight="normal" fill="#173d35">校验位</text>
+<path d="M18 200L382 200" fill="none" stroke="#a7b8ab" stroke-width="1.4"/>
+<text x="18" y="224" text-anchor="start" font-size="17" font-weight="bold" fill="#173d35">同一个系统码字共 72 bit</text>
+<text x="18" y="247" text-anchor="start" font-size="14" font-weight="normal" fill="#843e25">一颗 x8 器件故障：该码字可能有 8 位受影响</text>
+<text x="18" y="270" text-anchor="start" font-size="14" font-weight="normal" fill="#173d35">SECDED：保证单 bit 纠正、双 bit 检测</text>
+<text x="200" y="299" text-anchor="middle" font-size="16" font-weight="bold" fill="#173d35">单 bit 容错不等于整颗器件容错</text>
+</g>
+</svg>
