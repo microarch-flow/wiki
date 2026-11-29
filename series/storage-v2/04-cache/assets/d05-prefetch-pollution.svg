@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 548" role="img" aria-labelledby="title desc">
+  <title id="title">未使用的预取行挤走了有用行</title>
+  <desc id="desc">两路组相联、64组、每行64B。初始Set 0的Way0是0x1000(Tag1、最久未访问)，Way1是0x2000(Tag2、较新)，均干净。需求读取已驻留在Set63的0x2FC0(A[2032])，此后若无预取，读取A[0]的0x1000命中，不发生下级数据返回。启用下一行预取时，0x3000(Tag3、Set0)占用Way0并淘汰0x1000，之后A[0]未命中并从下级补回64B。观察窗口内0x3000没有被需求使用，共发生64B预取填充和64B需求回填，下级数据返回128B；所有被替换行均干净。</desc>
+  <defs>
+    <marker id="request" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#39735b"/></marker>
+    <marker id="warn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#925b3d"/></marker>
+  </defs>
+  <rect width="440" height="548" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">下一行预取也会挤走有用的数据</text>
+    <text x="220" y="52" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">64 组、2 路、64 B/行；按 LRU 替换</text>
+    <rect x="18" y="65" width="404" height="43" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="28" y="83" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">初始 Set 0 状态（均干净）</text>
+    <text x="28" y="100" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="start">需求将读 A[2032]：0x2FC0，已在 Set 63</text>
+    <text x="126" y="127" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">Way 0</text>
+    <text x="314" y="127" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">Way 1</text>
+    <rect x="18" y="138" width="196" height="54" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="116" y="159" font-size="15" fill="#173d35" font-weight="bold" text-anchor="middle">0x1000　Tag 1</text>
+    <text x="116" y="180" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">最久未访问</text>
+    <rect x="226" y="138" width="196" height="54" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="159" font-size="15" fill="#173d35" font-weight="bold" text-anchor="middle">0x2000　Tag 2</text>
+    <text x="324" y="180" font-size="12" fill="#82a18e" font-weight="bold" text-anchor="middle">较新</text>
+    <path d="M220 193V207" fill="none" stroke="#82a18e" stroke-width="1.7" marker-end="url(#response)"/>
+    <rect x="18" y="211" width="404" height="43" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="220" y="228" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">读 0x2FC0 命中；下一行预测 0x3000</text>
+    <text x="220" y="245" font-size="12" fill="#527d91" font-weight="normal" text-anchor="middle">0x3000 同样映射到 Set 0，Tag 3</text>
+    <text x="18" y="278" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">不预取</text>
+    <text x="422" y="278" font-size="14" fill="#39735b" font-weight="bold" text-anchor="end">随后读 A[0]：命中</text>
+    <rect x="18" y="289" width="196" height="54" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="116" y="310" font-size="15" fill="#173d35" font-weight="bold" text-anchor="middle">0x1000　Tag 1</text>
+    <text x="116" y="331" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">仍有副本</text>
+    <rect x="226" y="289" width="196" height="54" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="310" font-size="15" fill="#173d35" font-weight="bold" text-anchor="middle">0x2000　Tag 2</text>
+    <text x="324" y="331" font-size="12" fill="#82a18e" font-weight="bold" text-anchor="middle">仍有副本</text>
+    <text x="220" y="362" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">下级返回量 0 B</text>
+    <path d="M18 375H422" fill="none" stroke="#82a18e" stroke-width="1.3"/>
+    <text x="18" y="397" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">发起预取并完成填充</text>
+    <text x="422" y="397" font-size="13" fill="#527d91" font-weight="bold" text-anchor="end">预取返回 64 B</text>
+    <rect x="18" y="407" width="196" height="54" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="116" y="428" font-size="15" fill="#173d35" font-weight="bold" text-anchor="middle">0x3000　Tag 3</text>
+    <text x="116" y="449" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="middle">新填充，挤走 0x1000</text>
+    <rect x="226" y="407" width="196" height="54" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="428" font-size="15" fill="#173d35" font-weight="bold" text-anchor="middle">0x2000　Tag 2</text>
+    <text x="324" y="449" font-size="12" fill="#82a18e" font-weight="bold" text-anchor="middle">仍有副本</text>
+    <path d="M116 463V482" fill="none" stroke="#925b3d" stroke-width="1.8" marker-end="url(#warn)"/>
+    <text x="220" y="500" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">随后读 A[0]：0x1000 缺失，再取回 64 B</text>
+    <text x="220" y="520" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">下级返回量：64 B + 64 B = 128 B</text>
+    <text x="220" y="540" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">窗口内从未读取 0x3000；无脏行写回。</text>
+  </g>
+</svg>

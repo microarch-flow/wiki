@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 390" role="img" aria-labelledby="title desc">
+  <title id="title">准确的预取也会使需求等待</title>
+  <desc id="desc">单个下级服务资源；每笔整行读取占用连续6拍，不允许重叠；MSHR数量充足。需求A[32]0x1080在t1到达。没有预取时，需求t1接纳、t7响应，等待6拍。预取先占资源的实验中，0x1040预取在t0接纳，t6填充；t1到达的独立需求只能在t6接纳，t12响应，共等11拍。即使t20之后实际需求0x1040且预取有用，先到资源仍然让独立需求多等5拍。图示是教学性的串行服务约束，不代表一般存储器和总线都串行。</desc>
+  <defs>
+    <marker id="request" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#39735b"/></marker>
+    <marker id="warn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#925b3d"/></marker>
+  </defs>
+  <rect width="440" height="390" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">准确的预取也会使需求等待</text>
+    <text x="220" y="52" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">下级只有一个共享服务资源，6 拍/行</text>
+    <text x="220" y="71" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">这里不允许服务重叠；MSHR 数量充足</text>
+    <rect x="14" y="84" width="412" height="124" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="25" y="104" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">① 不预取</text>
+    <text x="415" y="104" font-size="14" fill="#39735b" font-weight="bold" text-anchor="end">需求等 6 拍</text>
+    <text x="25" y="129" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="start">占用</text>
+    <path d="M49.0 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="49.0" y="173" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t0</text>
+    <path d="M78.5 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="78.5" y="173" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t1</text>
+    <path d="M108.0 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M137.5 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M167.0 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M196.5 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M226.0 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="226.0" y="173" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t6</text>
+    <path d="M255.5 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="255.5" y="173" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t7</text>
+    <path d="M285.0 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M314.5 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M344.0 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M373.5 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M403.0 137V161" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="403.0" y="173" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t12</text>
+    <path d="M49.0 148H403.0" fill="none" stroke="#c6cec3" stroke-width="1"/>
+    <rect x="78.5" y="137" width="177.0" height="23" rx="3" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="167.0" y="153" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">D：0x1080</text>
+    <text x="78.5" y="130" font-size="11" fill="#925b3d" font-weight="bold" text-anchor="start">t1 到达即接纳</text>
+    <text x="255.5" y="130" font-size="11" fill="#39735b" font-weight="bold" text-anchor="start">t7 响应</text>
+    <text x="220" y="193" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">需求不需要在共享服务资源前排队</text>
+    <rect x="14" y="218" width="412" height="124" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="25" y="238" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">② 预取先被接纳</text>
+    <text x="415" y="238" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="end">需求等 11 拍</text>
+    <text x="25" y="263" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="start">占用</text>
+    <path d="M49.0 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="49.0" y="307" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t0</text>
+    <path d="M78.5 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="78.5" y="307" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t1</text>
+    <path d="M108.0 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M137.5 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M167.0 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M196.5 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M226.0 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="226.0" y="307" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t6</text>
+    <path d="M255.5 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="255.5" y="307" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t7</text>
+    <path d="M285.0 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M314.5 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M344.0 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M373.5 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M403.0 271V295" fill="none" stroke="#c6cec3" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="403.0" y="307" font-size="10" fill="#6b7a70" font-weight="normal" text-anchor="middle">t12</text>
+    <path d="M49.0 282H403.0" fill="none" stroke="#c6cec3" stroke-width="1"/>
+    <rect x="49.0" y="271" width="177.0" height="23" rx="3" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="137.5" y="287" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">P：0x1040</text>
+    <rect x="226.0" y="271" width="177.0" height="23" rx="3" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="314.5" y="287" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">D：0x1080</text>
+    <text x="53.0" y="264" font-size="11" fill="#527d91" font-weight="bold" text-anchor="start">t0 接纳</text>
+    <text x="226.0" y="264" font-size="11" fill="#39735b" font-weight="bold" text-anchor="middle">t6 预取填充 / 需求接纳</text>
+    <path d="M78.5 313H224.0" fill="none" stroke="#925b3d" stroke-width="1.5" marker-end="url(#warn)"/>
+    <text x="152.25" y="326" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="middle">需求先排队 5 拍</text>
+    <text x="403.0" y="326" font-size="11" fill="#39735b" font-weight="bold" text-anchor="end">t12 响应</text>
+    <text x="220" y="361" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="middle">即使 t20 读取 0x1040，前一笔需求仍多等 5 拍。</text>
+    <text x="220" y="380" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">P：预取　D：需求读取（均按整行服务）</text>
+  </g>
+</svg>
