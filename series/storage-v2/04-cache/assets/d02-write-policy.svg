@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 484" role="img" aria-labelledby="title desc">
+  <title id="title">同样两次命中写，直写与写回的区别</title>
+  <desc id="desc">两种独立实验的初始状态均为L1已有干净行，A[0]=10，A[1]=20，等于下一级的内容。依次命中写A[0]=99和A[0]=100。直写时，每次本地更新并向下级完成一次4B写，最终两级均为100。写回时，L1更新并标记Dirty=1，下一级暂仍为10；直到按整行写回64B，才将下一级更新为100。图中只显示A[0]。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="484" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="28" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">连续两次写命中：数据何时下传？</text>
+    <text x="220" y="50" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">两种独立实验均从已填充的干净行开始</text>
+    <rect x="18" y="60" width="404" height="35" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="82" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">初始 A[0]：L1 = 10，下一级 = 10</text>
+    <text x="121" y="116" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">写 A[0] = 99</text>
+    <text x="319" y="116" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">再写 A[0] = 100</text>
+    <path d="M220 103V394" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <rect x="18" y="126" width="404" height="25" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="143" font-size="14" fill="#39735b" font-weight="bold" text-anchor="middle">直写（Write-through）</text>
+    <rect x="37" y="158" width="168" height="33" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="121" y="179" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">L1：A[0] = 99</text>
+    <path d="M121 191V215" stroke="#925b3d" stroke-width="2" fill="none" marker-end="url(#write)"/>
+    <text x="128" y="206" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="start">4 B 写</text>
+    <rect x="37" y="219" width="168" height="32" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="121" y="240" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">下一级：99</text>
+    <rect x="235" y="158" width="168" height="33" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="319" y="179" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">L1：A[0] = 100</text>
+    <path d="M319 191V215" stroke="#925b3d" stroke-width="2" fill="none" marker-end="url(#write)"/>
+    <text x="326" y="206" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="start">4 B 写</text>
+    <rect x="235" y="219" width="168" height="32" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="319" y="240" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">下一级：100</text>
+    <text x="220" y="267" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">跨层完成两笔写：共发送 8 B 写数据</text>
+    <path d="M18 278H422" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <rect x="18" y="286" width="404" height="25" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="303" font-size="14" fill="#39735b" font-weight="bold" text-anchor="middle">写回（Write-back）</text>
+    <rect x="37" y="318" width="168" height="33" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="121" y="339" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">L1：A[0] = 99</text>
+    <text x="121" y="367" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">Dirty = 1；暂不下传</text>
+    <rect x="37" y="379" width="168" height="32" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="121" y="400" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">下一级：10</text>
+    <rect x="235" y="318" width="168" height="33" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="319" y="339" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">L1：A[0] = 100</text>
+    <text x="319" y="367" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">Dirty = 1；暂不下传</text>
+    <rect x="235" y="379" width="168" height="32" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="319" y="400" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">下一级：10</text>
+    <rect x="18" y="428" width="404" height="32" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <path d="M403 335H430V444H422" stroke="#925b3d" stroke-width="2" fill="none" marker-end="url(#write)"/>
+    <text x="220" y="449" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">之后整行写回（64 B），下一级的 A[0] = 100</text>
+    <text x="220" y="476" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">只显示 A[0]；采用 4 B 下级写及 64 B 整行写回的示例。</text>
+  </g>
+</svg>

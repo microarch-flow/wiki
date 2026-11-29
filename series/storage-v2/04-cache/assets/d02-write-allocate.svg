@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 419" role="img" aria-labelledby="title desc">
+  <title id="title">写缺失时，用旧缓存行与新写值合成整行</title>
+  <desc id="desc">串行写分配的教学模型。处理器写0x1000起4B，即A[0]=99。L1未命中，取回下一级0x1000至0x103F共64B（A[0]=10,A[1]=20，其余整数原值），仅覆盖行内偏移0至3，填入后Tag=1、Valid=1。此图暂不讨论下一级何时更新。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="419" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="28" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">写缺失：为什么要取回 64 B？</text>
+    <rect x="18" y="42" width="404" height="45" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="220" y="60" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">处理器写 0x1000 起的 4 B</text>
+    <text x="220" y="78" font-size="16" fill="#925b3d" font-weight="bold" text-anchor="middle">A[0] = 99</text>
+    <path d="M220 87V99" stroke="#925b3d" stroke-width="2" fill="none" marker-end="url(#write)"/>
+    <text x="220" y="115" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">L1 未命中，选择第 0 组第 0 路</text>
+    <text x="220" y="141" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">下一级存储（填充时）：0x1000–0x103F</text>
+    <rect x="26" y="150" width="92" height="51" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="72" y="171" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">A[0] = 10</text>
+    <text x="72" y="189" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">偏移 0–3</text>
+    <rect x="124" y="150" width="92" height="51" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="170" y="171" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">A[1] = 20</text>
+    <text x="170" y="189" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">偏移 4–7</text>
+    <rect x="222" y="150" width="192" height="51" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="318" y="171" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">A[2] … A[15] 的原值</text>
+    <text x="318" y="189" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">偏移 8–63</text>
+    <path d="M220 205V238" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <text x="290" y="218" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">取回 64 B</text>
+    <text x="152" y="236" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">保留其他 60 B</text>
+    <rect x="70" y="247" width="300" height="28" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="220" y="266" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">仅用新值覆盖偏移 0–3</text>
+    <path d="M220 275V291" stroke="#925b3d" stroke-width="2" fill="none" marker-end="url(#write)"/>
+    <text x="220" y="310" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">L1 填入修改过的 64 B 完整行</text>
+    <rect x="26" y="320" width="92" height="51" rx="5" fill="#925b3d" stroke="#925b3d" stroke-width="1"/>
+    <text x="72" y="341" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">A[0] = 99</text>
+    <text x="72" y="359" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle">偏移 0–3</text>
+    <rect x="124" y="320" width="92" height="51" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="170" y="341" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">A[1] = 20</text>
+    <text x="170" y="359" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">偏移 4–7</text>
+    <rect x="222" y="320" width="192" height="51" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="318" y="341" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">A[2] … A[15] 的原值</text>
+    <text x="318" y="359" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">偏移 8–63</text>
+    <text x="220" y="390" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">Tag = 1   Valid = 1</text>
+    <text x="220" y="409" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">深棕：新值；浅绿：保留原值。格宽不按字节数绘制。</text>
+  </g>
+</svg>

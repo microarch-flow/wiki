@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 486" role="img" aria-labelledby="title desc">
+  <title id="title">脏缓存行替换前必须保留其修改</title>
+  <desc id="desc">第0组第0路保存Tag1（0x1000起的行），A[0]=100，Dirty=1，下一级A[0]=10。随后读0x2000，Tag2进入第1路且干净。读0x3000，按LRU选择第0路的脏Tag1；先按照旧Tag1和第0组恢复0x1000起的原行地址并完成64B写回，使下一级A[0]=100，再装入新行Tag3，Dirty=0。随后读取0x1000未命中，可取得新值100。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="486" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="28" font-size="18" fill="#173d35" font-weight="bold" text-anchor="middle">替换脏行，必须先保住修改过的数据</text>
+    <text x="220" y="49" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">第 0 组，两路；每笔操作完成后再执行下一笔</text>
+    <text x="56" y="76" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">当前访问</text>
+    <text x="164" y="76" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">第 0 路</text>
+    <text x="266" y="76" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">第 1 路</text>
+    <text x="378" y="76" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">下级 A[0]</text>
+    <text x="56" y="110" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">写 0x1000</text>
+    <text x="56" y="128" font-size="11" fill="#925b3d" font-weight="bold" text-anchor="middle">A[0] = 100</text>
+    <rect x="117" y="86" width="94" height="57" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="164" y="103" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">Tag 1</text>
+    <text x="164" y="119" font-size="11" fill="#925b3d" font-weight="normal" text-anchor="middle">0x1000 起</text>
+    <text x="164" y="135" font-size="11" fill="#925b3d" font-weight="bold" text-anchor="middle">Dirty = 1</text>
+    <rect x="219" y="86" width="94" height="57" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="266" y="119" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <text x="378" y="119" font-size="16" fill="#173d35" font-weight="bold" text-anchor="middle">10</text>
+    <text x="56" y="186" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">读 0x2000</text>
+    <rect x="117" y="153" width="94" height="57" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="164" y="170" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">Tag 1</text>
+    <text x="164" y="186" font-size="11" fill="#925b3d" font-weight="normal" text-anchor="middle">0x1000 起</text>
+    <text x="164" y="202" font-size="11" fill="#925b3d" font-weight="bold" text-anchor="middle">Dirty = 1</text>
+    <rect x="219" y="153" width="94" height="57" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+    <text x="266" y="170" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle">Tag 2</text>
+    <text x="266" y="186" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle">0x2000 起</text>
+    <text x="266" y="202" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">Dirty = 0</text>
+    <text x="378" y="186" font-size="16" fill="#173d35" font-weight="bold" text-anchor="middle">10</text>
+    <path d="M16 220H424" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <text x="220" y="242" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">读 0x3000 未命中，LRU 选中第 0 路</text>
+    <rect x="18" y="252" width="404" height="92" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="220" y="270" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">在覆盖旧行之前，写回完整的 64 B 旧行</text>
+    <rect x="30" y="282" width="151" height="30" rx="5" fill="#f7f8f2" stroke="#925b3d" stroke-width="1"/>
+    <text x="105" y="302" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="middle">旧 Tag 1，A[0] = 100</text>
+    <path d="M181 297H259" stroke="#925b3d" stroke-width="2" fill="none" marker-end="url(#write)"/>
+    <text x="220" y="289" font-size="11" fill="#925b3d" font-weight="bold" text-anchor="middle">写回</text>
+    <rect x="259" y="282" width="151" height="30" rx="5" fill="#f7f8f2" stroke="#925b3d" stroke-width="1"/>
+    <text x="334" y="302" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="middle">下一级 A[0] = 100</text>
+    <text x="220" y="333" font-size="12" fill="#925b3d" font-weight="normal" text-anchor="middle">旧 Tag 与组号确定写回起始地址：0x1000</text>
+    <path d="M220 344V363" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <text x="220" y="379" font-size="14" fill="#39735b" font-weight="bold" text-anchor="middle">完成写回后，填入 0x3000 起的新行</text>
+    <text x="56" y="418" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">替换后</text>
+    <rect x="117" y="389" width="94" height="57" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+    <text x="164" y="406" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle">Tag 3</text>
+    <text x="164" y="422" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle">0x3000 起</text>
+    <text x="164" y="438" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">Dirty = 0</text>
+    <rect x="219" y="389" width="94" height="57" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="266" y="406" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">Tag 2</text>
+    <text x="266" y="422" font-size="11" fill="#173d35" font-weight="normal" text-anchor="middle">0x2000 起</text>
+    <text x="266" y="438" font-size="11" fill="#173d35" font-weight="bold" text-anchor="middle">Dirty = 0</text>
+    <text x="378" y="421" font-size="16" fill="#173d35" font-weight="bold" text-anchor="middle">100</text>
+    <text x="220" y="465" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">随后再读 0x1000：缺失后取回新值 100</text>
+    <text x="220" y="481" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">棕色：脏行或写回；深绿色：本次填入的干净行。</text>
+  </g>
+</svg>
