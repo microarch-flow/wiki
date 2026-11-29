@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="630" viewBox="0 0 480 630" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">追踪一次 SSD 读取的请求、数据与完成记录</title>
+  <desc id="desc">时间沿图向下。主机通过设备接口提交读取 LBA 100 一个逻辑块的请求。SSD 控制器查找 FTL 中的地址映射，并通过 NAND Channel 1 向目标 Die 0 发出读取 Page 0 的命令和地址。NAND 阵列感测一页数据，常见器件将数字结果存入内部读出缓冲。介质将所需数据及纠错信息经 Channel 传给控制器。控制器核查并纠错，从结果中提取 A 的 4 KiB 数据。设备 DMA 将数据写到主机指定缓冲区，再发布成功完成记录。图是以 NVMe SSD 为例的成功路径，省略命令队列细节及错误处理分支。</desc>
+  <defs>
+    <marker id="cmd" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="data" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="complete" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="628" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" font-weight="700">一次 SSD 读取怎样完成？</text>
+    <text x="20" y="54" font-size="14" fill="#526861">以 NVMe SSD 为例，时间沿图向下</text>
+
+    <!-- Three actors and their timelines. -->
+    <rect x="14" y="68" width="128" height="44" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <rect x="176" y="68" width="128" height="44" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <rect x="338" y="68" width="128" height="44" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="78" y="95" text-anchor="middle" font-size="16" font-weight="700">主机</text>
+    <text x="240" y="95" text-anchor="middle" font-size="16" font-weight="700">SSD 控制器</text>
+    <text x="402" y="95" text-anchor="middle" font-size="16" font-weight="700">NAND Die 0</text>
+    <path d="M78 112V570M240 112V570M402 112V570" fill="none" stroke="#a5b1a6" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+    <!-- Request from host to SSD. -->
+    <text x="159" y="133" text-anchor="middle" font-size="15" fill="#09677b" font-weight="700">① 提交读命令 7</text>
+    <path d="M78 143H237" fill="none" stroke="#09677b" stroke-width="2.2" marker-end="url(#cmd)"/>
+    <text x="159" y="163" text-anchor="middle" font-size="13.5" fill="#09677b">SQ：LBA 100，1 块</text>
+    <rect x="176" y="179" width="128" height="48" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="240" y="199" text-anchor="middle" font-size="15" font-weight="700" fill="#09677b">② FTL 查找</text>
+    <text x="240" y="218" text-anchor="middle" font-size="13.5" fill="#09677b">找到 A 的位置</text>
+    <text x="321" y="248" text-anchor="middle" font-size="15" fill="#09677b" font-weight="700">③ 读取命令与地址</text>
+    <path d="M240 259H399" fill="none" stroke="#09677b" stroke-width="2.2" marker-end="url(#cmd)"/>
+    <text x="321" y="279" text-anchor="middle" font-size="13.5" fill="#09677b">经 Channel 1</text>
+
+    <!-- NAND array read and output buffer. -->
+    <rect x="338" y="294" width="128" height="55" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="402" y="315" text-anchor="middle" font-size="14.5" font-weight="700" fill="#39735b">④ 阵列感测</text>
+    <text x="402" y="337" text-anchor="middle" font-size="13.5" fill="#39735b">Page 0 → 读出缓冲</text>
+    <text x="321" y="374" text-anchor="middle" font-size="15" fill="#39735b" font-weight="700">⑤ 数据与纠错信息</text>
+    <path d="M402 384H243" fill="none" stroke="#39735b" stroke-width="2.3" marker-end="url(#data)"/>
+    <text x="321" y="403" text-anchor="middle" font-size="13.5" fill="#39735b">经 Channel 1</text>
+    <rect x="176" y="418" width="128" height="56" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="240" y="440" text-anchor="middle" font-size="14.5" font-weight="700" fill="#39735b">⑥ 缓冲、纠错</text>
+    <text x="240" y="460" text-anchor="middle" font-size="13.5" fill="#39735b">得到 A（4 KiB）</text>
+
+    <!-- DMA transfers payload before successful completion is published. -->
+    <text x="159" y="490" text-anchor="middle" font-size="15" fill="#39735b" font-weight="700">⑦ DMA 传输 A</text>
+    <path d="M240 501H81" fill="none" stroke="#39735b" stroke-width="2.3" marker-end="url(#data)"/>
+    <rect x="14" y="508" width="128" height="38" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="78" y="531" text-anchor="middle" font-size="13.5" font-weight="700" fill="#39735b">载荷已传输</text>
+    <text x="159" y="562" text-anchor="middle" font-size="14.5" fill="#76568c" font-weight="700">⑧ CQ：命令 7 成功</text>
+    <path d="M240 573H81" fill="none" stroke="#76568c" stroke-width="2.3" marker-end="url(#complete)"/>
+
+    <path d="M24 604H49" stroke="#09677b" stroke-width="2" marker-end="url(#cmd)"/>
+    <text x="55" y="608" font-size="13.5" fill="#09677b">命令</text>
+    <path d="M115 604H140" stroke="#39735b" stroke-width="2" marker-end="url(#data)"/>
+    <text x="146" y="608" font-size="13.5" fill="#39735b">数据</text>
+    <path d="M206 604H231" stroke="#76568c" stroke-width="2" marker-end="url(#complete)"/>
+    <text x="237" y="608" font-size="13.5" fill="#76568c">完成记录</text>
+    <text x="460" y="608" text-anchor="end" font-size="12.5" fill="#526861">仅示意成功路径</text>
+  </g>
+</svg>
