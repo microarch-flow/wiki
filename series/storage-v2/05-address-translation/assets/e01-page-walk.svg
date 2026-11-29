@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 652" role="img" aria-labelledby="title desc">
+  <title id="title">甲的一笔读取经过两级页表后访问数据</title>
+  <desc id="desc">进程甲读取虚拟地址0x00403004处的4 B。根页表物理基址0x8000，使用VPN[1]=1读取物理地址0x8004的表项，得到下级页表基址0x9000。使用VPN[0]=3读取物理地址0x900C的叶表项，得到PPN=1及允许用户读取的权限。合成物理地址0x1004，再单独读取数据并取得整数20。</desc>
+  <defs>
+    <marker id="tableArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="dataArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+  </defs>
+  <rect width="400" height="652" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="27" font-size="19" font-weight="bold">读取映射信息，再读取实际数据</text>
+    <rect x="15" y="42" width="370" height="64" rx="6" fill="#e4edf0" stroke="#527d91"/>
+    <text x="200" y="63" font-weight="bold" fill="#345b72">甲的请求：读 4 B，VA 0x00403004</text>
+    <text x="200" y="87" font-size="14" fill="#345b72">VPN[1] = 1，VPN[0] = 3，偏移 = 4</text>
+    <path d="M200 106V132" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <text x="213" y="124" font-size="12" text-anchor="start" fill="#345b72">用甲的根页表，索引 1</text>
+
+    <rect x="15" y="136" width="370" height="139" rx="6" fill="#eef2f2" stroke="#527d91"/>
+    <text x="200" y="157" font-weight="bold" fill="#345b72">① 根页表（物理基址 0x8000）</text>
+    <g font-size="12" fill="#345b72" text-anchor="start">
+      <text x="29" y="177">索引</text><text x="87" y="177">表项的物理地址</text><text x="225" y="177">表项内容</text>
+    </g>
+    <path d="M25 183H375" stroke="#82a18e" stroke-width="1"/>
+    <text x="39" y="200" font-size="14">0</text><text x="122" y="200" font-size="14">0x8000</text><text x="296" y="200">…</text>
+    <rect x="25" y="207" width="350" height="30" rx="4" fill="#d6e4ec" stroke="#527d91"/>
+    <text x="39" y="227" font-weight="bold">1</text><text x="122" y="227" font-weight="bold">0x8004</text>
+    <text x="296" y="227" font-size="13" font-weight="bold">指向下一级 0x9000</text>
+    <text x="39" y="254" font-size="14">2</text><text x="122" y="254" font-size="14">0x8008</text><text x="296" y="254">…</text>
+    <path d="M200 275V302" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <text x="213" y="293" font-size="12" text-anchor="start" fill="#345b72">取得下级基址，索引 3</text>
+
+    <rect x="15" y="306" width="370" height="153" rx="6" fill="#eef2f2" stroke="#527d91"/>
+    <text x="200" y="327" font-weight="bold" fill="#345b72">② 下一级页表（物理基址 0x9000）</text>
+    <g font-size="12" fill="#345b72" text-anchor="start">
+      <text x="29" y="347">索引</text><text x="87" y="347">表项的物理地址</text><text x="225" y="347">表项内容</text>
+    </g>
+    <path d="M25 353H375" stroke="#82a18e" stroke-width="1"/>
+    <text x="39" y="370" font-size="14">2</text><text x="122" y="370" font-size="14">0x9008</text><text x="296" y="370">…</text>
+    <rect x="25" y="377" width="350" height="44" rx="4" fill="#d6e4ec" stroke="#527d91"/>
+    <text x="39" y="403" font-weight="bold">3</text><text x="122" y="403" font-weight="bold">0x900C</text>
+    <text x="296" y="395" font-size="14" font-weight="bold">PPN = 1</text>
+    <text x="296" y="413" font-size="13">有效，允许用户读</text>
+    <text x="39" y="442" font-size="14">4</text><text x="122" y="442" font-size="14">0x9010</text><text x="296" y="442">…</text>
+
+    <path d="M200 459V480" fill="none" stroke="#527d91" stroke-width="1.8" marker-end="url(#tableArrow)"/>
+    <text x="213" y="476" font-size="12" text-anchor="start" fill="#345b72">取得页号与权限</text>
+    <rect x="15" y="484" width="370" height="45" rx="6" fill="#e0ebe3" stroke="#82a18e"/>
+    <text x="200" y="503" font-size="13">权限检查通过，物理页首 + 页内偏移</text>
+    <text x="200" y="521" font-weight="bold">PA = 0x1000 + 0x004 = 0x1004</text>
+    <path d="M15 542H385" stroke="#82a18e" stroke-dasharray="5 4" stroke-width="1.3"/>
+    <path d="M200 529V574" fill="none" stroke="#39735b" stroke-width="2" marker-end="url(#dataArrow)"/>
+    <text x="213" y="566" font-size="13" text-anchor="start" fill="#39735b">另一次读请求（4 B）</text>
+    <rect x="15" y="578" width="370" height="42" rx="6" fill="#e0ebe3" stroke="#82a18e"/>
+    <text x="30" y="604" text-anchor="start" font-weight="bold">③ 实际数据：PA 0x1004</text>
+    <rect x="303" y="585" width="72" height="28" rx="4" fill="#39735b"/>
+    <text x="339" y="604" font-weight="bold" fill="#ffffff">20</text>
+    <text x="200" y="640" font-size="14" font-weight="bold" fill="#39735b">读取成功，甲得到 A[1] = 20</text>
+  </g>
+</svg>

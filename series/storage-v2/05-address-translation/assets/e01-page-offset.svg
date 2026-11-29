@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 338" role="img" aria-labelledby="title desc">
+  <title id="title">页翻译改换页号，保留页内偏移</title>
+  <desc id="desc">32位虚拟地址0x00403004按Sv32划分为10位VPN[1]=1、10位VPN[0]=3和12位页内偏移4。合并后的虚拟页号0x403经页表映射为物理页号1。页内偏移4保持不变，合成物理地址0x1004。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="blueArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+  </defs>
+  <rect width="400" height="338" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" fill="#173d35" font-size="15" text-anchor="middle">
+    <text x="200" y="28" font-size="19" font-weight="bold">翻译页号，页内偏移保持不变</text>
+    <text x="200" y="54" fill="#345b72" font-weight="bold">32 位虚拟地址：0x00403004</text>
+    <g font-size="12" fill="#345b72">
+      <text x="72" y="76">[31:22]</text>
+      <text x="188" y="76">[21:12]</text>
+      <text x="316" y="76">[11:0]</text>
+    </g>
+    <rect x="14" y="81" width="116" height="67" rx="4" fill="#e4edf0" stroke="#527d91"/>
+    <rect x="130" y="81" width="116" height="67" rx="4" fill="#e4edf0" stroke="#527d91"/>
+    <rect x="246" y="81" width="140" height="67" rx="4" fill="#f0e4cc" stroke="#b5a17a"/>
+    <text x="72" y="98" font-size="12">VPN[1]（10 bit）</text>
+    <text x="188" y="98" font-size="12">VPN[0]（10 bit）</text>
+    <text x="316" y="98" font-size="12">页内偏移（12 bit）</text>
+    <g font-family="monospace" font-size="12">
+      <text x="72" y="118">0000000001</text><text x="188" y="118">0000000011</text><text x="316" y="118">000000000100</text>
+    </g>
+    <g font-weight="bold"><text x="72" y="139">1</text><text x="188" y="139">3</text><text x="316" y="139">4</text></g>
+
+    <path d="M14 153V158H246V153M130 158V179" fill="none" stroke="#527d91" stroke-width="1.6" marker-end="url(#blueArrow)"/>
+    <rect x="30" y="181" width="200" height="53" rx="5" fill="#f0e4cc" stroke="#b5a17a"/>
+    <text x="130" y="200" font-size="14" font-weight="bold">查页表</text>
+    <text x="130" y="222" font-size="14">VPN 0x403 → PPN 1</text>
+    <path d="M130 234V253" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <path d="M316 148V253" fill="none" stroke="#39735b" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="271" y="185" width="90" height="39" rx="5" fill="#f5f6ef"/>
+    <text x="316" y="201" font-size="14" font-weight="bold" fill="#39735b">直接保留</text><text x="316" y="219" font-size="14" fill="#39735b">4 B 偏移</text>
+
+    <rect x="14" y="257" width="232" height="46" rx="4" fill="#e0ebe3" stroke="#82a18e"/>
+    <rect x="246" y="257" width="140" height="46" rx="4" fill="#f0e4cc" stroke="#b5a17a"/>
+    <text x="130" y="275" font-size="13">物理页号 PPN（22 bit）</text><text x="130" y="294" font-weight="bold">1</text>
+    <text x="316" y="275" font-size="13">页内偏移（12 bit）</text><text x="316" y="294" font-weight="bold">4</text>
+    <text x="200" y="326" font-weight="bold" fill="#39735b">34 位物理地址：0x1000 + 0x004 = 0x1004</text>
+  </g>
+</svg>
