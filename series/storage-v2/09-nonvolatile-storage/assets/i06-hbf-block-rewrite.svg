@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="785" viewBox="0 0 480 785" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">Host 独占重写期间，先保存旧数据并在成功后开放访问</title>
+  <desc id="desc">保守教学策略。针对同一个物理 NAND Block，Host 停止其他访问者的新读写并排空其在途访问。先在块外保存旧 A、B 的完整最新内容，准备新版 A（0x3C）。若系统需要掉电恢复，擦除前须将恢复所需的数据版本及相关信息保存在满足故障承诺的持久副本中。然后向实际映射到 Page 0 的地址写入新版 A，触发整块擦除；在本例等待该页编程成功后，再向映射到 Page 1 的地址写入保存在块外的 B。检查两页成功；若需要持久化，额外完成恢复元数据的提交；最后重新开放访问。若超时、写入失败或断电，保持隔离，根据可信副本和系统恢复规则修复，而不是将部分重写的数据开放给读者。图不要求规范强制所有实现逐页等待响应，也不假定 B 的 Host 地址紧邻 A；其他页无需保留数据。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+    <marker id="red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#a45a47"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="783" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">怎样安全地重写同一个 Block？</text>
+    <text x="20" y="54" font-size="13" fill="#526861">保守教学：Host 独占该块；其他页无需保留数据</text>
+    <rect x="12" y="68" width="456" height="162" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="92" font-size="16.5" fill="#173d35" font-weight="700">① 隔离，排空，再保存完整旧数据</text>
+    <rect x="24" y="104" width="432" height="30" rx="4" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="240" y="124" font-size="14" fill="#805c22" font-weight="700" text-anchor="middle">停止其他访问者的读写，排空在途访问</text>
+    <text x="24" y="152" font-size="14.5" fill="#173d35" font-weight="700">块外保存（擦除之前已存在）</text>
+    <rect x="24" y="163" width="138" height="34" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="93" y="185" font-size="13.5" fill="#09677b" font-weight="700" text-anchor="middle">旧 A（0xA5）</text>
+    <rect x="171" y="163" width="138" height="34" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="240" y="185" font-size="13.5" fill="#39735b" font-weight="700" text-anchor="middle">旧 B 的副本</text>
+    <rect x="318" y="163" width="138" height="34" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="387" y="185" font-size="13.5" fill="#09677b" font-weight="700" text-anchor="middle">新 A（0x3C）</text>
+    <text x="24" y="215" font-size="13" fill="#526861">若要求掉电恢复，所需副本须满足系统持久化承诺。</text>
+    <path d="M240 230 V246" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <rect x="12" y="247" width="456" height="171" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="270" font-size="16.5" fill="#173d35" font-weight="700">② 写 Page 0：触发整块擦除</text>
+    <rect x="24" y="282" width="432" height="31" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="240" y="302" font-size="13.8" fill="#39735b" font-weight="700" text-anchor="middle">块外的旧 A、B 与准备好的新 A 仍受保护</text>
+    <text x="24" y="330" font-size="13.5" fill="#526861">确认新 A 编程成功后的块内状态：</text>
+    <rect x="24" y="340" width="432" height="33" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="34" y="361" font-size="14" fill="#09677b" font-weight="700">Page 0：新 A（0x3C，已写好）</text>
+    <rect x="24" y="379" width="432" height="33" rx="4" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="34" y="400" font-size="14" fill="#526861">Page 1：擦除态（块外仍有 B）</text>
+    <path d="M240 418 V434" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <rect x="12" y="435" width="456" height="133" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="459" font-size="16.5" fill="#173d35" font-weight="700">③ 从块外副本重写 Page 1 的 B</text>
+    <text x="24" y="480" font-size="13.5" fill="#526861">确认编程成功后，两页均已保存到 NAND：</text>
+    <rect x="24" y="490" width="432" height="33" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="34" y="511" font-size="14" fill="#09677b" font-weight="700">Page 0：新 A（0x3C）</text>
+    <rect x="24" y="527" width="432" height="33" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="34" y="548" font-size="14" fill="#39735b" font-weight="700">Page 1：原 B（内容不变）</text>
+    <path d="M240 568 V584" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <rect x="12" y="585" width="456" height="87" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="609" font-size="16.5" fill="#173d35" font-weight="700">④ 确认两页成功，再开放访问</text>
+    <text x="24" y="631" font-size="13.5" fill="#526861">若要求持久化，另按系统规则提交恢复元数据。</text>
+    <text x="24" y="653" font-size="13.5" fill="#39735b" font-weight="700">此后 Host 才把新 A 与原 B 作为完整结果使用。</text>
+    <rect x="12" y="682" width="456" height="62" rx="6" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="24" y="704" font-size="14.5" fill="#934735" font-weight="700">若写入失败、超时或断电 → 保持隔离</text>
+    <text x="24" y="726" font-size="13" fill="#934735">按可信副本及恢复规则修复，再决定何时开放访问。</text>
+    <text x="20" y="760" font-size="12.5" fill="#526861">教学上选择逐页等待成功；不代表规范强制这一调度。</text>
+    <text x="20" y="776" font-size="12.2" fill="#526861">页号均为物理 Page 编号，A 与 B 的 Host 地址未必相邻。</text>
+  </g>
+</svg>

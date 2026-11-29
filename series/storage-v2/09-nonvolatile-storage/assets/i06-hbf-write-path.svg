@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="888" viewBox="0 0 480 888" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">HBF NAND 写入路径：64 B 事务收集、编程、响应</title>
+  <desc id="desc">以 OCP HBF v0.7.0 NAND 区域教学路径为例，Host 将 4 KiB 的新 A 拆为 64 个 64 B 非 burst 写事务，带地址和 ID。Base Die 收到该页第一个 64 B 写请求后开始按 Host 配置的时限收齐全部数据。若请求所映射的目标为物理 Page 0，收到 Page 0 写请求会触发块擦除，不能假设一定在 4 KiB 数据收齐后才开始擦除。待数据完整，Base Die 按规则进行 ECC 及内部编程调度。Core Die 执行 NAND 编程并提供状态；成功写响应在数据实际写入 Core Die 后产生，返回各写事务的关联 ID 和状态。64 条命令不必同时发送，但收齐之前不能等待成功响应，须跟踪全部尚未完成的命令；不规定实现的流水顺序；超时和写入失败不属于成功路径。Host 地址与物理页号是两种坐标，本文不假定 A、B 的 Host 地址相邻。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+    <marker id="red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#a45a47"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="886" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">一页数据怎样写进 HBF？</text>
+    <text x="20" y="54" font-size="13" fill="#526861">OCP HBF v0.7.0：以 NAND 区域的非 burst 写入为例</text>
+    <rect x="14" y="69" width="128" height="42" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <rect x="176" y="69" width="128" height="42" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <rect x="338" y="69" width="128" height="42" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="78" y="95" font-size="15.5" fill="#173d35" font-weight="700" text-anchor="middle">Host / xPU</text>
+    <text x="240" y="95" font-size="16" fill="#173d35" font-weight="700" text-anchor="middle">Base Die</text>
+    <text x="402" y="95" font-size="14.5" fill="#173d35" font-weight="700" text-anchor="middle">NAND Core Die</text>
+    <path d="M78 111 V718 M240 111 V718 M402 111 V718" fill="none" stroke="#89978e" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <rect x="14" y="124" width="128" height="57" rx="5" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="78" y="145" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">新版 A</text>
+    <text x="78" y="167" font-size="13" fill="#09677b" text-anchor="middle">4 KiB / 64×64 B</text>
+    <text x="159" y="198" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">① 第一笔 64 B 写请求</text>
+    <path d="M78 208 H237" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <text x="159" y="228" font-size="13" fill="#09677b" text-anchor="middle">地址、ID、数据</text>
+    <rect x="170" y="242" width="140" height="68" rx="5" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="240" y="263" font-size="14.5" fill="#805c22" font-weight="700" text-anchor="middle">开始收集期限</text>
+    <text x="240" y="285" font-size="13.5" fill="#805c22" text-anchor="middle">首 64 B 写请求到达</text>
+    <text x="240" y="301" font-size="12.5" fill="#805c22" text-anchor="middle">时限由 Host 配置</text>
+    <rect x="14" y="322" width="452" height="53" rx="6" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="24" y="343" font-size="13.7" fill="#934735" font-weight="700">目标若映射到物理 Page 0，写请求触发整块擦除。</text>
+    <text x="24" y="363" font-size="13" fill="#934735">不能假设等 4 KiB 数据全部收齐才开始擦除。</text>
+    <text x="159" y="393" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">② 其余 63 笔 64 B</text>
+    <path d="M78 403 H237" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <text x="159" y="423" font-size="13" fill="#09677b" text-anchor="middle">地址、ID、数据</text>
+    <rect x="170" y="438" width="140" height="73" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="240" y="459" font-size="14.5" fill="#09677b" font-weight="700" text-anchor="middle">③ 收齐 4 KiB</text>
+    <text x="240" y="480" font-size="13.5" fill="#09677b" font-weight="700" text-anchor="middle">ECC / 编程调度</text>
+    <text x="240" y="499" font-size="13" fill="#09677b" text-anchor="middle">已满足收集时限</text>
+    <text x="321" y="530" font-size="14" fill="#09677b" font-weight="700" text-anchor="middle">内部编程命令 / 数据</text>
+    <path d="M240 540 H399" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <rect x="338" y="554" width="128" height="65" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="402" y="575" font-size="14.5" fill="#39735b" font-weight="700" text-anchor="middle">④ 页编程</text>
+    <text x="402" y="597" font-size="13.2" fill="#39735b" text-anchor="middle">Program / Verify</text>
+    <text x="321" y="640" font-size="14" fill="#76568c" font-weight="700" text-anchor="middle">编程状态返回</text>
+    <path d="M402 650 H243" fill="none" stroke="#76568c" stroke-width="2.0" marker-end="url(#purple)"/>
+    <text x="159" y="669" font-size="14" fill="#76568c" font-weight="700" text-anchor="middle">⑤ 返回各写命令响应</text>
+    <path d="M240 679 H81" fill="none" stroke="#76568c" stroke-width="2.0" marker-end="url(#purple)"/>
+    <text x="159" y="699" font-size="13.5" fill="#76568c" text-anchor="middle">关联 ID + 状态</text>
+    <rect x="12" y="719" width="456" height="74" rx="6" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="741" font-size="15" fill="#39735b" font-weight="700">成功条件：数据已写入 Core Die</text>
+    <text x="24" y="763" font-size="13.5" fill="#526861">仅将数据收进 Base Die 不代表写入成功。</text>
+    <text x="24" y="781" font-size="13" fill="#934735">收集超时或 NAND 编程失败，应按错误结果处理。</text>
+    <text x="20" y="813" font-size="13" fill="#526861">图为成功路径；需跟踪全部尚未完成的写命令。</text>
+    <text x="20" y="834" font-size="12.5" fill="#526861">只画一页的事务，不规定真实实现的精确流水顺序。</text>
+    <text x="20" y="855" font-size="12.5" fill="#526861">Host 地址通过映射定位物理页。Page 号不是 Host 地址。</text>
+  </g>
+</svg>

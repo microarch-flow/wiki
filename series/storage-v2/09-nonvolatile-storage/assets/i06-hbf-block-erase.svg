@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="545" viewBox="0 0 480 545" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">未保护 B 就重写 Page 0 的错误操作</title>
+  <desc id="desc">按 OCP HBF v0.7.0 NAND 区域的块重写规则构造教学示意。一个物理擦除块中的 Page 0 保存旧 A（目标字节 0xA5），Page 1 保存有效 B；没有其他需保留页。假定主机未备份 B，向映射到 Page 0 的地址提交新版 A（目标字节 0x3C）的写入。该 Page 0 写请求触发块的自动擦除，两页都进入擦除态。即使随后只编程 Page 0 的新 A 完全成功，Page 1 仍处于擦除态，原 B 已丢失。这不是读取已擦除页必定返回某一种数据的承诺，Host 地址不必彼此相邻。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+    <marker id="red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#a45a47"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="543" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" fill="#173d35" font-weight="700">只写 Page 0，为什么 B 会丢失？</text>
+    <text x="20" y="54" font-size="13" fill="#526861">教学对象：同一 NAND 物理 Block，仅画需保留的两页</text>
+    <rect x="12" y="69" width="456" height="122" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="92" font-size="16.5" fill="#173d35" font-weight="700">① 写入前：A 与 B 都有效</text>
+    <rect x="24" y="105" width="432" height="33" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="34" y="126" font-size="14" fill="#09677b" font-weight="700">Page 0：旧 A（目标字节 0xA5）</text>
+    <rect x="24" y="145" width="432" height="33" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="34" y="166" font-size="14" fill="#39735b" font-weight="700">Page 1：B（有效）</text>
+    <rect x="12" y="201" width="456" height="52" rx="6" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="24" y="220" font-size="15" fill="#934735" font-weight="700">Host 只提交写入新 A（0x3C）</text>
+    <text x="24" y="240" font-size="13.5" fill="#934735">未先保护 B；写请求定位到该块的物理 Page 0。</text>
+    <path d="M240 254 V270" fill="none" stroke="#a45a47" stroke-width="2.0" marker-end="url(#red)"/>
+    <rect x="12" y="271" width="456" height="115" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="294" font-size="16.5" fill="#173d35" font-weight="700">② HBF 自动擦除整个 Block</text>
+    <rect x="24" y="307" width="432" height="33" rx="4" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="34" y="328" font-size="14" fill="#526861">Page 0：擦除态</text>
+    <rect x="24" y="346" width="432" height="33" rx="4" fill="#fffdf7" stroke="#89978e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="34" y="367" font-size="14" fill="#526861">Page 1：擦除态</text>
+    <path d="M240 386 V402" fill="none" stroke="#09677b" stroke-width="2.0" marker-end="url(#blue)"/>
+    <rect x="12" y="403" width="456" height="105" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="426" font-size="16.5" fill="#173d35" font-weight="700">③ 新 A 编程成功，但 B 已不在</text>
+    <rect x="24" y="434" width="432" height="33" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="34" y="455" font-size="14" fill="#09677b" font-weight="700">Page 0：新 A（目标字节 0x3C）</text>
+    <rect x="24" y="471" width="432" height="28" rx="4" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="34" y="490" font-size="14" fill="#934735" font-weight="700">Page 1：仍为擦除态，原 B 已丢失</text>
+    <text x="20" y="529" font-size="12.5" fill="#526861">这是一种未备份旧数据的错误操作；页号不是 Host 地址。</text>
+  </g>
+</svg>
