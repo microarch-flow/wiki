@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="802" viewBox="0 0 480 802" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">一次 SSD 写入的请求、数据传输、编程和完成记录</title>
+  <desc id="desc">时间沿图向下。主机先在缓冲区准备完整的新版 A（4 KiB）；提交命令 8，写入 LBA 100 的一个逻辑块。控制器发起 DMA 从主机缓冲区读入新 A 的完整载荷，选择 Channel 1、Die 0、Plane 0、Block 13、Page 0 的已擦除且可编程页并准备纠错信息，向 NAND 发送编程命令、目标地址和数据。NAND 编程并校验后报告成功状态；控制器随后发布逻辑映射 LBA 100 指向 Block 13 的 Page 0，最后向主机发布成功完成记录。此图仅示意本篇教学模型的成功路径，假设不提前确认写命令，省略队列细节、错误分支与断电恢复；完成记录的持久化保证取决于其他条件。</desc>
+  <defs>
+    <marker id="cmd" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+    <marker id="data" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+    <marker id="complete" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="800" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" font-weight="700">一次 SSD 写入怎样完成？</text>
+    <text x="20" y="54" font-size="14" fill="#526861">简化成功路径，不提前应答；时间沿图向下</text>
+
+    <!-- Three actors and their timelines. -->
+    <rect x="14" y="68" width="128" height="44" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <rect x="176" y="68" width="128" height="44" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <rect x="338" y="68" width="128" height="44" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="78" y="95" text-anchor="middle" font-size="16" font-weight="700">主机</text>
+    <text x="240" y="95" text-anchor="middle" font-size="16" font-weight="700">SSD 控制器</text>
+    <text x="402" y="95" text-anchor="middle" font-size="16" font-weight="700">NAND Die 0</text>
+    <path d="M78 112V743M240 112V743M402 112V743" fill="none" stroke="#a5b1a6" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+    <rect x="14" y="124" width="128" height="50" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="78" y="145" text-anchor="middle" font-size="14.5" font-weight="700" fill="#39735b">准备完整新 A</text>
+    <text x="78" y="163" text-anchor="middle" font-size="13.5" fill="#39735b">4 KiB 缓冲区</text>
+    <text x="159" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#09677b">① 提交写命令 8</text>
+    <path d="M78 203H237" fill="none" stroke="#09677b" stroke-width="2.2" marker-end="url(#cmd)"/>
+    <text x="159" y="223" text-anchor="middle" font-size="13.5" fill="#09677b">SQ：LBA 100，1 块</text>
+
+    <!-- A write to the SSD reverses the read example's DMA data direction. -->
+    <text x="159" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#09677b">② DMA 读主机</text>
+    <path d="M240 258H81" fill="none" stroke="#09677b" stroke-width="2.2" marker-end="url(#cmd)"/>
+    <text x="159" y="283" text-anchor="middle" font-size="15" font-weight="700" fill="#39735b">③ 返回新 A（4 KiB）</text>
+    <path d="M78 293H237" fill="none" stroke="#39735b" stroke-width="2.3" marker-end="url(#data)"/>
+
+    <rect x="165" y="306" width="150" height="80" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="240" y="327" text-anchor="middle" font-size="14.5" font-weight="700" fill="#09677b">④ 选择可编程页</text>
+    <text x="240" y="347" text-anchor="middle" font-size="13.5" fill="#09677b">Block 13 / Page 0</text>
+    <text x="240" y="367" text-anchor="middle" font-size="14" fill="#39735b">准备 ECC 信息</text>
+
+    <text x="321" y="410" text-anchor="middle" font-size="15" font-weight="700" fill="#09677b">⑤ 编程命令与地址</text>
+    <path d="M240 420H399" fill="none" stroke="#09677b" stroke-width="2.2" marker-end="url(#cmd)"/>
+    <text x="321" y="442" text-anchor="middle" font-size="14" font-weight="700" fill="#39735b">传输新 A 与 ECC</text>
+    <path d="M240 452H399" fill="none" stroke="#39735b" stroke-width="2.3" marker-end="url(#data)"/>
+    <text x="321" y="471" text-anchor="middle" font-size="13.5" fill="#526861">经 Channel 1</text>
+
+    <rect x="333" y="487" width="133" height="72" rx="6" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="399.5" y="508" text-anchor="middle" font-size="14.5" font-weight="700" fill="#39735b">⑥ 页编程与校验</text>
+    <text x="399.5" y="529" text-anchor="middle" font-size="13.5" fill="#39735b">Program / Verify</text>
+    <text x="399.5" y="548" text-anchor="middle" font-size="13" fill="#39735b">Block 13 / Page 0</text>
+
+    <text x="321" y="586" text-anchor="middle" font-size="15" font-weight="700" fill="#76568c">⑦ 返回编程成功状态</text>
+    <path d="M402 596H243" fill="none" stroke="#76568c" stroke-width="2.3" marker-end="url(#complete)"/>
+
+    <rect x="165" y="613" width="150" height="64" rx="6" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="240" y="635" text-anchor="middle" font-size="15" font-weight="700" fill="#09677b">⑧ 发布新映射</text>
+    <text x="240" y="656" text-anchor="middle" font-size="13.5" fill="#09677b">LBA 100 → 13/0</text>
+
+    <text x="159" y="704" text-anchor="middle" font-size="14.5" font-weight="700" fill="#76568c">⑨ CQ：命令 8 成功</text>
+    <path d="M240 714H81" fill="none" stroke="#76568c" stroke-width="2.3" marker-end="url(#complete)"/>
+    <text x="240" y="744" text-anchor="middle" font-size="13.5" fill="#526861">此前不擦除旧块，B 的映射不变。</text>
+
+    <path d="M24 776H49" stroke="#09677b" stroke-width="2" marker-end="url(#cmd)"/>
+    <text x="55" y="780" font-size="13.5" fill="#09677b">命令</text>
+    <path d="M115 776H140" stroke="#39735b" stroke-width="2" marker-end="url(#data)"/>
+    <text x="146" y="780" font-size="13.5" fill="#39735b">数据</text>
+    <path d="M206 776H231" stroke="#76568c" stroke-width="2" marker-end="url(#complete)"/>
+    <text x="237" y="780" font-size="13.5" fill="#76568c">状态 / 完成</text>
+    <text x="462" y="780" text-anchor="end" font-size="12.5" fill="#526861">不表示掉电保证</text>
+  </g>
+</svg>

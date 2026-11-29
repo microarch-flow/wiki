@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="738" viewBox="0 0 480 738" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">异地更新前后，LBA 映射和 NAND 页的状态</title>
+  <desc id="desc">同一 Channel 1、Die 0、Plane 0 内，Block 12 的 Page 0 保存旧 A（LBA 100，目标字节为 0xA5），Page 1 保存 B（LBA 101）。初始时 Block 13 的 Page 0 已擦除且可编程。控制器将完整新版 A（目标字节为 0x3C）编程到 Block 13 的 Page 0，编程成功但映射尚未发布时，旧 A 和 B 仍是当前映射。随后 FTL 将 LBA 100 的映射切换至 Block 13 的 Page 0；LBA 101 的映射仍指向 Block 12 的 Page 1。旧 A 的页逻辑上失效，却仍保留其旧内容，不能作为可编程的空闲页使用。整个过程不擦除 Block 12，也不移动 B。只画出与本次写入相关的页。</desc>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" fill="#173d35">
+    <rect x="1" y="1" width="478" height="736" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="20" y="32" font-size="22" font-weight="700">异地更新：三次状态观察</text>
+    <text x="20" y="54" font-size="14" fill="#526861">Channel 1 / Die 0 / Plane 0（仅画出相关页）</text>
+    <text x="20" y="73" font-size="13.5" fill="#526861">映射简写 12/0 代表 Block 12 / Page 0</text>
+
+    <!-- Stage 1: both logical blocks still map to their original pages. -->
+    <rect x="12" y="86" width="456" height="188" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="110" font-size="17" font-weight="700">① 写入前</text>
+
+    <text x="26" y="134" font-size="14.5" font-weight="700">FTL 当前映射</text>
+    <rect x="24" y="145" width="172" height="30" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="110" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#09677b">LBA 100 → 12/0</text>
+    <rect x="24" y="183" width="172" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="110" y="203" text-anchor="middle" font-size="15" font-weight="700" fill="#39735b">LBA 101 → 12/1</text>
+    <text x="26" y="237" font-size="13.5" fill="#526861">A、B 都映射到</text>
+    <text x="26" y="254" font-size="13.5" fill="#526861">Block 12 中的页。</text>
+
+    <rect x="210" y="119" width="246" height="91" rx="5" fill="#f0f2eb" stroke="#89978e"/>
+    <text x="220" y="136" font-size="14" font-weight="700">Block 12</text>
+    <rect x="220" y="143" width="226" height="27" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="333" y="161" text-anchor="middle" font-size="13.5" font-weight="700" fill="#09677b">Page 0 旧 A（0xA5，有效）</text>
+    <rect x="220" y="177" width="226" height="27" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="333" y="195" text-anchor="middle" font-size="13.5" font-weight="700" fill="#39735b">Page 1 B（有效）</text>
+    <rect x="210" y="218" width="246" height="47" rx="5" fill="#f0f2eb" stroke="#89978e"/>
+    <text x="220" y="234" font-size="14" font-weight="700">Block 13</text>
+    <rect x="220" y="240" width="226" height="20" rx="3" fill="#fffdf7" stroke="#89978e" stroke-dasharray="4 3"/>
+    <text x="333" y="254" text-anchor="middle" font-size="13" fill="#526861">Page 0 空闲（已擦除、可编程）</text>
+
+    <!-- Stage 2: media has finished programming; no new mapping is visible yet. -->
+    <rect x="12" y="284" width="456" height="188" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="308" font-size="17" font-weight="700">② 新页编程成功，尚未切换映射</text>
+
+    <text x="26" y="332" font-size="14.5" font-weight="700">FTL 当前映射</text>
+    <rect x="24" y="343" width="172" height="30" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="110" y="363" text-anchor="middle" font-size="15" font-weight="700" fill="#09677b">LBA 100 → 12/0</text>
+    <rect x="24" y="381" width="172" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="110" y="401" text-anchor="middle" font-size="15" font-weight="700" fill="#39735b">LBA 101 → 12/1</text>
+    <text x="26" y="435" font-size="13.5" fill="#526861">控制器已写好新 A，</text>
+    <text x="26" y="452" font-size="13.5" fill="#526861">但当前映射没变。</text>
+
+    <rect x="210" y="317" width="246" height="91" rx="5" fill="#f0f2eb" stroke="#89978e"/>
+    <text x="220" y="334" font-size="14" font-weight="700">Block 12</text>
+    <rect x="220" y="341" width="226" height="27" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.2"/>
+    <text x="333" y="359" text-anchor="middle" font-size="13.5" font-weight="700" fill="#09677b">Page 0 旧 A（0xA5，有效）</text>
+    <rect x="220" y="375" width="226" height="27" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="333" y="393" text-anchor="middle" font-size="13.5" font-weight="700" fill="#39735b">Page 1 B（有效）</text>
+    <rect x="210" y="416" width="246" height="47" rx="5" fill="#f0f2eb" stroke="#89978e"/>
+    <text x="220" y="432" font-size="14" font-weight="700">Block 13</text>
+    <rect x="220" y="438" width="226" height="20" rx="3" fill="#f2e4c7" stroke="#a77b32" stroke-width="1.2"/>
+    <text x="333" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#805c22">Page 0 新 A（0x3C，待映射）</text>
+
+    <!-- Stage 3: new mapping makes the old A page obsolete, not erased. -->
+    <rect x="12" y="482" width="456" height="188" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+    <text x="24" y="506" font-size="17" font-weight="700">③ 发布新映射，旧 A 页失效</text>
+
+    <text x="26" y="530" font-size="14.5" font-weight="700">FTL 当前映射</text>
+    <rect x="24" y="541" width="172" height="30" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="2.2"/>
+    <text x="110" y="561" text-anchor="middle" font-size="15" font-weight="700" fill="#09677b">LBA 100 → 13/0</text>
+    <rect x="24" y="579" width="172" height="30" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="110" y="599" text-anchor="middle" font-size="15" font-weight="700" fill="#39735b">LBA 101 → 12/1</text>
+    <text x="26" y="633" font-size="13.5" fill="#09677b">读取 A 改走新位置，</text>
+    <text x="26" y="650" font-size="13.5" fill="#39735b">B 的位置保持不变。</text>
+
+    <rect x="210" y="515" width="246" height="91" rx="5" fill="#f0f2eb" stroke="#89978e"/>
+    <text x="220" y="532" font-size="14" font-weight="700">Block 12</text>
+    <rect x="220" y="539" width="226" height="27" rx="3" fill="#f1dfd6" stroke="#a45a47" stroke-width="1.2"/>
+    <text x="333" y="557" text-anchor="middle" font-size="13.5" font-weight="700" fill="#934735">Page 0 旧 A（0xA5，失效）</text>
+    <rect x="220" y="573" width="226" height="27" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.2"/>
+    <text x="333" y="591" text-anchor="middle" font-size="13.5" font-weight="700" fill="#39735b">Page 1 B（有效）</text>
+    <rect x="210" y="614" width="246" height="47" rx="5" fill="#f0f2eb" stroke="#89978e"/>
+    <text x="220" y="630" font-size="14" font-weight="700">Block 13</text>
+    <rect x="220" y="636" width="226" height="20" rx="3" fill="#c7e0e4" stroke="#09677b" stroke-width="1.6"/>
+    <text x="333" y="650" text-anchor="middle" font-size="13.5" font-weight="700" fill="#09677b">Page 0 新 A（0x3C，有效）</text>
+
+    <rect x="12" y="681" width="456" height="46" rx="6" fill="#fffdf7" stroke="#c9d3c7"/>
+    <text x="24" y="700" font-size="14" font-weight="700" fill="#934735">旧 A 页失效 ≠ 空闲：旧内容仍在，未擦除。</text>
+    <text x="24" y="718" font-size="14" font-weight="700" fill="#39735b">没有擦除 Block 12，也没有搬迁 B。</text>
+  </g>
+</svg>
