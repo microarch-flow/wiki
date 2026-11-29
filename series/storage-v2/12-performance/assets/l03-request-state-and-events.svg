@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 655" role="img" aria-labelledby="title desc">
+<title id="title">存储请求的状态与事件</title>
+<desc id="desc">四个 4 B 读请求在 t=0 到达；A 地址 0、C 地址 16 映射 Bank 0，B 地址 4、D 地址 20 映射 Bank 1。控制器先将请求放入队列。Bank 在 t 接纳后占用一个跟踪项，记录最早再接纳时刻 t+1 ns，注册 t+2 ns 数据就绪事件。流水线数据就绪后进入待返回队列，仍占用跟踪项；实际响应完整交付才释放跟踪项。数据就绪和交付可能在同一边沿，也可因返回竞争而分离。</desc>
+<defs><marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker><marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker><marker id="ochre-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker><marker id="teal-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker><marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a04436"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="0.6" y="0.6" width="458.8" height="653.8" rx="12" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230" y="30" font-size="19" text-anchor="middle" fill="#173d35" font-weight="700">一笔请求如何改变状态？</text>
+<text x="230" y="51" font-size="12.5" text-anchor="middle" fill="#526860">控制器到达、Bank 接纳、数据就绪、交付是不同事件</text>
+<rect x="14" y="65" width="432" height="69" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="230" y="86" font-size="15" text-anchor="middle" fill="#173d35" font-weight="700">外部到达：t = 0 ns，A、B、C、D</text>
+<text x="230" y="107" font-size="13" text-anchor="middle" fill="#173d35">按地址映射到目标 Bank，先进入控制器队列</text>
+<text x="230" y="123" font-size="12" text-anchor="middle" fill="#526860">此时尚未占用 Bank 发起后的跟踪项</text>
+<path d="M230 134L230 144" fill="none" stroke="#526860" stroke-width="1.5" marker-end="url(#muted-arrow)"/>
+<rect x="14" y="148" width="432" height="101" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="230" y="168" font-size="15" text-anchor="middle" fill="#173d35" font-weight="700">待发队列（同一 Bank 内按顺序）</text>
+<rect x="25" y="178" width="197" height="52" rx="6" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="33" y="197" font-size="12" text-anchor="start" fill="#526860" font-weight="700">Bank 0</text>
+<rect x="90" y="186" width="60" height="34" rx="5" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="120" y="207" font-size="12.5" text-anchor="middle" fill="#173d35" font-weight="700">A · 0</text>
+<rect x="153" y="186" width="60" height="34" rx="5" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="183" y="207" font-size="12.5" text-anchor="middle" fill="#173d35" font-weight="700">C · 16</text>
+<text x="121" y="242" font-size="11.5" text-anchor="middle" fill="#526860">左侧为队首</text>
+<rect x="238" y="178" width="197" height="52" rx="6" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="246" y="197" font-size="12" text-anchor="start" fill="#526860" font-weight="700">Bank 1</text>
+<rect x="303" y="186" width="60" height="34" rx="5" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="333" y="207" font-size="12.5" text-anchor="middle" fill="#173d35" font-weight="700">B · 4</text>
+<rect x="366" y="186" width="60" height="34" rx="5" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="396" y="207" font-size="12.5" text-anchor="middle" fill="#173d35" font-weight="700">D · 20</text>
+<text x="334" y="242" font-size="11.5" text-anchor="middle" fill="#526860">左侧为队首</text>
+<path d="M230 249L230 260" fill="none" stroke="#526860" stroke-width="1.5" marker-end="url(#muted-arrow)"/>
+<rect x="14" y="263" width="432" height="93" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.1"/>
+<text x="27" y="285" font-size="15" text-anchor="start" fill="#39735b" font-weight="700">Bank 接纳 / 发起：t</text>
+<text x="27" y="306" font-size="13" text-anchor="start" fill="#173d35">检查 Bank 接纳间隔、跟踪项等约束</text>
+<text x="27" y="326" font-size="13" text-anchor="start" fill="#173d35">记录最早接纳 t + 1 ns，注册数据就绪 t + 2 ns</text>
+<text x="27" y="345" font-size="12" text-anchor="start" fill="#526860">占用一个跟踪项；请求进入流水线</text>
+<path d="M230 356L230 369" fill="none" stroke="#39735b" stroke-width="1.5" marker-end="url(#green-arrow)"/>
+<rect x="14" y="372" width="432" height="73" rx="7" fill="#dcebe0" stroke="#39735b" stroke-width="1.1"/>
+<text x="230" y="394" font-size="15" text-anchor="middle" fill="#39735b" font-weight="700">流水线中的请求</text>
+<text x="230" y="415" font-size="13" text-anchor="middle" fill="#173d35">t 到 t + 2 ns：数据尚未就绪</text>
+<text x="230" y="432" font-size="12" text-anchor="middle" fill="#526860">Bank 可以按接纳间隔发起其他请求</text>
+<path d="M230 445L230 457" fill="none" stroke="#39735b" stroke-width="1.5" marker-end="url(#green-arrow)"/>
+<rect x="14" y="460" width="432" height="76" rx="7" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.1"/>
+<text x="27" y="483" font-size="15" text-anchor="start" fill="#925b3d" font-weight="700">数据就绪事件：t + 2 ns</text>
+<text x="27" y="505" font-size="13" text-anchor="start" fill="#173d35">进入待返回队列；有数据不等于已交付</text>
+<text x="27" y="523" font-size="12" text-anchor="start" fill="#526860">若返回通路或接收端受限，仍占用跟踪项</text>
+<path d="M230 536L230 548" fill="none" stroke="#925b3d" stroke-width="1.5" marker-end="url(#ochre-arrow)"/>
+<rect x="14" y="551" width="432" height="72" rx="7" fill="#daebeb" stroke="#09677b" stroke-width="1.1"/>
+<text x="27" y="574" font-size="15" text-anchor="start" fill="#09677b" font-weight="700">响应完整交付：t_deliver</text>
+<text x="27" y="596" font-size="13" text-anchor="start" fill="#173d35">获得返回机会 → 交付 4 B，记录完成时刻</text>
+<text x="27" y="612" font-size="12" text-anchor="start" fill="#526860">释放跟踪项</text>
+<text x="230" y="643" font-size="12.5" text-anchor="middle" fill="#526860">图中时间为模型边沿；返回等待可能为 0。</text>
+</g>
+</svg>

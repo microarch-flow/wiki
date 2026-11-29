@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 634" role="img" aria-labelledby="title desc">
+<title id="title">三个返回和在途限制下的请求时间线</title>
+<desc id="desc">三个独立场景均有 A 到 Bank 0、B 到 Bank 1、C 到 Bank 0、D 到 Bank 1 的四笔请求，在 t=0 到达。Bank 接纳间隔 1 ns，数据就绪为接纳后 2 ns。① 返回每拍两笔，在途上限至少 4：接纳时刻 A、B、C、D 分别为 0、0、1、1 ns，数据就绪 2、2、3、3 ns 并在同拍交付。② 返回每拍一笔，在途上限至少 4：接纳和数据就绪同前，交付 2、3、4、5 ns。③ 返回每拍一笔，在途上限为 2：接纳 0、0、2、3 ns，就绪 2、2、4、5 ns，交付仍为 2、3、4、5 ns。灰色为到达至接纳，绿色为固定流水线阶段，橙色为就绪后等待返回，圆点为完整交付。返回按最早就绪、ID 排序；同拍先交付后接纳。</desc>
+<defs><marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker><marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker><marker id="ochre-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker><marker id="teal-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker><marker id="red-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a04436"/></marker></defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="0.6" y="0.6" width="458.8" height="632.8" rx="12" fill="#f5f6ef" stroke="#bbc9bd" stroke-width="1.2"/>
+<text x="230" y="30" font-size="19" text-anchor="middle" fill="#173d35" font-weight="700">哪一步改变了完成时间？</text>
+<text x="230" y="51" font-size="12.5" text-anchor="middle" fill="#526860">四个 4 B 读均在 t = 0 到达；Bank 接纳间隔 1 ns</text>
+<rect x="18" y="63" width="17" height="12" rx="2" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="41" y="74" font-size="12" text-anchor="start" fill="#173d35">待接纳</text>
+<rect x="110" y="63" width="17" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.1"/>
+<text x="133" y="74" font-size="12" text-anchor="start" fill="#173d35">流水线</text>
+<rect x="202" y="63" width="17" height="12" rx="2" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.1"/>
+<text x="225" y="74" font-size="12" text-anchor="start" fill="#173d35">待返回</text>
+<circle cx="309" cy="69" r="5" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="320" y="74" font-size="12" text-anchor="start" fill="#173d35">完整交付</text>
+<rect x="12" y="86" width="436" height="158" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="24" y="108" font-size="15" text-anchor="start" fill="#173d35" font-weight="700">① 返回 2 笔 / 拍，在途上限 M ≥ 4</text>
+<text x="24" y="127" font-size="12" text-anchor="start" fill="#526860">同拍就绪的两个响应均可交付</text>
+<text x="24" y="148" font-size="11" text-anchor="start" fill="#526860">时间 / ns</text>
+<text x="90" y="148" font-size="12" text-anchor="middle" fill="#526860">0</text>
+<path d="M90 154L90 233" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="156" y="148" font-size="12" text-anchor="middle" fill="#526860">1</text>
+<path d="M156 154L156 233" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="222" y="148" font-size="12" text-anchor="middle" fill="#526860">2</text>
+<path d="M222 154L222 233" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="288" y="148" font-size="12" text-anchor="middle" fill="#526860">3</text>
+<path d="M288 154L288 233" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="354" y="148" font-size="12" text-anchor="middle" fill="#526860">4</text>
+<path d="M354 154L354 233" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="420" y="148" font-size="12" text-anchor="middle" fill="#526860">5</text>
+<path d="M420 154L420 233" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="25" y="168" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">A</text>
+<text x="44" y="168" font-size="11" text-anchor="start" fill="#526860">B0</text>
+<rect x="90" y="158" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<path d="M90 157L90 171" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<circle cx="222" cy="164" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="189" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">B</text>
+<text x="44" y="189" font-size="11" text-anchor="start" fill="#526860">B1</text>
+<rect x="90" y="179" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<path d="M90 178L90 192" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<circle cx="222" cy="185" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="210" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">C</text>
+<text x="44" y="210" font-size="11" text-anchor="start" fill="#526860">B0</text>
+<rect x="90" y="200" width="66" height="12" rx="2" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.0"/>
+<rect x="156" y="200" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<path d="M156 199L156 213" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<circle cx="288" cy="206" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="231" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">D</text>
+<text x="44" y="231" font-size="11" text-anchor="start" fill="#526860">B1</text>
+<rect x="90" y="221" width="66" height="12" rx="2" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.0"/>
+<rect x="156" y="221" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<path d="M156 220L156 234" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<circle cx="288" cy="227" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<rect x="12" y="254" width="436" height="158" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="24" y="276" font-size="15" text-anchor="start" fill="#173d35" font-weight="700">② 返回 1 笔 / 拍，M ≥ 4</text>
+<text x="24" y="295" font-size="12" text-anchor="start" fill="#526860">Bank 时序不变，响应需排队</text>
+<text x="24" y="316" font-size="11" text-anchor="start" fill="#526860">时间 / ns</text>
+<text x="90" y="316" font-size="12" text-anchor="middle" fill="#526860">0</text>
+<path d="M90 322L90 401" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="156" y="316" font-size="12" text-anchor="middle" fill="#526860">1</text>
+<path d="M156 322L156 401" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="222" y="316" font-size="12" text-anchor="middle" fill="#526860">2</text>
+<path d="M222 322L222 401" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="288" y="316" font-size="12" text-anchor="middle" fill="#526860">3</text>
+<path d="M288 322L288 401" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="354" y="316" font-size="12" text-anchor="middle" fill="#526860">4</text>
+<path d="M354 322L354 401" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="420" y="316" font-size="12" text-anchor="middle" fill="#526860">5</text>
+<path d="M420 322L420 401" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="25" y="336" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">A</text>
+<text x="44" y="336" font-size="11" text-anchor="start" fill="#526860">B0</text>
+<rect x="90" y="326" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<path d="M90 325L90 339" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<circle cx="222" cy="332" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="357" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">B</text>
+<text x="44" y="357" font-size="11" text-anchor="start" fill="#526860">B1</text>
+<rect x="90" y="347" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<rect x="222" y="347" width="66" height="12" rx="2" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.0"/>
+<path d="M90 346L90 360" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<path d="M222 346L222 360" fill="none" stroke="#925b3d" stroke-width="1.4"/>
+<circle cx="288" cy="353" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="378" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">C</text>
+<text x="44" y="378" font-size="11" text-anchor="start" fill="#526860">B0</text>
+<rect x="90" y="368" width="66" height="12" rx="2" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.0"/>
+<rect x="156" y="368" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<rect x="288" y="368" width="66" height="12" rx="2" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.0"/>
+<path d="M156 367L156 381" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<path d="M288 367L288 381" fill="none" stroke="#925b3d" stroke-width="1.4"/>
+<circle cx="354" cy="374" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="399" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">D</text>
+<text x="44" y="399" font-size="11" text-anchor="start" fill="#526860">B1</text>
+<rect x="90" y="389" width="66" height="12" rx="2" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.0"/>
+<rect x="156" y="389" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<rect x="288" y="389" width="132" height="12" rx="2" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.0"/>
+<path d="M156 388L156 402" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<path d="M288 388L288 402" fill="none" stroke="#925b3d" stroke-width="1.4"/>
+<circle cx="420" cy="395" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<rect x="12" y="422" width="436" height="158" rx="7" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.1"/>
+<text x="24" y="444" font-size="15" text-anchor="start" fill="#173d35" font-weight="700">③ 返回 1 笔 / 拍，M = 2</text>
+<text x="24" y="463" font-size="12" text-anchor="start" fill="#526860">跟踪项限制接纳，完成时刻却可与②相同</text>
+<text x="24" y="484" font-size="11" text-anchor="start" fill="#526860">时间 / ns</text>
+<text x="90" y="484" font-size="12" text-anchor="middle" fill="#526860">0</text>
+<path d="M90 490L90 569" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="156" y="484" font-size="12" text-anchor="middle" fill="#526860">1</text>
+<path d="M156 490L156 569" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="222" y="484" font-size="12" text-anchor="middle" fill="#526860">2</text>
+<path d="M222 490L222 569" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="288" y="484" font-size="12" text-anchor="middle" fill="#526860">3</text>
+<path d="M288 490L288 569" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="354" y="484" font-size="12" text-anchor="middle" fill="#526860">4</text>
+<path d="M354 490L354 569" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="420" y="484" font-size="12" text-anchor="middle" fill="#526860">5</text>
+<path d="M420 490L420 569" fill="none" stroke="#dde5d9" stroke-width="1"/>
+<text x="25" y="504" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">A</text>
+<text x="44" y="504" font-size="11" text-anchor="start" fill="#526860">B0</text>
+<rect x="90" y="494" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<path d="M90 493L90 507" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<circle cx="222" cy="500" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="525" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">B</text>
+<text x="44" y="525" font-size="11" text-anchor="start" fill="#526860">B1</text>
+<rect x="90" y="515" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<rect x="222" y="515" width="66" height="12" rx="2" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.0"/>
+<path d="M90 514L90 528" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<path d="M222 514L222 528" fill="none" stroke="#925b3d" stroke-width="1.4"/>
+<circle cx="288" cy="521" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="546" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">C</text>
+<text x="44" y="546" font-size="11" text-anchor="start" fill="#526860">B0</text>
+<rect x="90" y="536" width="132" height="12" rx="2" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.0"/>
+<rect x="222" y="536" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<path d="M222 535L222 549" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<circle cx="354" cy="542" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="25" y="567" font-size="13" text-anchor="start" fill="#173d35" font-weight="700">D</text>
+<text x="44" y="567" font-size="11" text-anchor="start" fill="#526860">B1</text>
+<rect x="90" y="557" width="198" height="12" rx="2" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.0"/>
+<rect x="288" y="557" width="132" height="12" rx="2" fill="#dcebe0" stroke="#39735b" stroke-width="1.0"/>
+<path d="M288 556L288 570" fill="none" stroke="#39735b" stroke-width="1.4"/>
+<circle cx="420" cy="563" r="5.2" fill="#09677b" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="230" y="600" font-size="12.5" text-anchor="middle" fill="#526860">返回按就绪时间、请求 ID 排序；交付先于同拍新接纳。</text>
+<text x="230" y="620" font-size="12.5" text-anchor="middle" fill="#526860">绿色阶段固定 2 ns，橙色与灰色阶段由资源等待决定。</text>
+</g>
+</svg>
