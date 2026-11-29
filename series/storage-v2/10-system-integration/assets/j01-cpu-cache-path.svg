@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 682" role="img" aria-labelledby="title desc">
+  <title id="title">CPU：私有缓存、共享缓存与主存</title>
+  <desc id="desc">教学CPU核心组内两个核心各有寄存器和私有L1/L2数据缓存，两个核心可共享L3。L3连接内存控制器和主存。示例一L1缺失但L2命中，数据返回L1再交付核心；示例二当前访问路径上的片上缓存均缺失且没有其他核心转发数据，由主存经内存控制器和缓存层返回。箭头表示读取数据方向，不表示固定填充策略。</desc>
+  <defs>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39735b"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#09677b"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#925b3d"/></marker>
+    <marker id="muted-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526860"/></marker>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+    <rect x="1" y="1" width="558" height="680" rx="13" fill="#f7f6ef" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="20" y="34" font-size="22" fill="#173d35" font-weight="700" text-anchor="start">CPU：让常用数据在近处命中</text>
+    <rect x="16" y="51" width="528" height="294" rx="10" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="28" y="76" font-size="17" fill="#526860" font-weight="700" text-anchor="start">一个核心组内</text>
+    <rect x="36" y="88" width="232" height="48" rx="8" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="152" y="108" font-size="17" fill="#173d35" font-weight="700" text-anchor="middle">核心 0（请求者）</text>
+    <text x="152" y="126" font-size="15" fill="#526860" text-anchor="middle">执行单元、寄存器文件</text>
+    <rect x="56" y="159" width="192" height="43" rx="8" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="152" y="186" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">私有 L1 数据 Cache</text>
+    <rect x="56" y="224" width="192" height="43" rx="8" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="152" y="251" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">私有 L2 Cache</text>
+    <path d="M152 159 V139" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 224 V202" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 267 V288 H280" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="292" y="88" width="232" height="48" rx="8" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="408" y="108" font-size="17" fill="#173d35" font-weight="700" text-anchor="middle">核心 1</text>
+    <text x="408" y="126" font-size="15" fill="#526860" text-anchor="middle">执行单元、寄存器文件</text>
+    <rect x="312" y="159" width="192" height="43" rx="8" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="408" y="186" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">私有 L1 数据 Cache</text>
+    <rect x="312" y="224" width="192" height="43" rx="8" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="408" y="251" font-size="17" fill="#09677b" font-weight="700" text-anchor="middle">私有 L2 Cache</text>
+    <path d="M408 159 V139" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M408 224 V202" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M408 267 V288 H280" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="70" y="288" width="420" height="40" rx="8" fill="#dcecf0" stroke="#09677b" stroke-width="1.3"/>
+    <text x="280" y="314" font-size="18" fill="#09677b" font-weight="700" text-anchor="middle">核心组内共享 L3 Cache</text>
+    <path d="M280 328 V357" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="99" y="360" width="362" height="39" rx="8" fill="#e9eee8" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="280" y="385" font-size="18" fill="#173d35" font-weight="700" text-anchor="middle">内存控制器</text>
+    <path d="M280 399 V422" fill="none" stroke="#526860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="99" y="425" width="362" height="51" rx="8" fill="#f2e7d4" stroke="#925b3d" stroke-width="1.3"/>
+    <text x="280" y="449" font-size="20" fill="#925b3d" font-weight="700" text-anchor="middle">DRAM 主存</text>
+    <text x="280" y="467" font-size="14" fill="#925b3d" text-anchor="middle">保存运行时的大量代码和数据</text>
+    <rect x="16" y="493" width="528" height="137" rx="8" fill="#fffdf7" stroke="#bbc9bd" stroke-width="1.3"/>
+    <text x="29" y="519" font-size="18" fill="#173d35" font-weight="700" text-anchor="start">同一个核心的两条读取返回路径</text>
+    <text x="29" y="546" font-size="17" fill="#39735b" font-weight="700" text-anchor="start">① L1 缺失、L2 命中</text>
+    <text x="29" y="567" font-size="17" fill="#39735b" text-anchor="start">L2 → L1 → 寄存器</text>
+    <text x="29" y="592" font-size="17" fill="#39735b" font-weight="700" text-anchor="start">② 各级均缺失（假设无其他核转发）</text>
+    <text x="29" y="613" font-size="16" fill="#39735b" text-anchor="start">DRAM → 控制器 → L3 → L2 → L1 → 寄存器</text>
+    <text x="280" y="651" font-size="15" fill="#526860" text-anchor="middle">上图连线表示连接关系；下图示意读取的数据方向</text>
+    <text x="280" y="670" font-size="15" fill="#526860" text-anchor="middle">实际返回与填充策略依实现而定</text>
+  </g>
+</svg>
