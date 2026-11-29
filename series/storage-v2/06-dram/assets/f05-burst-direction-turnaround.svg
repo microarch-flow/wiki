@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="490" viewBox="0 0 500 490" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">写到读：不能只看 DQ 是否已空闲</title><desc id="desc">同一 Rank 两个不同 Bank 的目标行已打开，其他约束均已满足。DDR4-1600K，AL=0，BL8，WL=9CK、RL=11CK。A 写命令在 CK0，写数据窗口为 [9,13)，写参考沿 CK13。若 B 读另一 Bank Group，则 tWTR_S=2CK，最早 RD15、读数据窗口[26,30)；若 B 读同组另一 Bank，则 tWTR_L=6CK，最早 RD19、读数据窗口[30,34)。写时控制器驱动 DQ，读时器件驱动 DQ。</desc>
+<defs>
+<marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker>
+<marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker>
+<marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker>
+<marker id="purple" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#76568c"/></marker>
+</defs>
+<rect x="1" y="1" width="498" height="488" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">写到读：不能只看 DQ 是否已空闲</text>
+<text x="18" y="52" font-size="14" fill="#526861" text-anchor="start">同 Rank，两个 Bank 的目标行均已打开；其他约束满足。</text>
+<text x="18" y="71" font-size="14" fill="#526861" text-anchor="start">例：WL = 9 CK，RL = 11 CK；BL8 占 4 CK。</text>
+<rect x="12" y="84" width="476" height="175" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="107" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">① 读另一组：tWTR_S = 2 CK</text>
+<text x="26" y="146" font-size="13" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<path d="M72.0 142H469.8" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72.0" cy="142" r="3.5" fill="#527d91"/>
+<text x="72.0" y="131" font-size="13" fill="#527d91" text-anchor="middle" font-weight="650">WR A</text>
+<text x="72.0" y="159" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">0</text>
+<circle cx="247.5" cy="142" r="3.5" fill="#39735b"/>
+<text x="247.5" y="131" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">RD B</text>
+<text x="247.5" y="159" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">15</text>
+<text x="26" y="217" font-size="13" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M72.0 213H469.8" fill="none" stroke="#c9d3c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="177.3" y="202" width="46.8" height="22" rx="0" fill="#e1ecf0" stroke="#527d91" stroke-width="1.5"/>
+<path d="M183.15 202V224" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M189.00 202V224" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194.85 202V224" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200.70 202V224" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206.55 202V224" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212.40 202V224" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.25 202V224" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376.2" y="202" width="46.8" height="22" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.5"/>
+<path d="M382.05 202V224" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M387.90 202V224" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M393.75 202V224" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.60 202V224" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M405.45 202V224" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M411.30 202V224" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M417.15 202V224" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200.7" y="196" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">写 [9,13)</text>
+<text x="399.6" y="196" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">读 [26,30)</text>
+<path d="M224.1 224V162" fill="none" stroke="#76568c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M224.1 171H247.5" fill="none" stroke="#76568c" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<path d="M247.5 171V147" fill="none" stroke="#76568c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="255.5" y="175" font-size="13" fill="#76568c" text-anchor="start" font-weight="650">2 CK</text>
+<text x="224.1" y="241" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">CK13：写数据参考沿</text>
+<rect x="12" y="267" width="476" height="175" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="290" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">② 读同组另一 Bank：tWTR_L = 6 CK</text>
+<text x="26" y="329" font-size="13" fill="#526861" text-anchor="start" font-weight="650">命令</text>
+<path d="M72.0 325H469.8" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72.0" cy="325" r="3.5" fill="#527d91"/>
+<text x="72.0" y="314" font-size="13" fill="#527d91" text-anchor="middle" font-weight="650">WR A</text>
+<text x="72.0" y="342" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">0</text>
+<circle cx="294.3" cy="325" r="3.5" fill="#39735b"/>
+<text x="294.3" y="314" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">RD B</text>
+<text x="294.3" y="342" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">19</text>
+<text x="26" y="400" font-size="13" fill="#526861" text-anchor="start" font-weight="650">DQ</text>
+<path d="M72.0 396H469.8" fill="none" stroke="#c9d3c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="177.3" y="385" width="46.8" height="22" rx="0" fill="#e1ecf0" stroke="#527d91" stroke-width="1.5"/>
+<path d="M183.15 385V407" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M189.00 385V407" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194.85 385V407" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200.70 385V407" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206.55 385V407" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212.40 385V407" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.25 385V407" fill="none" stroke="#527d91" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="423.0" y="385" width="46.8" height="22" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.5"/>
+<path d="M428.85 385V407" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M434.70 385V407" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440.55 385V407" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M446.40 385V407" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452.25 385V407" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M458.10 385V407" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M463.95 385V407" fill="none" stroke="#39735b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200.7" y="379" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">写 [9,13)</text>
+<text x="446.4" y="379" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">读 [30,34)</text>
+<path d="M224.1 407V345" fill="none" stroke="#76568c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M224.1 354H294.3" fill="none" stroke="#76568c" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<path d="M294.3 354V330" fill="none" stroke="#76568c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="302.3" y="358" font-size="13" fill="#76568c" text-anchor="start" font-weight="650">6 CK</text>
+<text x="224.1" y="424" font-size="13" fill="#76568c" text-anchor="middle" font-weight="650">CK13：写数据参考沿</text>
+<rect x="21" y="456" width="19" height="13" rx="0" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="47" y="467" font-size="13" fill="#527d91" text-anchor="start" font-weight="650">写：控制器 → DRAM</text>
+<rect x="265" y="456" width="19" height="13" rx="0" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="291" y="467" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">读：DRAM → 控制器</text>
+<text x="18" y="482" font-size="12" fill="#526861" text-anchor="start">名义 DQ 窗口（左闭右开），不代表实际电气波形。</text>
+</g></svg>

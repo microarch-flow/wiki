@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="676" viewBox="0 0 500 676" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">一颗 DDR4 x8：哪些资源共享？</title><desc id="desc">教学抽象：一颗 DDR4 x8 芯片有 BG0–BG3 四个 Bank Group，每组包含 Bank0–Bank3，各 Bank 可以维护自己的行状态。每组的局部列访问通路被组内 Bank 共享；四组共享全局 I/O 通路和外部 8 根双向 DQ。CA 和命令地址译码也共享。虚线为命令路径，绿线为双向数据路径，不代表实际物理布线。</desc>
+<defs>
+<marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker>
+<marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker>
+<marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker>
+<marker id="purple" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#76568c"/></marker>
+</defs>
+<rect x="1" y="1" width="498" height="674" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">一颗 DDR4 x8：哪些资源共享？</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">每个 Bank 可独立管理行状态；16 个 Bank 不等于</text>
+<text x="18" y="72" font-size="14" fill="#526861" text-anchor="start">16 套对外数据接口。</text>
+<rect x="23" y="86" width="123" height="35" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="84.5" y="109" font-size="13" fill="#526861" text-anchor="middle" font-weight="650">CA（命令/地址）</text>
+<path d="M146 103.5H174" fill="none" stroke="#526861" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#mutedArrow)"/>
+<rect x="177" y="86" width="224" height="35" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="289" y="109" font-size="15" fill="#526861" text-anchor="middle" font-weight="650">共享的命令/地址译码</text>
+<path d="M289 121V131H28V510" fill="none" stroke="#526861" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<rect x="52" y="143" width="349" height="90" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="65" y="162" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">Bank Group 0</text>
+<rect x="65" y="170" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="102" y="187" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 0</text>
+<path d="M102 196V207" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="147" y="170" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="184" y="187" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 1</text>
+<path d="M184 196V207" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="229" y="170" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="266" y="187" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 2</text>
+<path d="M266 196V207" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="311" y="170" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="348" y="187" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 3</text>
+<path d="M348 196V207" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 207H445" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="224" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">组内共享列访问通路</text>
+<path d="M28 210H52" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#mutedArrow)"/>
+<circle cx="445" cy="207" r="2.7" fill="#39735b"/>
+<rect x="52" y="243" width="349" height="90" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="65" y="262" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">Bank Group 1</text>
+<rect x="65" y="270" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="102" y="287" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 0</text>
+<path d="M102 296V307" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="147" y="270" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="184" y="287" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 1</text>
+<path d="M184 296V307" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="229" y="270" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="266" y="287" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 2</text>
+<path d="M266 296V307" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="311" y="270" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="348" y="287" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 3</text>
+<path d="M348 296V307" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 307H445" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="324" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">组内共享列访问通路</text>
+<path d="M28 310H52" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#mutedArrow)"/>
+<circle cx="445" cy="307" r="2.7" fill="#39735b"/>
+<rect x="52" y="343" width="349" height="90" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="65" y="362" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">Bank Group 2</text>
+<rect x="65" y="370" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="102" y="387" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 0</text>
+<path d="M102 396V407" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="147" y="370" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="184" y="387" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 1</text>
+<path d="M184 396V407" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="229" y="370" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="266" y="387" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 2</text>
+<path d="M266 396V407" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="311" y="370" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="348" y="387" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 3</text>
+<path d="M348 396V407" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 407H445" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="424" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">组内共享列访问通路</text>
+<path d="M28 410H52" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#mutedArrow)"/>
+<circle cx="445" cy="407" r="2.7" fill="#39735b"/>
+<rect x="52" y="443" width="349" height="90" rx="5" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="65" y="462" font-size="15" fill="#173d35" text-anchor="start" font-weight="650">Bank Group 3</text>
+<rect x="65" y="470" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="102" y="487" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 0</text>
+<path d="M102 496V507" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="147" y="470" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="184" y="487" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 1</text>
+<path d="M184 496V507" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="229" y="470" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="266" y="487" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 2</text>
+<path d="M266 496V507" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="311" y="470" width="74" height="26" rx="4" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="348" y="487" font-size="13" fill="#173d35" text-anchor="middle" font-weight="650">Bank 3</text>
+<path d="M348 496V507" fill="none" stroke="#39735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 507H445" fill="none" stroke="#39735b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="524" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">组内共享列访问通路</text>
+<path d="M28 510H52" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#mutedArrow)"/>
+<circle cx="445" cy="507" r="2.7" fill="#39735b"/>
+<path d="M445 207V553H422" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="108" y="535" width="314" height="36" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="265" y="558" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">所有 Bank Group 共用全局 I/O 通路</text>
+<path d="M265 571V592" fill="none" stroke="#39735b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="108" y="592" width="314" height="36" rx="5" fill="#fffdf7" stroke="#39735b" stroke-width="1.2"/>
+<text x="265" y="615" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">DQ × 8（双向数据接口）</text>
+<path d="M18 643H42" fill="none" stroke="#526861" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#mutedArrow)"/>
+<text x="49" y="648" font-size="13" fill="#526861" text-anchor="start">命令路径</text>
+<path d="M172 643H196" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="204" y="648" font-size="13" fill="#39735b" text-anchor="start">双向数据路径</text>
+<text x="18" y="666" font-size="13" fill="#526861" text-anchor="start">按共享关系简化绘制，不代表实际布线或电路布局。</text>
+</g></svg>
