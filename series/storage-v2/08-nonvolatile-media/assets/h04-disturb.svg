@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="623" viewBox="0 0 480 623" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">三个物理因素怎样改变阈值？</title>
+<desc id="desc">保持期间，存储层中的电子可能泄漏或重新分布；重复编程和擦除时的强电场可在绝缘层中形成缺陷和陷阱，改变后续保持及编程特性；NAND 读取时目标字线使用读参考，串中其他字线使用通过偏置，累积的场暴露可引起读扰动。三种机制可引起阈值漂移或展宽，不意味着漂移方向一致。</desc>
+<defs>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-cyan" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+<marker id="arrow-red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#a05240"/></marker>
+<marker id="arrow-gold" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#96763c"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="621" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">三个物理因素怎样改变阈值？</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">只追踪存储层中的电荷及其对阈值的影响</text>
+<rect x="12" y="68" width="456" height="157" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="93" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">① 保持时间：不写也不读，电荷仍可能变化</text>
+<rect x="26" y="107" width="170" height="24" rx="3" fill="#b6cfb7" stroke="#39735b" stroke-width="1.1"/>
+<text x="111" y="124" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">控制栅极</text>
+<rect x="26" y="131" width="170" height="50" rx="2" fill="#f2dfb2" stroke="#96763c" stroke-width="1.1"/>
+<rect x="35" y="136" width="152" height="28" rx="3" fill="#d2c4df" stroke="#76568c" stroke-width="1.1"/>
+<text x="111" y="149" font-size="11.5" fill="#76568c" text-anchor="middle" font-weight="700">电荷存储层</text>
+<text x="88" y="176" font-size="11" fill="#526861" text-anchor="middle" font-weight="400">绝缘层</text>
+<rect x="26" y="181" width="170" height="22" rx="3" fill="#93bec5" stroke="#09677b" stroke-width="1.1"/>
+<text x="111" y="197" font-size="12" fill="#09677b" text-anchor="middle" font-weight="700">硅沟道</text>
+<circle cx="53" cy="158" r="5" fill="#09677b" stroke="none"/>
+<path d="M50.6 158L55.4 158" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="83" cy="158" r="5" fill="#09677b" stroke="none"/>
+<path d="M80.6 158L85.4 158" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="113" cy="158" r="5" fill="#09677b" stroke="none"/>
+<path d="M110.6 158L115.4 158" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="143" cy="158" r="5" fill="#09677b" stroke="none"/>
+<path d="M140.6 158L145.4 158" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153 165L174 165" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arrow-purple)"/>
+<path d="M171 166V187" fill="none" stroke="#09677b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arrow-cyan)"/>
+<circle cx="171" cy="158" r="5" fill="#09677b" stroke="none"/>
+<path d="M168.6 158L173.4 158" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="218" y="120" font-size="14" fill="#09677b" text-anchor="start" font-weight="700">漏电或电荷重新分布</text>
+<text x="218" y="145" font-size="12.8" fill="#526861" text-anchor="start" font-weight="400">原存储电荷的有效作用变化</text>
+<text x="218" y="170" font-size="14" fill="#173d35" text-anchor="start" font-weight="700">→ 阈值可能漂移</text>
+<text x="218" y="191" font-size="12.5" fill="#526861" text-anchor="start" font-weight="400">温度、历史和器件结构有关</text>
+<text x="218" y="209" font-size="12" fill="#526861" text-anchor="start" font-weight="400">图示仅为可能路径之一</text>
+<rect x="12" y="235" width="456" height="157" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="260" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">② 反复编程与擦除：强电场可能造成磨损</text>
+<rect x="26" y="274" width="170" height="24" rx="3" fill="#b6cfb7" stroke="#39735b" stroke-width="1.1"/>
+<text x="111" y="291" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">控制栅极</text>
+<rect x="26" y="298" width="170" height="50" rx="2" fill="#f2dfb2" stroke="#96763c" stroke-width="1.1"/>
+<rect x="35" y="303" width="152" height="28" rx="3" fill="#d2c4df" stroke="#76568c" stroke-width="1.1"/>
+<text x="111" y="316" font-size="11.5" fill="#76568c" text-anchor="middle" font-weight="700">电荷存储层</text>
+<text x="88" y="343" font-size="11" fill="#526861" text-anchor="middle" font-weight="400">绝缘层</text>
+<rect x="26" y="348" width="170" height="22" rx="3" fill="#93bec5" stroke="#09677b" stroke-width="1.1"/>
+<text x="111" y="364" font-size="12" fill="#09677b" text-anchor="middle" font-weight="700">硅沟道</text>
+<circle cx="53" cy="325" r="5" fill="#09677b" stroke="none"/>
+<path d="M50.6 325L55.4 325" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="83" cy="325" r="5" fill="#09677b" stroke="none"/>
+<path d="M80.6 325L85.4 325" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="113" cy="325" r="5" fill="#09677b" stroke="none"/>
+<path d="M110.6 325L115.4 325" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="143" cy="325" r="5" fill="#09677b" stroke="none"/>
+<path d="M140.6 325L145.4 325" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153 331L153 354" fill="none" stroke="#09677b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arrow-cyan)" marker-start="url(#arrow-cyan)"/>
+<path d="M51 339L57 345 M57 339L51 345" fill="none" stroke="#a05240" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 344L135 350 M135 344L129 350" fill="none" stroke="#a05240" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 338L176 344 M176 338L170 344" fill="none" stroke="#a05240" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="218" y="285" font-size="14" fill="#a05240" text-anchor="start" font-weight="700">绝缘层可能新增缺陷或陷阱</text>
+<text x="218" y="310" font-size="12.8" fill="#526861" text-anchor="start" font-weight="400">缺陷会改变电荷输运与保持</text>
+<text x="218" y="335" font-size="14" fill="#173d35" text-anchor="start" font-weight="700">→ 阈值分布可能展宽</text>
+<text x="218" y="357" font-size="12.5" fill="#a05240" text-anchor="start" font-weight="400">× 代表可能出现的缺陷</text>
+<text x="218" y="376" font-size="12" fill="#526861" text-anchor="start" font-weight="400">编程和擦除是不同偏置操作</text>
+<rect x="12" y="402" width="456" height="182" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="427" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">③ 反复读取：同串未选字线承受通过偏置</text>
+<text x="111" y="447" font-size="12" fill="#09677b" text-anchor="middle" font-weight="700">BL</text>
+<path d="M111 453L111 563" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="83" y="458" width="56" height="25" rx="3" fill="#f2dfb2" stroke="#96763c" stroke-width="1.1"/>
+<text x="111" y="475" font-size="12" fill="#96763c" text-anchor="middle" font-weight="700">单元</text>
+<path d="M51 470.5L83 470.5" fill="none" stroke="#96763c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="26" y="473" font-size="11" fill="#96763c" text-anchor="start" font-weight="700">WL0</text>
+<text x="148" y="474" font-size="12" fill="#96763c" text-anchor="start" font-weight="700">通过偏置</text>
+<rect x="83" y="493" width="56" height="25" rx="3" fill="#dcebe0" stroke="#39735b" stroke-width="1.1"/>
+<text x="111" y="510" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">单元</text>
+<path d="M51 505.5L83 505.5" fill="none" stroke="#39735b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="26" y="508" font-size="11" fill="#39735b" text-anchor="start" font-weight="700">WL1</text>
+<text x="148" y="509" font-size="12" fill="#39735b" text-anchor="start" font-weight="700">读参考</text>
+<rect x="83" y="528" width="56" height="25" rx="3" fill="#f2dfb2" stroke="#96763c" stroke-width="1.1"/>
+<text x="111" y="545" font-size="12" fill="#96763c" text-anchor="middle" font-weight="700">单元</text>
+<path d="M51 540.5L83 540.5" fill="none" stroke="#96763c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="26" y="543" font-size="11" fill="#96763c" text-anchor="start" font-weight="700">WL2</text>
+<text x="148" y="544" font-size="12" fill="#96763c" text-anchor="start" font-weight="700">通过偏置</text>
+<text x="111" y="576" font-size="12" fill="#09677b" text-anchor="middle" font-weight="700">SL</text>
+<text x="227" y="459" font-size="13.5" fill="#173d35" text-anchor="start" font-weight="700">为读取 WL1，</text>
+<text x="227" y="482" font-size="13.5" fill="#173d35" text-anchor="start" font-weight="400">还需打开同串其他单元。</text>
+<text x="227" y="505" font-size="13" fill="#526861" text-anchor="start" font-weight="400">反复暴露在通过偏置下，</text>
+<text x="227" y="528" font-size="13" fill="#526861" text-anchor="start" font-weight="400">未选单元电荷也可能受扰动。</text>
+<text x="227" y="551" font-size="14" fill="#96763c" text-anchor="start" font-weight="700">→ 产生读扰动</text>
+<text x="227" y="571" font-size="12" fill="#526861" text-anchor="start" font-weight="400">省略选择管及具体电压</text>
+<text x="20" y="605" font-size="12" fill="#526861" text-anchor="start" font-weight="400">不同器件与条件下，阈值漂移方向和严重程度可能不同。</text>
+</g>
+</svg>

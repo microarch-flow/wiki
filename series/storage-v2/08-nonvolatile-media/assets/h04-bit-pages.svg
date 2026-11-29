@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="566" viewBox="0 0 480 566" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">同一组 MLC 单元，怎样读出两页？</title>
+<desc id="desc">示例四个阈值状态 E、P1、P2、P3 按升序对应编码 11、01、00、10。边界为 R1、R2、R3。编码右位为 1、1、0、0，只需比较 R2。左位为 1、0、0、1，需比较 R1 和 R3。对示例单元 P2，R1 与 R2 时不明显导通，R3 时导通。选中同一字线和串组，多个单元解码所得左位组成左位页，右位组成右位页。实际器件的编码与感测序列可能不同。</desc>
+<defs>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-cyan" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+<marker id="arrow-red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#a05240"/></marker>
+<marker id="arrow-gold" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#96763c"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="564" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">同一组 MLC 单元，怎样读出两页？</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">四种阈值状态按一种 Gray 编码映射为两位数据</text>
+<rect x="12" y="68" width="456" height="154" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="93" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">① 先约定阈值范围与编码</text>
+<rect x="72" y="119" width="86" height="54" rx="0" fill="#c7e0e4" stroke="#09677b" stroke-width="1.1"/>
+<text x="115" y="138" font-size="14" fill="#09677b" text-anchor="middle" font-weight="700">E</text>
+<text x="115" y="160" font-size="18" fill="#09677b" text-anchor="middle" font-weight="700">11</text>
+<rect x="158" y="119" width="86" height="54" rx="0" fill="#dcebe0" stroke="#39735b" stroke-width="1.1"/>
+<text x="201" y="138" font-size="14" fill="#39735b" text-anchor="middle" font-weight="700">P1</text>
+<text x="201" y="160" font-size="18" fill="#39735b" text-anchor="middle" font-weight="700">01</text>
+<rect x="244" y="119" width="86" height="54" rx="0" fill="#e5dced" stroke="#76568c" stroke-width="1.1"/>
+<text x="287" y="138" font-size="14" fill="#76568c" text-anchor="middle" font-weight="700">P2</text>
+<text x="287" y="160" font-size="18" fill="#76568c" text-anchor="middle" font-weight="700">00</text>
+<rect x="330" y="119" width="86" height="54" rx="0" fill="#f2dfb2" stroke="#96763c" stroke-width="1.1"/>
+<text x="373" y="138" font-size="14" fill="#96763c" text-anchor="middle" font-weight="700">P3</text>
+<text x="373" y="160" font-size="18" fill="#96763c" text-anchor="middle" font-weight="700">10</text>
+<path d="M158 110L158 178" fill="none" stroke="#526861" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="158" y="106" font-size="12" fill="#526861" text-anchor="middle" font-weight="700">R1</text>
+<path d="M244 110L244 178" fill="none" stroke="#526861" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="244" y="106" font-size="12" fill="#526861" text-anchor="middle" font-weight="700">R2</text>
+<path d="M330 110L330 178" fill="none" stroke="#526861" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="330" y="106" font-size="12" fill="#526861" text-anchor="middle" font-weight="700">R3</text>
+<path d="M65 181L428 181" fill="none" stroke="#526861" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
+<text x="431" y="199" font-size="12" fill="#526861" text-anchor="end" font-weight="400">Vₜ 递增</text>
+<text x="25" y="213" font-size="12.5" fill="#526861" text-anchor="start" font-weight="400">简化判决：读参考 Vread 高于 Vₜ 时明显导通。</text>
+<rect x="12" y="231" width="456" height="154" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="256" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">② 对同一选中 WL 的各串感测，分别组成位页</text>
+<text x="115" y="274" font-size="13" fill="#09677b" text-anchor="middle" font-weight="700">E</text>
+<text x="201" y="274" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">P1</text>
+<text x="287" y="274" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">P2</text>
+<text x="373" y="274" font-size="13" fill="#96763c" text-anchor="middle" font-weight="700">P3</text>
+<text x="26" y="311" font-size="12" fill="#09677b" text-anchor="start" font-weight="700">右位页</text>
+<rect x="74" y="291" width="82" height="31" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.1"/>
+<text x="115" y="312" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">1</text>
+<rect x="160" y="291" width="82" height="31" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.1"/>
+<text x="201" y="312" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">1</text>
+<rect x="246" y="291" width="82" height="31" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.1"/>
+<text x="287" y="312" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">0</text>
+<rect x="332" y="291" width="82" height="31" rx="4" fill="#c7e0e4" stroke="#09677b" stroke-width="1.1"/>
+<text x="373" y="312" font-size="16" fill="#09677b" text-anchor="middle" font-weight="700">0</text>
+<text x="26" y="350" font-size="12" fill="#76568c" text-anchor="start" font-weight="700">左位页</text>
+<rect x="74" y="330" width="82" height="31" rx="4" fill="#e5dced" stroke="#76568c" stroke-width="1.1"/>
+<text x="115" y="351" font-size="16" fill="#76568c" text-anchor="middle" font-weight="700">1</text>
+<rect x="160" y="330" width="82" height="31" rx="4" fill="#e5dced" stroke="#76568c" stroke-width="1.1"/>
+<text x="201" y="351" font-size="16" fill="#76568c" text-anchor="middle" font-weight="700">0</text>
+<rect x="246" y="330" width="82" height="31" rx="4" fill="#e5dced" stroke="#76568c" stroke-width="1.1"/>
+<text x="287" y="351" font-size="16" fill="#76568c" text-anchor="middle" font-weight="700">0</text>
+<rect x="332" y="330" width="82" height="31" rx="4" fill="#e5dced" stroke="#76568c" stroke-width="1.1"/>
+<text x="373" y="351" font-size="16" fill="#76568c" text-anchor="middle" font-weight="700">1</text>
+<text x="25" y="375" font-size="12.5" fill="#526861" text-anchor="start" font-weight="400">右位仅在 R2 翻转；左位在 R1、R3 两处翻转。</text>
+<rect x="12" y="393" width="456" height="145" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="418" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">③ 举例：P2 单元怎样得到 00？</text>
+<text x="25" y="436" font-size="12.4" fill="#526861" text-anchor="start" font-weight="400">目标阈值在 R2 与 R3 之间，三个读参考下的响应：</text>
+<rect x="25" y="446" width="137" height="45" rx="4" fill="#e5dced" stroke="#76568c" stroke-width="1.1"/>
+<text x="93.5" y="463" font-size="12" fill="#76568c" text-anchor="middle" font-weight="700">R1</text>
+<text x="93.5" y="482" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">不明显导通</text>
+<rect x="170" y="446" width="137" height="45" rx="4" fill="#e5dced" stroke="#76568c" stroke-width="1.1"/>
+<text x="238.5" y="463" font-size="12" fill="#76568c" text-anchor="middle" font-weight="700">R2</text>
+<text x="238.5" y="482" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">不明显导通</text>
+<rect x="315" y="446" width="137" height="45" rx="4" fill="#dcebe0" stroke="#39735b" stroke-width="1.1"/>
+<text x="383.5" y="463" font-size="12" fill="#39735b" text-anchor="middle" font-weight="700">R3</text>
+<text x="383.5" y="482" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">明显导通</text>
+<text x="25" y="510" font-size="12.5" fill="#173d35" text-anchor="start" font-weight="700">右位：比较 R2 一次；左位：比较 R1、R3 两次。</text>
+<text x="25" y="527" font-size="12.5" fill="#526861" text-anchor="start" font-weight="400">该单元右位为 0、左位也为 0，合为编码 00。</text>
+<text x="20" y="556" font-size="12" fill="#526861" text-anchor="start" font-weight="400">只展示示例编码及判决次数；真实编码和读序列由器件决定。</text>
+</g>
+</svg>

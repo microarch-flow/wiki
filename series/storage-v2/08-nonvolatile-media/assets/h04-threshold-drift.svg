@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="525" viewBox="0 0 480 525" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">阈值漂移后，原来的边界可能判错</title>
+<desc id="desc">原本四种阈值状态的分布间存在间隙。经过保持时间或磨损，阈值分布可能漂移、变宽。示例 P2 中一个单元向低阈值方向移动到旧 R2 左侧，原编码 00 被判为 P1 的 01。将 R2 在此例中下调可挽回一些单元，但分布重叠时无法仅靠门限完全区分。图中不表示固定漂移方向或实测刻度。</desc>
+<defs>
+<marker id="arrow-green" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#39735b"/></marker>
+<marker id="arrow-cyan" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#09677b"/></marker>
+<marker id="arrow-purple" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#76568c"/></marker>
+<marker id="arrow-muted" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#526861"/></marker>
+<marker id="arrow-red" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#a05240"/></marker>
+<marker id="arrow-gold" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#96763c"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif">
+<rect x="1" y="1" width="478" height="523" rx="12" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="20" y="32" font-size="22" fill="#173d35" text-anchor="start" font-weight="700">阈值漂移后，原来的边界可能判错</text>
+<text x="20" y="55" font-size="14" fill="#526861" text-anchor="start" font-weight="400">分布随时间、擦写和扰动发生变化的教学示意</text>
+<rect x="12" y="68" width="456" height="164" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="93" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">① 初始阈值分布：参考线位于分布间隙</text>
+<text x="28" y="113" font-size="12" fill="#526861" text-anchor="start" font-weight="400">相对单元数</text>
+<path d="M35 193V120 M35 193H448" fill="none" stroke="#89978e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 193 C48.69 193 53.87 151.6 67.19 148.45 C69.78 148 74.22 148 76.81 148.45 C90.13 151.6 95.31 193 109 193 Z" fill="#c7e0e4" stroke="#09677b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="72" y="143" font-size="13" fill="#09677b" text-anchor="middle" font-weight="700">E</text>
+<path d="M147 193 C160.69 193 165.87 151.6 179.19 148.45 C181.78 148 186.22 148 188.81 148.45 C202.13 151.6 207.31 193 221 193 Z" fill="#dcebe0" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="184" y="143" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">P1</text>
+<path d="M259 193 C272.69 193 277.87 151.6 291.19 148.45 C293.78 148 298.22 148 300.81 148.45 C314.13 151.6 319.31 193 333 193 Z" fill="#e5dced" stroke="#76568c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="296" y="143" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">P2</text>
+<path d="M371 193 C384.69 193 389.87 151.6 403.19 148.45 C405.78 148 410.22 148 412.81 148.45 C426.13 151.6 431.31 193 445 193 Z" fill="#f2dfb2" stroke="#96763c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="408" y="143" font-size="13" fill="#96763c" text-anchor="middle" font-weight="700">P3</text>
+<path d="M128 126L128 200" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="128" y="215" font-size="12" fill="#526861" text-anchor="middle" font-weight="700">R1</text>
+<path d="M240 126L240 200" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="240" y="215" font-size="12" fill="#526861" text-anchor="middle" font-weight="700">R2</text>
+<path d="M352 126L352 200" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="352" y="215" font-size="12" fill="#526861" text-anchor="middle" font-weight="700">R3</text>
+<circle cx="296" cy="173" r="4" fill="#a05240" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="306" y="168" font-size="11.5" fill="#a05240" text-anchor="start" font-weight="700">某 P2 单元</text>
+<text x="448" y="216" font-size="12" fill="#526861" text-anchor="end" font-weight="400">Vₜ →</text>
+<rect x="12" y="241" width="456" height="179" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="266" font-size="15" fill="#39735b" text-anchor="start" font-weight="700">② 之后：该 P2 单元的阈值越过旧 R2</text>
+<text x="28" y="286" font-size="12" fill="#526861" text-anchor="start" font-weight="400">相对单元数</text>
+<path d="M35 365V294 M35 365H448" fill="none" stroke="#89978e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29 365 C43.8 365 49.4 325.44 63.8 322.43 C66.6 322 71.4 322 74.2 322.43 C88.6 325.44 94.2 365 109 365 Z" fill="#c7e0e4" stroke="#09677b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="69" y="317" font-size="13" fill="#09677b" text-anchor="middle" font-weight="700">E</text>
+<path d="M111 365 C132.46 365 140.58 325.44 161.46 322.43 C165.52 322 172.48 322 176.54 322.43 C197.42 325.44 205.54 365 227 365 Z" fill="#dcebe0" stroke="#39735b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="169" y="317" font-size="13" fill="#39735b" text-anchor="middle" font-weight="700">P1</text>
+<path d="M188 365 C211.68 365 220.64 325.44 243.68 322.43 C248.16 322 255.84 322 260.32 322.43 C283.36 325.44 292.32 365 316 365 Z" fill="#e5dced" stroke="#76568c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="252" y="317" font-size="13" fill="#76568c" text-anchor="middle" font-weight="700">P2</text>
+<path d="M344 365 C361.02 365 367.46 325.44 384.02 322.43 C387.24 322 392.76 322 395.98 322.43 C412.54 325.44 418.98 365 436 365 Z" fill="#f2dfb2" stroke="#96763c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<text x="390" y="317" font-size="13" fill="#96763c" text-anchor="middle" font-weight="700">P3</text>
+<path d="M128 300L128 372" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="128" y="386" font-size="11.5" fill="#526861" text-anchor="middle" font-weight="700">R1</text>
+<path d="M240 300L240 372" fill="none" stroke="#a05240" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="240" y="386" font-size="11.5" fill="#a05240" text-anchor="middle" font-weight="700">旧 R2</text>
+<path d="M352 300L352 372" fill="none" stroke="#526861" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="352" y="386" font-size="11.5" fill="#526861" text-anchor="middle" font-weight="700">R3</text>
+<path d="M211 305L211 371" fill="none" stroke="#09677b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="209" y="400" font-size="11.5" fill="#09677b" text-anchor="middle" font-weight="700">新 R2</text>
+<circle cx="226" cy="345" r="4" fill="#a05240" stroke="#fffdf7" stroke-width="1.3"/>
+<text x="232" y="339" font-size="11.5" fill="#a05240" text-anchor="start" font-weight="700">同一单元</text>
+<path d="M239 294L212 294" fill="none" stroke="#09677b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<text x="255" y="296" font-size="11.5" fill="#09677b" text-anchor="start" font-weight="700">本例 R2 下调</text>
+<text x="448" y="388" font-size="12" fill="#526861" text-anchor="end" font-weight="400">Vₜ →</text>
+<text x="25" y="413" font-size="13" fill="#a05240" text-anchor="start" font-weight="700">旧边界判为 P1（01），原存储状态为 P2（00）。</text>
+<rect x="12" y="430" width="456" height="68" rx="8" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="25" y="452" font-size="13.5" fill="#09677b" text-anchor="start" font-weight="700">重选读参考可挽回部分判决，但不是恢复电荷。</text>
+<text x="25" y="474" font-size="13" fill="#526861" text-anchor="start" font-weight="400">分布重叠时，移门限不能保证区分全部单元。</text>
+<text x="20" y="517" font-size="12" fill="#526861" text-anchor="start" font-weight="400">漂移方向、曲线宽度与位置均为示意，不是实测数据。</text>
+</g>
+</svg>
