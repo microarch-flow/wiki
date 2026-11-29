@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 536" role="img" aria-labelledby="title desc">
+  <title id="title">相同总槽数，不同副本关系</title>
+  <desc id="desc">两个独立层级的教学模型。L1容量2行，L2容量3行，缓存行64B，图示均为有效且干净的稳定快照。L1在三种方案中存放0x1000和0x1040；包含L2分别为0x1000、0x1040、0x1080，独立地址共3行192B；互斥L2分别为0x1080、0x10C0、0x1100，共5行320B；非包含非互斥L2分别为0x1040、0x1080、0x10C0，共4行256B。容量不代表所有真实产品。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="536" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">五个存放位置能容纳多少份数据？</text>
+    <text x="220" y="51" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">教学模型：L1 两行，L2 三行，每行 64 B</text>
+    <rect x="18" y="66" width="404" height="132" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="29" y="86" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">包含（Inclusive）</text>
+    <text x="410" y="86" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">3 行 / 192 B</text>
+    <text x="41" y="115" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="41" y="148" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L2</text>
+    <rect x="65" y="94" width="104" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="117.0" y="113.0" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="179" y="94" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="113.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="65" y="127" width="104" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="117.0" y="146.0" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="179" y="127" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="146.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="293" y="127" width="104" height="28" rx="5" fill="#f2eadd" stroke="#8b633f" stroke-width="1"/>
+    <text x="345.0" y="146.0" font-size="13" fill="#8b633f" font-weight="bold" text-anchor="middle">0x1080</text>
+    <text x="220" y="183" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">L1 每一行都能在 L2 找到对应行</text>
+    <rect x="18" y="209" width="404" height="132" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="29" y="229" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">互斥（Exclusive）</text>
+    <text x="410" y="229" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">5 行 / 320 B</text>
+    <text x="41" y="258" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="41" y="291" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L2</text>
+    <rect x="65" y="237" width="104" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="117.0" y="256.0" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="179" y="237" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="256.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="65" y="270" width="104" height="28" rx="5" fill="#f2eadd" stroke="#8b633f" stroke-width="1"/>
+    <text x="117.0" y="289.0" font-size="13" fill="#8b633f" font-weight="bold" text-anchor="middle">0x1080</text>
+    <rect x="179" y="270" width="104" height="28" rx="5" fill="#eee8f2" stroke="#765e81" stroke-width="1"/>
+    <text x="231.0" y="289.0" font-size="13" fill="#765e81" font-weight="bold" text-anchor="middle">0x10C0</text>
+    <rect x="293" y="270" width="104" height="28" rx="5" fill="#e9ece4" stroke="#61704d" stroke-width="1"/>
+    <text x="345.0" y="289.0" font-size="13" fill="#61704d" font-weight="bold" text-anchor="middle">0x1100</text>
+    <text x="220" y="326" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">同一行不会同时驻留在 L1 与 L2</text>
+    <rect x="18" y="352" width="404" height="132" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="29" y="372" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">非包含非互斥（NINE）</text>
+    <text x="410" y="372" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">4 行 / 256 B</text>
+    <text x="41" y="401" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="41" y="434" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L2</text>
+    <rect x="65" y="380" width="104" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="117.0" y="399.0" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="179" y="380" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="399.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="65" y="413" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="117.0" y="432.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="179" y="413" width="104" height="28" rx="5" fill="#f2eadd" stroke="#8b633f" stroke-width="1"/>
+    <text x="231.0" y="432.0" font-size="13" fill="#8b633f" font-weight="bold" text-anchor="middle">0x1080</text>
+    <rect x="293" y="413" width="104" height="28" rx="5" fill="#eee8f2" stroke="#765e81" stroke-width="1"/>
+    <text x="345.0" y="432.0" font-size="13" fill="#765e81" font-weight="bold" text-anchor="middle">0x10C0</text>
+    <text x="220" y="469" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">有的行重复，有的不重复</text>
+    <text x="220" y="510" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">相同地址用相同颜色；均为有效且干净的数据行</text>
+    <text x="220" y="530" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">这里只是稳定快照，不代表所有实际 Cache 容量</text>
+  </g>
+</svg>

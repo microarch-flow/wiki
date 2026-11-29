@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 548" role="img" aria-labelledby="title desc">
+  <title id="title">私有缓存与共享缓存中的最新值</title>
+  <desc id="desc">双核教学模型。两个核拥有各自私有L1/L2，共享L3即末级缓存，下面是主存DRAM。核0的L1含行0x1000，有写权限，已经将A[0]改为100且为脏数据；核0的L2数据状态不展开。核1读取相同物理地址，自己的L1与L2都缺失。虽然L3和DRAM可能仍保存旧值10，一致性协调机制会定位最新数据持有者核0，按协议协调权限并取得数据，向核1返回100。箭头只表示逻辑请求和数据方向，不指定具体互连、消息或缓存填充时序。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="548" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">共享 L3，并不保证它保存最新值</text>
+    <text x="220" y="51" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">两核心访问同一物理行 0x1000</text>
+    <rect x="18" y="67" width="196" height="149" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="116" y="88" font-size="15" fill="#173d35" font-weight="bold" text-anchor="middle">核心 0</text>
+    <rect x="26" y="96" width="180" height="51" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <text x="116" y="115" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">私有 L1：可写、脏</text>
+    <text x="116" y="136" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">0x1000：A[0] = 100</text>
+    <rect x="26" y="155" width="180" height="40" rx="5" fill="#e4edf0" stroke="#82a18e" stroke-width="1"/>
+    <text x="116" y="171" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">私有 L2</text>
+    <text x="116" y="187" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">数据状态未展开</text>
+    <path d="M116 216V225H220V233" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <rect x="226" y="67" width="196" height="149" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="88" font-size="15" fill="#173d35" font-weight="bold" text-anchor="middle">核心 1</text>
+    <rect x="234" y="96" width="180" height="51" rx="5" fill="#e4edf0" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="115" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">私有 L1：缺失</text>
+    <text x="324" y="136" font-size="13" fill="#527d91" font-weight="normal" text-anchor="middle">读 0x1000</text>
+    <rect x="234" y="155" width="180" height="40" rx="5" fill="#e4edf0" stroke="#82a18e" stroke-width="1"/>
+    <text x="324" y="171" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">私有 L2：缺失</text>
+    <text x="324" y="187" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">需要继续查找</text>
+    <path d="M324 216V225H220V233" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <rect x="18" y="234" width="404" height="39" rx="5" fill="#f1e4d9" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="250" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">共享 L3 / LLC</text>
+    <text x="220" y="266" font-size="12" fill="#925b3d" font-weight="normal" text-anchor="middle">A[0] 可能仍为 10（旧值）</text>
+    <path d="M220 273V288" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <rect x="18" y="289" width="404" height="32" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="310" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">DRAM：A[0] 也可能仍为 10</text>
+    <path d="M18 334H422" stroke="#82a18e" stroke-width="1.5" fill="none"/>
+    <text x="18" y="357" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">读取时，先协调权限并定位最新副本</text>
+    <rect x="18" y="373" width="118" height="110" rx="5" fill="#f1e4d9" stroke="#925b3d" stroke-width="1"/>
+    <rect x="161" y="373" width="118" height="110" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <rect x="304" y="373" width="118" height="110" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="77" y="392" font-size="14" fill="#925b3d" font-weight="bold" text-anchor="middle">核心 0</text>
+    <text x="77" y="413" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">最新值 100</text>
+    <text x="220" y="392" font-size="14" fill="#527d91" font-weight="bold" text-anchor="middle">一致性协调</text>
+    <text x="220" y="411" font-size="12" fill="#527d91" font-weight="normal" text-anchor="middle">确定数据来源</text>
+    <text x="363" y="392" font-size="14" fill="#39735b" font-weight="bold" text-anchor="middle">核心 1</text>
+    <text x="363" y="412" font-size="12" fill="#173d35" font-weight="normal" text-anchor="middle">请求 0x1000</text>
+    <path d="M304 427H280" stroke="#527d91" stroke-width="2" fill="none" marker-end="url(#request)" stroke-dasharray="4 3"/>
+    <path d="M161 427H137" stroke="#527d91" stroke-width="2" fill="none" marker-end="url(#request)" stroke-dasharray="4 3"/>
+    <path d="M136 450H161" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <path d="M279 450H304" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <text x="77" y="473" font-size="12" fill="#925b3d" font-weight="normal" text-anchor="middle">提供最新数据</text>
+    <text x="220" y="473" font-size="12" fill="#527d91" font-weight="normal" text-anchor="middle">协调数据与权限</text>
+    <text x="363" y="473" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">取得值 100</text>
+    <path d="M18 500H54" stroke="#527d91" stroke-width="2" fill="none" marker-end="url(#request)" stroke-dasharray="4 3"/>
+    <text x="61" y="504" font-size="12" fill="#527d91" font-weight="normal" text-anchor="start">请求/协调</text>
+    <path d="M224 500H259" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <text x="268" y="504" font-size="12" fill="#39735b" font-weight="normal" text-anchor="start">最新数据</text>
+    <text x="220" y="523" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">逻辑路径示意，不规定协议消息或物理路由</text>
+    <text x="220" y="541" font-size="13" fill="#925b3d" font-weight="bold" text-anchor="middle">旧值不能直接作为这笔读取的数据来源</text>
+  </g>
+</svg>

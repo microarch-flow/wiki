@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 652" role="img" aria-labelledby="title desc">
+  <title id="title">五笔读取经过不同缓存层级</title>
+  <desc id="desc">初始L1为空，L2含行0x1000，L3含行0x1000与0x1040，缓存行64B，均干净。按顺序读取A[0]、A[1]、A[16]、A[17]、A[32]，每次4B，不发生替换。第一笔L2命中、第二笔L1命中、第三笔L3命中、第四笔L1命中、第五笔DRAM提供数据。每次缺失处都填充64B，保留原有副本。五笔读取合计向CPU交付20B；L2到L1为192B；L3到L2为128B；DRAM到L3为64B。绿色箭头为返回数据，非请求或固定时序。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="652" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">五笔读取：数据从哪一级返回？</text>
+    <text x="220" y="51" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">每笔读 4 B；每个未命中层填入 64 B</text>
+    <rect x="18" y="63" width="404" height="54" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="29" y="83" font-size="13" fill="#173d35" font-weight="bold" text-anchor="start">初始：L1 空，L2 有 0x1000</text>
+    <text x="29" y="104" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="start">L3 有 0x1000、0x1040；各行均干净</text>
+    <text x="48" y="138" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">CPU</text>
+    <text x="134" y="138" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="220" y="138" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">L2</text>
+    <text x="306" y="138" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">L3</text>
+    <text x="392" y="138" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">DRAM</text>
+    <text x="18" y="167" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">① A[0]：0x1000</text>
+    <text x="422" y="167" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">L2 命中</text>
+    <rect x="19" y="177" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="48" y="197" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">4 B</text>
+    <rect x="105" y="177" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="134" y="197" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">填充</text>
+    <path d="M105 192.5H81" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="191" y="177" width="58" height="31" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="220" y="197" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">命中</text>
+    <path d="M191 192.5H167" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="277" y="177" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="306" y="197" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <rect x="363" y="177" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="392" y="197" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <path d="M18 218H422" stroke="#c6cec3" stroke-width="1" fill="none"/>
+    <text x="18" y="235" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">② A[1]：0x1004</text>
+    <text x="422" y="235" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">L1 命中</text>
+    <rect x="19" y="245" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="48" y="265" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">4 B</text>
+    <rect x="105" y="245" width="58" height="31" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="134" y="265" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">命中</text>
+    <path d="M105 260.5H81" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="191" y="245" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="220" y="265" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <rect x="277" y="245" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="306" y="265" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <rect x="363" y="245" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="392" y="265" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <path d="M18 286H422" stroke="#c6cec3" stroke-width="1" fill="none"/>
+    <text x="18" y="303" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">③ A[16]：0x1040</text>
+    <text x="422" y="303" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">L3 命中</text>
+    <rect x="19" y="313" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="48" y="333" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">4 B</text>
+    <rect x="105" y="313" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="134" y="333" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">填充</text>
+    <path d="M105 328.5H81" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="191" y="313" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="333" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">填充</text>
+    <path d="M191 328.5H167" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="277" y="313" width="58" height="31" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="306" y="333" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">命中</text>
+    <path d="M277 328.5H253" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="363" y="313" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="392" y="333" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <path d="M18 354H422" stroke="#c6cec3" stroke-width="1" fill="none"/>
+    <text x="18" y="371" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">④ A[17]：0x1044</text>
+    <text x="422" y="371" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">L1 命中</text>
+    <rect x="19" y="381" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="48" y="401" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">4 B</text>
+    <rect x="105" y="381" width="58" height="31" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="134" y="401" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">命中</text>
+    <path d="M105 396.5H81" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="191" y="381" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="220" y="401" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <rect x="277" y="381" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="306" y="401" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <rect x="363" y="381" width="58" height="31" rx="5" fill="#edeee9" stroke="#c6cec3" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="392" y="401" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">—</text>
+    <path d="M18 422H422" stroke="#c6cec3" stroke-width="1" fill="none"/>
+    <text x="18" y="439" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">⑤ A[32]：0x1080</text>
+    <text x="422" y="439" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">DRAM 供数</text>
+    <rect x="19" y="449" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="48" y="469" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">4 B</text>
+    <rect x="105" y="449" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="134" y="469" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">填充</text>
+    <path d="M105 464.5H81" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="191" y="449" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="220" y="469" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">填充</text>
+    <path d="M191 464.5H167" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="277" y="449" width="58" height="31" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="306" y="469" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">填充</text>
+    <path d="M277 464.5H253" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="363" y="449" width="58" height="31" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="392" y="469" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">供数</text>
+    <path d="M363 464.5H339" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <path d="M18 493H422" stroke="#82a18e" stroke-width="1.4" fill="none"/>
+    <text x="18" y="516" font-size="15" fill="#173d35" font-weight="bold" text-anchor="start">只统计这五笔读的数据返回量</text>
+    <rect x="18" y="528" width="198" height="31" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="28" y="548" font-size="13" fill="#173d35" font-weight="normal" text-anchor="start">L1 → CPU</text>
+    <text x="206" y="548" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">20 B</text>
+    <rect x="224" y="528" width="198" height="31" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="234" y="548" font-size="13" fill="#173d35" font-weight="normal" text-anchor="start">L2 → L1</text>
+    <text x="412" y="548" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">192 B</text>
+    <rect x="18" y="564" width="198" height="31" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="28" y="584" font-size="13" fill="#173d35" font-weight="normal" text-anchor="start">L3 → L2</text>
+    <text x="206" y="584" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">128 B</text>
+    <rect x="224" y="564" width="198" height="31" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="234" y="584" font-size="13" fill="#173d35" font-weight="normal" text-anchor="start">DRAM → L3</text>
+    <text x="412" y="584" font-size="13" fill="#39735b" font-weight="bold" text-anchor="end">64 B</text>
+    <text x="220" y="614" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">箭头表示数据返回，不是命令或固定时序</text>
+    <text x="220" y="636" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">同一缓存行的副本保留，本例没有替换</text>
+  </g>
+</svg>

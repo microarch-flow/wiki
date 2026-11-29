@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 648" role="img" aria-labelledby="title desc">
+  <title id="title">两种关系中的替换行为</title>
+  <desc id="desc">两个独立的两级教学模型，均为清洁有效行且简化为完全相联。包含方案初始L1有0x1000和0x1040，L2有0x1000、0x1040和0x1080；某个独立L2分配0x10C0选中0x1000为替换对象，必须使L1中0x1000失效，以保持包含，L1只剩0x1040，L2为0x10C0、0x1040和0x1080。互斥方案初始L1为0x1000、0x1040，L2为0x1080、0x10C0、0x1100；处理器读取0x1080时L1未命中L2命中，该行上移L1，而L1替换出的0x1000下移L2占刚腾出的槽，稳定状态中两级仍不重复。这只是具体互斥设计的教学例。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#925b3d"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="648" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="29" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">副本关系改变替换时的动作</text>
+    <text x="220" y="51" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">独立教学例：全相联，均为干净行</text>
+    <text x="18" y="81" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">① 包含：下级不能单独丢掉 L1 对应行</text>
+    <text x="18" y="104" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="start">原状态</text>
+    <text x="41" y="132" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="41" y="165" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L2</text>
+    <rect x="65" y="113" width="104" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="117.0" y="132.0" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="179" y="113" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="132.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="65" y="146" width="104" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="117.0" y="165.0" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="179" y="146" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="165.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="293" y="146" width="104" height="28" rx="5" fill="#f2eadd" stroke="#8b633f" stroke-width="1"/>
+    <text x="345.0" y="165.0" font-size="13" fill="#8b633f" font-weight="bold" text-anchor="middle">0x1080</text>
+    <rect x="18" y="184" width="404" height="47" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="220" y="203" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">L2 独立分配 0x10C0，选中 0x1000 替换</text>
+    <text x="220" y="221" font-size="13" fill="#527d91" font-weight="normal" text-anchor="middle">先处理 L1 中对应的 0x1000，让它失效</text>
+    <text x="18" y="251" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="start">新状态</text>
+    <text x="41" y="279" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="41" y="312" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L2</text>
+    <rect x="65" y="260" width="104" height="28" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="117.0" y="279.0" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">无效</text>
+    <rect x="179" y="260" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="279.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="65" y="293" width="104" height="28" rx="5" fill="#eee8f2" stroke="#765e81" stroke-width="1"/>
+    <text x="117.0" y="312.0" font-size="13" fill="#765e81" font-weight="bold" text-anchor="middle">0x10C0</text>
+    <rect x="179" y="293" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="312.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="293" y="293" width="104" height="28" rx="5" fill="#f2eadd" stroke="#8b633f" stroke-width="1"/>
+    <text x="345.0" y="312.0" font-size="13" fill="#8b633f" font-weight="bold" text-anchor="middle">0x1080</text>
+    <text x="220" y="338" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">L1 仍然是 L2 的子集</text>
+    <path d="M18 351H422" stroke="#82a18e" stroke-width="1.5" fill="none"/>
+    <text x="18" y="374" font-size="14" fill="#173d35" font-weight="bold" text-anchor="start">② 互斥：命中的行上移，替换行下移</text>
+    <text x="18" y="397" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="start">原状态</text>
+    <text x="41" y="425" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="41" y="458" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L2</text>
+    <rect x="65" y="406" width="104" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="117.0" y="425.0" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="179" y="406" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="425.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="65" y="439" width="104" height="28" rx="5" fill="#f2eadd" stroke="#8b633f" stroke-width="1"/>
+    <text x="117.0" y="458.0" font-size="13" fill="#8b633f" font-weight="bold" text-anchor="middle">0x1080</text>
+    <rect x="179" y="439" width="104" height="28" rx="5" fill="#eee8f2" stroke="#765e81" stroke-width="1"/>
+    <text x="231.0" y="458.0" font-size="13" fill="#765e81" font-weight="bold" text-anchor="middle">0x10C0</text>
+    <rect x="293" y="439" width="104" height="28" rx="5" fill="#e9ece4" stroke="#61704d" stroke-width="1"/>
+    <text x="345.0" y="458.0" font-size="13" fill="#61704d" font-weight="bold" text-anchor="middle">0x1100</text>
+    <rect x="18" y="477" width="404" height="47" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="220" y="495" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">读 0x1080：L1 缺失，L2 命中</text>
+    <text x="220" y="514" font-size="13" fill="#527d91" font-weight="normal" text-anchor="middle">0x1080 上移 L1；选择 0x1000 下移 L2</text>
+    <text x="18" y="544" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="start">新状态</text>
+    <text x="41" y="572" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="41" y="605" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">L2</text>
+    <rect x="65" y="553" width="104" height="28" rx="5" fill="#f2eadd" stroke="#8b633f" stroke-width="1"/>
+    <text x="117.0" y="572.0" font-size="13" fill="#8b633f" font-weight="bold" text-anchor="middle">0x1080</text>
+    <rect x="179" y="553" width="104" height="28" rx="5" fill="#e4edf0" stroke="#527d91" stroke-width="1"/>
+    <text x="231.0" y="572.0" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">0x1040</text>
+    <rect x="65" y="586" width="104" height="28" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="117.0" y="605.0" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="179" y="586" width="104" height="28" rx="5" fill="#eee8f2" stroke="#765e81" stroke-width="1"/>
+    <text x="231.0" y="605.0" font-size="13" fill="#765e81" font-weight="bold" text-anchor="middle">0x10C0</text>
+    <rect x="293" y="586" width="104" height="28" rx="5" fill="#e9ece4" stroke="#61704d" stroke-width="1"/>
+    <text x="345.0" y="605.0" font-size="13" fill="#61704d" font-weight="bold" text-anchor="middle">0x1100</text>
+    <text x="220" y="635" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">两级保持互斥</text>
+  </g>
+</svg>
