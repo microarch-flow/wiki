@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="724" viewBox="0 0 440 724" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">增加 Rank 与增加 Channel 有何区别？</title><desc id="desc">一条64位通道上有两个8GiB Rank，命令、地址、时钟及DQ共用，分别用片选控制。示例Rank0被选中读出，Rank1不驱动DQ。总容量16GiB，1600 MT/s理想峰值12.8 GB/s。两个独立64位通道分别连接一个8GiB Rank，各自有独立信号组，可同时传输时容量16GiB、理想总峰值25.6 GB/s。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="722" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">增加 Rank 与增加 Channel 有何区别？</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">每个 Rank：8 颗 x8、容量 8 GiB；1600 MT/s。</text>
+<rect x="12" y="65" width="416" height="301" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① 一个 64 位 Channel，两个 Rank</text>
+<rect x="123" y="102" width="194" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="220.0" y="123.25" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">同一个通道接口</text>
+<path d="M220 154V136" fill="none" stroke="#39735b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="70" y="154" width="300" height="38" rx="5" fill="#f5f6ef" stroke="#39735b" stroke-width="1.2"/>
+<text x="220" y="177" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">共享 CA / CK 与 64 根 DQ</text>
+<path d="M128.5 217V194" fill="none" stroke="#39735b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<path d="M311.5 192V218" fill="none" stroke="#526861" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M123 118H38V230H58" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="29" y="181" font-size="12" fill="#76568c" text-anchor="start" font-weight="650">CS0</text>
+<path d="M317 118H402V230H382" fill="none" stroke="#76568c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="411" y="181" font-size="12" fill="#76568c" text-anchor="end" font-weight="650">CS1</text>
+<rect x="58" y="218" width="141" height="71" rx="7" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="128.5" y="237" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">Rank 0（本次读）</text>
+<text x="128.5" y="257" font-size="13" fill="#173d35" text-anchor="middle">8 GiB · 8 × x8</text>
+<text x="128.5" y="277" font-size="13" fill="#39735b" text-anchor="middle" font-weight="650">读时驱动 DQ</text>
+<rect x="241" y="218" width="141" height="71" rx="7" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="311.5" y="237" font-size="14" fill="#526861" text-anchor="middle" font-weight="650">Rank 1（非本次）</text>
+<text x="311.5" y="257" font-size="13" fill="#526861" text-anchor="middle">8 GiB · 8 × x8</text>
+<text x="311.5" y="277" font-size="13" fill="#526861" text-anchor="middle">不驱动 DQ</text>
+<text x="220" y="318" font-size="16" fill="#173d35" text-anchor="middle" font-weight="650">容量：16 GiB</text>
+<text x="220" y="345" font-size="16" fill="#39735b" text-anchor="middle" font-weight="650">名义峰值：12.8 GB/s（64 bit）</text>
+<rect x="12" y="380" width="416" height="283" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="405" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② 两个独立的 64 位 Channel</text>
+<rect x="25" y="421" width="186" height="176" rx="7" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="37" y="430" width="162" height="31" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="118.0" y="450.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">Channel 0</text>
+<path d="M118 517V462" fill="none" stroke="#39735b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="33" y="475" width="170" height="25" rx="4" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="118" y="492" font-size="12" fill="#173d35" text-anchor="middle" font-weight="650">独立 CA/CK/CS、64 DQ</text>
+<rect x="37" y="520" width="162" height="58" rx="7" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="118" y="541" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">Rank 0</text>
+<text x="118" y="562" font-size="13" fill="#173d35" text-anchor="middle">8 GiB · 8 × x8</text>
+<rect x="228" y="421" width="186" height="176" rx="7" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="240" y="430" width="162" height="31" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="321.0" y="450.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">Channel 1</text>
+<path d="M321 517V462" fill="none" stroke="#39735b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="236" y="475" width="170" height="25" rx="4" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="321" y="492" font-size="12" fill="#173d35" text-anchor="middle" font-weight="650">独立 CA/CK/CS、64 DQ</text>
+<rect x="240" y="520" width="162" height="58" rx="7" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="321" y="541" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">Rank 1</text>
+<text x="321" y="562" font-size="13" fill="#173d35" text-anchor="middle">8 GiB · 8 × x8</text>
+<text x="220" y="623" font-size="16" fill="#173d35" text-anchor="middle" font-weight="650">总容量：16 GiB</text>
+<text x="220" y="648" font-size="16" fill="#39735b" text-anchor="middle" font-weight="650">名义总峰值：25.6 GB/s（2 × 64 bit）</text>
+<text x="18" y="683" font-size="13" fill="#526861" text-anchor="start">箭头指读数据方向；紫色虚线单独表示片选 CS。</text>
+<text x="18" y="702" font-size="13" fill="#526861" text-anchor="start">仅是示意；假定两个通道可独立并发、充分利用。</text>
+</g>
+</svg>

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="612" viewBox="0 0 440 612" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">八颗 x8 芯片合起来，送出 64 B</title><desc id="desc">选中一组由8颗DDR4 x8芯片构成的Rank。命令地址由这些芯片共同接收，每颗芯片有8根独立DQ数据线，简化字节映射中beat0为B0…B7，beat1为B8…B15，直到beat7为B56…B63。横向一拍合计8B，纵向每颗芯片在整次BL8中贡献8B，共64B。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="610" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">八颗 x8 芯片合起来，送出 64 B</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">同一个 Rank（不含 ECC）；按简化字节编号观察。</text>
+<rect x="12" y="65" width="416" height="519" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<rect x="51" y="78" width="338" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="220.0" y="98.9" font-size="14" fill="#173d35" text-anchor="middle" font-weight="650">共同接收所选 Rank 的命令 / 地址</text>
+<path d="M220 110V119H58V119H411" fill="none" stroke="#39735b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M77.5 119V128" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="57" y="133" width="41" height="31" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="77.5" y="152.7" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">芯片0</text>
+<path d="M77.5 164V178" fill="none" stroke="#527d91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77.5" y="193" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">x8</text>
+<path d="M122.5 119V128" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="102" y="133" width="41" height="31" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="122.5" y="152.7" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">芯片1</text>
+<path d="M122.5 164V178" fill="none" stroke="#527d91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122.5" y="193" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">x8</text>
+<path d="M167.5 119V128" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="147" y="133" width="41" height="31" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="167.5" y="152.7" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">芯片2</text>
+<path d="M167.5 164V178" fill="none" stroke="#527d91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="167.5" y="193" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">x8</text>
+<path d="M212.5 119V128" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="192" y="133" width="41" height="31" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="212.5" y="152.7" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">芯片3</text>
+<path d="M212.5 164V178" fill="none" stroke="#527d91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="212.5" y="193" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">x8</text>
+<path d="M257.5 119V128" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="237" y="133" width="41" height="31" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="257.5" y="152.7" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">芯片4</text>
+<path d="M257.5 164V178" fill="none" stroke="#527d91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="257.5" y="193" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">x8</text>
+<path d="M302.5 119V128" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="282" y="133" width="41" height="31" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="302.5" y="152.7" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">芯片5</text>
+<path d="M302.5 164V178" fill="none" stroke="#527d91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302.5" y="193" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">x8</text>
+<path d="M347.5 119V128" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="327" y="133" width="41" height="31" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="347.5" y="152.7" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">芯片6</text>
+<path d="M347.5 164V178" fill="none" stroke="#527d91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="347.5" y="193" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">x8</text>
+<path d="M392.5 119V128" fill="none" stroke="#39735b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="372" y="133" width="41" height="31" rx="5" fill="#e0ebe3" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="392.5" y="152.7" font-size="12" fill="#39735b" text-anchor="middle" font-weight="650">芯片7</text>
+<path d="M392.5 164V178" fill="none" stroke="#527d91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="392.5" y="193" font-size="12" fill="#527d91" text-anchor="middle" font-weight="650">x8</text>
+<text x="15" y="211" font-size="12" fill="#527d91" text-anchor="start" font-weight="650">DQ</text>
+<text x="234" y="212" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">8 条互不重叠的 x8 数据线组</text>
+<text x="24" y="241" font-size="12" fill="#526861" text-anchor="start" font-weight="650">拍</text>
+<text x="236" y="241" font-size="14" fill="#173d35" text-anchor="middle" font-weight="650">每格是 1 B（8 bit）</text>
+<text x="15" y="272" font-size="15" fill="#39735b" text-anchor="start" font-weight="650">0</text>
+<rect x="57" y="251" width="41" height="32" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="77.5" y="271.9" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="650">B0</text>
+<rect x="102" y="251" width="41" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="122.5" y="271.9" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">B1</text>
+<rect x="147" y="251" width="41" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="167.5" y="271.9" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">B2</text>
+<rect x="192" y="251" width="41" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="212.5" y="271.9" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">B3</text>
+<rect x="237" y="251" width="41" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="257.5" y="271.9" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">B4</text>
+<rect x="282" y="251" width="41" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="302.5" y="271.9" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">B5</text>
+<rect x="327" y="251" width="41" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="347.5" y="271.9" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">B6</text>
+<rect x="372" y="251" width="41" height="32" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="392.5" y="271.9" font-size="14" fill="#39735b" text-anchor="middle" font-weight="650">B7</text>
+<text x="15" y="308" font-size="15" fill="#526861" text-anchor="start" font-weight="650">1</text>
+<rect x="57" y="287" width="41" height="32" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="77.5" y="307.9" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">B8</text>
+<rect x="102" y="287" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="122.5" y="307.9" font-size="14" fill="#173d35" text-anchor="middle">B9</text>
+<rect x="147" y="287" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="167.5" y="307.9" font-size="14" fill="#173d35" text-anchor="middle">B10</text>
+<rect x="192" y="287" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="212.5" y="307.9" font-size="14" fill="#173d35" text-anchor="middle">B11</text>
+<rect x="237" y="287" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="257.5" y="307.9" font-size="14" fill="#173d35" text-anchor="middle">B12</text>
+<rect x="282" y="287" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="302.5" y="307.9" font-size="14" fill="#173d35" text-anchor="middle">B13</text>
+<rect x="327" y="287" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="347.5" y="307.9" font-size="14" fill="#173d35" text-anchor="middle">B14</text>
+<rect x="372" y="287" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="392.5" y="307.9" font-size="14" fill="#173d35" text-anchor="middle">B15</text>
+<text x="15" y="344" font-size="15" fill="#526861" text-anchor="start" font-weight="650">2</text>
+<rect x="57" y="323" width="41" height="32" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="77.5" y="343.9" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">B16</text>
+<rect x="102" y="323" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="122.5" y="343.9" font-size="14" fill="#173d35" text-anchor="middle">B17</text>
+<rect x="147" y="323" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="167.5" y="343.9" font-size="14" fill="#173d35" text-anchor="middle">B18</text>
+<rect x="192" y="323" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="212.5" y="343.9" font-size="14" fill="#173d35" text-anchor="middle">B19</text>
+<rect x="237" y="323" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="257.5" y="343.9" font-size="14" fill="#173d35" text-anchor="middle">B20</text>
+<rect x="282" y="323" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="302.5" y="343.9" font-size="14" fill="#173d35" text-anchor="middle">B21</text>
+<rect x="327" y="323" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="347.5" y="343.9" font-size="14" fill="#173d35" text-anchor="middle">B22</text>
+<rect x="372" y="323" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="392.5" y="343.9" font-size="14" fill="#173d35" text-anchor="middle">B23</text>
+<text x="15" y="380" font-size="15" fill="#526861" text-anchor="start" font-weight="650">3</text>
+<rect x="57" y="359" width="41" height="32" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="77.5" y="379.9" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">B24</text>
+<rect x="102" y="359" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="122.5" y="379.9" font-size="14" fill="#173d35" text-anchor="middle">B25</text>
+<rect x="147" y="359" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="167.5" y="379.9" font-size="14" fill="#173d35" text-anchor="middle">B26</text>
+<rect x="192" y="359" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="212.5" y="379.9" font-size="14" fill="#173d35" text-anchor="middle">B27</text>
+<rect x="237" y="359" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="257.5" y="379.9" font-size="14" fill="#173d35" text-anchor="middle">B28</text>
+<rect x="282" y="359" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="302.5" y="379.9" font-size="14" fill="#173d35" text-anchor="middle">B29</text>
+<rect x="327" y="359" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="347.5" y="379.9" font-size="14" fill="#173d35" text-anchor="middle">B30</text>
+<rect x="372" y="359" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="392.5" y="379.9" font-size="14" fill="#173d35" text-anchor="middle">B31</text>
+<text x="15" y="416" font-size="15" fill="#526861" text-anchor="start" font-weight="650">4</text>
+<rect x="57" y="395" width="41" height="32" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="77.5" y="415.9" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">B32</text>
+<rect x="102" y="395" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="122.5" y="415.9" font-size="14" fill="#173d35" text-anchor="middle">B33</text>
+<rect x="147" y="395" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="167.5" y="415.9" font-size="14" fill="#173d35" text-anchor="middle">B34</text>
+<rect x="192" y="395" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="212.5" y="415.9" font-size="14" fill="#173d35" text-anchor="middle">B35</text>
+<rect x="237" y="395" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="257.5" y="415.9" font-size="14" fill="#173d35" text-anchor="middle">B36</text>
+<rect x="282" y="395" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="302.5" y="415.9" font-size="14" fill="#173d35" text-anchor="middle">B37</text>
+<rect x="327" y="395" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="347.5" y="415.9" font-size="14" fill="#173d35" text-anchor="middle">B38</text>
+<rect x="372" y="395" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="392.5" y="415.9" font-size="14" fill="#173d35" text-anchor="middle">B39</text>
+<text x="15" y="452" font-size="15" fill="#526861" text-anchor="start" font-weight="650">5</text>
+<rect x="57" y="431" width="41" height="32" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="77.5" y="451.9" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">B40</text>
+<rect x="102" y="431" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="122.5" y="451.9" font-size="14" fill="#173d35" text-anchor="middle">B41</text>
+<rect x="147" y="431" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="167.5" y="451.9" font-size="14" fill="#173d35" text-anchor="middle">B42</text>
+<rect x="192" y="431" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="212.5" y="451.9" font-size="14" fill="#173d35" text-anchor="middle">B43</text>
+<rect x="237" y="431" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="257.5" y="451.9" font-size="14" fill="#173d35" text-anchor="middle">B44</text>
+<rect x="282" y="431" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="302.5" y="451.9" font-size="14" fill="#173d35" text-anchor="middle">B45</text>
+<rect x="327" y="431" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="347.5" y="451.9" font-size="14" fill="#173d35" text-anchor="middle">B46</text>
+<rect x="372" y="431" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="392.5" y="451.9" font-size="14" fill="#173d35" text-anchor="middle">B47</text>
+<text x="15" y="488" font-size="15" fill="#526861" text-anchor="start" font-weight="650">6</text>
+<rect x="57" y="467" width="41" height="32" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="77.5" y="487.9" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">B48</text>
+<rect x="102" y="467" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="122.5" y="487.9" font-size="14" fill="#173d35" text-anchor="middle">B49</text>
+<rect x="147" y="467" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="167.5" y="487.9" font-size="14" fill="#173d35" text-anchor="middle">B50</text>
+<rect x="192" y="467" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="212.5" y="487.9" font-size="14" fill="#173d35" text-anchor="middle">B51</text>
+<rect x="237" y="467" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="257.5" y="487.9" font-size="14" fill="#173d35" text-anchor="middle">B52</text>
+<rect x="282" y="467" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="302.5" y="487.9" font-size="14" fill="#173d35" text-anchor="middle">B53</text>
+<rect x="327" y="467" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="347.5" y="487.9" font-size="14" fill="#173d35" text-anchor="middle">B54</text>
+<rect x="372" y="467" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="392.5" y="487.9" font-size="14" fill="#173d35" text-anchor="middle">B55</text>
+<text x="15" y="524" font-size="15" fill="#526861" text-anchor="start" font-weight="650">7</text>
+<rect x="57" y="503" width="41" height="32" rx="5" fill="#e1ecf0" stroke="#527d91" stroke-width="1.2"/>
+<text x="77.5" y="523.9" font-size="14" fill="#527d91" text-anchor="middle" font-weight="650">B56</text>
+<rect x="102" y="503" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="122.5" y="523.9" font-size="14" fill="#173d35" text-anchor="middle">B57</text>
+<rect x="147" y="503" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="167.5" y="523.9" font-size="14" fill="#173d35" text-anchor="middle">B58</text>
+<rect x="192" y="503" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="212.5" y="523.9" font-size="14" fill="#173d35" text-anchor="middle">B59</text>
+<rect x="237" y="503" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="257.5" y="523.9" font-size="14" fill="#173d35" text-anchor="middle">B60</text>
+<rect x="282" y="503" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="302.5" y="523.9" font-size="14" fill="#173d35" text-anchor="middle">B61</text>
+<rect x="327" y="503" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="347.5" y="523.9" font-size="14" fill="#173d35" text-anchor="middle">B62</text>
+<rect x="372" y="503" width="41" height="32" rx="5" fill="#f5f6ef" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="392.5" y="523.9" font-size="14" fill="#173d35" text-anchor="middle">B63</text>
+<text x="18" y="553" font-size="13" fill="#39735b" text-anchor="start" font-weight="650">绿：第 0 拍，八颗芯片共 8 B。</text>
+<text x="18" y="572" font-size="13" fill="#527d91" text-anchor="start" font-weight="650">蓝：芯片 0 的 d0…d7，即 B0、B8…B56。</text>
+<text x="18" y="598" font-size="14" fill="#173d35" text-anchor="start" font-weight="650">64 格 = 64 B；字节编号只描述本例的数据映射。</text>
+</g>
+</svg>

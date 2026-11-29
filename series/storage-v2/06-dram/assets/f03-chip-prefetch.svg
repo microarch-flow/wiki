@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="531" viewBox="0 0 440 531" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">一颗 x8 芯片怎样送出 8 B？</title><desc id="desc">以一颗DDR4 x8器件为例，已打开的逻辑行大小1 KiB。BL8对齐列访问从该行感放中选择一组64位数据（8个字节d0至d7），8n预取的内部接口宽度为外部8位宽度的8倍。抽象I/O通路将这组数据分成8次传输，每次在8根DQ线上传输8位。</desc>
+<defs><marker id="step" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#39735b"/></marker><marker id="write" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#527d91"/></marker><marker id="mutedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526861"/></marker></defs>
+<rect x="1" y="1" width="438" height="529" rx="12" fill="#f5f6ef" stroke="#c9d3c7"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="18" y="30" font-size="20" fill="#173d35" text-anchor="start" font-weight="650">一颗 x8 芯片怎样送出 8 B？</text>
+<text x="18" y="53" font-size="14" fill="#526861" text-anchor="start">示例：DDR4 x8，完整 BL8，目标行已打开。</text>
+<rect x="12" y="65" width="416" height="143" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="90" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">① 从已打开的 1 KiB 逻辑行选取一组</text>
+<text x="220" y="111" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">行缓冲：8,192 bit = 1 KiB</text>
+<rect x="25" y="122" width="56" height="35" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="53.0" y="144.4" font-size="14" fill="#526861" text-anchor="middle">8 B</text>
+<rect x="86" y="122" width="37" height="35" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="104.5" y="144.4" font-size="14" fill="#526861" text-anchor="middle">…</text>
+<rect x="128" y="122" width="56" height="35" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="156.0" y="144.4" font-size="14" fill="#526861" text-anchor="middle">8 B</text>
+<rect x="189" y="122" width="116" height="35" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="247.0" y="144.4" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="650">目标 8 B</text>
+<rect x="310" y="122" width="37" height="35" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="328.5" y="144.4" font-size="14" fill="#526861" text-anchor="middle">…</text>
+<rect x="352" y="122" width="56" height="35" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="380.0" y="144.4" font-size="14" fill="#526861" text-anchor="middle">8 B</text>
+<text x="220" y="184" font-size="14" fill="#173d35" text-anchor="middle">按列组选择 64 bit（8 个字节）。</text>
+<path d="M268 157V166" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<path d="M220 208V226" fill="none" stroke="#39735b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="12" y="229" width="416" height="141" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="254" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">② 8n 预取：内部 64 bit 的数据组</text>
+<rect x="23" y="274" width="46" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="46.0" y="295.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d0</text>
+<rect x="72" y="274" width="46" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="95.0" y="295.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d1</text>
+<rect x="121" y="274" width="46" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="144.0" y="295.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d2</text>
+<rect x="170" y="274" width="46" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="193.0" y="295.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d3</text>
+<rect x="219" y="274" width="46" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="242.0" y="295.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d4</text>
+<rect x="268" y="274" width="46" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="291.0" y="295.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d5</text>
+<rect x="317" y="274" width="46" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="340.0" y="295.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d6</text>
+<rect x="366" y="274" width="46" height="33" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="389.0" y="295.75" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d7</text>
+<text x="220" y="326" font-size="14" fill="#173d35" text-anchor="middle" font-weight="650">每格 8 bit；共 64 bit。</text>
+<text x="220" y="349" font-size="14" fill="#526861" text-anchor="middle">抽象 I/O 通路把这组数据分为 8 次传输。</text>
+<path d="M220 370V392" fill="none" stroke="#39735b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#step)"/>
+<rect x="12" y="395" width="416" height="95" rx="7" fill="#fffdf7" stroke="#c9d3c7" stroke-width="1.2"/>
+<text x="26" y="420" font-size="17" fill="#173d35" text-anchor="start" font-weight="650">③ 8 根 DQ 线：依次传输 8 个字节</text>
+<text x="46" y="443" font-size="11" fill="#526861" text-anchor="middle">beat 0</text>
+<rect x="23" y="448" width="46" height="30" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1.2"/>
+<text x="46.0" y="468.25" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="650">d0</text>
+<text x="95" y="443" font-size="11" fill="#526861" text-anchor="middle">beat 1</text>
+<rect x="72" y="448" width="46" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="95.0" y="468.25" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d1</text>
+<text x="144" y="443" font-size="11" fill="#526861" text-anchor="middle">beat 2</text>
+<rect x="121" y="448" width="46" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="144.0" y="468.25" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d2</text>
+<text x="193" y="443" font-size="11" fill="#526861" text-anchor="middle">beat 3</text>
+<rect x="170" y="448" width="46" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="193.0" y="468.25" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d3</text>
+<text x="242" y="443" font-size="11" fill="#526861" text-anchor="middle">beat 4</text>
+<rect x="219" y="448" width="46" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="242.0" y="468.25" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d4</text>
+<text x="291" y="443" font-size="11" fill="#526861" text-anchor="middle">beat 5</text>
+<rect x="268" y="448" width="46" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="291.0" y="468.25" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d5</text>
+<text x="340" y="443" font-size="11" fill="#526861" text-anchor="middle">beat 6</text>
+<rect x="317" y="448" width="46" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="340.0" y="468.25" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d6</text>
+<text x="389" y="443" font-size="11" fill="#526861" text-anchor="middle">beat 7</text>
+<rect x="366" y="448" width="46" height="30" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1.2"/>
+<text x="389.0" y="468.25" font-size="15" fill="#39735b" text-anchor="middle" font-weight="650">d7</text>
+<text x="18" y="510" font-size="13" fill="#526861" text-anchor="start">8n 对应 BL8 的 8 次传输，不再额外乘 8。</text>
+<text x="18" y="524" font-size="13" fill="#526861" text-anchor="start">仅表示逻辑数据流；不是阵列或 I/O 的实际布局。</text>
+</g>
+</svg>
