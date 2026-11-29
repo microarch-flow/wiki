@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 480" role="img" aria-labelledby="title desc">
+  <title id="title">组相联 Cache 如何查找 0x1004</title>
+  <desc id="desc">示例使用 32 位物理地址、64 B 缓存行、64 个组和每组两路。地址 0x1004 的 Tag 为 1（20 bit），组索引为 0（6 bit），行内字节偏移为 4（6 bit）。第0组第0路有效、Tag 匹配；第1路无效。选中第0路后，从偏移4至7提取四字节；其余63组不参与这次查找。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="480" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="27" font-size="18" fill="#173d35" font-weight="bold" text-anchor="middle">读 0x1004：定位缓存行，再选字节</text>
+    <text x="220" y="50" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">32 位物理地址 / 读 4 B</text>
+    <rect x="20" y="61" width="142" height="64" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="91.0" y="78" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">Tag</text>
+    <text x="91.0" y="99" font-size="17" fill="#173d35" font-weight="bold" text-anchor="middle">1</text>
+    <text x="91.0" y="115" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">20 bit</text>
+    <rect x="164" y="61" width="126" height="64" rx="5" fill="#e1ebef" stroke="#527d91" stroke-width="1"/>
+    <text x="227.0" y="78" font-size="13" fill="#527d91" font-weight="bold" text-anchor="middle">组索引</text>
+    <text x="227.0" y="99" font-size="17" fill="#173d35" font-weight="bold" text-anchor="middle">0</text>
+    <text x="227.0" y="115" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">6 bit</text>
+    <rect x="292" y="61" width="128" height="64" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="356.0" y="78" font-size="13" fill="#82a18e" font-weight="bold" text-anchor="middle">行内偏移</text>
+    <text x="356.0" y="99" font-size="17" fill="#173d35" font-weight="bold" text-anchor="middle">4</text>
+    <text x="356.0" y="115" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">6 bit</text>
+    <path d="M227 125V149" stroke="#527d91" stroke-width="2" fill="none" marker-end="url(#request)"/>
+    <text x="220" y="166" font-size="15" fill="#527d91" font-weight="bold" text-anchor="middle">组索引为 0，只查第 0 组</text>
+    <text x="59" y="188" font-size="12" fill="#6b7a70" font-weight="bold" text-anchor="middle">位置</text>
+    <text x="115" y="188" font-size="12" fill="#6b7a70" font-weight="bold" text-anchor="middle">Valid</text>
+    <text x="170" y="188" font-size="12" fill="#6b7a70" font-weight="bold" text-anchor="middle">Tag</text>
+    <text x="266" y="188" font-size="12" fill="#6b7a70" font-weight="bold" text-anchor="middle">Data</text>
+    <text x="380" y="188" font-size="12" fill="#6b7a70" font-weight="bold" text-anchor="middle">查找结果</text>
+    <rect x="20" y="198" width="400" height="37" rx="5" fill="#e0ebe3" stroke="#39735b" stroke-width="1"/>
+    <text x="59" y="221" font-size="13" fill="#173d35" font-weight="bold" text-anchor="middle">Way 0</text>
+    <text x="115" y="221" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">1</text>
+    <text x="170" y="221" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">1</text>
+    <text x="266" y="213" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">0x1000 起</text>
+    <text x="266" y="228" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">64 B</text>
+    <text x="380" y="221" font-size="14" fill="#39735b" font-weight="bold" text-anchor="middle">命中</text>
+    <rect x="20" y="240" width="400" height="37" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="59" y="263" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">Way 1</text>
+    <text x="115" y="263" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">0</text>
+    <text x="170" y="263" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">任意</text>
+    <text x="266" y="263" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">无效数据</text>
+    <text x="380" y="263" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">不命中</text>
+    <path d="M95 198V235 M95 240V277" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <path d="M140 198V235 M140 240V277" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <path d="M195 198V235 M195 240V277" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <path d="M335 198V235 M335 240V277" stroke="#82a18e" stroke-width="1" fill="none"/>
+    <text x="220" y="296" font-size="13" fill="#39735b" font-weight="bold" text-anchor="middle">命中条件：Valid = 1 且 Tag 等于请求 Tag</text>
+    <text x="220" y="316" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">第 1 至 63 组不参与本次查找</text>
+    <path d="M220 324V342" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <text x="220" y="358" font-size="14" fill="#39735b" font-weight="bold" text-anchor="middle">命中 Way 0 的缓存行，偏移 = 4</text>
+    <rect x="26" y="367" width="80" height="46" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="66.0" y="385" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">A[0]</text>
+    <text x="66.0" y="402" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">0–3</text>
+    <rect x="112" y="367" width="80" height="46" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+    <text x="152.0" y="385" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle">A[1]</text>
+    <text x="152.0" y="402" font-size="12" fill="#fff" font-weight="bold" text-anchor="middle">4–7</text>
+    <rect x="198" y="367" width="126" height="46" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="261.0" y="385" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">A[2] … A[14]</text>
+    <text x="261.0" y="402" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">8–59</text>
+    <rect x="330" y="367" width="84" height="46" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="372.0" y="385" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">A[15]</text>
+    <text x="372.0" y="402" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">60–63</text>
+    <path d="M152 413V431" stroke="#39735b" stroke-width="2" fill="none" marker-end="url(#response)"/>
+    <rect x="65" y="435" width="310" height="29" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+    <text x="220" y="455" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">取偏移 4–7：A[1] 的 4 B</text>
+  </g>
+</svg>

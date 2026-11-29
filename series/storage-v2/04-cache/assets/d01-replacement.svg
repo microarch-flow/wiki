@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 392" role="img" aria-labelledby="title desc">
+  <title id="title">两路组相联 Cache 的替换</title>
+  <desc id="desc">空的两路缓存，第0组的两路起初均无效。先读0x1000，Tag 1填充Way 0；读0x2000，Tag 2填充Way 1；读0x3000，Tag 3按LRU替换更早访问的Tag 1；再读0x1000，Tag 1按LRU替换Tag 2。其他63组一直空着。只读的示例中，被淘汰的行都是干净副本。</desc>
+  <defs>
+    <marker id="request" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#527d91"/></marker>
+    <marker id="response" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#39735b"/></marker>
+    <marker id="muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#82a18e"/></marker>
+  </defs>
+  <rect width="440" height="392" rx="12" fill="#f5f6ef"/>
+  <g font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#173d35" text-anchor="middle">
+    <text x="220" y="28" font-size="19" fill="#173d35" font-weight="bold" text-anchor="middle">同一组只能同时存放两行</text>
+    <text x="220" y="49" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">每次读完、填充完，再发下一次请求；采用 LRU</text>
+    <text x="61" y="81" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">读取地址</text>
+    <text x="164" y="81" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">第 0 路</text>
+    <text x="265" y="81" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">第 1 路</text>
+    <text x="379" y="81" font-size="13" fill="#6b7a70" font-weight="bold" text-anchor="middle">发生的变化</text>
+    <path d="M115 67H312" stroke="#39735b" stroke-width="1.2" fill="none"/>
+    <text x="213.5" y="65" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">第 0 组</text>
+    <text x="61" y="118" font-size="14" fill="#173d35" font-weight="normal" text-anchor="middle">初始</text>
+    <rect x="117" y="92" width="94" height="43" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="164" y="118" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <rect x="218" y="92" width="94" height="43" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="265" y="118" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <text x="378" y="118" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">两路无效</text>
+    <text x="61" y="167" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="117" y="141" width="94" height="43" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+    <text x="164" y="158" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle">Tag 1</text>
+    <text x="164" y="175" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">0x1000 起</text>
+    <rect x="218" y="141" width="94" height="43" rx="5" fill="#f7f8f2" stroke="#82a18e" stroke-width="1"/>
+    <text x="265" y="167" font-size="13" fill="#6b7a70" font-weight="normal" text-anchor="middle">空</text>
+    <text x="378" y="167" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">填入 Tag 1</text>
+    <text x="61" y="216" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">0x2000</text>
+    <rect x="117" y="190" width="94" height="43" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="164" y="207" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">Tag 1</text>
+    <text x="164" y="224" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">0x1000 起</text>
+    <rect x="218" y="190" width="94" height="43" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+    <text x="265" y="207" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle">Tag 2</text>
+    <text x="265" y="224" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">0x2000 起</text>
+    <text x="378" y="216" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">填入 Tag 2</text>
+    <text x="61" y="265" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">0x3000</text>
+    <rect x="117" y="239" width="94" height="43" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+    <text x="164" y="256" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle">Tag 3</text>
+    <text x="164" y="273" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">0x3000 起</text>
+    <rect x="218" y="239" width="94" height="43" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="265" y="256" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">Tag 2</text>
+    <text x="265" y="273" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">0x2000 起</text>
+    <text x="378" y="257" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="middle">淘汰 Tag 1</text>
+    <text x="378" y="272" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">填入 Tag 3</text>
+    <text x="61" y="314" font-size="14" fill="#173d35" font-weight="bold" text-anchor="middle">0x1000</text>
+    <rect x="117" y="288" width="94" height="43" rx="5" fill="#e0ebe3" stroke="#82a18e" stroke-width="1"/>
+    <text x="164" y="305" font-size="13" fill="#173d35" font-weight="normal" text-anchor="middle">Tag 3</text>
+    <text x="164" y="322" font-size="11" fill="#6b7a70" font-weight="normal" text-anchor="middle">0x3000 起</text>
+    <rect x="218" y="288" width="94" height="43" rx="5" fill="#39735b" stroke="#39735b" stroke-width="1"/>
+    <text x="265" y="305" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle">Tag 1</text>
+    <text x="265" y="322" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">0x1000 起</text>
+    <text x="378" y="306" font-size="12" fill="#925b3d" font-weight="bold" text-anchor="middle">淘汰 Tag 2</text>
+    <text x="378" y="321" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">重新填入 Tag 1</text>
+    <text x="220" y="356" font-size="12" fill="#39735b" font-weight="bold" text-anchor="middle">深绿色：本次填充的行；其余 63 个组一直空闲</text>
+    <text x="220" y="375" font-size="12" fill="#6b7a70" font-weight="normal" text-anchor="middle">每个槽位存 64 B；本例只有读取，淘汰的是干净副本</text>
+  </g>
+</svg>
