@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" role="img" aria-labelledby="title desc">
+<title id="title">固定点到点连接与增加可达目的端</title><desc id="desc">左侧只有 C 到 M、D 到 N 两条专线。右侧四条候选连接允许各源访问两个目标，目标端需要选择接收的请求。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}
+.label{font-size:23px;font-weight:650}
+.note{font-size:19px}
+.small{font-size:18px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a4b5c5"/></marker></defs>
+<rect x="10" y="10" width="800" height="410" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="410" y="46" class="title" text-anchor="middle">固定连接与任意目标直连</text>
+<line x1="410" y1="79" x2="410" y2="393" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="205" y="92" class="label" text-anchor="middle">仅固定两组直连</text>
+<text x="205" y="119" class="small" text-anchor="middle">C 只能到 M；D 只能到 N</text>
+<rect x="35" y="150" width="90" height="60" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="80.0" y="188.0" class="label" text-anchor="middle">C</text>
+<rect x="280" y="150" width="90" height="60" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.8"/><text x="325.0" y="188.0" class="label" text-anchor="middle">M</text>
+<rect x="35" y="278" width="90" height="60" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="80.0" y="316.0" class="label" text-anchor="middle">D</text>
+<rect x="280" y="278" width="90" height="60" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.8"/><text x="325.0" y="316.0" class="label" text-anchor="middle">N</text>
+<path d="M125 180 L280 180" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M125 308 L280 308" fill="none" stroke="#087759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="202" y="379" class="note" text-anchor="middle">2 组连接</text>
+<text x="615" y="92" class="label" text-anchor="middle">每对端点各建连接</text>
+<text x="615" y="119" class="small" text-anchor="middle">四组连接，目标需选择</text>
+<rect x="445" y="150" width="90" height="60" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="490.0" y="188.0" class="label" text-anchor="middle">C</text>
+<rect x="690" y="150" width="90" height="60" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.8"/><text x="735.0" y="188.0" class="label" text-anchor="middle">M</text>
+<rect x="445" y="278" width="90" height="60" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="490.0" y="316.0" class="label" text-anchor="middle">D</text>
+<rect x="690" y="278" width="90" height="60" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.8"/><text x="735.0" y="316.0" class="label" text-anchor="middle">N</text>
+<path d="M535 168 L690 320" fill="none" stroke="#a4b5c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M535 320 L690 168" fill="none" stroke="#a4b5c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M535 180 L690 180" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M535 308 L690 308" fill="none" stroke="#087759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="612" y="379" class="note" text-anchor="middle">4 种连接关系</text>
+</svg>

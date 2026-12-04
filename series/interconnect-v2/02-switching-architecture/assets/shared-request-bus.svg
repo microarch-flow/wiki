@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" role="img" aria-labelledby="title desc">
+<title id="title">一条公共段造成全局竞争</title><desc id="desc">两个源各有请求。发送选择器选 C，公共段携带 C 的请求。目标选择只让 M 接收。D 与 N 的通路并未被本次选中。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}
+.label{font-size:23px;font-weight:650}
+.note{font-size:19px}
+.small{font-size:18px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a4b5c5"/></marker></defs>
+<rect x="10" y="10" width="800" height="410" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="410" y="46" class="title" text-anchor="middle">Shared Bus：目标不同，仍要共用一段</text>
+<text x="410" y="79" class="note" text-anchor="middle">本次传输机会选择 C</text>
+<rect x="32" y="119" width="150" height="64" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="107.0" y="147.0" class="label" text-anchor="middle">C</text><text x="107.0" y="171.0" class="small" text-anchor="middle">读 M</text>
+<rect x="32" y="269" width="150" height="64" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="107.0" y="297.0" class="label" text-anchor="middle">D</text><text x="107.0" y="321.0" class="small" text-anchor="middle">读 N</text>
+<rect x="231" y="180" width="138" height="100" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.8"/><text x="300.0" y="226.0" class="label" text-anchor="middle">发送</text><text x="300.0" y="250.0" class="small" text-anchor="middle">选择器</text>
+<rect x="499" y="180" width="138" height="100" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.8"/><text x="568.0" y="226.0" class="label" text-anchor="middle">地址</text><text x="568.0" y="250.0" class="small" text-anchor="middle">译码</text>
+<rect x="680" y="119" width="108" height="64" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="734.0" y="147.0" class="label" text-anchor="middle">M</text><text x="734.0" y="171.0" class="small" text-anchor="middle">接纳</text>
+<rect x="680" y="269" width="108" height="64" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.8"/><text x="734.0" y="297.0" class="label" text-anchor="middle">N</text><text x="734.0" y="321.0" class="small" text-anchor="middle">空闲</text>
+<path d="M182 151 L210 151 L210 208 L231 208" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M182 301 L210 301 L210 253 L231 253" fill="none" stroke="#b66a18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)" stroke-dasharray="8 6"/>
+<path d="M369 230 L499 230" fill="none" stroke="#b66a18" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 230 L499 230" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M637 208 L659 208 L659 151 L680 151" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M637 253 L659 253 L659 301 L680 301" fill="none" stroke="#a4b5c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<text x="434" y="166" class="label orange" text-anchor="middle">公共段</text>
+<text x="434" y="202" class="small blue" text-anchor="middle">C 的请求</text>
+<text x="105" y="361" class="note orange" text-anchor="middle">D 等待</text>
+<text x="410" y="394" class="note" text-anchor="middle">本次只有 M 收到请求；N 空闲并不能增加公共段容量。</text>
+</svg>

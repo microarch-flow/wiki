@@ -149,12 +149,19 @@ class InterconnectV2GuideTests(unittest.TestCase):
         for index, (slug, title, figure_names) in enumerate(articles):
             neighbors = [articles[i][0] for i in (index - 1, index + 1) if 0 <= i < len(articles)]
             with self.subTest(article=slug):
-                self.check_foundations_article(slug, title, figure_names, neighbors)
+                self.check_article("01-foundations", "互连共同基础", slug, title, figure_names, neighbors)
 
-    def check_foundations_article(self, slug, title, figure_names, neighbors):
-        relative = PREFIX + f"01-foundations/{slug}/"
+    def test_switching_articles_have_public_navigation_and_figures(self):
+        self.check_article(
+            "02-switching-architecture", "交换架构与拓扑",
+            "b01-shared-bus-and-crossbar", "两个端点为什么不能总是同时访问不同目标？",
+            ("dedicated-links.svg", "shared-request-bus.svg", "crossbar-connections.svg"), (),
+        )
+
+    def check_article(self, route, topic, slug, title, figure_names, neighbors):
+        relative = PREFIX + f"{route}/{slug}/"
         url = "https://site.invalid/" + relative
-        source = SOURCE / f"01-foundations/{slug}.md"
+        source = SOURCE / f"{route}/{slug}.md"
         self.assertTrue(source.is_file())
         page = (SITE / relative / "index.html").read_text(encoding="utf-8")
         self.assertIn(title, page)
@@ -167,14 +174,14 @@ class InterconnectV2GuideTests(unittest.TestCase):
         self.assertEqual(urljoin(url, unescape(re.search(r'href="([^"]+)"', active[0])[1])), url)
         crumb = re.search(r'<nav class="site-breadcrumbs"[^>]*>(.*?)</nav>', page, re.S)
         self.assertIsNotNone(crumb)
-        self.assertIn("互连共同基础", crumb.group(1))
+        self.assertIn(topic, crumb.group(1))
         self.assertIn(title, crumb.group(1))
 
         search = json.loads((SITE / "search/search_index.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(entry["location"] == relative for entry in search["docs"]), 1)
         body = GuideContent(page)
         for neighbor in neighbors:
-            self.assertIn("https://site.invalid/" + PREFIX + f"01-foundations/{neighbor}/",
+            self.assertIn("https://site.invalid/" + PREFIX + f"{route}/{neighbor}/",
                           [urljoin(url, link) for link in body.links])
         figures = {Path(src).name: alt for src, alt in body.images}
         for name in figure_names:
