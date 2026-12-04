@@ -197,7 +197,16 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "c02-arbitration", "多个输入争用同一个输出时，谁能够先发送？",
             ("arbitration-shared-output.svg", "arbitration-transfer-timeline.svg",
              "arbitration-switch-matching.svg"),
-            ("c01-routing",),
+            ("c01-routing", "c03-credit-backpressure"),
+        )
+
+    def test_credit_backpressure_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "03-routing-and-flow-control", "路由、仲裁与流控",
+            "c03-credit-backpressure", "下一跳没有空间时，发送方怎样知道？",
+            ("credit-slot-lifecycle.svg", "credit-roundtrip-timeline.svg",
+             "backpressure-propagation.svg"),
+            ("c02-arbitration",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
+<title id="title">一份槽位授权在四种状态之间转移</title><desc id="desc">R2 的容量为两个 Flit。跟踪一份槽位授权：U 是 R1 可用 Credit，发送时减少 U、使授权进入 F；Flit 到达 R2 时 F 进入 Q；R2 出队释放槽位时 Q 进入 K，Credit 生成但尚未可用；Credit 返回并被 R1 接收时 K 进入 U。B=U+F+Q+K=2；返还 Credit 不等于确认数据到达。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="480" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="520" y="45" class="title" text-anchor="middle">一个下游槽位的授权怎样循环？</text>
+<text x="520" y="77" class="note" text-anchor="middle">R2 接收队列容量 B = 2 Flit；下面跟踪一份槽位授权，不是某个数据包的循环路径</text>
+<rect x="33" y="100" width="974" height="280" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="65" y="132" width="210" height="116" rx="12" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="170" y="166" class="title blue" text-anchor="middle">U</text>
+<text x="170" y="194" class="label blue" text-anchor="middle">R1 可用</text>
+<text x="170" y="225" class="small blue" text-anchor="middle">Credit 未使用</text>
+<rect x="415" y="132" width="210" height="116" rx="12" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="520" y="166" class="title purple" text-anchor="middle">F</text>
+<text x="520" y="194" class="label purple" text-anchor="middle">前向在途</text>
+<text x="520" y="225" class="small purple" text-anchor="middle">Flit 已发，槽位预留</text>
+<rect x="765" y="132" width="210" height="116" rx="12" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="870" y="166" class="title green" text-anchor="middle">Q</text>
+<text x="870" y="194" class="label green" text-anchor="middle">R2 已占用</text>
+<text x="870" y="225" class="small green" text-anchor="middle">Flit 已进入接收槽</text>
+<path d="M275 190 L415 190" stroke="#145b9c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="345" y="174" class="small blue" text-anchor="middle">发送 Flit</text>
+<text x="345" y="217" class="tiny gray" text-anchor="middle">U 减 1</text>
+<path d="M625 190 L765 190" stroke="#087759" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="695" y="174" class="small green" text-anchor="middle">接收 Flit</text>
+<text x="695" y="217" class="tiny gray" text-anchor="middle">F → Q</text>
+<rect x="415" y="282" width="210" height="88" rx="12" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="520" y="308" class="label orange" text-anchor="middle">K：Credit 待返还</text>
+<text x="520" y="340" class="small orange" text-anchor="middle">已生成，尚不可用</text>
+<path d="M870 248 L870 326 L625 326" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#orange)"/>
+<text x="747" y="306" class="small orange" text-anchor="middle">出队、释放槽位</text>
+<text x="747" y="348" class="tiny orange" text-anchor="middle">产生 Credit</text>
+<path d="M415 326 L170 326 L170 248" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#orange)"/>
+<text x="292" y="306" class="small orange" text-anchor="middle">Credit 返回</text>
+<text x="292" y="348" class="tiny orange" text-anchor="middle">R1 接收后可用</text>
+<path d="M65 400 L112 400" stroke="#145b9c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="123" y="406" class="small" text-anchor="start">数据发送／接收事件</text>
+<path d="M385 400 L432 400" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#orange)"/>
+<text x="443" y="406" class="small" text-anchor="start">槽位释放／信用返还事件</text>
+<text x="830" y="408" class="label" text-anchor="middle">B = U + F + Q + K = 2</text>
+<text x="520" y="451" class="note" text-anchor="middle">Q → K 的条件是接收槽真正释放，而不是 Flit 刚到达；K → U 才恢复发送授权。</text>
+<text x="520" y="477" class="small gray" text-anchor="middle">四种状态互斥，统计的是同一份容量授权的归属；实际缓冲实现不必逐格标识 Credit。</text>
+</svg>
