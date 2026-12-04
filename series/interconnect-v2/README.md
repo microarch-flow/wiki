@@ -54,7 +54,7 @@
 
 [半导体与电路基础](../semiconductor-foundations/README.md)解释信号、时钟和采样；[计算微架构](../microarchitecture-v2/README.md)关注运算、搬运、任务和端点资源；[存储系统](../storage-v2/README.md)解释数据保存、寻址和服务；[编译器与运行时系统](../compiler-runtime/README.md)解释任务、并行通信和资源编排。互连主要解释事务怎样经过通信路径与实际资源，提供哪些保证和性能。
 
-[算法与模型](../workload/README.md)解释计算需求；[芯片开发与实现](../chip-development/README.md)解释制造、封装与测试；[芯片架构实例](../chip-architectures/README.md)讨论真实产品的设计。必要的前置认知在涉及的正文中回顾，不强制阅读整套相邻系列。
+[算法与模型](../workload/README.md)解释计算需求；[芯片开发与实现](../chip-development/process/README.md)解释制造、封装与测试；[芯片架构实例](../chip-architectures/README.md)讨论真实产品的设计。必要的前置认知在涉及的正文中回顾，不强制阅读整套相邻系列。
 
 ## 版本说明
 
