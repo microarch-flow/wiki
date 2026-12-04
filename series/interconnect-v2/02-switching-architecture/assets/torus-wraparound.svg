@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="526" viewBox="0 0 840 526" role="img" aria-labelledby="title desc">
+<title id="title">Torus 的环回连接</title><desc id="desc">四行左右端点分别以 H0 至 H3 配对，每列上下端点以 V0 至 V3 配对；每一对虚线表示一条双向环回连接。H0 连接 R0 与 R3，一跳到达。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker></defs>
+<rect x="10" y="10" width="820" height="506" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="420" y="44" class="title" text-anchor="middle">Torus：把每一行、每一列的两端接起来</text>
+<text x="420" y="76" class="note" text-anchor="middle">相同配对标记代表一条环回边</text>
+<path d="M262.0 161 L318.0 161" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 184.5 L225 218.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392.0 161 L448.0 161" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M355 184.5 L355 218.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M522.0 161 L578.0 161" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M485 184.5 L485 218.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615 184.5 L615 218.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262.0 242 L318.0 242" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 265.5 L225 299.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392.0 242 L448.0 242" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M355 265.5 L355 299.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M522.0 242 L578.0 242" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M485 265.5 L485 299.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615 265.5 L615 299.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262.0 323 L318.0 323" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 346.5 L225 380.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392.0 323 L448.0 323" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M355 346.5 L355 380.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M522.0 323 L578.0 323" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M485 346.5 L485 380.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615 346.5 L615 380.5" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262.0 404 L318.0 404" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392.0 404 L448.0 404" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M522.0 404 L578.0 404" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 161 L111 161" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M652 161 L729 161" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="86" y="167" class="small blue" text-anchor="middle">H0</text>
+<text x="754" y="167" class="small blue" text-anchor="middle">H0</text>
+<path d="M188 242 L111 242" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M652 242 L729 242" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="86" y="248" class="small gray" text-anchor="middle">H1</text>
+<text x="754" y="248" class="small gray" text-anchor="middle">H1</text>
+<path d="M188 323 L111 323" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M652 323 L729 323" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="86" y="329" class="small gray" text-anchor="middle">H2</text>
+<text x="754" y="329" class="small gray" text-anchor="middle">H2</text>
+<path d="M188 404 L111 404" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M652 404 L729 404" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="86" y="410" class="small gray" text-anchor="middle">H3</text>
+<text x="754" y="410" class="small gray" text-anchor="middle">H3</text>
+<path d="M225 137.5 L225 113" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="225" y="107" class="small gray" text-anchor="middle">V0</text>
+<path d="M225 427.5 L225 456" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="225" y="478" class="small gray" text-anchor="middle">V0</text>
+<path d="M355 137.5 L355 113" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="355" y="107" class="small gray" text-anchor="middle">V1</text>
+<path d="M355 427.5 L355 456" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="355" y="478" class="small gray" text-anchor="middle">V1</text>
+<path d="M485 137.5 L485 113" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="485" y="107" class="small gray" text-anchor="middle">V2</text>
+<path d="M485 427.5 L485 456" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="485" y="478" class="small gray" text-anchor="middle">V2</text>
+<path d="M615 137.5 L615 113" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="615" y="107" class="small gray" text-anchor="middle">V3</text>
+<path d="M615 427.5 L615 456" stroke="#9caebb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="615" y="478" class="small gray" text-anchor="middle">V3</text>
+<rect x="188.0" y="137.5" width="74" height="47" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="225" y="168.0" class="small" text-anchor="middle">R0</text>
+<rect x="318.0" y="137.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="355" y="168.0" class="small" text-anchor="middle">R1</text>
+<rect x="448.0" y="137.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="485" y="168.0" class="small" text-anchor="middle">R2</text>
+<rect x="578.0" y="137.5" width="74" height="47" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="615" y="168.0" class="small" text-anchor="middle">R3</text>
+<rect x="188.0" y="218.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="225" y="249.0" class="small" text-anchor="middle">R4</text>
+<rect x="318.0" y="218.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="355" y="249.0" class="small" text-anchor="middle">R5</text>
+<rect x="448.0" y="218.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="485" y="249.0" class="small" text-anchor="middle">R6</text>
+<rect x="578.0" y="218.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="615" y="249.0" class="small" text-anchor="middle">R7</text>
+<rect x="188.0" y="299.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="225" y="330.0" class="small" text-anchor="middle">R8</text>
+<rect x="318.0" y="299.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="355" y="330.0" class="small" text-anchor="middle">R9</text>
+<rect x="448.0" y="299.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="485" y="330.0" class="small" text-anchor="middle">R10</text>
+<rect x="578.0" y="299.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="615" y="330.0" class="small" text-anchor="middle">R11</text>
+<rect x="188.0" y="380.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="225" y="411.0" class="small" text-anchor="middle">R12</text>
+<rect x="318.0" y="380.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="355" y="411.0" class="small" text-anchor="middle">R13</text>
+<rect x="448.0" y="380.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="485" y="411.0" class="small" text-anchor="middle">R14</text>
+<rect x="578.0" y="380.5" width="74" height="47" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="615" y="411.0" class="small" text-anchor="middle">R15</text>
+<text x="420" y="506" class="note blue" text-anchor="middle">R0 与 R3 经 H0 直接相邻：原来三跳，现在一跳。</text>
+</svg>

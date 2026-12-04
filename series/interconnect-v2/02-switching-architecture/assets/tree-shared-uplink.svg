@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="418" viewBox="0 0 920 418" role="img" aria-labelledby="title desc">
+<title id="title">按组接入的树形连接与共享路径</title><desc id="desc">四个接入交换节点 L0 至 L3，各接四端点；根 S 连接四者。C、D 从 L0 跨组访问 L1 的 M、N；共享 L0→S 与 S→L1。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker></defs>
+<rect x="10" y="10" width="900" height="398" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="460" y="45" class="title" text-anchor="middle">Tree：局部接入与跨组共享</text>
+<text x="460" y="76" class="note" text-anchor="middle">四个接入交换节点，每组四个端点</text>
+<path d="M125 226 L411 153" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M442 153 L348 226" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M478 153 L572 226" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M509 153 L795 226" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="390.0" y="101.0" width="140" height="52" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="460" y="124.0" class="small" text-anchor="middle">根节点 S</text>
+<text x="460" y="144.0" class="small" text-anchor="middle">只转发</text>
+<path d="M53 316 L86 278" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="32.0" y="316.0" width="42" height="42" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="53" y="344.0" class="small" text-anchor="middle">C</text>
+<path d="M101 316 L112 278" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="80.0" y="316.0" width="42" height="42" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="101" y="344.0" class="small" text-anchor="middle">D</text>
+<path d="M138 278 L149 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="128.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="149" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M164 278 L197 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="176.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="197" y="344.0" class="small" text-anchor="middle">·</text>
+<rect x="60.0" y="226.0" width="130" height="52" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="125" y="249.0" class="small" text-anchor="middle">L0</text>
+<text x="125" y="269.0" class="small" text-anchor="middle">组 0</text>
+<path d="M309 278 L276 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="255.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="276" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M335 278 L324 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="303.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="324" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M361 278 L372 316" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="351.0" y="316.0" width="42" height="42" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="372" y="344.0" class="small" text-anchor="middle">M</text>
+<path d="M387 278 L420 316" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="399.0" y="316.0" width="42" height="42" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="420" y="344.0" class="small" text-anchor="middle">N</text>
+<rect x="283.0" y="226.0" width="130" height="52" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="348" y="249.0" class="small" text-anchor="middle">L1</text>
+<text x="348" y="269.0" class="small" text-anchor="middle">组 1</text>
+<path d="M533 278 L500 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="479.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="500" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M559 278 L548 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="527.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="548" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M585 278 L596 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="575.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="596" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M611 278 L644 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="623.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="644" y="344.0" class="small" text-anchor="middle">·</text>
+<rect x="507.0" y="226.0" width="130" height="52" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="572" y="249.0" class="small" text-anchor="middle">L2</text>
+<text x="572" y="269.0" class="small" text-anchor="middle">组 2</text>
+<path d="M756 278 L723 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="702.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="723" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M782 278 L771 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="750.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="771" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M808 278 L819 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="798.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="819" y="344.0" class="small" text-anchor="middle">·</text>
+<path d="M834 278 L867 316" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="846.0" y="316.0" width="42" height="42" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="867" y="344.0" class="small" text-anchor="middle">·</text>
+<rect x="730.0" y="226.0" width="130" height="52" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="795" y="249.0" class="small" text-anchor="middle">L3</text>
+<text x="795" y="269.0" class="small" text-anchor="middle">组 3</text>
+<text x="460" y="393" class="note orange" text-anchor="middle">C 与 D 访问不同目标，仍共同使用 L0 → S → L1 两段连接。</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="462" viewBox="0 0 840 462" role="img" aria-labelledby="title desc">
+<title id="title">双向环中的共享路径</title><desc id="desc">16 个交换节点形成双向环；C 接 R0、D 接 R1、M 接 R6、N 接 R7。两笔请求都沿编号增加方向走六跳，R1 至 R6 的五段有向边共同使用。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker></defs>
+<rect x="10" y="10" width="820" height="442" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="420" y="45" class="title" text-anchor="middle">Ring：两个不同目的端也可能共用路径</text>
+<text x="420" y="78" class="note" text-anchor="middle">每个节点另接一个端点；灰线表示可双向传输</text>
+<path d="M170.0 117 L235.0 117" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.0 117 L380.0 117" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.0 117 L525.0 117" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M605.0 117 L670.0 117" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710 141.0 L710 159.0" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710 207.0 L710 225.0" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710 273.0 L710 291.0" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710 339.0 L710 357.0" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M670.0 381 L605.0 381" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M525.0 381 L460.0 381" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380.0 381 L315.0 381" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235.0 381 L170.0 381" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 357.0 L130 339.0" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 291.0 L130 273.0" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 225.0 L130 207.0" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 159.0 L130 141.0" stroke="#9caebb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.0 117 L235.0 117" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M315.0 117 L380.0 117" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M460.0 117 L525.0 117" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M605.0 117 L670.0 117" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M710 141.0 L710 159.0" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M710 207.0 L710 225.0" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M710 273.0 L710 291.0" stroke="#087759" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="90.0" y="93.0" width="80" height="48" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="130" y="114.0" class="small" text-anchor="middle">R0</text>
+<text x="130" y="134.0" class="small" text-anchor="middle">C</text>
+<rect x="235.0" y="93.0" width="80" height="48" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="275" y="114.0" class="small" text-anchor="middle">R1</text>
+<text x="275" y="134.0" class="small" text-anchor="middle">D</text>
+<rect x="380.0" y="93.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="420" y="124.0" class="small" text-anchor="middle">R2</text>
+<rect x="525.0" y="93.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="565" y="124.0" class="small" text-anchor="middle">R3</text>
+<rect x="670.0" y="93.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="710" y="124.0" class="small" text-anchor="middle">R4</text>
+<rect x="670.0" y="159.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="710" y="190.0" class="small" text-anchor="middle">R5</text>
+<rect x="670.0" y="225.0" width="80" height="48" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="710" y="246.0" class="small" text-anchor="middle">R6</text>
+<text x="710" y="266.0" class="small" text-anchor="middle">M</text>
+<rect x="670.0" y="291.0" width="80" height="48" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="710" y="312.0" class="small" text-anchor="middle">R7</text>
+<text x="710" y="332.0" class="small" text-anchor="middle">N</text>
+<rect x="670.0" y="357.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="710" y="388.0" class="small" text-anchor="middle">R8</text>
+<rect x="525.0" y="357.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="565" y="388.0" class="small" text-anchor="middle">R9</text>
+<rect x="380.0" y="357.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="420" y="388.0" class="small" text-anchor="middle">R10</text>
+<rect x="235.0" y="357.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="275" y="388.0" class="small" text-anchor="middle">R11</text>
+<rect x="90.0" y="357.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="130" y="388.0" class="small" text-anchor="middle">R12</text>
+<rect x="90.0" y="291.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="130" y="322.0" class="small" text-anchor="middle">R13</text>
+<rect x="90.0" y="225.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="130" y="256.0" class="small" text-anchor="middle">R14</text>
+<rect x="90.0" y="159.0" width="80" height="48" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="130" y="190.0" class="small" text-anchor="middle">R15</text>
+<text x="420" y="206" class="label blue" text-anchor="middle">C → M：6 跳</text>
+<text x="420" y="242" class="label green" text-anchor="middle">D → N：6 跳</text>
+<text x="420" y="282" class="note orange" text-anchor="middle">R1 → R6：共用 5 段有向链路</text>
+<text x="420" y="425" class="note" text-anchor="middle">蓝：C 的请求   绿：D 的请求   橙：共享段</text>
+</svg>

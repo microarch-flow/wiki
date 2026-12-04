@@ -162,7 +162,13 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "02-switching-architecture", "交换架构与拓扑",
             "b02-switch-node", "一个交换节点怎样把数据送往正确的输出端口？",
             ("switch-node-in-system.svg", "switch-node-datapath.svg", "switch-node-timeline.svg"),
-            ("b01-shared-bus-and-crossbar",),
+            ("b01-shared-bus-and-crossbar", "b03-network-topologies"),
+        )
+        self.check_article(
+            "02-switching-architecture", "交换架构与拓扑",
+            "b03-network-topologies", "多个交换节点怎样组成一个网络？",
+            ("ring-shared-path.svg", "mesh-path-alternatives.svg", "torus-wraparound.svg", "tree-shared-uplink.svg"),
+            ("b02-switch-node",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
