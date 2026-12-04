@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+  <title id="title">两笔在途事务的计数、占用区间与释放时刻</title>
+  <desc id="desc">E0 提出 R0 但未被接纳。在 E1 请求接口接纳 R0，E2 接纳 R1，E3 与 E4 两笔请求均进行目标服务。E5 返回接口接纳 R1 的完整响应，释放对应记录；E6 C 写入 Y。E7 接纳 R0 的完整响应，释放对应记录；E8 C 写入 X。各采样沿之后在途数依次为 0、1、2、2、2、1、1、0、0。在途数是 C 请求接口已接纳且尚未接纳完整响应的事务数，不是响应缓冲区的占用数。最大两个在途记录。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}
+      .title{font-size:26px;font-weight:650}.label{font-size:21px;font-weight:650}.detail{font-size:18px}.small{font-size:17px}
+      .blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}
+    </style>
+  </defs>
+  <rect x="10" y="10" width="980" height="630" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="500" y="44" class="title" text-anchor="middle">在途数由接纳请求与接纳完整响应共同决定</text>
+  <text x="500" y="73" class="detail" text-anchor="middle">横轴为等间隔采样沿；事件在沿处发生，下方在途数取沿后的值。</text>
+
+  <!-- E0..E8 x = 196 + 94n. -->
+  <g stroke="#a9bed0" stroke-width="1.5" stroke-dasharray="5 5">
+    <path d="M196 112V480M290 112V480M384 112V480M478 112V480M572 112V480M666 112V480M760 112V480M854 112V480M948 112V480"/>
+  </g>
+  <g text-anchor="middle" class="label">
+    <text x="196" y="106">E0</text>
+    <text x="290" y="106">E1</text>
+    <text x="384" y="106">E2</text>
+    <text x="478" y="106">E3</text>
+    <text x="572" y="106">E4</text>
+    <text x="666" y="106">E5</text>
+    <text x="760" y="106">E6</text>
+    <text x="854" y="106">E7</text>
+    <text x="948" y="106">E8</text>
+  </g>
+
+  <g stroke="#e0e8ef" stroke-width="1.3" fill="none">
+    <path d="M143 183H973M143 243H973M143 306H973M143 369H973M143 425H973M143 483H973"/>
+  </g>
+
+  <!-- Request acceptance events. E0 is a proposal only. -->
+  <text x="32" y="143" class="label blue">请求接口</text>
+  <text x="32" y="169" class="small">接纳请求</text>
+  <rect x="154" y="126" width="84" height="46" rx="6" fill="#fff4df" stroke="#e8c185"/>
+  <text x="196" y="143" class="small amber" text-anchor="middle">提出 R0</text>
+  <text x="196" y="162" class="small amber" text-anchor="middle">未接纳</text>
+  <rect x="250" y="126" width="80" height="46" rx="6" fill="#e0edfa" stroke="#adcae6"/>
+  <text x="290" y="155" class="label blue" text-anchor="middle">R0</text>
+  <rect x="344" y="126" width="80" height="46" rx="6" fill="#e0edfa" stroke="#adcae6"/>
+  <text x="384" y="155" class="label blue" text-anchor="middle">R1</text>
+
+  <!-- Target service. The internal path and waiting are deliberately abstracted. -->
+  <text x="32" y="209" class="label">目标端</text>
+  <text x="32" y="232" class="small">服务示意</text>
+  <rect x="438" y="193" width="174" height="41" rx="6" fill="#eef3f8" stroke="#b7c9d7"/>
+  <text x="525" y="219" text-anchor="middle" class="detail">两笔目标服务</text>
+
+  <!-- Response acceptance events and subsequent write-back. -->
+  <text x="32" y="271" class="label green">返回接口</text>
+  <text x="32" y="294" class="small">接纳完整响应</text>
+  <rect x="624" y="251" width="84" height="46" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="666" y="269" class="small green" text-anchor="middle">R1</text>
+  <text x="666" y="290" class="label green" text-anchor="middle">99</text>
+  <rect x="812" y="251" width="84" height="46" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="854" y="269" class="small green" text-anchor="middle">R0</text>
+  <text x="854" y="290" class="label green" text-anchor="middle">42</text>
+  <text x="32" y="336" class="label purple">C 本地</text>
+  <text x="32" y="358" class="small">结果写回</text>
+  <rect x="718" y="314" width="84" height="45" rx="6" fill="#f2ebfb" stroke="#c5addf"/>
+  <text x="760" y="342" class="detail purple" text-anchor="middle">Y=99</text>
+  <rect x="910" y="314" width="76" height="45" rx="6" fill="#f2ebfb" stroke="#c5addf"/>
+  <text x="948" y="342" class="detail purple" text-anchor="middle">X=42</text>
+
+  <!-- Record occupancy: spans [accepted edge, completion edge). -->
+  <text x="32" y="399" class="label blue">R0 表项</text>
+  <rect x="290" y="382" width="564" height="28" rx="5" fill="#dce8f5" stroke="#85aad2"/>
+  <circle cx="290" cy="396" r="7" fill="#145b9c"/>
+  <circle cx="854" cy="396" r="7.5" fill="#f8fafc" stroke="#145b9c" stroke-width="2.5"/>
+  <text x="572" y="402" text-anchor="middle" class="detail blue">记录在途：E1 → E7 响应接纳时释放</text>
+  <text x="32" y="456" class="label blue">R1 表项</text>
+  <rect x="384" y="438" width="282" height="28" rx="5" fill="#dce8f5" stroke="#85aad2"/>
+  <circle cx="384" cy="452" r="7" fill="#145b9c"/>
+  <circle cx="666" cy="452" r="7.5" fill="#f8fafc" stroke="#145b9c" stroke-width="2.5"/>
+  <text x="525" y="458" text-anchor="middle" class="detail blue">E2 → E5 释放</text>
+
+  <!-- Post-edge count; max capacity = 2. -->
+  <text x="32" y="517" class="label">在途数</text>
+  <text x="32" y="539" class="small">沿后 / 容量 2</text>
+  <g text-anchor="middle" class="label">
+    <rect x="171" y="495" width="50" height="41" rx="8" fill="#eef3f8" stroke="#b7c9d7"/>
+    <text x="196" y="522">0</text>
+    <rect x="265" y="495" width="50" height="41" rx="8" fill="#e0edfa" stroke="#adcae6"/>
+    <text x="290" y="522" class="blue">1</text>
+    <rect x="359" y="495" width="50" height="41" rx="8" fill="#fff4df" stroke="#e8c185"/>
+    <text x="384" y="522" class="amber">2</text>
+    <rect x="453" y="495" width="50" height="41" rx="8" fill="#fff4df" stroke="#e8c185"/>
+    <text x="478" y="522" class="amber">2</text>
+    <rect x="547" y="495" width="50" height="41" rx="8" fill="#fff4df" stroke="#e8c185"/>
+    <text x="572" y="522" class="amber">2</text>
+    <rect x="641" y="495" width="50" height="41" rx="8" fill="#e0edfa" stroke="#adcae6"/>
+    <text x="666" y="522" class="blue">1</text>
+    <rect x="735" y="495" width="50" height="41" rx="8" fill="#e0edfa" stroke="#adcae6"/>
+    <text x="760" y="522" class="blue">1</text>
+    <rect x="829" y="495" width="50" height="41" rx="8" fill="#eef3f8" stroke="#b7c9d7"/>
+    <text x="854" y="522">0</text>
+    <rect x="923" y="495" width="50" height="41" rx="8" fill="#eef3f8" stroke="#b7c9d7"/>
+    <text x="948" y="522">0</text>
+  </g>
+
+  <rect x="35" y="556" width="930" height="65" rx="9" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="500" y="582" text-anchor="middle" class="detail">实心圆：接纳请求，记录进入在途状态；空心圆：完整响应已接纳，沿后释放记录。</text>
+  <text x="500" y="608" text-anchor="middle" class="detail">在途数不是接收槽的占用数。E7 的事务完成与 E8 的结果写回不同步。</text>
+</svg>

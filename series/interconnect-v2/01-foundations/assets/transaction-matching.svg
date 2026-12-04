@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690" role="img" aria-labelledby="title desc">
+  <title id="title">按响应标签查找请求记录，结果返回顺序可以改变</title>
+  <desc id="desc">E2 沿后，计算单元 C 的两个在途记录分别为 R0：标签0，读 M 的地址 0x4000_0120，目的 X；R1：标签1，读 N 的地址 0x5000_0120，目的 Y。E5，C 在同一个返回接口先接纳标签1、数值99和成功状态，查询表项得到目的 Y，接收槽 B 保存该数值和目的；E6 写入 Y。E7，C 接纳标签0、数值42和成功状态，查询表项得到目的 X；E8 写入 X。记录在响应被接纳后分别释放。箭头仅表示逻辑匹配和后续写回，不代表物理连线。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}
+      .title{font-weight:650;font-size:26px}.label{font-weight:650;font-size:21px}.detail{font-size:18px}.small{font-size:17px}
+      .blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}
+      .flow{stroke:#627d98;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L9 3.5L0 7Z" fill="#627d98"/>
+    </marker>
+  </defs>
+  <rect x="10" y="10" width="980" height="670" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="500" y="43" class="title" text-anchor="middle">先返回的 99 应写到哪里？用标签定位请求记录</text>
+  <text x="500" y="73" class="detail" text-anchor="middle">标签是请求关联信息；返回值还未到达时，C 不需要预知 42 和 99。</text>
+
+  <!-- Requester's outstanding context snapshot, both entries occupied. -->
+  <rect x="35" y="92" width="930" height="184" rx="12" fill="#f0f6fb" stroke="#a9bed0"/>
+  <text x="56" y="122" class="label blue">C 的请求记录表（E2 沿后）</text>
+  <text x="944" y="122" class="detail" text-anchor="end">占用 2 / 2</text>
+  <rect x="52" y="138" width="896" height="37" rx="5" fill="#dce8f5"/>
+  <g text-anchor="middle" class="label">
+    <text x="98" y="163">标签</text>
+    <text x="187" y="163">请求</text>
+    <text x="374" y="163">读地址</text>
+    <text x="600" y="163">远端目标</text>
+    <text x="829" y="163">C 的写回位置</text>
+  </g>
+  <rect x="52" y="181" width="896" height="38" rx="5" fill="#ffffff" stroke="#b7c9d7"/>
+  <rect x="52" y="227" width="896" height="38" rx="5" fill="#ffffff" stroke="#b7c9d7"/>
+  <g text-anchor="middle">
+    <rect x="76" y="186" width="45" height="26" rx="5" fill="#e0edfa"/>
+    <text x="98" y="205" class="label blue">0</text>
+    <text x="187" y="205">R0</text>
+    <text x="374" y="205">0x4000_0120</text>
+    <text x="600" y="205">M</text>
+    <text x="829" y="205" class="label purple">X</text>
+    <rect x="76" y="232" width="45" height="26" rx="5" fill="#e0edfa"/>
+    <text x="98" y="251" class="label blue">1</text>
+    <text x="187" y="251">R1</text>
+    <text x="374" y="251">0x5000_0120</text>
+    <text x="600" y="251">N</text>
+    <text x="829" y="251" class="label purple">Y</text>
+  </g>
+
+  <text x="500" y="307" class="label" text-anchor="middle">同一个返回接口：先交付 R1，再交付 R0</text>
+  <g class="detail" text-anchor="middle">
+    <text x="167" y="337" class="green">接纳响应</text>
+    <text x="411" y="337" class="blue">按标签查表</text>
+    <text x="654" y="337" class="green">接收槽 B</text>
+    <text x="862" y="337" class="purple">本地写回</text>
+  </g>
+
+  <!-- E5: same interface receives R1 first. Lookup retains destination with payload. -->
+  <rect x="35" y="349" width="930" height="105" rx="11" fill="#f1f9f5" stroke="#82c4ab"/>
+  <rect x="50" y="360" width="235" height="83" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="167" y="383" text-anchor="middle" class="label green">E5 · R1</text>
+  <text x="167" y="411" text-anchor="middle">标签 1，99</text>
+  <text x="167" y="433" text-anchor="middle" class="small">成功状态</text>
+  <path d="M285 402H316" class="flow"/>
+  <rect x="323" y="360" width="176" height="83" rx="7" fill="#e8f1fb" stroke="#adcae6"/>
+  <text x="411" y="383" text-anchor="middle" class="label blue">命中 1</text>
+  <text x="411" y="410" text-anchor="middle">获得 Y</text>
+  <text x="411" y="433" text-anchor="middle" class="small">表项沿后释放</text>
+  <path d="M499 402H527" class="flow"/>
+  <rect x="534" y="360" width="240" height="83" rx="7" fill="#ffffff" stroke="#82c4ab"/>
+  <text x="654" y="383" text-anchor="middle" class="label green">B 保存</text>
+  <text x="654" y="413" text-anchor="middle">99 ＋ 目的 Y</text>
+  <path d="M774 402H796" class="flow"/>
+  <rect x="803" y="360" width="147" height="83" rx="7" fill="#f2ebfb" stroke="#c5addf"/>
+  <text x="876" y="383" text-anchor="middle" class="small purple">E6 · 写回</text>
+  <text x="876" y="415" text-anchor="middle" class="label purple">Y = 99</text>
+
+  <!-- E7: R0 remains outstanding. -->
+  <rect x="35" y="468" width="930" height="105" rx="11" fill="#f1f9f5" stroke="#82c4ab"/>
+  <rect x="50" y="479" width="235" height="83" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="167" y="502" text-anchor="middle" class="label green">E7 · R0</text>
+  <text x="167" y="530" text-anchor="middle">标签 0，42</text>
+  <text x="167" y="552" text-anchor="middle" class="small">成功状态</text>
+  <path d="M285 521H316" class="flow"/>
+  <rect x="323" y="479" width="176" height="83" rx="7" fill="#e8f1fb" stroke="#adcae6"/>
+  <text x="411" y="502" text-anchor="middle" class="label blue">命中 0</text>
+  <text x="411" y="529" text-anchor="middle">获得 X</text>
+  <text x="411" y="552" text-anchor="middle" class="small">表项沿后释放</text>
+  <path d="M499 521H527" class="flow"/>
+  <rect x="534" y="479" width="240" height="83" rx="7" fill="#ffffff" stroke="#82c4ab"/>
+  <text x="654" y="502" text-anchor="middle" class="label green">B 保存</text>
+  <text x="654" y="532" text-anchor="middle">42 ＋ 目的 X</text>
+  <path d="M774 521H796" class="flow"/>
+  <rect x="803" y="479" width="147" height="83" rx="7" fill="#f2ebfb" stroke="#c5addf"/>
+  <text x="876" y="502" text-anchor="middle" class="small purple">E8 · 写回</text>
+  <text x="876" y="534" text-anchor="middle" class="label purple">X = 42</text>
+
+  <rect x="35" y="591" width="930" height="65" rx="9" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="500" y="617" text-anchor="middle" class="detail">两次查表及写回分别发生；箭头只表示逻辑匹配关系，不代表物理连线。</text>
+  <text x="500" y="643" text-anchor="middle" class="detail">接收槽 B 保存已匹配的响应和去向，所以写回不必依赖已释放的表项。</text>
+</svg>

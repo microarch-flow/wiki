@@ -136,15 +136,18 @@ class InterconnectV2GuideTests(unittest.TestCase):
     def test_foundations_articles_have_public_navigation_and_figures(self):
         articles = (
             ("a01-one-transaction", "一笔读请求发出后，什么时候才能拿到数据？",
-             ("transaction-path.svg", "transaction-timeline.svg"), "a02-handshake-and-ownership"),
+             ("transaction-path.svg", "transaction-timeline.svg")),
             ("a02-handshake-and-ownership", "为什么发送方有数据，接收方却没有收到？",
-             ("handshake-interface.svg", "handshake-waveform.svg"), "a01-one-transaction"),
+             ("handshake-interface.svg", "handshake-waveform.svg")),
+            ("a03-concurrent-transactions", "多笔请求同时在途，返回的数据应该交给谁？",
+             ("transaction-matching.svg", "outstanding-window.svg")),
         )
-        for slug, title, figure_names, neighbor in articles:
+        for index, (slug, title, figure_names) in enumerate(articles):
+            neighbors = [articles[i][0] for i in (index - 1, index + 1) if 0 <= i < len(articles)]
             with self.subTest(article=slug):
-                self.check_foundations_article(slug, title, figure_names, neighbor)
+                self.check_foundations_article(slug, title, figure_names, neighbors)
 
-    def check_foundations_article(self, slug, title, figure_names, neighbor):
+    def check_foundations_article(self, slug, title, figure_names, neighbors):
         relative = PREFIX + f"01-foundations/{slug}/"
         url = "https://site.invalid/" + relative
         source = SOURCE / f"01-foundations/{slug}.md"
@@ -166,8 +169,9 @@ class InterconnectV2GuideTests(unittest.TestCase):
         search = json.loads((SITE / "search/search_index.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(entry["location"] == relative for entry in search["docs"]), 1)
         body = GuideContent(page)
-        self.assertIn("https://site.invalid/" + PREFIX + f"01-foundations/{neighbor}/",
-                      [urljoin(url, link) for link in body.links])
+        for neighbor in neighbors:
+            self.assertIn("https://site.invalid/" + PREFIX + f"01-foundations/{neighbor}/",
+                          [urljoin(url, link) for link in body.links])
         figures = {Path(src).name: alt for src, alt in body.images}
         for name in figure_names:
             self.assertTrue(figures.get(name), name)
