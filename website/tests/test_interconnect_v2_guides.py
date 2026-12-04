@@ -174,7 +174,13 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "02-switching-architecture", "交换架构与拓扑",
             "b04-switch-buffers", "为什么一个阻塞的数据包会挡住另一个可以发送的数据包？",
             ("switch-fifo-hol.svg", "switch-voq.svg", "input-output-queueing.svg", "switch-shared-buffer.svg"),
-            ("b03-network-topologies",),
+            ("b03-network-topologies", "b05-multistage-fabrics"),
+        )
+        self.check_article(
+            "02-switching-architecture", "交换架构与拓扑",
+            "b05-multistage-fabrics", "当端口越来越多时，为什么要采用多级交换？",
+            ("grouped-single-middle.svg", "clos-three-stage.svg", "clos-rearrangeable.svg", "folded-clos-cut.svg"),
+            ("b04-switch-buffers",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="496" viewBox="0 0 840 496" role="img" aria-labelledby="title desc">
+<title id="title">四组入口、四个中间、四组出口</title><desc id="desc">每个入口连接每个中间，每个中间连接每个出口。C→M 使用 A0→K0→Z0，D→N 使用 A0→K1→Z1。每模块为 4×4 crossbar。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.purple{fill:#7653a5}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7653a5"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a0afbc"/></marker><marker id="control" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="820" height="476" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="420" y="46" class="title" text-anchor="middle">三级 Clos：增加中间模块，提供多条候选路径</text>
+<text x="150" y="84" class="note" text-anchor="middle">入口级 · 4 组</text>
+<text x="420" y="84" class="note" text-anchor="middle">中间级 · 4 台</text>
+<text x="690" y="84" class="note" text-anchor="middle">出口级 · 4 组</text>
+<path d="M229.0 121.0 L341.0 121.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 133.0 L341.0 207.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 145.0 L341.0 293.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 157.0 L341.0 379.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 207.0 L341.0 133.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 219.0 L341.0 219.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 231.0 L341.0 305.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 243.0 L341.0 391.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 293.0 L341.0 145.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 305.0 L341.0 231.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 317.0 L341.0 317.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 329.0 L341.0 403.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 379.0 L341.0 157.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 391.0 L341.0 243.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 403.0 L341.0 329.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 415.0 L341.0 415.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 121.0 L611.0 121.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 133.0 L611.0 207.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 145.0 L611.0 293.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 157.0 L611.0 379.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 207.0 L611.0 133.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 219.0 L611.0 219.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 231.0 L611.0 305.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 243.0 L611.0 391.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 293.0 L611.0 145.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 305.0 L611.0 231.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 317.0 L611.0 317.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 329.0 L611.0 403.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 379.0 L611.0 157.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 391.0 L611.0 243.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 403.0 L611.0 329.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.0 415.0 L611.0 415.0" stroke="#a0afbc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.0 121.0 L341.0 121.0" stroke="#145b9c" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M499.0 121.0 L611.0 121.0" stroke="#145b9c" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M229.0 133.0 L341.0 207.0" stroke="#087759" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M499.0 219.0 L611.0 219.0" stroke="#087759" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="71.0" y="106.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="150" y="136.5" class="small" text-anchor="middle">A0 · 4 × 4</text>
+<text x="150" y="155.5" class="small" text-anchor="middle">含 C、D</text>
+<rect x="341.0" y="106.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="420" y="136.5" class="small" text-anchor="middle">K0</text>
+<text x="420" y="155.5" class="small" text-anchor="middle">4 × 4</text>
+<rect x="611.0" y="106.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="690" y="136.5" class="small" text-anchor="middle">Z0 · 4 × 4</text>
+<text x="690" y="155.5" class="small" text-anchor="middle">含 M</text>
+<rect x="71.0" y="192.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="150" y="222.5" class="small" text-anchor="middle">A1 · 4 × 4</text>
+<text x="150" y="241.5" class="small" text-anchor="middle">4 个外部输入</text>
+<rect x="341.0" y="192.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="420" y="222.5" class="small" text-anchor="middle">K1</text>
+<text x="420" y="241.5" class="small" text-anchor="middle">4 × 4</text>
+<rect x="611.0" y="192.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="690" y="222.5" class="small" text-anchor="middle">Z1 · 4 × 4</text>
+<text x="690" y="241.5" class="small" text-anchor="middle">含 N</text>
+<rect x="71.0" y="278.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="150" y="308.5" class="small" text-anchor="middle">A2 · 4 × 4</text>
+<text x="150" y="327.5" class="small" text-anchor="middle">4 个外部输入</text>
+<rect x="341.0" y="278.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="420" y="308.5" class="small" text-anchor="middle">K2</text>
+<text x="420" y="327.5" class="small" text-anchor="middle">4 × 4</text>
+<rect x="611.0" y="278.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="690" y="308.5" class="small" text-anchor="middle">Z2 · 4 × 4</text>
+<text x="690" y="327.5" class="small" text-anchor="middle">4 个外部输出</text>
+<rect x="71.0" y="364.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="150" y="394.5" class="small" text-anchor="middle">A3 · 4 × 4</text>
+<text x="150" y="413.5" class="small" text-anchor="middle">4 个外部输入</text>
+<rect x="341.0" y="364.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="420" y="394.5" class="small" text-anchor="middle">K3</text>
+<text x="420" y="413.5" class="small" text-anchor="middle">4 × 4</text>
+<rect x="611.0" y="364.5" width="158" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="690" y="394.5" class="small" text-anchor="middle">Z3 · 4 × 4</text>
+<text x="690" y="413.5" class="small" text-anchor="middle">4 个外部输出</text>
+<text x="420" y="453" class="note" text-anchor="middle">蓝：C → M 经 K0　　绿：D → N 经 K1</text>
+<text x="420" y="478" class="small" text-anchor="middle">每相邻两级之间均有 4 × 4 = 16 条级间连接。</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="486" viewBox="0 0 900 486" role="img" aria-labelledby="title desc">
+<title id="title">四叶四脊与一个端点等分截面</title><desc id="desc">四个 Leaf 各连接四个终端、四个 Spine。左侧 L0/L1 及八终端，右侧 L2/L3 及八终端和四 Spine。左侧两 Leaf 到四 Spine 的八条连接跨界，单向容量 8W。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.purple{fill:#7653a5}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7653a5"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a0afbc"/></marker><marker id="control" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="880" height="466" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="46" class="title" text-anchor="middle">四叶四脊：从端点等分划分数跨界连接</text>
+<text x="158" y="82" class="note" text-anchor="middle">左侧 · 8 个端点</text>
+<text x="575" y="82" class="note" text-anchor="middle">右侧 · 8 个端点 + 4 个 Spine</text>
+<line x1="300" y1="95" x2="300" y2="422" stroke="#b66a18" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="300" y="445" class="small orange" text-anchor="middle">指定切面</text>
+<path d="M224.0 172.0 L420.0 118.0" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0 118.0 L676.0 172.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.0 184.0 L420.0 207.0" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0 207.0 L676.0 184.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.0 196.0 L420.0 296.0" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0 296.0 L676.0 196.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.0 208.0 L420.0 385.0" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0 385.0 L676.0 208.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.0 330.0 L420.0 140.0" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0 140.0 L676.0 330.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.0 342.0 L420.0 229.0" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0 229.0 L676.0 342.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.0 354.0 L420.0 318.0" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0 318.0 L676.0 354.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.0 366.0 L420.0 407.0" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0 407.0 L676.0 366.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66.0" y="154.0" width="158" height="72" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="145" y="187.5" class="small" text-anchor="middle">Leaf L0</text>
+<text x="145" y="206.5" class="small" text-anchor="middle">接 4 个端点</text>
+<rect x="676.0" y="154.0" width="158" height="72" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="755" y="187.5" class="small" text-anchor="middle">Leaf L2</text>
+<text x="755" y="206.5" class="small" text-anchor="middle">接 4 个端点</text>
+<rect x="66.0" y="312.0" width="158" height="72" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="145" y="345.5" class="small" text-anchor="middle">Leaf L1</text>
+<text x="145" y="364.5" class="small" text-anchor="middle">接 4 个端点</text>
+<rect x="676.0" y="312.0" width="158" height="72" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="755" y="345.5" class="small" text-anchor="middle">Leaf L3</text>
+<text x="755" y="364.5" class="small" text-anchor="middle">接 4 个端点</text>
+<rect x="420.0" y="100.0" width="130" height="58" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="485" y="136.0" class="small" text-anchor="middle">Spine 0</text>
+<rect x="420.0" y="189.0" width="130" height="58" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="485" y="225.0" class="small" text-anchor="middle">Spine 1</text>
+<rect x="420.0" y="278.0" width="130" height="58" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="485" y="314.0" class="small" text-anchor="middle">Spine 2</text>
+<rect x="420.0" y="367.0" width="130" height="58" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="485" y="403.0" class="small" text-anchor="middle">Spine 3</text>
+<text x="630" y="456" class="note orange" text-anchor="middle">左 → 右：8 条连接 × W = 8W</text>
+</svg>

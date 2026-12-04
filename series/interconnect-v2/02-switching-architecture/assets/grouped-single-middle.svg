@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="491" viewBox="0 0 840 491" role="img" aria-labelledby="title desc">
+<title id="title">分组后只有一个中间模块的多级交换结构</title><desc id="desc">四个入口分别接四输入，经一条级间连接到唯一中间 K0，K0 分别连接四出口，每出口接四输出。C,D 位于 A0 并分别访问 Z0 的 M 与 Z1 的 N，共用 A0→K0。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.purple{fill:#7653a5}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7653a5"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a0afbc"/></marker><marker id="control" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="820" height="471" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="420" y="46" class="title" text-anchor="middle">分组可以减少单级规模，却会产生共享路径</text>
+<text x="165" y="83" class="note" text-anchor="middle">入口级（16 输入）</text>
+<text x="420" y="83" class="note" text-anchor="middle">中间级</text>
+<text x="675" y="83" class="note" text-anchor="middle">出口级（16 输出）</text>
+<path d="M245.0 139 L352.0 238.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M488.0 238.0 L595.0 139" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M245.0 225 L352.0 258.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M488.0 258.0 L595.0 225" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M245.0 311 L352.0 278.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M488.0 278.0 L595.0 311" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M245.0 397 L352.0 298.0" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M488.0 298.0 L595.0 397" stroke="#a0afbc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M245 139 L352 238" stroke="#b66a18" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M488 238 L595 139" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M488 258 L595 225" stroke="#087759" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="85.0" y="106.5" width="160" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="165" y="136.5" class="small" text-anchor="middle">A0 · 4 × 1</text>
+<text x="165" y="155.5" class="small" text-anchor="middle">含 C、D</text>
+<rect x="595.0" y="106.5" width="160" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="675" y="136.5" class="small" text-anchor="middle">Z0 · 1 × 4</text>
+<text x="675" y="155.5" class="small" text-anchor="middle">含 M</text>
+<rect x="85.0" y="192.5" width="160" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="165" y="222.5" class="small" text-anchor="middle">A1 · 4 × 1</text>
+<text x="165" y="241.5" class="small" text-anchor="middle">4 个外部输入</text>
+<rect x="595.0" y="192.5" width="160" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="675" y="222.5" class="small" text-anchor="middle">Z1 · 1 × 4</text>
+<text x="675" y="241.5" class="small" text-anchor="middle">含 N</text>
+<rect x="85.0" y="278.5" width="160" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="165" y="308.5" class="small" text-anchor="middle">A2 · 4 × 1</text>
+<text x="165" y="327.5" class="small" text-anchor="middle">4 个外部输入</text>
+<rect x="595.0" y="278.5" width="160" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="675" y="308.5" class="small" text-anchor="middle">Z2 · 1 × 4</text>
+<text x="675" y="327.5" class="small" text-anchor="middle">4 个外部输出</text>
+<rect x="85.0" y="364.5" width="160" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="165" y="394.5" class="small" text-anchor="middle">A3 · 4 × 1</text>
+<text x="165" y="413.5" class="small" text-anchor="middle">4 个外部输入</text>
+<rect x="595.0" y="364.5" width="160" height="65" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="675" y="394.5" class="small" text-anchor="middle">Z3 · 1 × 4</text>
+<text x="675" y="413.5" class="small" text-anchor="middle">4 个外部输出</text>
+<rect x="352.0" y="209.0" width="136" height="118" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="420" y="263.5" class="label" text-anchor="middle">K0</text>
+<text x="420" y="286.5" class="small" text-anchor="middle">4 × 4</text>
+<text x="420" y="451" class="note orange" text-anchor="middle">C、D 可访问不同目标，但 A0 → K0 仍只能一次服务一份。</text>
+</svg>
