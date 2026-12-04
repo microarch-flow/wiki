@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="506" viewBox="0 0 1000 506" role="img" aria-labelledby="title desc">
+<title id="title">多个输入争用同一个东输出端口</title><desc id="desc">R1 西输入与本地输入各有一个有效 Flit，路由结果均为 E。两路控制请求进入 E 仲裁器，东输出槽可接纳，本例选择西输入。图中蓝线只是选中的内部数据通路；没有表示实际向 R2 的交付。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="980" height="486" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="500" y="45" class="title" text-anchor="middle">两个输入都需要东输出，谁先通过交换矩阵？</text>
+<text x="500" y="77" class="note" text-anchor="middle">R1：每个输入槽、输出槽各容纳 1 个 Flit（此刻还未发生交接）</text>
+<rect x="27" y="97" width="790" height="340" rx="12" fill="#ffffff" stroke="#b9c7d5" stroke-width="1.2"/>
+<text x="45" y="123" class="label" text-anchor="start">R1</text>
+<path d="M198 193 L235 193 L235 143 L358 143" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#ctrl)"/>
+<path d="M198 353 L262 353 L262 172 L358 172" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#ctrl)"/>
+<text x="286" y="135" class="tiny gray" text-anchor="middle">请求 E</text>
+<text x="306" y="194" class="tiny gray" text-anchor="middle">请求 E</text>
+<path d="M725 279 L725 145 L570 145" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#ctrl)"/>
+<text x="648" y="132" class="tiny gray" text-anchor="middle">槽空：可接纳</text>
+<path d="M464 189 L464 249" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#ctrl)"/>
+<text x="480" y="224" class="tiny gray" text-anchor="start">授权 I_W</text>
+<rect x="53" y="174" width="145" height="74" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="125.5" y="208" class="label blue" text-anchor="middle">I_W：P_C</text>
+<text x="125.5" y="232" class="tiny blue" text-anchor="middle">有效，出口 E</text>
+<rect x="53" y="312" width="145" height="74" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="125.5" y="346" class="label green" text-anchor="middle">I_L：P_D</text>
+<text x="125.5" y="370" class="tiny green" text-anchor="middle">有效，出口 E</text>
+<rect x="358" y="117" width="212" height="72" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="464" y="144" class="label" text-anchor="middle">E 输出仲裁器</text>
+<text x="464" y="170" class="small blue" text-anchor="middle">本次选择 I_W</text>
+<rect x="350" y="248" width="230" height="135" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="465" y="275" class="label" text-anchor="middle">Crossbar</text>
+<path d="M198 220 L318 220 L318 296 L350 296" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M350 296 L440 296 L518 316 L580 316" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M198 370 L318 370 L318 342 L350 342" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M350 342 L440 342 L518 322" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="465" y="367" class="tiny gray" text-anchor="middle">I_L 未被选中</text>
+<path d="M580 316 L649 316" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="648" y="279" width="154" height="75" rx="10" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="725" y="306" class="label" text-anchor="middle">O_E：空</text>
+<text x="725" y="331" class="tiny gray" text-anchor="middle">允许内部接纳</text>
+<path d="M802 317 L847 317" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="848" y="280" width="124" height="72" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="910" y="309" class="label" text-anchor="middle">R2</text>
+<text x="910" y="333" class="tiny gray" text-anchor="middle">下一跳</text>
+<text x="910" y="373" class="tiny gray" text-anchor="middle">另一次交接</text>
+<text x="422" y="417" class="tiny gray" text-anchor="middle">蓝线：选中的内部通路；灰线：其他数据通路（都还未传输）</text>
+<path d="M84 468 L128 468" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#ctrl)"/>
+<text x="138" y="474" class="small" text-anchor="start">控制信息</text>
+<path d="M329 468 L373 468" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="383" y="474" class="small" text-anchor="start">选中通路</text>
+<text x="622" y="475" class="note orange" text-anchor="start">授权和槽可接纳 ≠ 下一跳已接收</text>
+</svg>

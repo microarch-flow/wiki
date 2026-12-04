@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="558" viewBox="0 0 1010 558" role="img" aria-labelledby="title desc">
+<title id="title">输入选择会影响交换矩阵实际匹配数</title><desc id="desc">变体：西输入 W 中两个独立队列分别以 P_C 和 Q 为头部，目的为 E 和 S；本地输入 L 的头包 P_D 目的为 E。E 和 S 输出均空闲，每物理输入限一 Flit，每输出限一 Flit。左图 W、L 均请求 E，E 授权 W，S 闲置；右图 W 请求 S，L 请求 E，两个匹配均获准。此为两种选择的构造示例。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="990" height="538" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="505" y="45" class="title" text-anchor="middle">同样的队列和空闲输出，可以得到不同的匹配数</text>
+<text x="505" y="76" class="note" text-anchor="middle">每个物理输入最多选择一个队首候选；每个输出最多接纳一个输入</text>
+<line x1="505" y1="93" x2="505" y2="465" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="252" y="119" class="label" text-anchor="middle">① W 请求 E；L 请求 E</text>
+<text x="252" y="146" class="small gray" text-anchor="middle">两个输入竞争同一输出</text>
+<rect x="36" y="162" width="186" height="176" rx="10" fill="#ffffff" stroke="#b9c7d5" stroke-width="1.2"/>
+<text x="129" y="185" class="small" text-anchor="middle">物理输入 W</text>
+<rect x="36" y="358" width="186" height="86" rx="10" fill="#ffffff" stroke="#b9c7d5" stroke-width="1.2"/>
+<text x="129" y="380" class="small" text-anchor="middle">物理输入 L</text>
+<path d="M212 222 L373 222" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M212 298 L373 343" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<path d="M212 414 L373 242" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#green)"/>
+<rect x="50" y="197" width="162" height="54" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="131" y="220" class="small blue" text-anchor="middle">P_C → E</text>
+<text x="131" y="240" class="tiny blue" text-anchor="middle">已请求</text>
+<rect x="50" y="273" width="162" height="54" rx="8" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="131" y="296" class="small purple" text-anchor="middle">Q → S</text>
+<text x="131" y="316" class="tiny purple" text-anchor="middle">未选择</text>
+<rect x="50" y="386" width="162" height="54" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="131" y="409" class="small green" text-anchor="middle">P_D → E</text>
+<text x="131" y="429" class="tiny green" text-anchor="middle">已请求</text>
+<rect x="373" y="190" width="106" height="76" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="426" y="213" class="small" text-anchor="middle">E 空闲</text>
+<text x="426" y="240" class="small blue" text-anchor="middle">授权 W</text>
+<rect x="373" y="311" width="106" height="76" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="426" y="334" class="small" text-anchor="middle">S 空闲</text>
+<text x="426" y="361" class="small gray" text-anchor="middle">未使用</text>
+<text x="252" y="474" class="label orange" text-anchor="middle">实际授权 1 对（W → E）</text>
+<text x="756" y="119" class="label" text-anchor="middle">② W 请求 S；L 请求 E</text>
+<text x="756" y="146" class="small gray" text-anchor="middle">两个输入选择不同输出</text>
+<rect x="540" y="162" width="186" height="176" rx="10" fill="#ffffff" stroke="#b9c7d5" stroke-width="1.2"/>
+<text x="633" y="185" class="small" text-anchor="middle">物理输入 W</text>
+<rect x="540" y="358" width="186" height="86" rx="10" fill="#ffffff" stroke="#b9c7d5" stroke-width="1.2"/>
+<text x="633" y="380" class="small" text-anchor="middle">物理输入 L</text>
+<path d="M716 222 L877 222" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<path d="M716 298 L877 343" stroke="#74429b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<path d="M716 414 L877 242" stroke="#087759" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="554" y="197" width="162" height="54" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="635" y="220" class="small blue" text-anchor="middle">P_C → E</text>
+<text x="635" y="240" class="tiny blue" text-anchor="middle">未选择</text>
+<rect x="554" y="273" width="162" height="54" rx="8" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="635" y="296" class="small purple" text-anchor="middle">Q → S</text>
+<text x="635" y="316" class="tiny purple" text-anchor="middle">已请求</text>
+<rect x="554" y="386" width="162" height="54" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="635" y="409" class="small green" text-anchor="middle">P_D → E</text>
+<text x="635" y="429" class="tiny green" text-anchor="middle">已请求</text>
+<rect x="877" y="190" width="106" height="76" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="930" y="213" class="small" text-anchor="middle">E 空闲</text>
+<text x="930" y="240" class="small green" text-anchor="middle">授权 L</text>
+<rect x="877" y="311" width="106" height="76" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="930" y="334" class="small" text-anchor="middle">S 空闲</text>
+<text x="930" y="361" class="small purple" text-anchor="middle">授权 W</text>
+<text x="756" y="474" class="label green" text-anchor="middle">实际授权 2 对（W → S、L → E）</text>
+<path d="M60 505 L104 505" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="114" y="511" class="small" text-anchor="start">授权匹配</text>
+<path d="M275 505 L319 505" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#green)"/>
+<text x="329" y="511" class="small" text-anchor="start">请求未获准</text>
+<path d="M515 505 L559 505" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<text x="569" y="511" class="small" text-anchor="start">候选未选择</text>
+<text x="505" y="540" class="note gray" text-anchor="middle">连线交叉不是连接；图仅对比这一次匹配，不是算法的长期性能保证。</text>
+</svg>

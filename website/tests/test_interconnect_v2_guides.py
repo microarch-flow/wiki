@@ -188,7 +188,16 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "03-routing-and-flow-control", "路由、仲裁与流控",
             "c01-routing", "一个数据包怎样找到下一跳？",
             ("routing-xy-yx.svg", "routing-decision-transfer.svg"),
-            (),
+            ("c02-arbitration",),
+        )
+
+    def test_arbitration_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "03-routing-and-flow-control", "路由、仲裁与流控",
+            "c02-arbitration", "多个输入争用同一个输出时，谁能够先发送？",
+            ("arbitration-shared-output.svg", "arbitration-transfer-timeline.svg",
+             "arbitration-switch-matching.svg"),
+            ("c01-routing",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):

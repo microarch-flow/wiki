@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="584" viewBox="0 0 1210 584" role="img" aria-labelledby="title desc">
+<title id="title">本地交换授权、实际入槽与下一跳接收</title><desc id="desc">E1 两个输入槽均有效且路由 E 已定，东输出槽空；E2 西输入获准并将 P_C 移至东输出；E3、E4 下游不接纳；E5 下游接纳 P_C；E6 本地输入将 P_D 移入东输出；E7 下游接纳 P_D。每个输入槽和输出槽只有一个 Flit 容量，不允许旁路或同沿出入。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1190" height="564" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="605" y="45" class="title" text-anchor="middle">同一个输出端口：先取得交换机会，再取得链路交付机会</text>
+<text x="605" y="75" class="note" text-anchor="middle">每列给出该上升沿之后的槽位状态；下方两行只记录本沿发生的交接</text>
+<text x="605" y="101" class="small gray" text-anchor="middle">R1 各槽 1 Flit；无旁路、无同沿出入；R2 在 E₃、E₄ 不接纳，在 E₅ 前有至少两个可用槽</text>
+<text x="232" y="135" class="label" text-anchor="middle">E1</text>
+<text x="232" y="160" class="small" text-anchor="middle">出口已定</text>
+<text x="378" y="135" class="label" text-anchor="middle">E2</text>
+<text x="378" y="160" class="small" text-anchor="middle">C 先获准</text>
+<text x="524" y="135" class="label" text-anchor="middle">E3</text>
+<text x="524" y="160" class="small orange" text-anchor="middle">R2 不接纳</text>
+<text x="670" y="135" class="label" text-anchor="middle">E4</text>
+<text x="670" y="160" class="small orange" text-anchor="middle">R2 不接纳</text>
+<text x="816" y="135" class="label" text-anchor="middle">E5</text>
+<text x="816" y="160" class="small" text-anchor="middle">C 交付</text>
+<text x="962" y="135" class="label" text-anchor="middle">E6</text>
+<text x="962" y="160" class="small" text-anchor="middle">D 获准</text>
+<text x="1108" y="135" class="label" text-anchor="middle">E7</text>
+<text x="1108" y="160" class="small" text-anchor="middle">D 交付</text>
+<text x="81" y="207" class="small" text-anchor="middle">西输入 I_W</text>
+<text x="81" y="229" class="tiny gray" text-anchor="middle">槽内状态</text>
+<text x="81" y="281" class="small" text-anchor="middle">本地输入 I_L</text>
+<text x="81" y="303" class="tiny gray" text-anchor="middle">槽内状态</text>
+<text x="81" y="355" class="small" text-anchor="middle">东输出 O_E</text>
+<text x="81" y="377" class="tiny gray" text-anchor="middle">槽内状态</text>
+<text x="81" y="449" class="small" text-anchor="middle">内部交换</text>
+<text x="81" y="471" class="tiny gray" text-anchor="middle">本沿事件</text>
+<text x="81" y="516" class="small" text-anchor="middle">向 R2 交付</text>
+<text x="81" y="538" class="tiny gray" text-anchor="middle">本沿事件</text>
+<rect x="166" y="182" width="132" height="64" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="232" y="210" class="label blue" text-anchor="middle">P_C</text>
+<text x="232" y="233" class="tiny blue" text-anchor="middle">E 已定</text>
+<rect x="166" y="256" width="132" height="64" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="232" y="284" class="label green" text-anchor="middle">P_D</text>
+<text x="232" y="307" class="tiny green" text-anchor="middle">E 已定</text>
+<rect x="166" y="330" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="232" y="369" class="label gray" text-anchor="middle">空</text>
+<rect x="166" y="424" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="232" y="459" class="label gray" text-anchor="middle">—</text>
+<rect x="166" y="491" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="232" y="526" class="label gray" text-anchor="middle">—</text>
+<rect x="312" y="182" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="378" y="221" class="label gray" text-anchor="middle">空</text>
+<rect x="312" y="256" width="132" height="64" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="378" y="284" class="label green" text-anchor="middle">P_D</text>
+<text x="378" y="307" class="tiny green" text-anchor="middle">E 已定</text>
+<rect x="312" y="330" width="132" height="64" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="378" y="358" class="label blue" text-anchor="middle">P_C</text>
+<text x="378" y="381" class="tiny blue" text-anchor="middle">已移入</text>
+<rect x="312" y="424" width="132" height="56" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="378" y="448" class="label blue" text-anchor="middle">P_C</text>
+<text x="378" y="471" class="tiny blue" text-anchor="middle">已交接</text>
+<rect x="312" y="491" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="378" y="526" class="label gray" text-anchor="middle">—</text>
+<rect x="458" y="182" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="524" y="221" class="label gray" text-anchor="middle">空</text>
+<rect x="458" y="256" width="132" height="64" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="524" y="284" class="label green" text-anchor="middle">P_D</text>
+<text x="524" y="307" class="tiny green" text-anchor="middle">E 已定</text>
+<rect x="458" y="330" width="132" height="64" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="524" y="358" class="label blue" text-anchor="middle">P_C</text>
+<text x="524" y="381" class="tiny blue" text-anchor="middle">等待下游</text>
+<rect x="458" y="424" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="524" y="459" class="label gray" text-anchor="middle">—</text>
+<rect x="458" y="491" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="524" y="526" class="label gray" text-anchor="middle">—</text>
+<rect x="604" y="182" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="670" y="221" class="label gray" text-anchor="middle">空</text>
+<rect x="604" y="256" width="132" height="64" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="670" y="284" class="label green" text-anchor="middle">P_D</text>
+<text x="670" y="307" class="tiny green" text-anchor="middle">E 已定</text>
+<rect x="604" y="330" width="132" height="64" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="670" y="358" class="label blue" text-anchor="middle">P_C</text>
+<text x="670" y="381" class="tiny blue" text-anchor="middle">等待下游</text>
+<rect x="604" y="424" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="670" y="459" class="label gray" text-anchor="middle">—</text>
+<rect x="604" y="491" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="670" y="526" class="label gray" text-anchor="middle">—</text>
+<rect x="750" y="182" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="816" y="221" class="label gray" text-anchor="middle">空</text>
+<rect x="750" y="256" width="132" height="64" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="816" y="284" class="label green" text-anchor="middle">P_D</text>
+<text x="816" y="307" class="tiny green" text-anchor="middle">E 已定</text>
+<rect x="750" y="330" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="816" y="369" class="label gray" text-anchor="middle">空</text>
+<rect x="750" y="424" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="816" y="459" class="label gray" text-anchor="middle">—</text>
+<rect x="750" y="491" width="132" height="56" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="816" y="515" class="label blue" text-anchor="middle">P_C</text>
+<text x="816" y="538" class="tiny blue" text-anchor="middle">已交接</text>
+<rect x="896" y="182" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="962" y="221" class="label gray" text-anchor="middle">空</text>
+<rect x="896" y="256" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="962" y="295" class="label gray" text-anchor="middle">空</text>
+<rect x="896" y="330" width="132" height="64" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="962" y="358" class="label green" text-anchor="middle">P_D</text>
+<text x="962" y="381" class="tiny green" text-anchor="middle">已移入</text>
+<rect x="896" y="424" width="132" height="56" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="962" y="448" class="label green" text-anchor="middle">P_D</text>
+<text x="962" y="471" class="tiny green" text-anchor="middle">已交接</text>
+<rect x="896" y="491" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="962" y="526" class="label gray" text-anchor="middle">—</text>
+<rect x="1042" y="182" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1108" y="221" class="label gray" text-anchor="middle">空</text>
+<rect x="1042" y="256" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1108" y="295" class="label gray" text-anchor="middle">空</text>
+<rect x="1042" y="330" width="132" height="64" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1108" y="369" class="label gray" text-anchor="middle">空</text>
+<rect x="1042" y="424" width="132" height="56" rx="9" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1108" y="459" class="label gray" text-anchor="middle">—</text>
+<rect x="1042" y="491" width="132" height="56" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="1108" y="515" class="label green" text-anchor="middle">P_D</text>
+<text x="1108" y="538" class="tiny green" text-anchor="middle">已交接</text>
+<line x1="26" y1="409" x2="1184" y2="409" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="605" y="568" class="note" text-anchor="middle">P_C 在 E₂ 沿后至 E₅ 交接前占据 O_E；E₅ 释放的槽从下一周期起复用。</text>
+</svg>
