@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="426" viewBox="0 0 920 426" role="img" aria-labelledby="title desc">
+<title id="title">两笔请求在交换节点中的沿后状态</title><desc id="desc">E0 输入接纳；E1 记录出口；E2 两包进入输出槽；E3 C 已交付 M 侧 NI 而 D 仍在 O1，E4 D 仍等待，E5 D 交给 N 侧 NI。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}
+.label{font-size:23px;font-weight:650}
+.note{font-size:19px}
+.small{font-size:18px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a4b5c5"/></marker><marker id="control" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="900" height="406" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="460" y="47" class="title" text-anchor="middle">N 侧暂不接纳时，P_D 在哪里等待？</text>
+<text x="460" y="79" class="note" text-anchor="middle">每列为该上升沿之后的状态</text>
+<text x="202.0" y="116" class="label" text-anchor="middle">E0</text>
+<text x="202.0" y="142" class="small" text-anchor="middle">输入接纳</text>
+<text x="326.0" y="116" class="label" text-anchor="middle">E1</text>
+<text x="326.0" y="142" class="small" text-anchor="middle">记录出口</text>
+<text x="450.0" y="116" class="label" text-anchor="middle">E2</text>
+<text x="450.0" y="142" class="small" text-anchor="middle">内部交换</text>
+<text x="574.0" y="116" class="label" text-anchor="middle">E3</text>
+<text x="574.0" y="142" class="small" text-anchor="middle">输出尝试</text>
+<text x="698.0" y="116" class="label" text-anchor="middle">E4</text>
+<text x="698.0" y="142" class="small" text-anchor="middle">继续等待</text>
+<text x="822.0" y="116" class="label" text-anchor="middle">E5</text>
+<text x="822.0" y="142" class="small" text-anchor="middle">恢复接纳</text>
+<rect x="30" y="169" width="100" height="84" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="80.0" y="206.0" class="label" text-anchor="middle">P_C</text><text x="80.0" y="230.0" class="small" text-anchor="middle">读 M</text>
+<rect x="30" y="276" width="100" height="84" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="80.0" y="313.0" class="label" text-anchor="middle">P_D</text><text x="80.0" y="337.0" class="small" text-anchor="middle">读 N</text>
+<rect x="146" y="169" width="112" height="84" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="202.0" y="206.0" class="small" text-anchor="middle">I0</text><text x="202.0" y="230.0" class="small" text-anchor="middle">已接纳</text>
+<rect x="270" y="169" width="112" height="84" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="326.0" y="206.0" class="small" text-anchor="middle">I0</text><text x="326.0" y="230.0" class="small" text-anchor="middle">O0 已定</text>
+<rect x="394" y="169" width="112" height="84" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="450.0" y="206.0" class="small" text-anchor="middle">O0</text><text x="450.0" y="230.0" class="small" text-anchor="middle">已移入</text>
+<rect x="518" y="169" width="112" height="84" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="574.0" y="206.0" class="small" text-anchor="middle">M 侧 NI</text><text x="574.0" y="230.0" class="small" text-anchor="middle">已交付</text>
+<rect x="642" y="169" width="112" height="84" rx="10" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.8"/><text x="698.0" y="206.0" class="small" text-anchor="middle">—</text><text x="698.0" y="230.0" class="small" text-anchor="middle">已离开 S</text>
+<rect x="766" y="169" width="112" height="84" rx="10" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.8"/><text x="822.0" y="206.0" class="small" text-anchor="middle">—</text><text x="822.0" y="230.0" class="small" text-anchor="middle">已离开 S</text>
+<rect x="146" y="276" width="112" height="84" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="202.0" y="313.0" class="small" text-anchor="middle">I1</text><text x="202.0" y="337.0" class="small" text-anchor="middle">已接纳</text>
+<rect x="270" y="276" width="112" height="84" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="326.0" y="313.0" class="small" text-anchor="middle">I1</text><text x="326.0" y="337.0" class="small" text-anchor="middle">O1 已定</text>
+<rect x="394" y="276" width="112" height="84" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="450.0" y="313.0" class="small" text-anchor="middle">O1</text><text x="450.0" y="337.0" class="small" text-anchor="middle">已移入</text>
+<rect x="518" y="276" width="112" height="84" rx="10" fill="#fff0d9" stroke="#dcab66" stroke-width="1.8"/><text x="574.0" y="313.0" class="small" text-anchor="middle">O1</text><text x="574.0" y="337.0" class="small" text-anchor="middle">等待</text>
+<rect x="642" y="276" width="112" height="84" rx="10" fill="#fff0d9" stroke="#dcab66" stroke-width="1.8"/><text x="698.0" y="313.0" class="small" text-anchor="middle">O1</text><text x="698.0" y="337.0" class="small" text-anchor="middle">等待</text>
+<rect x="766" y="276" width="112" height="84" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="822.0" y="313.0" class="small" text-anchor="middle">N 侧 NI</text><text x="822.0" y="337.0" class="small" text-anchor="middle">已交付</text>
+<text x="460" y="397" class="note" text-anchor="middle">E₃、E₄：N 侧不接纳；O1 保持 P_D。M 侧不受此次等待影响。</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="408" viewBox="0 0 940 408" role="img" aria-labelledby="title desc">
+<title id="title">两个端点通过交换节点访问两个目标</title><desc id="desc">C 和 D 各自交出本地读请求，经源 NI 封装为请求包。S 按目的端从 I0 到 O0、I1 到 O1 转发；目标 NI 将包还原为 M 和 N 的本地请求。只画去程。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}
+.label{font-size:23px;font-weight:650}
+.note{font-size:19px}
+.small{font-size:18px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a4b5c5"/></marker><marker id="control" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="920" height="388" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="470" y="48" class="title" text-anchor="middle">端点请求 → 网络包 → 端点请求</text>
+<text x="470" y="80" class="note" text-anchor="middle">观察去程：包经过节点 S，不在 S 中读取 SRAM</text>
+<rect x="349" y="118" width="242" height="220" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.8"/><text x="470.0" y="235.0" class="label" text-anchor="middle">交换节点 S</text>
+<rect x="32" y="146" width="92" height="68" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="78.0" y="175.0" class="small" text-anchor="middle">C</text><text x="78.0" y="199.0" class="small" text-anchor="middle">计算单元</text>
+<rect x="172" y="146" width="107" height="68" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="225.5" y="175.0" class="label" text-anchor="middle">源 NI</text><text x="225.5" y="199.0" class="small" text-anchor="middle">封包</text>
+<rect x="661" y="146" width="107" height="68" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="714.5" y="175.0" class="label" text-anchor="middle">目标 NI</text><text x="714.5" y="199.0" class="small" text-anchor="middle">解包</text>
+<rect x="816" y="146" width="92" height="68" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.8"/><text x="862.0" y="175.0" class="small" text-anchor="middle">M</text><text x="862.0" y="199.0" class="small" text-anchor="middle">SRAM侧</text>
+<path d="M124 180 L172 180" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M279 180 L349 180" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M591 180 L661 180" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M768 180 L816 180" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M349 180 L591 180" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="374" y="164" class="small" text-anchor="middle">I0</text>
+<text x="566" y="164" class="small" text-anchor="middle">O0</text>
+<text x="313" y="213" class="small blue" text-anchor="middle">包</text>
+<text x="625" y="213" class="small blue" text-anchor="middle">包</text>
+<rect x="32" y="258" width="92" height="68" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="78.0" y="287.0" class="small" text-anchor="middle">D</text><text x="78.0" y="311.0" class="small" text-anchor="middle">计算单元</text>
+<rect x="172" y="258" width="107" height="68" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="225.5" y="287.0" class="label" text-anchor="middle">源 NI</text><text x="225.5" y="311.0" class="small" text-anchor="middle">封包</text>
+<rect x="661" y="258" width="107" height="68" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="714.5" y="287.0" class="label" text-anchor="middle">目标 NI</text><text x="714.5" y="311.0" class="small" text-anchor="middle">解包</text>
+<rect x="816" y="258" width="92" height="68" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.8"/><text x="862.0" y="287.0" class="small" text-anchor="middle">N</text><text x="862.0" y="311.0" class="small" text-anchor="middle">SRAM侧</text>
+<path d="M124 292 L172 292" fill="none" stroke="#087759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M279 292 L349 292" fill="none" stroke="#087759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M591 292 L661 292" fill="none" stroke="#087759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M768 292 L816 292" fill="none" stroke="#087759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M349 292 L591 292" fill="none" stroke="#087759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="374" y="276" class="small" text-anchor="middle">I1</text>
+<text x="566" y="276" class="small" text-anchor="middle">O1</text>
+<text x="313" y="325" class="small green" text-anchor="middle">包</text>
+<text x="625" y="325" class="small green" text-anchor="middle">包</text>
+<text x="470" y="374" class="note" text-anchor="middle">请求包中的目的端决定 S 的本地出口；NI 与目标控制器另行交接。</text>
+</svg>

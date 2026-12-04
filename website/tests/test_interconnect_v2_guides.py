@@ -155,7 +155,14 @@ class InterconnectV2GuideTests(unittest.TestCase):
         self.check_article(
             "02-switching-architecture", "交换架构与拓扑",
             "b01-shared-bus-and-crossbar", "两个端点为什么不能总是同时访问不同目标？",
-            ("dedicated-links.svg", "shared-request-bus.svg", "crossbar-connections.svg"), (),
+            ("dedicated-links.svg", "shared-request-bus.svg", "crossbar-connections.svg"),
+            ("b02-switch-node",),
+        )
+        self.check_article(
+            "02-switching-architecture", "交换架构与拓扑",
+            "b02-switch-node", "一个交换节点怎样把数据送往正确的输出端口？",
+            ("switch-node-in-system.svg", "switch-node-datapath.svg", "switch-node-timeline.svg"),
+            ("b01-shared-bus-and-crossbar",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
