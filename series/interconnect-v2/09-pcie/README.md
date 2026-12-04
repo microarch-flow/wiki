@@ -1,0 +1,50 @@
+# 主机与设备 I/O 互连（PCIe）
+
+从设备发现、资源分配到读写、响应、流控及链路恢复，理解 PCIe 的完整事务路径，并能分析交换芯片实际转发与端口竞争。
+
+## 贯穿算例与阅读边界
+
+一台主机通过 PCIe Switch 连接两块加速卡。先给各设备分配 BAR 地址，跟踪寄存器读写，再让两块卡并发 DMA 和 P2P 通信，观察出口竞争和故障恢复。
+
+本专题主讲 PCIe 的配置、事务、链路规则及 Switch 内部架构。DMA 引擎内部、IOMMU 翻译机制、驱动与软件生命周期分别归其他系列，高速电信号由物理层分支负责；区分协议要求与厂商可选实现。
+
+## 知识关系
+
+<figure class="micro-v2-map micro-v2-map-wide" markdown="1">
+
+[![本专题知识关系：拓扑与枚举衔接BAR 与地址路由；BAR 与地址路由衔接TLP 与完成；TLP 与完成衔接在途、顺序、Credit；TLP 与完成衔接链路生命周期；在途、顺序、Credit衔接Switch 内部架构；链路生命周期衔接Switch 内部架构；在途、顺序、Credit衔接DMA 与 P2P；Switch 内部架构衔接执行上下文与多主机；DMA 与 P2P衔接执行上下文与多主机](assets/knowledge-map.svg)](assets/knowledge-map.svg)
+
+<figcaption>实线表示相应知识的主要认知衔接，虚线表示按场景参考；并非必须读完上游全部内容。 点击可查看大图。</figcaption>
+
+</figure>
+
+## 阅读顺序 {#计划阅读顺序}
+
+初版规划 8 篇（7 篇常规、1 篇深化）；现在仅有本导读，正文尚未发布。建议按问题及前置认知选择阅读，深化不是基本主线的必修。编号仅供规划与阅读定位，具体篇数可以按认知密度合并或拆分。
+
+| 编号 | 文章计划 | 读完应理解什么 | 建议先了解 | 状态 |
+| --- | --- | --- | --- | --- |
+| I01 | 主机怎样从一棵 PCIe 拓扑树找到设备？ | RC、EP、Switch、Port、Link、Lane、Function、BDF；配置空间、枚举及 Bus Number 分配；区分逻辑拓扑与物理连接。 | 认识端点及交换拓扑、地址和配置访问；无需先掌握高速电路。 | 未发布 |
+| I02 | CPU 访问一个 BAR 地址时，请求怎样找到设备？ | BAR 的资源分配、桥地址窗口、MMIO、地址译码及路由；配置和 Memory 事务的角色与方向。 | 理解设备枚举、BDF 和配置空间，认识物理地址与设备寄存器访问。 | 未发布 |
+| I03 | 为什么 PCIe 读取需要 Completion，而普通写入通常不需要？ | TLP 类型、Memory Read/Write、Posted/Non-posted、Completion、Requester/Completer/Tag、Message；错误响应与事务完成边界。 | 认识 PCIe 设备、地址窗口，能够区分请求、响应和目标服务。 | 未发布 |
+| I04 | 多笔 PCIe 事务同时在途时，怎样进行控制？ | MPS、MRRS、拆分和边界、多个 Completion、在途窗口、Tag、顺序规则和属性、TC/VC、Credit 类型及反压；区分链路层确认与事务完成。 | 会跟踪 Memory TLP 及 Completion，理解信用流控、在途事务和多笔请求的竞争。 | 未发布 |
+| I05 | PCIe 链路怎样建立，传输出错后又怎样恢复？ | 宽度与速率协商、LTSSM 状态；传统 Non-Flit 与 Flit Mode 的校验、确认及 Replay 差异、FEC 的位置；AER、DPC 及故障时的在途事务处置。 | 理解 PCIe 的链路和事务，认识错误检测、确认、重传及链路建立的基本概念。 | 未发布 |
+| I06 | PCIe Switch 怎样同时接收和转发多个端口的 TLP？ | 入口解析、地址/ID/隐式路由、内部交换 Fabric、端口缓冲、VC、可能采用的 VOQ 等组织、流控域、返回路径、仲裁、错误传播、端口规模与瓶颈；区分规范要求与实现选择。 | 认识 PCIe 的地址路由、TLP、信用及链路状态；理解交换矩阵、队列和仲裁。 | 未发布 |
+| I07 | PCIe 设备怎样在主机内存和其他设备之间搬运数据？ | DMA 描述符、Doorbell、MSI/MSI-X 的接口及通知路径；主机内存 DMA 与设备 P2P；拓扑、地址、权限、隔离、完成和消费条件；ATS 接口按需。 | 了解 PCIe 地址和在途事务、DMA 发起端及设备内存的接口；有交换机时了解其路由。 | 未发布 |
+| I08 | 一个 PCIe 设备怎样服务多个执行上下文或主机？（深化） | SR-IOV、PASID/ATS/PRI、NTB、多主机分区；设备及地址空间隔离、Hotplug 和资源生命周期概念；不展开软件实现。 | 知道设备发现和地址路由、交换机结构、DMA 与 P2P，以及地址空间和访问权限。 | 未发布 |
+
+## 从哪里来，接下来往哪读
+
+按需要从[互连共同基础](../01-foundations/README.md)、[交换架构与拓扑](../02-switching-architecture/README.md)、[路由、仲裁与流控](../03-routing-and-flow-control/README.md)、[链路可靠传输](../04-link-reliability/README.md)中补足相应的前置认知；不要求先学完整专题。
+
+理解本专题的相关机制后，可以按研究问题继续阅读[系统级内存互连（CXL）](../10-memory-fabric/README.md)、[RDMA 与高性能网络传输](../13-rdma/README.md)、[电信号传输与高速电链路](../16-electrical-links/README.md)、[互连性能分析、建模与设计权衡](../18-performance/README.md)。
+
+## 既有学习资料
+
+- [旧版：系统 I/O 互连：从发现设备到完成一次 DMA](../../../series/interconnect/PCIE/README.md)
+
+这些既有资料用于深入学习和后续重构核查，不等同于新版已发布正文。
+
+返回[新版芯片与系统互连导读](../README.md)。原有[芯片与系统互连](../../interconnect/README.md)继续保留。
+
+完整知识域、文章基线与协作进度见[重构计划书（仓库）](https://github.com/microarch-flow/wiki/blob/main/docs/interconnect-v2-plan.md)。

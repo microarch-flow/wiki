@@ -875,6 +875,11 @@ def on_config(config, **kwargs):
     if (storage_v2 / "README.md").is_file():
         storage_alternate.append({"新版：存储系统": make_tree(
             storage_v2, root, ("README.md", "index.md"), order_subdirs=True)})
+    interconnect_v2 = root / "interconnect-v2"
+    interconnect_alternate = []
+    if (interconnect_v2 / "README.md").is_file():
+        interconnect_alternate.append({"新版：芯片与系统互连": make_tree(
+            interconnect_v2, root, ("README.md", "index.md"), order_subdirs=True)})
     # These files use stable paths. A content-derived query prevents browsers
     # from combining freshly deployed HTML with a cached older CSS/JS file.
     for setting in ("extra_css", "extra_javascript"):
@@ -896,7 +901,8 @@ def on_config(config, **kwargs):
         ]},
         "storage.md": {STORAGE: [{"系列首页": "storage.md"}, *storage_alternate,
                                 *storage_topics, *storage_resources]},
-        "interconnect.md": {INTERCONNECT: [{"系列首页": "interconnect.md"}, *grouped_original_topics(root, INTERCONNECT)]},
+        "interconnect.md": {INTERCONNECT: [{"系列首页": "interconnect.md"}, *interconnect_alternate,
+                                          *grouped_original_topics(root, INTERCONNECT)]},
     }
     config.nav = [{"首页": "README.md"}]
     for entry in series:
@@ -998,6 +1004,12 @@ def on_page_markdown(markdown, page, **kwargs):
         notice = ("> **新版建设中。** 可前往[新版存储系统导读](storage-v2/README.md)了解新的阅读路线；"
                   "本页与原有文章仍可正常阅读。\n\n")
         # Keep the legacy source and all existing heading anchors unchanged.
+        markdown = re.sub(r"^## ", lambda match: notice + match.group(0), markdown, count=1, flags=re.MULTILINE)
+    if (page.file.src_uri == "interconnect.md"
+            and (Path(kwargs["config"].docs_dir) / "interconnect-v2/README.md").is_file()):
+        notice = ("> **新版建设中。** 可前往[新版芯片与系统互连导读](interconnect-v2/README.md)了解新的阅读路线；"
+                  "本页与原有文章仍可正常阅读。\n\n")
+        # Preserve the original headings, anchors, article links and source.
         markdown = re.sub(r"^## ", lambda match: notice + match.group(0), markdown, count=1, flags=re.MULTILINE)
     if (page.file.src_uri == "series/inference-runtime/README.md"
             and (Path(kwargs["config"].docs_dir) / "series/compiler-runtime/README.md").is_file()):

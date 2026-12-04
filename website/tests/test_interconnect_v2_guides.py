@@ -1,0 +1,137 @@
+"""Verify the independent interconnect guides coexist with every legacy topic."""
+
+from collections import Counter
+from html import unescape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import unquote, urljoin, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "series/interconnect-v2"
+DOCS = ROOT / ".site-build/docs"
+SITE = ROOT / ".site-build/site"
+PREFIX = "interconnect-v2/"
+ROUTES = (
+    "01-foundations", "02-switching-architecture",
+    "03-routing-and-flow-control", "04-link-reliability",
+    "05-multi-endpoint-communication", "06-soc-interconnect",
+    "07-coherent-interconnect", "08-die-to-die", "09-pcie",
+    "10-memory-fabric", "11-scale-up", "12-system-networking",
+    "13-rdma", "14-scale-out", "15-platform-management",
+    "16-electrical-links", "17-optical-interconnect", "18-performance",
+)
+LEGACY_TOPICS = ("BUS", "NOC", "D2D", "PCIE", "COHERENCE",
+                 "SCALEUP", "NETWORK", "SERDES", "CPO")
+
+
+class GuideContent(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.in_article = False
+        self.links = []
+        self.images = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "article":
+            self.in_article = True
+        elif self.in_article and tag == "a":
+            self.links.append(attrs.get("href", ""))
+        elif self.in_article and tag == "img":
+            self.images.append((attrs.get("src", ""), attrs.get("alt", "")))
+
+    def handle_endtag(self, tag):
+        if tag == "article":
+            self.in_article = False
+
+
+class InterconnectV2GuideTests(unittest.TestCase):
+    def test_planned_articles_have_guides_without_placeholder_links(self):
+        plan = (ROOT / "docs/interconnect-v2-plan.md").read_text(encoding="utf-8")
+        planned = set(re.findall(r"^\|\s*([A-R]\d{2})\s*\|", plan, re.M))
+        self.assertTrue(planned)
+        seen = set()
+        for prefix, route in zip("ABCDEFGHIJKLMNOPQR", ROUTES):
+            directory = SOURCE / route
+            guide = (directory / "README.md").read_text(encoding="utf-8")
+            for match in re.finditer(r"^\|\s*([A-R]\d{2})\s*\|([^\n]+)", guide, re.M):
+                identifier, rest = match.groups()
+                self.assertTrue(identifier.startswith(prefix), identifier)
+                self.assertIn(identifier, planned)
+                self.assertNotIn(identifier, seen, identifier)
+                seen.add(identifier)
+                fields = rest.split("|")
+                title = fields[0].strip()
+                if "未发布" in rest:
+                    self.assertIsNone(re.match(r"\[[^\]]+\]\([^)]+\.md\)", title), identifier)
+                    self.assertFalse(list(directory.glob(f"{identifier.lower()}-*.md")), identifier)
+        # The content editor may later mark baseline entries as merged. Every
+        # current guide entry must belong to the plan; merged entries may have
+        # no separate guide row.
+        self.assertTrue(seen)
+        for identifier in planned - seen:
+            rows = re.findall(rf"^\|\s*{identifier}\s*\|[^\n]+", plan, re.M)
+            self.assertTrue(any("合并" in row for row in rows), identifier)
+
+    def test_existing_interconnect_series_stays_the_primary_entry(self):
+        entries = json.loads((ROOT / "website/series.json").read_text(encoding="utf-8"))["series"]
+        self.assertEqual(len(entries), 8)
+        self.assertEqual([entry["page"] for entry in entries if entry.get("page") == "interconnect.md"],
+                         ["interconnect.md"])
+        self.assertNotIn(PREFIX.rstrip("/"), [entry.get("local", {}).get("publish") for entry in entries])
+
+        legacy = (SITE / "interconnect/index.html").read_text(encoding="utf-8")
+        self.assertIn("新版建设中", legacy)
+        self.assertIn("../interconnect-v2/", GuideContent(legacy).links)
+        for topic in LEGACY_TOPICS:
+            self.assertTrue((SITE / topic / "wiki/index.html").is_file(), topic)
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<a class="portal-series-card" href="interconnect/">', home)
+        self.assertNotIn('<a class="portal-series-card" href="interconnect-v2/">', home)
+
+    def test_guides_have_valid_public_links_search_and_navigation(self):
+        locations = Counter(entry["location"] for entry in json.loads(
+            (SITE / "search/search_index.json").read_text(encoding="utf-8"))["docs"] if "#" not in entry["location"])
+
+        for route in ("", *ROUTES):
+            relative = PREFIX + (route + "/" if route else "")
+            url = "https://site.invalid/" + relative
+            with self.subTest(route=route):
+                self.assertTrue((SOURCE / route / "README.md").is_file())
+                self.assertTrue((DOCS / relative / "README.md").is_file())
+                page = (SITE / relative / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(locations[relative], 1)
+                self.assertIn(f'<link rel="canonical" href="https://microarch-flow.github.io/wiki/{relative}">', page)
+
+                primary = page.split('<div class="md-sidebar md-sidebar--primary"', 1)[1].split(
+                    '<div class="md-sidebar md-sidebar--secondary"', 1)[0]
+                active = re.findall(r'<a\b[^>]*class="[^"]*\bmd-nav__link--active\b[^"]*"[^>]*>', primary)
+                self.assertEqual(len(active), 1)
+                self.assertIn('aria-current="page"', active[0])
+                self.assertEqual(urljoin(url, unescape(re.search(r'href="([^"]+)"', active[0])[1])), url)
+
+                crumb = re.search(r'<nav class="site-breadcrumbs"[^>]*>(.*?)</nav>', page, re.S)
+                self.assertIsNotNone(crumb)
+                self.assertIn("芯片与系统互连", crumb.group(1))
+                self.assertIn("新版", crumb.group(1) if route else page)
+                body = GuideContent(page)
+                for link in [*body.links, *(src for src, _ in body.images)]:
+                    target = urlsplit(urljoin(url, link))
+                    if target.netloc != "site.invalid":
+                        continue
+                    path = SITE / unquote(target.path).lstrip("/")
+                    if path.is_dir():
+                        path /= "index.html"
+                    self.assertTrue(path.is_file(), (relative, link))
+
+        landing = GuideContent((SITE / PREFIX / "index.html").read_text(encoding="utf-8"))
+        self.assertTrue(set(f"{route}/" for route in ROUTES).issubset(landing.links))
+
+
+if __name__ == "__main__":
+    unittest.main()

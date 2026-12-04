@@ -1,0 +1,15 @@
+digraph knowledge {
+  graph [rankdir=TB, bgcolor="#f5f6ef", pad="0.18", nodesep="0.28", ranksep="0.42", splines=polyline, outputorder=edgesfirst];
+  node [shape=box, style="rounded,filled", color="#82a18e", fillcolor="#e0ebe3", fontcolor="#173d35", penwidth=1.3, fontname="Noto Sans CJK SC", fontsize=15, margin="0.13,0.10"];
+  edge [color="#396b55", penwidth=1.4, arrowsize=.65];
+  n1 [label="主机与 NIC"];
+  n2 [label="Ethernet 二层转发"];
+  n3 [label="IP 三层路由"];
+  n4 [label="TCP/UDP 与可靠性"];
+  n5 [label="交换 ASIC 数据路径"];
+  n1 -> n2;
+  n2 -> n3;
+  n3 -> n4;
+  n3 -> n5;
+  n4 -> n5 [style=dashed, color="#738578", constraint=false];
+}

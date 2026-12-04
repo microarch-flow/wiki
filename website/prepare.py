@@ -409,6 +409,14 @@ def stage_site(root=ROOT, build_root=None, registry=None, source_root=None, layo
             destination = docs / "storage-v2"
             copy_source(alternate, destination, public_only=True)
             published.add_tree(alternate, destination)
+        # Stage the independent interconnect reconstruction beside all legacy
+        # topics, without changing their source mapping or public addresses.
+        interconnect_v2 = "series/interconnect-v2"
+        if (root / interconnect_v2).exists():
+            alternate = source_directory(root, interconnect_v2)
+            destination = docs / "interconnect-v2"
+            copy_source(alternate, destination, public_only=True)
+            published.add_tree(alternate, destination)
         shutil.copy2(root / "website" / "interconnect.md", docs / "interconnect.md")
         published.add(root / "series/interconnect/README.md", docs / "interconnect.md", rewrite_page=False)
         shutil.copy2(root / "website" / "articles.md", docs / "articles.md")

@@ -1,0 +1,30 @@
+digraph knowledge {
+  graph [rankdir=TB, bgcolor="#f5f6ef", pad="0.18", nodesep="0.28", ranksep="0.42", splines=polyline, outputorder=edgesfirst];
+  node [shape=box, style="rounded,filled", color="#82a18e", fillcolor="#e0ebe3", fontcolor="#173d35", penwidth=1.3, fontname="Noto Sans CJK SC", fontsize=15, margin="0.13,0.10"];
+  edge [color="#396b55", penwidth=1.4, arrowsize=.65];
+  A [label="共同通信基础（5 篇）"];
+  B [label="交换架构与拓扑（5 篇）"];
+  C [label="路由、仲裁与流控（8 篇）"];
+  D [label="链路可靠传输（3 篇）"];
+  E [label="多端通信与网内计算（5 篇）"];
+  T [label="按实际问题选择具体互连分支", shape=box, fillcolor="#f3eddf", color="#b5a67d"];
+  X [label="片上、封装与主机\nSoC · 一致性 · Chiplet\nPCIe · CXL"];
+  Y [label="加速器与系统网络\nScale-up · Ethernet · RDMA\nScale-out"];
+  O [label="板级外围与管理（4 篇）"];
+  P [label="高速电链路（8 篇）"];
+  Q [label="光互连（5 篇）"];
+  R [label="性能分析、建模与设计权衡（7 篇）\n贯穿各路线", fillcolor="#f3eddf", color="#b5a67d"];
+  A -> B; A -> D; B -> C; B -> E; C -> E;
+  C -> D [style=dashed, color="#738578", constraint=false];
+  A -> O; A -> P [style=dashed,color="#738578"];
+  B -> T; C -> T; D -> T;
+  E -> Y [style=dashed, color="#738578"];
+  T -> X; T -> Y;
+  P -> Q [style=dashed, color="#738578"];
+  P -> X [style=dashed, color="#738578", constraint=false];
+  Q -> Y [style=dashed, color="#738578", constraint=false];
+  X -> R; Y -> R; P -> R [style=dashed,color="#738578"];
+  {rank=same; B; D; O; P;}
+  {rank=same; C; Q;}
+  {rank=same; X; Y;}
+}

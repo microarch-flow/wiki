@@ -1,0 +1,16 @@
+digraph knowledge {
+  graph [rankdir=TB, bgcolor="#f5f6ef", pad="0.18", nodesep="0.28", ranksep="0.42", splines=polyline, outputorder=edgesfirst];
+  node [shape=box, style="rounded,filled", color="#82a18e", fillcolor="#e0ebe3", fontcolor="#173d35", penwidth=1.3, fontname="Noto Sans CJK SC", fontsize=15, margin="0.13,0.10"];
+  edge [color="#396b55", penwidth=1.4, arrowsize=.65];
+  n1 [label="网络复制与多播"];
+  n2 [label="分支资源与完成"];
+  n3 [label="网内归约"];
+  n4 [label="集合通信的路径"];
+  n5 [label="归约资源隔离", fillcolor="#f3eddf", color="#b5a67d"];
+  n1 -> n2;
+  n2 -> n3;
+  n1 -> n4;
+  n3 -> n4;
+  n3 -> n5;
+  n4 -> n5;
+}

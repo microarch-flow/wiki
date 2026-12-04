@@ -19,6 +19,8 @@
 
 新版 [存储系统导读](./series/storage-v2/README.md) 正在独立建设，覆盖存储介质、访问机制与系统组织。详见[存储系统重构计划书](./docs/storage-v2-plan.md)，原存储资料仍可阅读。
 
+新版 [芯片与系统互连导读](./series/interconnect-v2/README.md) 已独立建立，规划 18 个专题、97 篇初版文章。详见[重构计划书](./docs/interconnect-v2-plan.md)，重构期间保留现有互连资料和公开路径。
+
 ### 模型怎样计算，一次推理怎样跑起来？
 
 | 系列 | 内容 |
