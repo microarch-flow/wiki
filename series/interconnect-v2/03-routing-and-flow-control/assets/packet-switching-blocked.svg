@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" role="img" aria-labelledby="title desc">
+<title id="title">阻塞后两种转发方式占用的缓冲</title><desc id="desc">R6 在 E3 到 E6 停止接纳。E6 沿后虚直通 R0 和 R1 已发送完，R2 的 5 槽保存完整包 H B1 B2 B3 T；虫洞交换 R0 尚待发送 T，R1 两槽 B2 B3，R2 两槽 H B1，R6 均未接收。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1100" height="530" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="560" y="45" class="title" text-anchor="middle">同一个末端阻塞，在两种缓冲组织中停留的位置不同</text>
+<text x="560" y="78" class="note" text-anchor="middle">R6 从 E₃ 到 E₆ 暂不接纳；以下为 E₆ 沿后，同一包的五份 Flit 的实际位置</text>
+<rect x="25" y="100" width="1070" height="194" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="43" y="129" class="label" text-anchor="start">① VCT：进入下一跳前保留整包空间</text>
+<text x="1079" y="129" class="tiny gray" text-anchor="end">沿后状态；非资源独占示意</text>
+<rect x="43" y="147" width="152" height="120" rx="10" fill="#f5f7f9" stroke="#b9c7d5" stroke-width="1.7"/>
+<text x="119" y="172" class="label" text-anchor="middle">R0</text>
+<text x="119" y="191" class="tiny gray" text-anchor="middle">待发 Flit</text>
+<rect x="241" y="147" width="260" height="120" rx="10" fill="#f5f7f9" stroke="#b9c7d5" stroke-width="1.7"/>
+<text x="371" y="172" class="label" text-anchor="middle">R1（5 槽）</text>
+<rect x="548" y="147" width="260" height="120" rx="10" fill="#f5f7f9" stroke="#b9c7d5" stroke-width="1.7"/>
+<text x="678" y="172" class="label" text-anchor="middle">R2（5 槽）</text>
+<rect x="854" y="147" width="221" height="120" rx="10" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="964" y="177" class="label orange" text-anchor="middle">R6</text>
+<text x="964" y="208" class="label orange" text-anchor="middle">不接纳</text>
+<text x="964" y="240" class="small orange" text-anchor="middle">已收 0 Flit</text>
+<path d="M195 208 L241 208" stroke="#9caebb" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M501 208 L548 208" stroke="#9caebb" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M808 208 L850 208" stroke="#b66a18" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#orange)"/>
+<text x="831" y="233" class="tiny orange" text-anchor="middle">停</text>
+<rect x="87.0" y="202" width="64" height="44" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="119" y="231.0" class="label gray" text-anchor="middle">空</text>
+<rect x="256.0" y="204" width="42" height="43" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="277" y="232.5" class="small gray" text-anchor="middle">空</text>
+<rect x="303.0" y="204" width="42" height="43" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="324" y="232.5" class="small gray" text-anchor="middle">空</text>
+<rect x="350.0" y="204" width="42" height="43" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="371" y="232.5" class="small gray" text-anchor="middle">空</text>
+<rect x="397.0" y="204" width="42" height="43" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="418" y="232.5" class="small gray" text-anchor="middle">空</text>
+<rect x="444.0" y="204" width="42" height="43" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="465" y="232.5" class="small gray" text-anchor="middle">空</text>
+<rect x="563.0" y="204" width="42" height="43" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="584" y="232.5" class="small blue" text-anchor="middle">H</text>
+<rect x="610.0" y="204" width="42" height="43" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="631" y="232.5" class="small green" text-anchor="middle">B1</text>
+<rect x="657.0" y="204" width="42" height="43" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="678" y="232.5" class="small green" text-anchor="middle">B2</text>
+<rect x="704.0" y="204" width="42" height="43" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="725" y="232.5" class="small green" text-anchor="middle">B3</text>
+<rect x="751.0" y="204" width="42" height="43" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="772" y="232.5" class="small purple" text-anchor="middle">T</text>
+<text x="560" y="286" class="small gray" text-anchor="middle">R1 已转发完；R2 缓冲中保存完整包，可在此等待。</text>
+<rect x="25" y="305" width="1070" height="194" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="43" y="334" class="label" text-anchor="start">② Wormhole：逐 Flit 接纳，两格已用满</text>
+<text x="1079" y="334" class="tiny gray" text-anchor="end">沿后状态；非资源独占示意</text>
+<rect x="43" y="352" width="152" height="120" rx="10" fill="#f5f7f9" stroke="#b9c7d5" stroke-width="1.7"/>
+<text x="119" y="377" class="label" text-anchor="middle">R0</text>
+<text x="119" y="396" class="tiny gray" text-anchor="middle">待发 Flit</text>
+<rect x="241" y="352" width="260" height="120" rx="10" fill="#f5f7f9" stroke="#b9c7d5" stroke-width="1.7"/>
+<text x="371" y="377" class="label" text-anchor="middle">R1（2 槽）</text>
+<rect x="548" y="352" width="260" height="120" rx="10" fill="#f5f7f9" stroke="#b9c7d5" stroke-width="1.7"/>
+<text x="678" y="377" class="label" text-anchor="middle">R2（2 槽）</text>
+<rect x="854" y="352" width="221" height="120" rx="10" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="964" y="382" class="label orange" text-anchor="middle">R6</text>
+<text x="964" y="413" class="label orange" text-anchor="middle">不接纳</text>
+<text x="964" y="445" class="small orange" text-anchor="middle">已收 0 Flit</text>
+<path d="M195 413 L241 413" stroke="#9caebb" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M501 413 L548 413" stroke="#9caebb" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M808 413 L850 413" stroke="#b66a18" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#orange)"/>
+<text x="831" y="438" class="tiny orange" text-anchor="middle">停</text>
+<rect x="87.0" y="407" width="64" height="44" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="119" y="436.0" class="label purple" text-anchor="middle">T</text>
+<rect x="307.0" y="409" width="60" height="43" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="337" y="437.5" class="small green" text-anchor="middle">B2</text>
+<rect x="375.0" y="409" width="60" height="43" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="405" y="437.5" class="small green" text-anchor="middle">B3</text>
+<rect x="614.0" y="409" width="60" height="43" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="644" y="437.5" class="small blue" text-anchor="middle">H</text>
+<rect x="682.0" y="409" width="60" height="43" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="712" y="437.5" class="small green" text-anchor="middle">B1</text>
+<text x="560" y="491" class="small orange" text-anchor="middle">头 Flit 停在 R2，R1 也被占满，尾 Flit 仍未离开源端。</text>
+<text x="560" y="529" class="small gray" text-anchor="middle">仅追踪这一包与相应槽位。其它输出、队列、链路是否可用取决于具体分配，不能据此断言全网停顿。</text>
+</svg>

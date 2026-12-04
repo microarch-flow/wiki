@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="650" viewBox="0 0 1230 650" role="img" aria-labelledby="title desc">
+<title id="title">虫洞交换解除阻塞后的逐沿释放</title><desc id="desc">E6 沿后 R0 T，R1 B2 B3，R2 H B1。E7 R2 发 H，R2 B1。E8 R2 发 B1、R1 发 B2，R1 B3、R2 B2。E9 R2 发 B2、R1 发 B3、R0 发 T，R0 空、R1 T、R2 B3。E10 R2 发 B3、R1 发 T，R1 空、R2 T。E11 R2 发 T，各中间队列空。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1210" height="630" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="615" y="45" class="title" text-anchor="middle">R6 恢复接纳后，释放机会怎样逐跳向上游传播？</text>
+<text x="615" y="76" class="note" text-anchor="middle">Wormhole：R1、R2 各 2 槽；E₇ 起 R6 可接纳；满槽不允许同沿腾出并复用</text>
+<text x="615" y="103" class="small gray" text-anchor="middle">上方是沿后队列内容（从左到右按队首顺序）；下方是每条链路本沿实际交付的 Flit</text>
+<text x="247" y="136" class="label" text-anchor="middle">E6</text>
+<text x="247" y="160" class="small" text-anchor="middle">阻塞状态</text>
+<text x="420" y="136" class="label" text-anchor="middle">E7</text>
+<text x="420" y="160" class="small" text-anchor="middle">头部离开 R2</text>
+<text x="593" y="136" class="label" text-anchor="middle">E8</text>
+<text x="593" y="160" class="small" text-anchor="middle">R1 恢复转发</text>
+<text x="766" y="136" class="label" text-anchor="middle">E9</text>
+<text x="766" y="160" class="small purple" text-anchor="middle">尾部离开 R0</text>
+<text x="939" y="136" class="label" text-anchor="middle">E10</text>
+<text x="939" y="160" class="small purple" text-anchor="middle">尾部离开 R1</text>
+<text x="1112" y="136" class="label" text-anchor="middle">E11</text>
+<text x="1112" y="160" class="small purple" text-anchor="middle">尾部到达 R6</text>
+<text x="82" y="204" class="small" text-anchor="middle">R0 待发</text>
+<text x="82" y="227" class="tiny gray" text-anchor="middle">沿后状态</text>
+<rect x="168" y="180" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="214.5" y="185" width="65" height="46" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="247" y="215.0" class="small purple" text-anchor="middle">T</text>
+<rect x="341" y="180" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="387.5" y="185" width="65" height="46" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="420" y="215.0" class="small purple" text-anchor="middle">T</text>
+<rect x="514" y="180" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="560.5" y="185" width="65" height="46" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="593" y="215.0" class="small purple" text-anchor="middle">T</text>
+<rect x="687" y="180" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="733.5" y="185" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="766" y="215.0" class="small gray" text-anchor="middle">空</text>
+<rect x="860" y="180" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="906.5" y="185" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="939" y="215.0" class="small gray" text-anchor="middle">空</text>
+<rect x="1033" y="180" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="1079.5" y="185" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1112" y="215.0" class="small gray" text-anchor="middle">空</text>
+<text x="82" y="270" class="small" text-anchor="middle">R1 两槽</text>
+<text x="82" y="293" class="tiny gray" text-anchor="middle">沿后状态</text>
+<rect x="168" y="246" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="177.5" y="251" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="210" y="281.0" class="small green" text-anchor="middle">B2</text>
+<rect x="251.5" y="251" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="284" y="281.0" class="small green" text-anchor="middle">B3</text>
+<rect x="341" y="246" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="350.5" y="251" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="383" y="281.0" class="small green" text-anchor="middle">B2</text>
+<rect x="424.5" y="251" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="457" y="281.0" class="small green" text-anchor="middle">B3</text>
+<rect x="514" y="246" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="523.5" y="251" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="556" y="281.0" class="small green" text-anchor="middle">B3</text>
+<rect x="597.5" y="251" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="630" y="281.0" class="small gray" text-anchor="middle">空</text>
+<rect x="687" y="246" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="696.5" y="251" width="65" height="46" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="729" y="281.0" class="small purple" text-anchor="middle">T</text>
+<rect x="770.5" y="251" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="803" y="281.0" class="small gray" text-anchor="middle">空</text>
+<rect x="860" y="246" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="869.5" y="251" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="902" y="281.0" class="small gray" text-anchor="middle">空</text>
+<rect x="943.5" y="251" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="976" y="281.0" class="small gray" text-anchor="middle">空</text>
+<rect x="1033" y="246" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="1042.5" y="251" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1075" y="281.0" class="small gray" text-anchor="middle">空</text>
+<rect x="1116.5" y="251" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1149" y="281.0" class="small gray" text-anchor="middle">空</text>
+<text x="82" y="336" class="small" text-anchor="middle">R2 两槽</text>
+<text x="82" y="359" class="tiny gray" text-anchor="middle">沿后状态</text>
+<rect x="168" y="312" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="177.5" y="317" width="65" height="46" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="210" y="347.0" class="small blue" text-anchor="middle">H</text>
+<rect x="251.5" y="317" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="284" y="347.0" class="small green" text-anchor="middle">B1</text>
+<rect x="341" y="312" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="350.5" y="317" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="383" y="347.0" class="small green" text-anchor="middle">B1</text>
+<rect x="424.5" y="317" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="457" y="347.0" class="small gray" text-anchor="middle">空</text>
+<rect x="514" y="312" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="523.5" y="317" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="556" y="347.0" class="small green" text-anchor="middle">B2</text>
+<rect x="597.5" y="317" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="630" y="347.0" class="small gray" text-anchor="middle">空</text>
+<rect x="687" y="312" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="696.5" y="317" width="65" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="729" y="347.0" class="small green" text-anchor="middle">B3</text>
+<rect x="770.5" y="317" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="803" y="347.0" class="small gray" text-anchor="middle">空</text>
+<rect x="860" y="312" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="869.5" y="317" width="65" height="46" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="902" y="347.0" class="small purple" text-anchor="middle">T</text>
+<rect x="943.5" y="317" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="976" y="347.0" class="small gray" text-anchor="middle">空</text>
+<rect x="1033" y="312" width="158" height="56" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="1042.5" y="317" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1075" y="347.0" class="small gray" text-anchor="middle">空</text>
+<rect x="1116.5" y="317" width="65" height="46" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1149" y="347.0" class="small gray" text-anchor="middle">空</text>
+<line x1="26" y1="385" x2="1204" y2="385" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="82" y="416" class="small" text-anchor="middle">R0 → R1</text>
+<text x="82" y="437" class="tiny gray" text-anchor="middle">本沿交付</text>
+<rect x="168.0" y="395" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="247" y="424.5" class="label gray" text-anchor="middle">—</text>
+<rect x="341.0" y="395" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="420" y="424.5" class="label gray" text-anchor="middle">—</text>
+<rect x="514.0" y="395" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="593" y="424.5" class="label gray" text-anchor="middle">—</text>
+<rect x="687.0" y="395" width="158" height="45" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="766" y="424.5" class="label purple" text-anchor="middle">T</text>
+<rect x="685" y="393" width="162" height="49" rx="8" fill="none" stroke="#b66a18" stroke-width="2.1"/>
+<rect x="860.0" y="395" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="939" y="424.5" class="label gray" text-anchor="middle">—</text>
+<rect x="1033.0" y="395" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1112" y="424.5" class="label gray" text-anchor="middle">—</text>
+<text x="82" y="468" class="small" text-anchor="middle">R1 → R2</text>
+<text x="82" y="489" class="tiny gray" text-anchor="middle">本沿交付</text>
+<rect x="168.0" y="447" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="247" y="476.5" class="label gray" text-anchor="middle">—</text>
+<rect x="341.0" y="447" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="420" y="476.5" class="label gray" text-anchor="middle">—</text>
+<rect x="514.0" y="447" width="158" height="45" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="593" y="476.5" class="label green" text-anchor="middle">B2</text>
+<rect x="687.0" y="447" width="158" height="45" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="766" y="476.5" class="label green" text-anchor="middle">B3</text>
+<rect x="860.0" y="447" width="158" height="45" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="939" y="476.5" class="label purple" text-anchor="middle">T</text>
+<rect x="858" y="445" width="162" height="49" rx="8" fill="none" stroke="#b66a18" stroke-width="2.1"/>
+<rect x="1033.0" y="447" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1112" y="476.5" class="label gray" text-anchor="middle">—</text>
+<text x="82" y="520" class="small" text-anchor="middle">R2 → R6</text>
+<text x="82" y="541" class="tiny gray" text-anchor="middle">本沿交付</text>
+<rect x="168.0" y="499" width="158" height="45" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="247" y="528.5" class="label gray" text-anchor="middle">—</text>
+<rect x="341.0" y="499" width="158" height="45" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="420" y="528.5" class="label blue" text-anchor="middle">H</text>
+<rect x="514.0" y="499" width="158" height="45" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="593" y="528.5" class="label green" text-anchor="middle">B1</text>
+<rect x="687.0" y="499" width="158" height="45" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="766" y="528.5" class="label green" text-anchor="middle">B2</text>
+<rect x="860.0" y="499" width="158" height="45" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="939" y="528.5" class="label green" text-anchor="middle">B3</text>
+<rect x="1033.0" y="499" width="158" height="45" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="1112" y="528.5" class="label purple" text-anchor="middle">T</text>
+<rect x="1031" y="497" width="162" height="49" rx="8" fill="none" stroke="#b66a18" stroke-width="2.1"/>
+<text x="615" y="572" class="note orange" text-anchor="middle">橙框：尾 Flit 经对应级完成转发；单个数据槽则可在其 Flit 离开后按本例规则回收。</text>
+<text x="615" y="600" class="small" text-anchor="middle">包级转发状态按本例保留到该包尾部交付，不能因头 Flit 离开就删除。</text>
+<text x="615" y="625" class="small gray" text-anchor="middle">VCT 的尾部也在 E₁₁ 到达 R6，但整包在 E₅ 已离开 R0、E₆ 已离开 R1。</text>
+</svg>

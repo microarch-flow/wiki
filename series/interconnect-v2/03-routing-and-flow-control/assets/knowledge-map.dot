@@ -5,7 +5,7 @@ digraph knowledge {
   n1 [label="路径与转发"];
   n2 [label="资源竞争与仲裁"];
   n3 [label="反压与信用"];
-  n4 [label="分组推进方式"];
+  n4 [label="分组推进与资源占用"];
   n5 [label="虚通道与隔离"];
   n6 [label="拥塞与 QoS"];
   n7 [label="前进性与死锁"];
@@ -17,6 +17,7 @@ digraph knowledge {
   n3 -> n4;
   n3 -> n5;
   n4 -> n5;
+  n4 -> n7;
   n2 -> n6;
   n3 -> n6;
   n1 -> n7;

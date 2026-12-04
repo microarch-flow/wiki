@@ -206,7 +206,16 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "c03-credit-backpressure", "下一跳没有空间时，发送方怎样知道？",
             ("credit-slot-lifecycle.svg", "credit-roundtrip-timeline.svg",
              "backpressure-propagation.svg"),
-            ("c02-arbitration",),
+            ("c02-arbitration", "c04-packet-switching"),
+        )
+
+    def test_packet_switching_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "03-routing-and-flow-control", "路由、仲裁与流控",
+            "c04-packet-switching", "为什么路由器不一定要等整个数据包到齐再转发？",
+            ("packet-switching-timeline.svg", "packet-switching-blocked.svg",
+             "wormhole-release-timeline.svg"),
+            ("c03-credit-backpressure",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
