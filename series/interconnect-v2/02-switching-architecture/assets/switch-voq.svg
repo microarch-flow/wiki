@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="390" viewBox="0 0 880 390" role="img" aria-labelledby="title desc">
+<title id="title">两个虚拟输出队列可独立选择</title><desc id="desc">I0 的总空间仍是两槽，P_C0 属于 O0 队列，P_C1 属于 O1 队列；O0 被旧 P_D 占据，P_C1 的队首可独立申请 O1。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="control" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="860" height="370" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="440" y="47" class="title" text-anchor="middle">VOQ：同样两槽，两个可独立选择的队头</text>
+<text x="440" y="79" class="note" text-anchor="middle">初始状态 E₀ 沿后；蓝箭头表示可选的内部交付</text>
+<rect x="354" y="130" width="136" height="172" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/><text x="422.0" y="211.5" class="label" text-anchor="middle">2 × 2</text><text x="422.0" y="234.5" class="small" text-anchor="middle">Crossbar</text>
+<text x="628" y="107" class="small" text-anchor="middle">单 Flit 输出槽</text>
+<rect x="575" y="130" width="106" height="68" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/><text x="628.0" y="159.5" class="label" text-anchor="middle">O0</text><text x="628.0" y="182.5" class="small" text-anchor="middle">P_D</text>
+<rect x="575" y="234" width="106" height="68" rx="9" fill="#f5f7f9" stroke="#c9d6e0" stroke-width="1.7"/><text x="628.0" y="263.5" class="label" text-anchor="middle">O1</text><text x="628.0" y="286.5" class="small" text-anchor="middle">空闲</text>
+<rect x="755" y="130" width="97" height="68" rx="9" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/><text x="803.5" y="159.5" class="label" text-anchor="middle">M 侧 NI</text><text x="803.5" y="182.5" class="small" text-anchor="middle">不接纳</text>
+<rect x="755" y="234" width="97" height="68" rx="9" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/><text x="803.5" y="263.5" class="label" text-anchor="middle">N 侧 NI</text><text x="803.5" y="286.5" class="small" text-anchor="middle">可接纳</text>
+<path d="M681 164 L741 164" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M734 157L748 171M734 171L748 157" stroke="#b66a18" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M681 268 L755 268" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<text x="180" y="119" class="label" text-anchor="middle">I0 输入缓冲（两槽）</text>
+<text x="70" y="150" class="small" text-anchor="middle">O0 队列</text>
+<rect x="125" y="130" width="186" height="68" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/><text x="218.0" y="159.5" class="label" text-anchor="middle">P_C0</text><text x="218.0" y="182.5" class="small" text-anchor="middle">读 M</text>
+<text x="70" y="254" class="small" text-anchor="middle">O1 队列</text>
+<rect x="125" y="234" width="186" height="68" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/><text x="218.0" y="263.5" class="label" text-anchor="middle">P_C1</text><text x="218.0" y="286.5" class="small" text-anchor="middle">读 N</text>
+<path d="M311 164 L354 164" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)" stroke-dasharray="7 6"/>
+<path d="M490 164 L560 164" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M553 157L567 171M553 171L567 157" stroke="#b66a18" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M311 268 L354 268" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M490 268 L575 268" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="440" y="355" class="note" text-anchor="middle">P_C1 可以独立申请 O1；P_C0 仍需等待 O0。</text>
+</svg>

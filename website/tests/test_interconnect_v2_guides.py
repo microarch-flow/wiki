@@ -168,7 +168,13 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "02-switching-architecture", "交换架构与拓扑",
             "b03-network-topologies", "多个交换节点怎样组成一个网络？",
             ("ring-shared-path.svg", "mesh-path-alternatives.svg", "torus-wraparound.svg", "tree-shared-uplink.svg"),
-            ("b02-switch-node",),
+            ("b02-switch-node", "b04-switch-buffers"),
+        )
+        self.check_article(
+            "02-switching-architecture", "交换架构与拓扑",
+            "b04-switch-buffers", "为什么一个阻塞的数据包会挡住另一个可以发送的数据包？",
+            ("switch-fifo-hol.svg", "switch-voq.svg", "input-output-queueing.svg", "switch-shared-buffer.svg"),
+            ("b03-network-topologies",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
