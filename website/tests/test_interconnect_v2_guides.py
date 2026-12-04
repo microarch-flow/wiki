@@ -141,6 +141,8 @@ class InterconnectV2GuideTests(unittest.TestCase):
              ("handshake-interface.svg", "handshake-waveform.svg")),
             ("a03-concurrent-transactions", "多笔请求同时在途，返回的数据应该交给谁？",
              ("transaction-matching.svg", "outstanding-window.svg")),
+            ("a04-transfer-granularity", "一笔事务为什么要拆成多个传输单元？",
+             ("transaction-transfer-units.svg", "packet-fragment-reassembly.svg")),
         )
         for index, (slug, title, figure_names) in enumerate(articles):
             neighbors = [articles[i][0] for i in (index - 1, index + 1) if 0 <= i < len(articles)]

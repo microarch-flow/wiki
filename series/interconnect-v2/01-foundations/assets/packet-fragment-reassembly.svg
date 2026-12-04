@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="770" viewBox="0 0 1000 770" role="img" aria-labelledby="title desc">
+<title id="title">一条 64 B 响应消息拆成两个网络包并重组</title><desc id="desc">独立64B读取示例，地址0x4000_0120，标签0。最大响应载荷32B，每个包16B包头。响应消息的0至31字节放入P0，32至63字节放入P1，包各48B。P1先到，接收端根据标签和偏移保存后32B；P0后到，填入前32B。完整重组后在假设的32位返回接口需要16个被接纳的数据拍；单个包接收不代表读事务完成。</desc>
+<defs><style>
+  text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}
+  .title{font-size:26px;font-weight:650}.label{font-size:21px;font-weight:650}.detail{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}
+  .blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}
+</style></defs>
+<rect x="10" y="10" width="980" height="750" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="500" y="44" text-anchor="middle" class="title">较长响应怎样拆成多个包，再恢复原来的顺序？</text>
+<text x="500" y="73" text-anchor="middle" class="detail">独立 64 B 读取示例 · 起始地址 0x4000_0120 · Tag 0</text>
+<rect x="34" y="94" width="932" height="238" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="57" y="125" text-anchor="start" class="label">网络封装：每包最多承载 32 B 响应数据，固定 16 B 包头</text>
+<text x="57" y="161" text-anchor="start" class="label">响应消息中的</text>
+<text x="57" y="183" text-anchor="start" class="small">64 B 读数据</text>
+<rect x="275" y="141" width="320" height="47" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<rect x="595" y="141" width="320" height="47" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="435" y="171" text-anchor="middle" class="label" style="fill:#0b795c">偏移 0–31 B</text>
+<text x="755" y="171" text-anchor="middle" class="label" style="fill:#0b795c">偏移 32–63 B</text>
+<text x="57" y="223" text-anchor="start" class="label" style="fill:#145b9c">Packet P0</text>
+<text x="57" y="244" text-anchor="start" class="small">偏移 0，长度 32 B</text>
+<rect x="275" y="201" width="160" height="47" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<rect x="435" y="201" width="320" height="47" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="355" y="221" text-anchor="middle" class="label" style="fill:#145b9c">包头 16 B</text>
+<text x="355" y="241" text-anchor="middle" class="small" style="fill:#145b9c">Tag 0 + 偏移</text>
+<text x="595" y="230" text-anchor="middle" class="detail" style="fill:#0b795c">载荷 32 B（偏移 0–31）</text>
+<text x="775" y="229" text-anchor="start" class="detail" style="fill:#586e86">共 48 B</text>
+<text x="57" y="281" text-anchor="start" class="label" style="fill:#145b9c">Packet P1</text>
+<text x="57" y="302" text-anchor="start" class="small">偏移 32，长度 32 B</text>
+<rect x="275" y="259" width="160" height="47" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<rect x="435" y="259" width="320" height="47" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="355" y="279" text-anchor="middle" class="label" style="fill:#145b9c">包头 16 B</text>
+<text x="355" y="299" text-anchor="middle" class="small" style="fill:#145b9c">Tag 0 + 偏移</text>
+<text x="595" y="288" text-anchor="middle" class="detail" style="fill:#0b795c">载荷 32 B（偏移 32–63）</text>
+<text x="775" y="287" text-anchor="start" class="detail" style="fill:#586e86">共 48 B</text>
+<rect x="34" y="347" width="932" height="207" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="57" y="377" text-anchor="start" class="label">接收端按 Tag 和片段偏移定位数据</text>
+<text x="57" y="414" text-anchor="start" class="label" style="fill:#a05b10">先收到 P1</text>
+<text x="57" y="438" text-anchor="start" class="small">只得到后 32 B</text>
+<rect x="275" y="393" width="320" height="49" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<text x="435" y="423" text-anchor="middle" class="detail" style="fill:#586e86">缺少偏移 0–31 B</text>
+<rect x="595" y="393" width="320" height="49" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="755" y="423" text-anchor="middle" class="detail" style="fill:#0b795c">已存偏移 32–63 B</text>
+<text x="57" y="479" text-anchor="start" class="label" style="fill:#0b795c">再收到 P0</text>
+<text x="57" y="503" text-anchor="start" class="small">64 B 全部收齐</text>
+<rect x="275" y="458" width="320" height="49" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="435" y="488" text-anchor="middle" class="detail" style="fill:#0b795c">已存偏移 0–31 B</text>
+<rect x="595" y="458" width="320" height="49" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="755" y="488" text-anchor="middle" class="detail" style="fill:#0b795c">已存偏移 32–63 B</text>
+<text x="500" y="535" text-anchor="middle" class="small">只有 P1 完整到达，并不等于整条响应或读事务已经完成。</text>
+<rect x="34" y="568" width="932" height="130" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="57" y="597" text-anchor="start" class="label">恢复 C 的 32-bit 数据接口（每个 Beat 含 4 B 有效读数据）</text>
+<text x="57" y="639" text-anchor="start" class="label">数据拍序号</text>
+<text x="57" y="665" text-anchor="start" class="small">按偏移顺序交付</text>
+<rect x="275" y="615" width="40" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="295" y="642" text-anchor="middle" class="small" style="fill:#0b795c">0</text>
+<rect x="315" y="615" width="40" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="335" y="642" text-anchor="middle" class="small" style="fill:#0b795c">1</text>
+<rect x="355" y="615" width="40" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="375" y="642" text-anchor="middle" class="small" style="fill:#0b795c">2</text>
+<rect x="395" y="615" width="40" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="415" y="642" text-anchor="middle" class="small" style="fill:#0b795c">3</text>
+<rect x="435" y="615" width="40" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="455" y="642" text-anchor="middle" class="small" style="fill:#0b795c">4</text>
+<rect x="475" y="615" width="40" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="495" y="642" text-anchor="middle" class="small" style="fill:#0b795c">5</text>
+<rect x="515" y="615" width="40" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="535" y="642" text-anchor="middle" class="small" style="fill:#0b795c">6</text>
+<rect x="555" y="615" width="40" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="575" y="642" text-anchor="middle" class="small" style="fill:#0b795c">7</text>
+<rect x="595" y="615" width="40" height="44" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="615" y="642" text-anchor="middle" class="small" style="fill:#0b795c">8</text>
+<rect x="635" y="615" width="40" height="44" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="655" y="642" text-anchor="middle" class="small" style="fill:#0b795c">9</text>
+<rect x="675" y="615" width="40" height="44" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="695" y="642" text-anchor="middle" class="small" style="fill:#0b795c">10</text>
+<rect x="715" y="615" width="40" height="44" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="735" y="642" text-anchor="middle" class="small" style="fill:#0b795c">11</text>
+<rect x="755" y="615" width="40" height="44" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="775" y="642" text-anchor="middle" class="small" style="fill:#0b795c">12</text>
+<rect x="795" y="615" width="40" height="44" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="815" y="642" text-anchor="middle" class="small" style="fill:#0b795c">13</text>
+<rect x="835" y="615" width="40" height="44" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="855" y="642" text-anchor="middle" class="small" style="fill:#0b795c">14</text>
+<rect x="875" y="615" width="40" height="44" rx="0" fill="#d7f1e7" stroke="#8cc9b7" stroke-width="1.2"/>
+<text x="895" y="642" text-anchor="middle" class="small" style="fill:#0b795c">15</text>
+<text x="595" y="683" text-anchor="middle" class="small">16 个 Beat 需要按接口约定接纳；随行标签及状态未画出。</text>
+<rect x="34" y="712" width="932" height="40" rx="9" fill="#f1eafa" stroke="#cbb5de" stroke-width="1.2"/>
+<text x="500" y="738" text-anchor="middle" class="detail" style="fill:#6b3d9b">本例忽略额外开销；重组完成与 C 接纳完整成功响应是不同的事件。</text>
+</svg>

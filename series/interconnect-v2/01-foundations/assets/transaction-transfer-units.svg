@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="850" viewBox="0 0 1000 850" role="img" aria-labelledby="title desc">
+<title id="title">一次 4 B 读取的不同传输粒度</title><desc id="desc">同一读事务 R0，C 向 M 请求读地址 0x4000_0120 的 4B，标签0；去程请求包仅16B包头，一个16B Flit、两个8B Phit；回程响应包16B包头、4B有效载荷42、12B填充，共32B，两个16B Flit、四个8B Phit。接收端恢复一个32位数据拍和随附的标签与状态。各条形宽度按字节数比例绘制，不表示时间或物理布局。教学约定无额外包尾或其他开销。</desc>
+<defs><style>
+  text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}
+  .title{font-size:26px;font-weight:650}.label{font-size:21px;font-weight:650}.detail{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}
+  .blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}
+</style></defs>
+<rect x="10" y="10" width="980" height="830" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="500" y="44" text-anchor="middle" class="title">同一笔 4 B 读事务在不同边界的传输粒度</text>
+<text x="500" y="73" text-anchor="middle" class="detail">教学设定：Flit = 16 B，Phit = 8 B；色块宽度按字节数比例绘制。</text>
+<rect x="34" y="95" width="932" height="277" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="57" y="126" text-anchor="start" class="label" style="fill:#145b9c">去程 · C → M</text>
+<text x="944" y="126" text-anchor="end" class="label" style="fill:#145b9c">读请求 R0 · Tag 0</text>
+<text x="57" y="156" text-anchor="start" class="detail">请求：读 0x4000_0120，长度 4 B</text>
+<text x="57" y="199" text-anchor="start" class="label">Packet</text>
+<text x="57" y="223" text-anchor="start" class="small">封装成包</text>
+<rect x="295" y="181" width="320" height="48" rx="5" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="455" y="202" text-anchor="middle" class="label" style="fill:#145b9c">包头 16 B</text>
+<text x="455" y="221" text-anchor="middle" class="small" style="fill:#145b9c">目标、地址、长度、标签等</text>
+<text x="638" y="209" text-anchor="start" class="detail" style="fill:#586e86">无读数据载荷</text>
+<text x="57" y="263" text-anchor="start" class="label">Flit</text>
+<text x="57" y="285" text-anchor="start" class="small">流控单位</text>
+<rect x="295" y="244" width="320" height="42" rx="5" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="455" y="271" text-anchor="middle" class="label" style="fill:#145b9c">F0 · 16 B</text>
+<text x="638" y="270" text-anchor="start" class="detail" style="fill:#586e86">1 个 Flit</text>
+<text x="57" y="323" text-anchor="start" class="label">Phit</text>
+<text x="57" y="346" text-anchor="start" class="small">物理传输单位</text>
+<rect x="295" y="304" width="160" height="42" rx="5" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="375" y="331" text-anchor="middle" class="detail" style="fill:#145b9c">P0 · 8 B</text>
+<rect x="455" y="304" width="160" height="42" rx="5" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="535" y="331" text-anchor="middle" class="detail" style="fill:#145b9c">P1 · 8 B</text>
+<text x="638" y="330" text-anchor="start" class="detail" style="fill:#586e86">2 个 Phit</text>
+<rect x="34" y="389" width="932" height="379" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="57" y="421" text-anchor="start" class="label" style="fill:#0b795c">回程 · M → C</text>
+<text x="944" y="421" text-anchor="end" class="label" style="fill:#0b795c">读响应 R0 · Tag 0</text>
+<text x="57" y="452" text-anchor="start" class="detail">响应：成功状态，Tag 0，数据 42（32 位）</text>
+<text x="57" y="497" text-anchor="start" class="label">Packet</text>
+<text x="57" y="521" text-anchor="start" class="small">封装成包</text>
+<rect x="295" y="476" width="320" height="52" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="455" y="498" text-anchor="middle" class="label" style="fill:#145b9c">包头 16 B</text>
+<text x="455" y="520" text-anchor="middle" class="small" style="fill:#145b9c">标签、状态、长度等</text>
+<rect x="615" y="476" width="80" height="52" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="655" y="497" text-anchor="middle" class="label" style="fill:#0b795c">42</text>
+<text x="655" y="518" text-anchor="middle" class="small" style="fill:#0b795c">4 B</text>
+<rect x="695" y="476" width="240" height="52" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<text x="815" y="508" text-anchor="middle" class="label" style="fill:#586e86">填充 12 B</text>
+<text x="57" y="564" text-anchor="start" class="label">Flit</text>
+<text x="57" y="588" text-anchor="start" class="small">2 个 · 各 16 B</text>
+<rect x="295" y="543" width="320" height="46" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="455" y="572" text-anchor="middle" class="label" style="fill:#145b9c">F0 · 16 B</text>
+<rect x="615" y="543" width="80" height="46" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<rect x="695" y="543" width="240" height="46" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<rect x="615" y="543" width="320" height="46" rx="0" fill="none" stroke="#586e86" stroke-width="1.4"/>
+<text x="775" y="572" text-anchor="middle" class="label">F1 · 16 B</text>
+<text x="57" y="630" text-anchor="start" class="label">Phit</text>
+<text x="57" y="653" text-anchor="start" class="small">4 个 · 各 8 B</text>
+<rect x="295" y="604" width="160" height="44" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="375" y="631" text-anchor="middle" class="small">P0 · 8 B</text>
+<rect x="455" y="604" width="160" height="44" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="535" y="631" text-anchor="middle" class="small">P1 · 8 B</text>
+<rect x="615" y="604" width="80" height="44" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<rect x="695" y="604" width="80" height="44" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<rect x="615" y="604" width="160" height="44" rx="0" fill="none" stroke="#586e86" stroke-width="1.4"/>
+<text x="695" y="631" text-anchor="middle" class="small">P2 · 8 B</text>
+<rect x="775" y="604" width="160" height="44" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<text x="855" y="631" text-anchor="middle" class="small">P3 · 8 B</text>
+<text x="695" y="673" text-anchor="middle" class="small" style="fill:#0b795c">4 B 数据 + 4 B 填充</text>
+<text x="855" y="673" text-anchor="middle" class="small" style="fill:#586e86">8 B 填充</text>
+<rect x="57" y="692" width="887" height="56" rx="7" fill="#f1eafa" stroke="#cbb5de" stroke-width="1.2"/>
+<text x="75" y="717" text-anchor="start" class="label" style="fill:#6b3d9b">C 端返回接口（解包后）：</text>
+<text x="758" y="717" text-anchor="middle" class="label" style="fill:#6b3d9b">1 个 32-bit 数据 Beat</text>
+<text x="75" y="738" text-anchor="start" class="small">只交付 4 B 有效读数据，随附标签与状态；网络填充不交给 C。</text>
+<rect x="34" y="783" width="932" height="49" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="500" y="803" text-anchor="middle" class="small">去程网络包 16 B，回程网络包 32 B；仅为本例格式，不包含额外包尾或其他开销。</text>
+<text x="500" y="824" text-anchor="middle" class="small">这里的行表示不同观察粒度，并非周期、延迟、独立物理连接的示意图。</text>
+</svg>
