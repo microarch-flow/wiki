@@ -183,6 +183,14 @@ class InterconnectV2GuideTests(unittest.TestCase):
             ("b04-switch-buffers",),
         )
 
+    def test_routing_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "03-routing-and-flow-control", "路由、仲裁与流控",
+            "c01-routing", "一个数据包怎样找到下一跳？",
+            ("routing-xy-yx.svg", "routing-decision-transfer.svg"),
+            (),
+        )
+
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
         relative = PREFIX + f"{route}/{slug}/"
         url = "https://site.invalid/" + relative
