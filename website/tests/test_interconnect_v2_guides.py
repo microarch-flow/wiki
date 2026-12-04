@@ -215,7 +215,16 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "c04-packet-switching", "为什么路由器不一定要等整个数据包到齐再转发？",
             ("packet-switching-timeline.svg", "packet-switching-blocked.svg",
              "wormhole-release-timeline.svg"),
-            ("c03-credit-backpressure",),
+            ("c03-credit-backpressure", "c05-virtual-channels"),
+        )
+
+    def test_virtual_channels_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "03-routing-and-flow-control", "路由、仲裁与流控",
+            "c05-virtual-channels", "为什么一条物理链路还需要多个虚通道？",
+            ("vc-bypass-hol.svg", "vc-shared-link-allocation.svg",
+             "vc-credit-release-timeline.svg"),
+            ("c04-packet-switching",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):

@@ -24,6 +24,7 @@ digraph knowledge {
   n2 -> n7;
   n3 -> n7;
   n5 -> n7;
+  n5 -> n6 [style=dashed, color="#738578", constraint=false];
   n6 -> n8;
   n7 -> n8;
   n1 -> n8 [style=dashed, color="#738578", constraint=false];
