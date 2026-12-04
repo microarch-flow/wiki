@@ -170,7 +170,7 @@ C 和 M 是从本次读取的观察边界选出的两个**通信端点（Endpoin
 
 回看 E₅、E₆、E₇：发送侧已经准备了同一份 42，C 却直到 E₇ 才真正接收一次。
 
-双方怎样知道哪一个时刻发生了交接？如果接收侧没有空间，发送侧应该怎样处理？下一篇「为什么发送方有数据，接收方却没有收到？」将继续观察接口上的数据拍、握手与接纳。
+双方怎样知道哪一个时刻发生了交接？如果接收侧没有空间，发送侧应该怎样处理？下一篇[《为什么发送方有数据，接收方却没有收到？》](a02-handshake-and-ownership.md)将继续观察接口上的数据拍、握手与接纳。
 
 - [回到互连共同基础](README.md) · [新版系列导读](../README.md)
 - 对照已建立的[存储访问请求](../../storage-v2/01-foundations/a01-storage-request.md)和[任务控制、事件与可见性](../../microarchitecture-v2/06-resource-cooperation/f02-task-control-and-synchronization.md#event-and-visibility)。

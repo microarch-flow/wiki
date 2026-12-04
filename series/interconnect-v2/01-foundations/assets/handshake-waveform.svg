@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="650" viewBox="0 0 940 650" role="img" aria-labelledby="title desc">
+  <title id="title">VALID 维持三拍，却只有 E7 接纳一次数据</title>
+  <desc id="desc">E4 至 E9 为等间隔上升沿。VALID 采样值依次为 0、1、1、1、0、0，READY 采样值依次为 0、0、0、1、0、1。42 和成功状态在 E5、E6、E7 有效并保持不变；E5 和 E6 时无法交付，E7 时实际交付一次数据。E8 时计算单元写入自己的寄存器 X，E9 时虽就绪但无新响应，因此没有新的交付。图中的采样沿之间的信号变化时刻仅为教学示意。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}
+      .title{font-size:25px;font-weight:650}.label{font-weight:650;font-size:22px}
+      .detail{font-size:19px}.small{font-size:17px}
+      .blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}
+      .trace{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:square}
+      .sample{stroke:#f8fafc;stroke-width:2}
+    </style>
+  </defs>
+  <rect x="10" y="10" width="920" height="630" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="470" y="44" class="title" text-anchor="middle">同一份响应在 E5、E6 等待，E7 才交付</text>
+  <text x="470" y="73" class="detail" text-anchor="middle">每条竖虚线是一个采样沿，取上升沿到来前已稳定的信号值</text>
+
+  <!-- Edge positions = 220, 345, 470, 595, 720, 845; pitch 125. -->
+  <rect x="575" y="91" width="40" height="426" rx="6" fill="#e7f6ef"/>
+  <g stroke="#a9bed0" stroke-width="1.6" stroke-dasharray="5 5" fill="none">
+    <path d="M220 111V516M345 111V516M470 111V516M595 111V516M720 111V516M845 111V516"/>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="650">
+    <text x="220" y="105">E4</text>
+    <text x="345" y="105">E5</text>
+    <text x="470" y="105">E6</text>
+    <text x="595" y="105" class="green">E7</text>
+    <text x="720" y="105">E8</text>
+    <text x="845" y="105">E9</text>
+  </g>
+  <path d="M150 196H904M150 281H904M150 379H904M150 470H904" fill="none" stroke="#e0e8ef" stroke-width="1.3"/>
+
+  <!-- Shared clock, rising at each marked edge. -->
+  <text x="33" y="157" class="label">CLK</text>
+  <text x="33" y="179" class="small">时钟</text>
+  <path d="M150 175H220V135H282.5V175H345V135H407.5V175H470V135H532.5V175H595V135H657.5V175H720V135H782.5V175H845V135H904" class="trace" stroke="#627d98"/>
+
+  <!-- Data is not interpreted when VALID = 0.
+       DATA is made stable in the open interval E4 -> E5 and remains stable through E7. -->
+  <text x="33" y="235" class="label green">DATA</text>
+  <text x="33" y="260" class="small green">＋状态</text>
+  <rect x="150" y="214" width="137" height="46" rx="7" fill="#eef3f8" stroke="#c4d0dd"/>
+  <rect x="287" y="214" width="377" height="46" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="2"/>
+  <rect x="664" y="214" width="240" height="46" rx="7" fill="#eef3f8" stroke="#c4d0dd"/>
+  <text x="218.5" y="242" class="detail" text-anchor="middle">不解释</text>
+  <text x="475.5" y="244" class="label green" text-anchor="middle">42 ＋ 成功状态（保持）</text>
+  <text x="784" y="242" class="detail" text-anchor="middle">不解释</text>
+
+  <!-- VALID: 0 1 1 1 0 0. Values shown at sampling edges. -->
+  <text x="33" y="324" class="label blue">VALID</text>
+  <text x="33" y="349" class="small blue">发送有效</text>
+  <text x="134" y="310" class="small" text-anchor="end">1</text>
+  <text x="134" y="354" class="small" text-anchor="end">0</text>
+  <path d="M150 346H287V302H664V346H904" class="trace" stroke="#145b9c"/>
+  <g fill="#145b9c" class="sample">
+    <circle cx="220" cy="346" r="5.5"/>
+    <circle cx="345" cy="302" r="5.5"/>
+    <circle cx="470" cy="302" r="5.5"/>
+    <circle cx="595" cy="302" r="5.5"/>
+    <circle cx="720" cy="346" r="5.5"/>
+    <circle cx="845" cy="346" r="5.5"/>
+  </g>
+
+  <!-- READY: 0 0 0 1 0 1. -->
+  <text x="33" y="421" class="label amber">READY</text>
+  <text x="33" y="446" class="small amber">接收就绪</text>
+  <text x="134" y="407" class="small" text-anchor="end">1</text>
+  <text x="134" y="451" class="small" text-anchor="end">0</text>
+  <path d="M150 443H535V399H664V443H785V399H904" class="trace" stroke="#a05b10"/>
+  <g fill="#a05b10" class="sample">
+    <circle cx="220" cy="443" r="5.5"/>
+    <circle cx="345" cy="443" r="5.5"/>
+    <circle cx="470" cy="443" r="5.5"/>
+    <circle cx="595" cy="399" r="5.5"/>
+    <circle cx="720" cy="443" r="5.5"/>
+    <circle cx="845" cy="399" r="5.5"/>
+  </g>
+
+  <!-- Discrete edge events, not an extra output signal. -->
+  <text x="33" y="500" class="label">交付事件</text>
+  <g font-size="23" font-weight="650" text-anchor="middle">
+    <text x="220" y="500" fill="#829ab1">—</text>
+    <text x="345" y="500" fill="#a05b10">—</text>
+    <text x="470" y="500" fill="#a05b10">—</text>
+    <circle cx="595" cy="493" r="16" fill="#0b795c"/>
+    <path d="M586 493L593 500L605 485" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="720" y="500" fill="#829ab1">—</text>
+    <text x="845" y="500" fill="#829ab1">—</text>
+  </g>
+
+  <g font-size="19" text-anchor="middle" font-weight="620">
+    <text x="220" y="541">尚无响应</text>
+    <text x="345" y="541" class="amber">等待</text>
+    <text x="470" y="541" class="amber">保持</text>
+    <text x="595" y="541" class="green">交付一次</text>
+    <text x="720" y="541" class="purple">写入 X</text>
+    <text x="845" y="541">无新响应</text>
+  </g>
+
+  <rect x="35" y="562" width="870" height="60" rx="9" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="470" y="587" text-anchor="middle" class="detail">教学示意：沿之间的变化时刻不代表固定传播延迟。</text>
+  <text x="470" y="611" text-anchor="middle" class="detail">仅 E7 满足两信号同为 1；E8 写入本地寄存器 X 是另一事件。</text>
+</svg>

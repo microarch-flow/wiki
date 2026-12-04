@@ -133,13 +133,23 @@ class InterconnectV2GuideTests(unittest.TestCase):
         self.assertTrue(set(f"{route}/" for route in ROUTES).issubset(landing.links))
 
 
-    def test_first_foundations_article_has_public_navigation_and_figures(self):
-        relative = PREFIX + "01-foundations/a01-one-transaction/"
+    def test_foundations_articles_have_public_navigation_and_figures(self):
+        articles = (
+            ("a01-one-transaction", "一笔读请求发出后，什么时候才能拿到数据？",
+             ("transaction-path.svg", "transaction-timeline.svg"), "a02-handshake-and-ownership"),
+            ("a02-handshake-and-ownership", "为什么发送方有数据，接收方却没有收到？",
+             ("handshake-interface.svg", "handshake-waveform.svg"), "a01-one-transaction"),
+        )
+        for slug, title, figure_names, neighbor in articles:
+            with self.subTest(article=slug):
+                self.check_foundations_article(slug, title, figure_names, neighbor)
+
+    def check_foundations_article(self, slug, title, figure_names, neighbor):
+        relative = PREFIX + f"01-foundations/{slug}/"
         url = "https://site.invalid/" + relative
-        source = SOURCE / "01-foundations/a01-one-transaction.md"
+        source = SOURCE / f"01-foundations/{slug}.md"
         self.assertTrue(source.is_file())
         page = (SITE / relative / "index.html").read_text(encoding="utf-8")
-        title = "一笔读请求发出后，什么时候才能拿到数据？"
         self.assertIn(title, page)
         self.assertIn(f'<link rel="canonical" href="https://microarch-flow.github.io/wiki/{relative}">', page)
         primary = page.split('<div class="md-sidebar md-sidebar--primary"', 1)[1].split(
@@ -156,8 +166,10 @@ class InterconnectV2GuideTests(unittest.TestCase):
         search = json.loads((SITE / "search/search_index.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(entry["location"] == relative for entry in search["docs"]), 1)
         body = GuideContent(page)
+        self.assertIn("https://site.invalid/" + PREFIX + f"01-foundations/{neighbor}/",
+                      [urljoin(url, link) for link in body.links])
         figures = {Path(src).name: alt for src, alt in body.images}
-        for name in ("transaction-path.svg", "transaction-timeline.svg"):
+        for name in figure_names:
             self.assertTrue(figures.get(name), name)
         for link in [*body.links, *(src for src, _ in body.images)]:
             target = urlsplit(urljoin(url, link))
