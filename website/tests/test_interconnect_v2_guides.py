@@ -133,5 +133,41 @@ class InterconnectV2GuideTests(unittest.TestCase):
         self.assertTrue(set(f"{route}/" for route in ROUTES).issubset(landing.links))
 
 
+    def test_first_foundations_article_has_public_navigation_and_figures(self):
+        relative = PREFIX + "01-foundations/a01-one-transaction/"
+        url = "https://site.invalid/" + relative
+        source = SOURCE / "01-foundations/a01-one-transaction.md"
+        self.assertTrue(source.is_file())
+        page = (SITE / relative / "index.html").read_text(encoding="utf-8")
+        title = "一笔读请求发出后，什么时候才能拿到数据？"
+        self.assertIn(title, page)
+        self.assertIn(f'<link rel="canonical" href="https://microarch-flow.github.io/wiki/{relative}">', page)
+        primary = page.split('<div class="md-sidebar md-sidebar--primary"', 1)[1].split(
+            '<div class="md-sidebar md-sidebar--secondary"', 1)[0]
+        active = re.findall(r'<a\b[^>]*class="[^"]*\bmd-nav__link--active\b[^"]*"[^>]*>', primary)
+        self.assertEqual(len(active), 1)
+        self.assertIn('aria-current="page"', active[0])
+        self.assertEqual(urljoin(url, unescape(re.search(r'href="([^"]+)"', active[0])[1])), url)
+        crumb = re.search(r'<nav class="site-breadcrumbs"[^>]*>(.*?)</nav>', page, re.S)
+        self.assertIsNotNone(crumb)
+        self.assertIn("互连共同基础", crumb.group(1))
+        self.assertIn(title, crumb.group(1))
+
+        search = json.loads((SITE / "search/search_index.json").read_text(encoding="utf-8"))
+        self.assertEqual(sum(entry["location"] == relative for entry in search["docs"]), 1)
+        body = GuideContent(page)
+        figures = {Path(src).name: alt for src, alt in body.images}
+        for name in ("transaction-path.svg", "transaction-timeline.svg"):
+            self.assertTrue(figures.get(name), name)
+        for link in [*body.links, *(src for src, _ in body.images)]:
+            target = urlsplit(urljoin(url, link))
+            if target.netloc != "site.invalid":
+                continue
+            path = SITE / unquote(target.path).lstrip("/")
+            if path.is_dir():
+                path /= "index.html"
+            self.assertTrue(path.is_file(), (relative, link))
+
+
 if __name__ == "__main__":
     unittest.main()

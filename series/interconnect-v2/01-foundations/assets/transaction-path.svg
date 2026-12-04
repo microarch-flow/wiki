@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">一次四字节读取的通信路径</title>
+  <desc id="desc">计算单元 C 通过端口和互连向 SRAM 控制器 M 交付读请求：地址 0x4000_0120，大小 4 B；目标读出 42，并通过互连返回数据和成功状态。箭头仅表示逻辑方向，不规定物理通道。</desc>
+  <defs>
+    <marker id="request" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="response" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}
+      .label{font-size:19px}.small{font-size:17px}.heading{font-size:23px;font-weight:650}
+      .node{fill:#f5f8fb;stroke:#627d98;stroke-width:1.8}
+      .port{fill:#fff;stroke:#627d98;stroke-width:1.8}
+      .r{fill:#145b9c}.s{fill:#0b795c}
+    </style>
+  </defs>
+  <rect x="10" y="10" width="980" height="500" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="500" y="43" text-anchor="middle" class="heading">一次四字节读取：请求去，数据和状态回</text>
+  <rect x="34" y="113" width="230" height="266" rx="12" class="node"/>
+  <rect x="355" y="113" width="284" height="266" rx="12" class="node"/>
+  <rect x="733" y="113" width="232" height="266" rx="12" class="node"/>
+  <text x="149" y="143" text-anchor="middle" class="heading">计算单元 C</text>
+  <text x="149" y="171" text-anchor="middle" class="small">发起端</text>
+  <text x="497" y="143" text-anchor="middle" class="heading">互连</text>
+  <text x="497" y="171" text-anchor="middle" class="small">接纳、转发</text>
+  <text x="849" y="143" text-anchor="middle" class="heading">目标端</text>
+  <text x="849" y="171" text-anchor="middle" class="small">SRAM 控制器 M + SRAM</text>
+  <rect x="44" y="196" width="190" height="64" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="139" y="218" text-anchor="middle" class="label r">构造读请求</text>
+  <text x="139" y="244" text-anchor="middle" class="small r">地址与大小</text>
+  <rect x="379" y="196" width="236" height="64" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="497" y="235" text-anchor="middle" class="label r">接纳并转发请求</text>
+  <rect x="758" y="196" width="182" height="64" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="849" y="218" text-anchor="middle" class="label r">M 接纳请求</text>
+  <text x="849" y="244" text-anchor="middle" class="small r">SRAM 读取 4 B</text>
+  <rect x="248" y="188" width="16" height="176" rx="3" class="port"/>
+  <rect x="355" y="188" width="16" height="176" rx="3" class="port"/>
+  <rect x="623" y="188" width="16" height="176" rx="3" class="port"/>
+  <rect x="733" y="188" width="16" height="176" rx="3" class="port"/>
+  <path d="M234 228H265M355 228H379M615 228H640M733 228H758" stroke="#145b9c" stroke-width="3" fill="none"/>
+  <path d="M265 228H354" stroke="#145b9c" stroke-width="3" fill="none" marker-end="url(#request)"/>
+  <path d="M640 228H732" stroke="#145b9c" stroke-width="3" fill="none" marker-end="url(#request)"/>
+  <text x="314" y="286" text-anchor="middle" class="small">入口</text>
+  <text x="686" y="286" text-anchor="middle" class="small">目标接口</text>
+  <path d="M849 262V292" stroke="#0b795c" stroke-width="3" fill="none" marker-end="url(#response)"/>
+  <rect x="758" y="298" width="182" height="58" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="849" y="320" text-anchor="middle" class="label s">形成响应</text>
+  <text x="849" y="343" text-anchor="middle" class="small s">42 · 成功状态</text>
+  <rect x="379" y="298" width="236" height="58" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="497" y="334" text-anchor="middle" class="label s">转发响应</text>
+  <rect x="44" y="298" width="190" height="58" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="139" y="320" text-anchor="middle" class="label s">接收响应</text>
+  <text x="139" y="343" text-anchor="middle" class="small s">取得 42</text>
+  <path d="M758 327H732M640 327H615M379 327H355M265 327H234" stroke="#0b795c" stroke-width="3" fill="none"/>
+  <path d="M732 327H640" stroke="#0b795c" stroke-width="3" fill="none" marker-end="url(#response)"/>
+  <path d="M355 327H265" stroke="#0b795c" stroke-width="3" fill="none" marker-end="url(#response)"/>
+  <text x="500" y="92" text-anchor="middle" font-weight="600" class="r">读请求：{Read, 0x4000_0120, 4 B}</text>
+  <text x="500" y="409" text-anchor="middle" font-weight="600" class="s">读响应：{42, 成功状态}</text>
+  <rect x="47" y="435" width="18" height="24" rx="3" class="port"/>
+  <text x="76" y="452" class="small">端口（接口的连接边界）</text>
+  <text x="500" y="485" text-anchor="middle" class="small">教学模型：箭头仅表示逻辑方向，不代表独立物理通道。</text>
+</svg>
