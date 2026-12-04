@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="785" viewBox="0 0 1000 785" role="img" aria-labelledby="title desc">
+<title id="title">同一条回程链路的原始容量与有效读数据吞吐</title><desc id="desc">教学链路回程64位，每周期一次8 B Phit，1 GHz，单向原始容量8 GB/s。4 B读取的回程响应有4个Phit：包头8B两次、4B数据加4B填充、8B填充。连续交付4B每4ns，回程有效上限1 GB/s。64B读取分成两个包，每包2个包头Phit和4个有效数据Phit，共96B、12个周期，连续交付64B每12ns，回程有效上限5.33 GB/s。12周期实际观测窗口内发送两个4B响应，各4个Phit，两次空拍间分别为2个周期。实际交付64B网络数据、其中8B有效读数据，利用率8/12、有效占比8/64，吞吐0.667 GB/s。不代表端到端性能。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}.title{font-size:26px;font-weight:650}.label{font-size:22px;font-weight:650}.detail{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.micro{font-size:14px}
+</style></defs>
+<rect x="10" y="10" width="980" height="765" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="500" y="44" class="title" text-anchor="middle">为什么同一条 8 GB/s 链路，有效吞吐却不同？</text>
+<text x="500" y="75" class="detail" text-anchor="middle">回程 M → C：64 bit / Phit · 1 GHz · 每周期最多一次传输</text>
+<text x="500" y="101" class="label" text-anchor="middle" style="fill:#145b9c">8 B × 10⁹ 次/s = 8 GB/s（单向容量）</text>
+<rect x="69" y="122" width="31" height="24" rx="4" fill="#e0edfa" stroke="#adcae6" stroke-width="1.2"/>
+<text x="110" y="140" class="small" text-anchor="start" style="fill:#145b9c">包头</text>
+<rect x="261" y="122" width="31" height="24" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="302" y="140" class="small" text-anchor="start" style="fill:#0b795c">有效读数据</text>
+<rect x="486" y="122" width="31" height="24" rx="4" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<text x="527" y="140" class="small" text-anchor="start" style="fill:#586e86">填充</text>
+<rect x="696" y="122" width="31" height="24" rx="4" fill="#fff5e6" stroke="#e2b675" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="737" y="140" class="small" text-anchor="start" style="fill:#a05b10">未传输（空拍）</text>
+<rect x="34" y="163" width="932" height="178" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="55" y="194" class="label" text-anchor="start" style="fill:#0b795c">4 B 读取 · 链路无空拍</text>
+<text x="55" y="220" class="detail" text-anchor="start">一个 32 B 响应包</text>
+<text x="55" y="248" class="small" text-anchor="start" style="fill:#145b9c">包头 16 B</text>
+<text x="55" y="272" class="small" text-anchor="start" style="fill:#0b795c">有效数据 4 B</text>
+<text x="55" y="295" class="small" text-anchor="start" style="fill:#586e86">填充 12 B</text>
+<line x1="288" y1="235" x2="504" y2="235" stroke="#586e86" stroke-width="1.25"/>
+<line x1="288" y1="235" x2="288" y2="242" stroke="#586e86" stroke-width="1.25"/>
+<line x1="504" y1="235" x2="504" y2="242" stroke="#586e86" stroke-width="1.25"/>
+<text x="396.0" y="228" class="small" text-anchor="middle" style="fill:#586e86">一个包 · 4 Phit</text>
+<rect x="288" y="245" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="315.0" y="273" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="342" y="245" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="369.0" y="273" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="396" y="245" width="27.0" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<rect x="423.0" y="245" width="27.0" height="45" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<rect x="396" y="245" width="54" height="45" rx="0" fill="none" stroke="#b7c9d7" stroke-width="1.2"/>
+<text x="409.5" y="273" class="tiny" text-anchor="middle" style="fill:#0b795c">4</text>
+<text x="436.5" y="273" class="tiny" text-anchor="middle" style="fill:#586e86">4</text>
+<rect x="450" y="245" width="54" height="45" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.1"/>
+<text x="477.0" y="273" class="tiny" text-anchor="middle" style="fill:#586e86">8</text>
+<text x="396" y="315" class="small" text-anchor="middle">占用 4 周期（4 ns）</text>
+<text x="540" y="255" class="detail" text-anchor="start">连续无空拍：4 B ÷ 4 ns</text>
+<text x="540" y="286" class="label" text-anchor="start" style="fill:#0b795c">= 1 GB/s</text>
+<text x="540" y="313" class="small" text-anchor="start" style="fill:#0b795c">有效读数据占比 4 / 32 = 12.5%</text>
+<rect x="34" y="354" width="932" height="185" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="55" y="385" class="label" text-anchor="start" style="fill:#0b795c">64 B 读取 · 链路无空拍</text>
+<text x="55" y="412" class="detail" text-anchor="start">两个 48 B 响应包</text>
+<text x="55" y="443" class="small" text-anchor="start" style="fill:#145b9c">包头 32 B</text>
+<text x="55" y="467" class="small" text-anchor="start" style="fill:#0b795c">有效数据 64 B</text>
+<text x="55" y="491" class="small" text-anchor="start" style="fill:#586e86">无需填充</text>
+<line x1="288" y1="425" x2="612" y2="425" stroke="#586e86" stroke-width="1.25"/>
+<line x1="288" y1="425" x2="288" y2="432" stroke="#586e86" stroke-width="1.25"/>
+<line x1="612" y1="425" x2="612" y2="432" stroke="#586e86" stroke-width="1.25"/>
+<text x="450.0" y="418" class="small" text-anchor="middle" style="fill:#586e86">第一个包 · 6 Phit</text>
+<line x1="612" y1="425" x2="936" y2="425" stroke="#586e86" stroke-width="1.25"/>
+<line x1="612" y1="425" x2="612" y2="432" stroke="#586e86" stroke-width="1.25"/>
+<line x1="936" y1="425" x2="936" y2="432" stroke="#586e86" stroke-width="1.25"/>
+<text x="774.0" y="418" class="small" text-anchor="middle" style="fill:#586e86">第二个包 · 6 Phit</text>
+<rect x="288" y="435" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="315.0" y="463" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="342" y="435" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="369.0" y="463" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="396" y="435" width="54" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.1"/>
+<text x="423.0" y="463" class="tiny" text-anchor="middle" style="fill:#0b795c">8</text>
+<rect x="450" y="435" width="54" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.1"/>
+<text x="477.0" y="463" class="tiny" text-anchor="middle" style="fill:#0b795c">8</text>
+<rect x="504" y="435" width="54" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.1"/>
+<text x="531.0" y="463" class="tiny" text-anchor="middle" style="fill:#0b795c">8</text>
+<rect x="558" y="435" width="54" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.1"/>
+<text x="585.0" y="463" class="tiny" text-anchor="middle" style="fill:#0b795c">8</text>
+<rect x="612" y="435" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="639.0" y="463" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="666" y="435" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="693.0" y="463" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="720" y="435" width="54" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.1"/>
+<text x="747.0" y="463" class="tiny" text-anchor="middle" style="fill:#0b795c">8</text>
+<rect x="774" y="435" width="54" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.1"/>
+<text x="801.0" y="463" class="tiny" text-anchor="middle" style="fill:#0b795c">8</text>
+<rect x="828" y="435" width="54" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.1"/>
+<text x="855.0" y="463" class="tiny" text-anchor="middle" style="fill:#0b795c">8</text>
+<rect x="882" y="435" width="54" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.1"/>
+<text x="909.0" y="463" class="tiny" text-anchor="middle" style="fill:#0b795c">8</text>
+<text x="612" y="505" class="small" text-anchor="middle">总计 96 B 网络数据，12 次传输（12 ns）</text>
+<text x="55" y="524" class="detail" text-anchor="start" style="fill:#0b795c">连续无空拍：64 B ÷ 12 ns ≈ 5.33 GB/s（有效读数据占比 64 / 96 = 2/3）</text>
+<rect x="34" y="552" width="932" height="168" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="55" y="583" class="label" text-anchor="start" style="fill:#0b795c">实际观测：12 周期内，两笔 4 B 读取响应</text>
+<text x="55" y="626" class="small" text-anchor="start" style="fill:#145b9c">网络交付 64 B</text>
+<text x="55" y="652" class="small" text-anchor="start" style="fill:#0b795c">其中有效 8 B</text>
+<line x1="288" y1="614" x2="504" y2="614" stroke="#586e86" stroke-width="1.25"/>
+<line x1="288" y1="614" x2="288" y2="621" stroke="#586e86" stroke-width="1.25"/>
+<line x1="504" y1="614" x2="504" y2="621" stroke="#586e86" stroke-width="1.25"/>
+<text x="396.0" y="607" class="small" text-anchor="middle" style="fill:#586e86">响应 1</text>
+<line x1="612" y1="614" x2="828" y2="614" stroke="#586e86" stroke-width="1.25"/>
+<line x1="612" y1="614" x2="612" y2="621" stroke="#586e86" stroke-width="1.25"/>
+<line x1="828" y1="614" x2="828" y2="621" stroke="#586e86" stroke-width="1.25"/>
+<text x="720.0" y="607" class="small" text-anchor="middle" style="fill:#586e86">响应 2</text>
+<rect x="288" y="624" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="315.0" y="652" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="342" y="624" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="369.0" y="652" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="396" y="624" width="27.0" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<rect x="423.0" y="624" width="27.0" height="45" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<rect x="396" y="624" width="54" height="45" rx="0" fill="none" stroke="#b7c9d7" stroke-width="1.2"/>
+<text x="409.5" y="652" class="tiny" text-anchor="middle" style="fill:#0b795c">4</text>
+<text x="436.5" y="652" class="tiny" text-anchor="middle" style="fill:#586e86">4</text>
+<rect x="450" y="624" width="54" height="45" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.1"/>
+<text x="477.0" y="652" class="tiny" text-anchor="middle" style="fill:#586e86">8</text>
+<rect x="504" y="624" width="54" height="45" rx="0" fill="#fff5e6" stroke="#e2b675" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="531.0" y="652" class="tiny" text-anchor="middle" style="fill:#a05b10">—</text>
+<rect x="558" y="624" width="54" height="45" rx="0" fill="#fff5e6" stroke="#e2b675" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="585.0" y="652" class="tiny" text-anchor="middle" style="fill:#a05b10">—</text>
+<rect x="612" y="624" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="639.0" y="652" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="666" y="624" width="54" height="45" rx="0" fill="#e0edfa" stroke="#adcae6" stroke-width="1.1"/>
+<text x="693.0" y="652" class="tiny" text-anchor="middle" style="fill:#145b9c">8</text>
+<rect x="720" y="624" width="27.0" height="45" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<rect x="747.0" y="624" width="27.0" height="45" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.2"/>
+<rect x="720" y="624" width="54" height="45" rx="0" fill="none" stroke="#b7c9d7" stroke-width="1.2"/>
+<text x="733.5" y="652" class="tiny" text-anchor="middle" style="fill:#0b795c">4</text>
+<text x="760.5" y="652" class="tiny" text-anchor="middle" style="fill:#586e86">4</text>
+<rect x="774" y="624" width="54" height="45" rx="0" fill="#eef3f8" stroke="#b7c9d7" stroke-width="1.1"/>
+<text x="801.0" y="652" class="tiny" text-anchor="middle" style="fill:#586e86">8</text>
+<rect x="828" y="624" width="54" height="45" rx="0" fill="#fff5e6" stroke="#e2b675" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="855.0" y="652" class="tiny" text-anchor="middle" style="fill:#a05b10">—</text>
+<rect x="882" y="624" width="54" height="45" rx="0" fill="#fff5e6" stroke="#e2b675" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="909.0" y="652" class="tiny" text-anchor="middle" style="fill:#a05b10">—</text>
+<text x="55" y="700" class="label" text-anchor="start" style="fill:#0b795c">8 B ÷ 12 ns ≈ 0.667 GB/s</text>
+<text x="478" y="700" class="small" text-anchor="start" style="fill:#586e86">传输机会利用率 8 / 12 · 有效占比 8 / 64</text>
+<rect x="34" y="733" width="932" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="500" y="758" class="small" text-anchor="middle">每格为 1 ns 传输机会；已传输格数字单位 B。仅统计所选单向链路，不是整笔事务完成时间。</text>
+</svg>

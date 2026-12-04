@@ -143,6 +143,8 @@ class InterconnectV2GuideTests(unittest.TestCase):
              ("transaction-matching.svg", "outstanding-window.svg")),
             ("a04-transfer-granularity", "一笔事务为什么要拆成多个传输单元？",
              ("transaction-transfer-units.svg", "packet-fragment-reassembly.svg")),
+            ("a05-link-metrics", "一条链路每秒到底能交付多少有效数据？",
+             ("link-payload-throughput.svg", "latency-and-delivery-rate.svg")),
         )
         for index, (slug, title, figure_names) in enumerate(articles):
             neighbors = [articles[i][0] for i in (index - 1, index + 1) if 0 <= i < len(articles)]
