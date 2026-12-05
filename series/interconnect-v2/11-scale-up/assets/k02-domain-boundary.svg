@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="640" viewBox="0 0 1020 640" role="img" aria-labelledby="title desc">
+<title id="title">逻辑访问域与物理故障边界</title><desc id="desc">A B 与 C D 两个独立逻辑访问域，共用物理交换节点 S。域内访问仍需权限检查，示例中 A 访问 C 被策略拒绝，示意不规定真正阻断的物理位置。共享资源不会因此自动获得隔离；端点、链路故障可能影响相关路径，S 故障可能影响两个域。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="624" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">物理连接相通，不等于有权访问或已隔离</text>
+<text x="510" y="73" text-anchor="middle" class="small muted">同一交换节点 S · 两个逻辑访问域 A/B 与 C/D</text>
+<rect x="25" y="94" width="300" height="328" rx="10" fill="#eaf3fa" stroke="#9ebcda"/>
+<rect x="695" y="94" width="300" height="328" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="175" y="125" text-anchor="middle" class="heading blue">逻辑访问域 1</text>
+<text x="845" y="125" text-anchor="middle" class="heading green">逻辑访问域 2</text>
+<rect x="53" y="158" width="160" height="74" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="133.0" y="183" text-anchor="middle" class="label blue">加速器 A</text>
+<text x="133.0" y="208" text-anchor="middle" class="small">通信端点</text>
+<rect x="53" y="302" width="160" height="74" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="133.0" y="327" text-anchor="middle" class="label blue">加速器 B</text>
+<text x="133.0" y="352" text-anchor="middle" class="small">通信端点</text>
+<rect x="807" y="158" width="160" height="74" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="887.0" y="183" text-anchor="middle" class="label green">加速器 C</text>
+<text x="887.0" y="208" text-anchor="middle" class="small">通信端点</text>
+<rect x="807" y="302" width="160" height="74" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="887.0" y="327" text-anchor="middle" class="label green">加速器 D</text>
+<text x="887.0" y="352" text-anchor="middle" class="small">通信端点</text>
+<rect x="422" y="212" width="176" height="112" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="510.0" y="237" text-anchor="middle" class="label ">交换节点 S</text>
+<text x="510.0" y="262" text-anchor="middle" class="small">共享交换资源</text>
+<text x="510.0" y="286" text-anchor="middle" class="small">同一物理节点</text>
+<path d="M213 195H371V236H422" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213 339H371V300H422" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M598 236H649V195H807" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M598 300H649V339H807" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213 176H390V223H422" stroke="#a45f0a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M598 223H631V176H760" stroke="#a45f0a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="510" y="158" text-anchor="middle" class="label amber">A → C：跨域访问请求</text>
+<text x="760" y="156" text-anchor="middle" class="label amber">拒绝</text>
+<circle cx="778" cy="176" r="13" fill="#fff8e7" stroke="#a45f0a" stroke-width="2"/>
+<path d="M770 168L786 184M786 168L770 184" stroke="#a45f0a" stroke-width="2.5" stroke-linecap="round"/>
+<text x="175" y="396" text-anchor="middle" class="small blue">域内访问仍需权限检查</text>
+<text x="845" y="396" text-anchor="middle" class="small green">域内访问仍需权限检查</text>
+<text x="510" y="398" text-anchor="middle" class="tiny amber">虚线表示逻辑请求结果</text>
+<text x="510" y="418" text-anchor="middle" class="tiny muted">不规定实际阻断位置</text>
+<rect x="25" y="440" width="470" height="146" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="525" y="440" width="470" height="146" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="470" text-anchor="start" class="heading">性能隔离不是自动获得的</text>
+<text x="45" y="502" text-anchor="start" class="small">若共享端口、缓存、调度或交换通路，</text>
+<text x="45" y="528" text-anchor="start" class="small">仍可能竞争；需明确的资源和服务保证。</text>
+<text x="545" y="470" text-anchor="start" class="heading">故障边界取决于物理与恢复设计</text>
+<text x="545" y="502" text-anchor="start" class="small">端点／链路故障：可影响相关路径。</text>
+<text x="545" y="528" text-anchor="start" class="small amber">S 是共同节点：S 故障可影响两域。</text>
+<text x="510" y="616" text-anchor="middle" class="small muted">访问域、性能隔离域和故障域可能不同；图不表示具体产品的实现。</text>
+
+</svg>

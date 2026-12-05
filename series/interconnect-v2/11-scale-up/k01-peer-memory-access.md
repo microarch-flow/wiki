@@ -248,7 +248,7 @@ UALink 200 1.0 的规范提供了一个具体的远端事务实例：读请求�
 
 接下来把同样的 4 KiB 缓冲区放到四颗加速器的系统中。A、C 同时读取 B 时，它们会不会互相影响？如果每颗加速器都具备多个端口，应该怎样连接，才能让多组通信尽可能并行？
 
-下一篇《多颗加速器怎样共享高带宽通信网络？》将从这些问题出发，分析直连、交换式 Fabric，以及链路与端点资源怎样共同决定通信能力。
+下一篇[《多颗加速器怎样共享高带宽通信网络？》](k02-scale-up-fabric.md)将从这些问题出发，分析直连、交换式 Fabric，以及链路与端点资源怎样共同决定通信能力。
 
 - [回到加速器 Scale-up 导读](README.md) · [新版系列导读](../README.md)
 - 对照[一笔读事务的响应与完成](../01-foundations/a01-one-transaction.md)、[片上网络接口](../06-soc-interconnect/f05-axi-noc-network-interface.md)和[链路的有效吞吐](../01-foundations/a05-link-metrics.md)。

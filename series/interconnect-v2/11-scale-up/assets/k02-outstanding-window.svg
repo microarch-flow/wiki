@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="670" viewBox="0 0 1020 670" role="img" aria-labelledby="title desc">
+<title id="title">在途访问窗口与有效载荷带宽上界</title><desc id="desc">教学读每笔 256 B，完整 RTT 200 ns，在途记录直到成功响应收齐才释放。N=1 上界 1.28 GB/s，N=8 上界10.24GB/s，N=37 上界47.36GB/s，但返回50 GB/s 链路每次272B 响应中只有256B 载荷，故线路载荷上界约47.06 GB/s。时间和吞吐率均非实测。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="654" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">带宽能否用满，还取决于允许多少笔读在途</text>
+<text x="510" y="73" text-anchor="middle" class="small muted">每笔 256 B 有效数据 · 教学 RTT = 200 ns · 返回链路 50 GB/s</text>
+<rect x="25" y="92" width="970" height="240" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="45" y="128" width="221" height="157" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="155.5" y="153" text-anchor="middle" class="label amber">A：在途记录</text>
+<text x="155.5" y="178" text-anchor="middle" class="small">Tag 0 … Tag N−1</text>
+<text x="155.5" y="202" text-anchor="middle" class="small">请求已发，等待完整响应</text>
+<rect x="400" y="128" width="221" height="157" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="510.5" y="153" text-anchor="middle" class="label blue">B：目标服务</text>
+<text x="510.5" y="178" text-anchor="middle" class="small">等待队列</text>
+<text x="510.5" y="202" text-anchor="middle" class="small">读取目标内存</text>
+<rect x="754" y="128" width="221" height="157" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="864.5" y="153" text-anchor="middle" class="label green">A：接收资源</text>
+<text x="864.5" y="178" text-anchor="middle" class="small">匹配响应标识</text>
+<text x="864.5" y="202" text-anchor="middle" class="small">收齐数据并释放记录</text>
+<path d="M266 192H400" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="334" y="175" text-anchor="middle" class="tiny blue">读请求</text>
+<path d="M621 192H754" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="688" y="175" text-anchor="middle" class="tiny green">响应数据</text>
+<path d="M864 285V313H156V285" stroke="#a45f0a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="510" y="304" text-anchor="middle" class="small amber">本例收齐成功响应后才释放在途额度</text>
+<rect x="25" y="350" width="970" height="275" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="379" text-anchor="start" class="heading">在途窗口上界：N × 256 B ÷ 200 ns</text>
+<text x="48" y="440" text-anchor="start" class="label">N = 1</text>
+<rect x="250" y="415" width="570" height="30" rx="4" fill="#e2e8f0" stroke="#e2e8f0"/>
+<rect x="250" y="415" width="14.592" height="30" rx="4" fill="#c4dcef" stroke="#9ebcda"/>
+<text x="845" y="437" text-anchor="start" class="label blue">1.28 GB/s</text>
+<text x="48" y="500" text-anchor="start" class="label">N = 8</text>
+<rect x="250" y="475" width="570" height="30" rx="4" fill="#e2e8f0" stroke="#e2e8f0"/>
+<rect x="250" y="475" width="116.736" height="30" rx="4" fill="#c4dcef" stroke="#9ebcda"/>
+<text x="845" y="497" text-anchor="start" class="label blue">10.24 GB/s</text>
+<text x="48" y="560" text-anchor="start" class="label">N = 37</text>
+<rect x="250" y="535" width="570" height="30" rx="4" fill="#e2e8f0" stroke="#e2e8f0"/>
+<rect x="250" y="535" width="539.904" height="30" rx="4" fill="#c0e4d3" stroke="#82c4ab"/>
+<text x="845" y="557" text-anchor="start" class="label green">47.36 GB/s</text>
+<path d="M786.484 405V573" stroke="#a45f0a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="777.484" y="593" text-anchor="end" class="small amber">有效载荷线路上界 ≈ 47.06 GB/s</text>
+<text x="510" y="649" text-anchor="middle" class="small muted">N = 37 时取两种上界的较小值 47.06 GB/s；其他开销还可能降低它。</text>
+
+</svg>

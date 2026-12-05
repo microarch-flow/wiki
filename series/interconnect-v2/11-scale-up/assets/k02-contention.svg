@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="670" viewBox="0 0 1020 670" role="img" aria-labelledby="title desc">
+<title id="title">共享链路和独立链路的响应工作量</title><desc id="desc">A 与 C 同读 B 的 4 KiB，每个读 16 个 272 B 响应。B 至 S 共 8704 B，占线 174.08 ns；S 至 A、S 至 C 各 4352 B。A 读 B、C 读 D 时，B 至 S 和 D 至 S 及各返回出口各为 4352 B，独立资源足够时可并行，各占线 87.04 ns。只统计响应方向、不计算整体事务延迟。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="654" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">两笔 4 KiB 读取：相同业务量，不同瓶颈</text>
+<text x="510" y="74" text-anchor="middle" class="small muted">只统计 4 KiB / 256 B = 16 笔读取的响应方向；每次响应 272 B</text>
+<rect x="25" y="92" width="970" height="235" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="25" y="345" width="970" height="274" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="121" text-anchor="start" class="heading amber">场景 1：A、C 都读取 B</text>
+<rect x="55" y="185" width="162" height="73" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="136.0" y="210" text-anchor="middle" class="label green">加速器 B</text>
+<text x="136.0" y="235" text-anchor="middle" class="small">为 A、C 供数</text>
+<rect x="412" y="185" width="160" height="73" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="492.0" y="210" text-anchor="middle" class="label ">交换节点 S</text>
+<text x="492.0" y="235" text-anchor="middle" class="small">共享 B 入口</text>
+<rect x="792" y="139" width="170" height="70" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="877.0" y="164" text-anchor="middle" class="label green">加速器 A</text>
+<text x="877.0" y="189" text-anchor="middle" class="small">4 KiB 结果</text>
+<rect x="792" y="236" width="170" height="70" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="877.0" y="261" text-anchor="middle" class="label green">加速器 C</text>
+<text x="877.0" y="286" text-anchor="middle" class="small">4 KiB 结果</text>
+<path d="M217 221H412" stroke="#a45f0a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="314" y="202" text-anchor="middle" class="label amber">8704 B</text>
+<text x="314" y="245" text-anchor="middle" class="tiny amber">共同 B → S</text>
+<path d="M572 221H682V174H792" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M572 221H682V271H792" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="737" y="158" text-anchor="middle" class="label green">4352 B</text>
+<text x="737" y="295" text-anchor="middle" class="label green">4352 B</text>
+<text x="45" y="298" text-anchor="start" class="label amber">共同链路占线：8704 B ÷ 50 GB/s = 174.08 ns</text>
+<text x="45" y="374" text-anchor="start" class="heading green">场景 2：A 读取 B、C 读取 D</text>
+<rect x="55" y="403" width="162" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="136.0" y="428" text-anchor="middle" class="label green">加速器 B</text>
+<text x="136.0" y="453" text-anchor="middle" class="small">读取目标</text>
+<rect x="55" y="505" width="162" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="136.0" y="530" text-anchor="middle" class="label green">加速器 D</text>
+<text x="136.0" y="555" text-anchor="middle" class="small">读取目标</text>
+<rect x="412" y="403" width="160" height="174" rx="10" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="492" y="430" text-anchor="middle" class="label">交换节点 S</text>
+<text x="492" y="495" text-anchor="middle" class="small">可独立转发</text>
+<rect x="792" y="403" width="170" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="877.0" y="428" text-anchor="middle" class="label green">加速器 A</text>
+<text x="877.0" y="453" text-anchor="middle" class="small">4 KiB 结果</text>
+<rect x="792" y="505" width="170" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="877.0" y="530" text-anchor="middle" class="label green">加速器 C</text>
+<text x="877.0" y="555" text-anchor="middle" class="small">4 KiB 结果</text>
+<path d="M217 439H412" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M412 439H572" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M572 439H792" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="314" y="423" text-anchor="middle" class="label green">4352 B</text>
+<text x="682" y="423" text-anchor="middle" class="label green">4352 B</text>
+<path d="M217 541H412" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M412 541H572" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M572 541H792" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="314" y="525" text-anchor="middle" class="label green">4352 B</text>
+<text x="682" y="525" text-anchor="middle" class="label green">4352 B</text>
+<text x="510" y="601" text-anchor="middle" class="small green">每条相关链路：4352 B ÷ 50 GB/s = 87.04 ns；理想情况下可并行。</text>
+<text x="510" y="647" text-anchor="middle" class="small muted">仅为响应字节数与占线时间下界，不是读取事务的完成时间；省略请求、排队等开销。</text>
+
+</svg>
