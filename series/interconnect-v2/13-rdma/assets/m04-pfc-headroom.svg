@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1031" viewBox="0 0 680 1031" role="img" aria-labelledby="title desc">
+<title id="title">PFC 的逐跳反压、反应时间和入口队列占用</title><desc id="desc">S1 p1/p2 分别接收 A/C 的 100 Gb/s 同优先级流量，p3 到 S2 的出口为 100 Gb/s，假定平分为各 50 Gb/s。每入口对应教学队列容量 50000 B，XOFF 阈值 37500 B 在 t6 到达；PFC XOFF 发往前一跳而不是端到端。反应延迟 1 微秒，100 Gb/s 最多 12500 B 新到达，按 50 Gb/s 服务实际净增长 6250 B，t7 占用 43750 B；停止新输入后以 6250 B/微秒排出，到 t10 为 25000 B 触发 XON。无额外开销的简化示例；其他优先级可有独立发送条件。PFC 是逐跳按优先级暂停，不是 QP 信用。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1011" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">PFC：发出暂停后，数据不会立刻停止</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">本例每个入口队列容量 50,000 B · 等分出口服务</text>
+<rect x="28" y="94" width="624" height="346" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="48" y="110" width="274" height="55" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="144.5" text-anchor="middle" class="small blue">RNIC A · 100 Gb/s</text>
+<rect x="358" y="110" width="274" height="55" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="495.0" y="144.5" text-anchor="middle" class="small blue">RNIC C · 100 Gb/s</text>
+<path d="M185 165V224" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M495 165V224" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M146 224V167" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#amber-arrow)"/>
+<path d="M456 224V167" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#amber-arrow)"/>
+<text x="129" y="195" text-anchor="end" class="tiny amber">XOFF</text>
+<text x="439" y="195" text-anchor="end" class="tiny amber">XOFF</text>
+<rect x="48" y="226" width="584" height="197" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="68" y="255" text-anchor="start" class="label">S1 · p1 / p2 入口的同优先级队列</text>
+<rect x="64" y="270" width="258" height="56" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="193.0" y="294.5" text-anchor="middle" class="small green">p1 队列 qA</text>
+<text x="193.0" y="315.5" text-anchor="middle" class="small green">服务 50 Gb/s</text>
+<rect x="358" y="270" width="258" height="56" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="487.0" y="294.5" text-anchor="middle" class="small green">p2 队列 qC</text>
+<text x="487.0" y="315.5" text-anchor="middle" class="small green">服务 50 Gb/s</text>
+<path d="M193 326V343H340V363" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M487 326V343H340" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142" y="366" width="396" height="43" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="394.5" text-anchor="middle" class="small blue">p3 出口 → S2：100 Gb/s</text>
+<text x="340" y="466" text-anchor="middle" class="tiny muted">暂停帧送往上一跳（A 或 C），作用于对应链路的优先级。</text>
+<rect x="28" y="484" width="624" height="285" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="48" y="516" text-anchor="start" class="label">以 p1 队列 qA 为例，qC 完全对称</text>
+<text x="84" y="548" text-anchor="start" class="tiny muted">0</text>
+<text x="596" y="548" text-anchor="end" class="tiny muted">50,000 B</text>
+<rect x="84" y="558" width="512" height="32" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="84" y="558" width="384.0" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<path d="M468.0 558V590" fill="none" stroke="#a05b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="48" y="580" text-anchor="start" class="small">t6</text>
+<text x="340" y="580" text-anchor="middle" class="tiny">37,500 · XOFF</text>
+<rect x="84" y="613" width="512" height="32" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="84" y="613" width="448.0" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<path d="M468.0 613V645" fill="none" stroke="#a05b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="48" y="635" text-anchor="start" class="small">t7</text>
+<text x="340" y="635" text-anchor="middle" class="tiny">43,750 · 停止新输入</text>
+<rect x="84" y="668" width="512" height="32" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="84" y="668" width="256.0" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<path d="M468.0 668V700" fill="none" stroke="#a05b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="48" y="690" text-anchor="start" class="small">t10</text>
+<text x="340" y="690" text-anchor="middle" class="tiny">25,000 · XON</text>
+<text x="340" y="734" text-anchor="middle" class="tiny muted">t6 → t7：新到达 12,500 B，服务 6,250 B，净增 6,250 B。</text>
+<text x="340" y="758" text-anchor="middle" class="tiny muted">t7 → t10：每 μs 排出 6,250 B，本例按 3 μs 计算。</text>
+<rect x="28" y="791" width="624" height="140" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="48" y="822" text-anchor="start" class="label amber">反应窗口内仍有在途数据</text>
+<text x="48" y="851" text-anchor="start" class="small amber">100 Gb/s × 1 μs = 12,500 B（本简化输入上界）。</text>
+<text x="48" y="876" text-anchor="start" class="small amber">阈值到容量还有 12,500 B；本例同时有出口服务。</text>
+<text x="48" y="901" text-anchor="start" class="small amber">这不是实际设备的 Headroom 配置公式。</text>
+<text x="340" y="964" text-anchor="middle" class="tiny muted">PFC 暂停的是上一跳对应的优先级，非单个 QP；不是信用计数。</text>
+<text x="340" y="987" text-anchor="middle" class="tiny muted">XON 发出不等于输入已经恢复；真实反馈有传播、处理等延迟。</text>
+<text x="340" y="1014" text-anchor="middle" class="tiny muted">图中每入口一队列、等分服务均为教学假设。</text>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1107" viewBox="0 0 680 1107" role="img" aria-labelledby="title desc">
+<title id="title">两次独立拥塞实验的队列演进</title><desc id="desc">两次实验均 A、C 各 100 Gb/s 注入，S1 出口 100 Gb/s、各 50 Gb/s 服务，总队列 Q=两个对称入口占用之和，初始增长率 12500 B/微秒，单入口 q=Q/2。ECN 教学阈值取总量 25000 B，t2 触及。早反馈实验 t5 新速率抵达拥塞交换机，A/C 各 40 Gb/s，总队列峰值 62500 B，净排出 2500 B/微秒；t6 为 60000 B、t7 为 57500 B、t10 为 50000 B、t24 为 15000 B，到 t30 清空；单入口最大 31250 B 未达到 37500 B XOFF。迟反馈实验到 t6 仍未降速，Q75000 B 触发 XOFF，暂停反应窗口内继续增长，到 t7 Q87500 B；停止输入后以 12500 B/微秒排出，到 t10 Q50000 B 触发 XON，之后未示意。两侧纵轴为同一占用的总量与对称时单入口等效值，不表示两份物理缓冲。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1087" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">反馈到达得早，积压可能不触发 PFC</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">两次独立实验 · 对称模型 · 横轴时间（μs），范围不同</text>
+<text x="340" y="106" text-anchor="middle" class="small muted">A、C 起初各 100 Gb/s，S1 出口 100 Gb/s（等分服务）。</text>
+<text x="340" y="130" text-anchor="middle" class="small muted">总占用 Q = qA + qC；对称时每入口 q = Q / 2。</text>
+<rect x="28" y="149" width="624" height="385" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="181" text-anchor="start" class="label">早反馈：t5 新速率影响 S1</text>
+<text x="48" y="207" text-anchor="start" class="tiny muted">t5 起 A/C 各 40 Gb/s；净排出 2,500 B/μs</text>
+<text x="94" y="233" text-anchor="middle" class="tiny blue">Q 总量 (kB)</text>
+<text x="586" y="233" text-anchor="middle" class="tiny muted">q 每入口 (kB)</text>
+<path d="M94 459.0H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="85" y="465.0" text-anchor="end" class="tiny blue">0</text>
+<text x="595" y="465.0" text-anchor="start" class="tiny muted">0</text>
+<path d="M94 406.75H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="85" y="412.75" text-anchor="end" class="tiny blue">25</text>
+<text x="595" y="412.75" text-anchor="start" class="tiny muted">12.5</text>
+<path d="M94 354.5H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="85" y="360.5" text-anchor="end" class="tiny blue">50</text>
+<text x="595" y="360.5" text-anchor="start" class="tiny muted">25</text>
+<path d="M94 302.25H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="85" y="308.25" text-anchor="end" class="tiny blue">75</text>
+<text x="595" y="308.25" text-anchor="start" class="tiny muted">37.5</text>
+<path d="M94 250.0H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="85" y="256.0" text-anchor="end" class="tiny blue">100</text>
+<text x="595" y="256.0" text-anchor="start" class="tiny muted">50</text>
+<path d="M94 250V459H586" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M586 250V459" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="576" y="399.75" text-anchor="end" class="tiny amber">ECN 阈值</text>
+<text x="576" y="347.5" text-anchor="end" class="tiny muted">XON 等效</text>
+<text x="576" y="295.25" text-anchor="end" class="tiny amber">XOFF 等效</text>
+<path d="M94.0 459V465" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94.0" y="484" text-anchor="middle" class="tiny muted">0</text>
+<path d="M126.8 459V465" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126.8" y="484" text-anchor="middle" class="tiny muted">2</text>
+<path d="M176.0 459V465" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="176.0" y="484" text-anchor="middle" class="tiny muted">5</text>
+<path d="M258.0 459V465" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="258.0" y="484" text-anchor="middle" class="tiny muted">10</text>
+<path d="M340.0 459V465" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340.0" y="484" text-anchor="middle" class="tiny muted">15</text>
+<path d="M422.0 459V465" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="422.0" y="484" text-anchor="middle" class="tiny muted">20</text>
+<path d="M487.6 459V465" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="487.6" y="484" text-anchor="middle" class="tiny muted">24</text>
+<path d="M586.0 459V465" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="586.0" y="484" text-anchor="middle" class="tiny muted">30</text>
+<path d="M94.0 459.0L126.8 406.75L176.0 328.375L192.4 333.6L208.8 338.825L258.0 354.5L487.6 427.65L586.0 459.0" fill="none" stroke="#0b795c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="94.0" cy="459.0" r="4.8" fill="#0b795c"/>
+<circle cx="126.8" cy="406.75" r="4.8" fill="#0b795c"/>
+<circle cx="176.0" cy="328.375" r="4.8" fill="#0b795c"/>
+<circle cx="192.4" cy="333.6" r="4.8" fill="#0b795c"/>
+<circle cx="208.8" cy="338.825" r="4.8" fill="#0b795c"/>
+<circle cx="258.0" cy="354.5" r="4.8" fill="#0b795c"/>
+<circle cx="487.6" cy="427.65" r="4.8" fill="#0b795c"/>
+<circle cx="586.0" cy="459.0" r="4.8" fill="#0b795c"/>
+<text x="188.0" y="318.375" text-anchor="start" class="tiny green">峰值 62.5 kB · q=31.25 kB</text>
+<text x="136.8" y="428.75" text-anchor="start" class="tiny amber">t2 标记</text>
+<text x="578.0" y="449.0" text-anchor="end" class="tiny green">清空</text>
+<text x="340" y="512" text-anchor="middle" class="tiny green">t6=60、t7=57.5、t10=50、t24=15 kB（总量）。</text>
+<rect x="28" y="550" width="624" height="385" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="582" text-anchor="start" class="label">迟反馈：到 t6 仍未降速</text>
+<text x="48" y="608" text-anchor="start" class="tiny muted">t6 XOFF；t7 停止输入后，以 12,500 B/μs 排出</text>
+<text x="94" y="634" text-anchor="middle" class="tiny blue">Q 总量 (kB)</text>
+<text x="586" y="634" text-anchor="middle" class="tiny muted">q 每入口 (kB)</text>
+<path d="M94 860.0H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="85" y="866.0" text-anchor="end" class="tiny blue">0</text>
+<text x="595" y="866.0" text-anchor="start" class="tiny muted">0</text>
+<path d="M94 807.75H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="85" y="813.75" text-anchor="end" class="tiny blue">25</text>
+<text x="595" y="813.75" text-anchor="start" class="tiny muted">12.5</text>
+<path d="M94 755.5H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="85" y="761.5" text-anchor="end" class="tiny blue">50</text>
+<text x="595" y="761.5" text-anchor="start" class="tiny muted">25</text>
+<path d="M94 703.25H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="85" y="709.25" text-anchor="end" class="tiny blue">75</text>
+<text x="595" y="709.25" text-anchor="start" class="tiny muted">37.5</text>
+<path d="M94 651.0H586" fill="none" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="85" y="657.0" text-anchor="end" class="tiny blue">100</text>
+<text x="595" y="657.0" text-anchor="start" class="tiny muted">50</text>
+<path d="M94 651V860H586" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M586 651V860" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="576" y="800.75" text-anchor="end" class="tiny amber">ECN 阈值</text>
+<text x="106" y="748.5" text-anchor="start" class="tiny muted">XON 等效</text>
+<text x="576" y="696.25" text-anchor="end" class="tiny amber">XOFF 等效</text>
+<path d="M94.0 860V866" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94.0" y="885" text-anchor="middle" class="tiny muted">0</text>
+<path d="M192.4 860V866" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="192.4" y="885" text-anchor="middle" class="tiny muted">2</text>
+<path d="M290.8 860V866" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290.8" y="885" text-anchor="middle" class="tiny muted">4</text>
+<path d="M389.2 860V866" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="389.2" y="885" text-anchor="middle" class="tiny muted">6</text>
+<path d="M438.4 860V866" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="438.4" y="885" text-anchor="middle" class="tiny muted">7</text>
+<path d="M487.6 860V866" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="487.6" y="885" text-anchor="middle" class="tiny muted">8</text>
+<path d="M586.0 860V866" fill="none" stroke="#627d98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="586.0" y="885" text-anchor="middle" class="tiny muted">10</text>
+<path d="M94.0 860.0L192.4 807.75L389.2 703.25L438.4 677.125L586.0 755.5" fill="none" stroke="#0b795c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="94.0" cy="860.0" r="4.8" fill="#0b795c"/>
+<circle cx="192.4" cy="807.75" r="4.8" fill="#0b795c"/>
+<circle cx="389.2" cy="703.25" r="4.8" fill="#0b795c"/>
+<circle cx="438.4" cy="677.125" r="4.8" fill="#0b795c"/>
+<circle cx="586.0" cy="755.5" r="4.8" fill="#0b795c"/>
+<text x="200.4" y="832.75" text-anchor="start" class="tiny amber">t2 标记</text>
+<text x="377.2" y="694.25" text-anchor="end" class="tiny amber">75kB / XOFF</text>
+<text x="437.4" y="667.125" text-anchor="middle" class="tiny green">87.5kB</text>
+<text x="577.0" y="777.5" text-anchor="end" class="tiny green">50kB / XON</text>
+<text x="340" y="913" text-anchor="middle" class="tiny green">截至 t10 发出 XON；不假定 t10 就恢复输入。</text>
+<rect x="28" y="952" width="624" height="94" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="48" y="982" text-anchor="start" class="label">两个纵轴是同一模型的两种口径</text>
+<text x="48" y="1009" text-anchor="start" class="tiny muted">右轴只在 qA=qC 时等于左轴的一半；不是另一组物理缓冲。</text>
+<text x="48" y="1033" text-anchor="start" class="tiny muted">1 kB = 1000 B；图为理想流体模型，省略报文粒度等。</text>
+<text x="340" y="1079" text-anchor="middle" class="tiny muted">两种曲线均为教学推导，不是测试结果或设备阈值建议。</text>
+</svg>

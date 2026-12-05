@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="911" viewBox="0 0 680 911" role="img" aria-labelledby="title desc">
+<title id="title">传统 InfiniBand、RoCEv1 与 RoCEv2 的封装</title><desc id="desc">继承 4 KiB Write、按 1 KiB 载荷分包的例子。传统同子网无 GRH 的 IB 首包 LRH8+BTH12+RETH16+载荷1024+ICRC4+VCRC2=1066 B，后续1050 B；无 VLAN 标签的 RoCEv1 首帧 Ethernet 14+GRH40+BTH12+RETH16+1024+ICRC4+FCS4=1114 B，后续1098 B，EtherType 为 0x8915；无 VLAN 标签且 IPv4 无选项的 RoCEv2 首帧 Eth14+IP20+UDP8+BTH12+RETH16+1024+ICRC4+FCS4=1102 B，后续1086 B，UDP 目的端口4791。字段宽度非按比例，不计线间开销。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="891" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">改变网络承载，RDMA 传输操作仍可保留</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">首包 P0 · 载荷 1024 B · 传统、无标签或 IPv4 教学条件</text>
+<rect x="28" y="94" width="624" height="210" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="126" text-anchor="start" class="label">InfiniBand（传统同子网，无 GRH）</text>
+<text x="632" y="155" text-anchor="end" class="small blue">首包 1066 B</text>
+<rect x="48" y="166" width="82" height="70" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="89.0" y="192" text-anchor="middle" class="tiny blue">LRH</text>
+<text x="89.0" y="218" text-anchor="middle" class="tiny blue">8 B</text>
+<rect x="133" y="166" width="89" height="70" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="177.5" y="192" text-anchor="middle" class="tiny purple">BTH</text>
+<text x="177.5" y="218" text-anchor="middle" class="tiny purple">12 B</text>
+<rect x="225" y="166" width="89" height="70" rx="4" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="269.5" y="192" text-anchor="middle" class="tiny amber">RETH</text>
+<text x="269.5" y="218" text-anchor="middle" class="tiny amber">16 B</text>
+<rect x="317" y="166" width="148" height="70" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="391.0" y="192" text-anchor="middle" class="tiny green">载荷</text>
+<text x="391.0" y="218" text-anchor="middle" class="tiny green">1024 B</text>
+<rect x="468" y="166" width="80" height="70" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="508.0" y="192" text-anchor="middle" class="tiny neutral">ICRC</text>
+<text x="508.0" y="218" text-anchor="middle" class="tiny neutral">4 B</text>
+<rect x="551" y="166" width="81" height="70" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="591.5" y="192" text-anchor="middle" class="tiny neutral">VCRC</text>
+<text x="591.5" y="218" text-anchor="middle" class="tiny neutral">2 B</text>
+<text x="48" y="264" text-anchor="start" class="small muted">后续每包不含 RETH：1050 B</text>
+<text x="48" y="286" text-anchor="start" class="tiny muted">LRH 与 VCRC 属于传统 IB 链路封装。</text>
+<rect x="28" y="320" width="624" height="210" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="352" text-anchor="start" class="label">RoCEv1（Ethernet 二层）</text>
+<text x="48" y="381" text-anchor="start" class="small blue">EtherType 0x8915</text>
+<text x="632" y="381" text-anchor="end" class="small blue">首帧 1114 B</text>
+<rect x="48" y="392" width="74" height="70" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="85.0" y="418" text-anchor="middle" class="tiny blue">Eth</text>
+<text x="85.0" y="444" text-anchor="middle" class="tiny blue">14 B</text>
+<rect x="125" y="392" width="72" height="70" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="161.0" y="418" text-anchor="middle" class="tiny blue">GRH</text>
+<text x="161.0" y="444" text-anchor="middle" class="tiny blue">40 B</text>
+<rect x="200" y="392" width="72" height="70" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="236.0" y="418" text-anchor="middle" class="tiny purple">BTH</text>
+<text x="236.0" y="444" text-anchor="middle" class="tiny purple">12 B</text>
+<rect x="275" y="392" width="74" height="70" rx="4" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="312.0" y="418" text-anchor="middle" class="tiny amber">RETH</text>
+<text x="312.0" y="444" text-anchor="middle" class="tiny amber">16 B</text>
+<rect x="352" y="392" width="119" height="70" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="411.5" y="418" text-anchor="middle" class="tiny green">载荷</text>
+<text x="411.5" y="444" text-anchor="middle" class="tiny green">1024 B</text>
+<rect x="474" y="392" width="78" height="70" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="513.0" y="418" text-anchor="middle" class="tiny neutral">ICRC</text>
+<text x="513.0" y="444" text-anchor="middle" class="tiny neutral">4 B</text>
+<rect x="555" y="392" width="77" height="70" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="593.5" y="418" text-anchor="middle" class="tiny neutral">FCS</text>
+<text x="593.5" y="444" text-anchor="middle" class="tiny neutral">4 B</text>
+<text x="48" y="495" text-anchor="start" class="small muted">后续每帧不含 RETH：1098 B</text>
+<text x="48" y="517" text-anchor="start" class="tiny muted">Ethernet 帧替代传统 IB 的链路封装。</text>
+<rect x="28" y="546" width="624" height="210" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="578" text-anchor="start" class="label">RoCEv2（UDP/IP 承载，本例 IPv4）</text>
+<text x="48" y="607" text-anchor="start" class="small blue">UDP 目的端口 4791</text>
+<text x="632" y="607" text-anchor="end" class="small blue">首帧 1102 B</text>
+<rect x="48" y="618" width="64" height="70" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="80.0" y="644" text-anchor="middle" class="tiny blue">Eth</text>
+<text x="80.0" y="670" text-anchor="middle" class="tiny blue">14 B</text>
+<rect x="115" y="618" width="67" height="70" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="148.5" y="644" text-anchor="middle" class="tiny blue">IPv4</text>
+<text x="148.5" y="670" text-anchor="middle" class="tiny blue">20 B</text>
+<rect x="185" y="618" width="63" height="70" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="216.5" y="644" text-anchor="middle" class="tiny blue">UDP</text>
+<text x="216.5" y="670" text-anchor="middle" class="tiny blue">8 B</text>
+<rect x="251" y="618" width="64" height="70" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="283.0" y="644" text-anchor="middle" class="tiny purple">BTH</text>
+<text x="283.0" y="670" text-anchor="middle" class="tiny purple">12 B</text>
+<rect x="318" y="618" width="70" height="70" rx="4" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="353.0" y="644" text-anchor="middle" class="tiny amber">RETH</text>
+<text x="353.0" y="670" text-anchor="middle" class="tiny amber">16 B</text>
+<rect x="391" y="618" width="100" height="70" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="441.0" y="644" text-anchor="middle" class="tiny green">载荷</text>
+<text x="441.0" y="670" text-anchor="middle" class="tiny green">1024 B</text>
+<rect x="494" y="618" width="65" height="70" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="526.5" y="644" text-anchor="middle" class="tiny neutral">ICRC</text>
+<text x="526.5" y="670" text-anchor="middle" class="tiny neutral">4 B</text>
+<rect x="562" y="618" width="70" height="70" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="597.0" y="644" text-anchor="middle" class="tiny neutral">FCS</text>
+<text x="597.0" y="670" text-anchor="middle" class="tiny neutral">4 B</text>
+<text x="48" y="721" text-anchor="start" class="small muted">后续每帧不含 RETH：1086 B</text>
+<text x="48" y="743" text-anchor="start" class="tiny muted">IP + UDP 实现可跨三层网络的承载。</text>
+<rect x="28" y="774" width="624" height="50" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340" y="805" text-anchor="middle" class="tiny green">绿色为同一载荷；BTH、RETH 与 ICRC 仍用于 RDMA 传输。</text>
+<text x="340" y="853" text-anchor="middle" class="tiny muted">各字段非按字节比例绘制；无 Ethernet VLAN 标签、IPv4 无选项。</text>
+<text x="340" y="876" text-anchor="middle" class="tiny muted">统计所列字段，含相关 CRC，不含前导码、帧间隙、物理编码、</text>
+<text x="340" y="899" text-anchor="middle" class="tiny muted">确认及其他控制流量。</text>
+</svg>

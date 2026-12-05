@@ -348,4 +348,6 @@ InfiniBand 并不是把 RDMA 操作直接送进一条无限容量的管道。
 
 上一篇：[一次 RDMA 读、写或消息发送什么时候真正完成？](m02-rdma-operations-completion.md)
 
+下一篇：[RDMA 怎样运行在以太网上，遇到拥塞怎么办？](m04-roce-congestion.md)
+
 返回 [RDMA 与高性能网络传输](README.md)。

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1027" viewBox="0 0 680 1027" role="img" aria-labelledby="title desc">
+<title id="title">ECN、CNP 与 DCQCN 的闭环</title><desc id="desc">A 与 C 的流量经 S1、S2 到达 B。S1 的拥塞队列可根据标记机制将支持 ECN 的数据包从 ECT 标为 CE。B 上的通知点 NP 观察标记并按相应机制向对应发送流返回 CNP，CNP 是拥塞通知不是数据交付 ACK。A/C 的反应点 RP 可依据 DCQCN 机制更新当前速率、目标速率和拥塞反馈估计 alpha；新的注入速率产生的包在传播后才影响 S1。反向路径仅为单一拓扑示意，不代表所有返回路径相同。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1007" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">ECN/CNP：给源端反馈，影响后续注入</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">以两条流共享 S1 的拥塞队列为例 · RoCEv2</text>
+<rect x="28" y="94" width="624" height="635" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="48" y="111" width="274" height="68" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="140.0" text-anchor="middle" class="small blue">A 的 RNIC · RP</text>
+<text x="185.0" y="164.0" text-anchor="middle" class="small blue">对应 A 的发送流</text>
+<rect x="358" y="111" width="274" height="68" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="495.0" y="140.0" text-anchor="middle" class="small blue">C 的 RNIC · RP</text>
+<text x="495.0" y="164.0" text-anchor="middle" class="small blue">对应 C 的发送流</text>
+<path d="M185 179V211" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M495 179V211" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="214" width="584" height="51" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="246.5" text-anchor="middle" class="small blue">数据包进入 S1：ECT（支持 ECN）</text>
+<path d="M340 265V286" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="289" width="584" height="133" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340" y="322" text-anchor="middle" class="label amber">S1 · 拥塞队列</text>
+<rect x="64" y="339" width="266" height="59" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="197.0" y="364.5" text-anchor="middle" class="small blue">ECT</text>
+<text x="197.0" y="386.5" text-anchor="middle" class="small blue">收到的 IP 包</text>
+<rect x="350" y="339" width="266" height="59" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="483.0" y="364.5" text-anchor="middle" class="small amber">CE</text>
+<text x="483.0" y="386.5" text-anchor="middle" class="small amber">标记后的 IP 包</text>
+<path d="M330 369H348" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<path d="M340 422V444" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="148" y="447" width="384" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="476.0" text-anchor="middle" class="small blue">S2 · 正常转发</text>
+<path d="M340 491V514" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="517" width="584" height="88" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="544.0" text-anchor="middle" class="small purple">B 的 RNIC · NP（通知点）</text>
+<text x="340.0" y="568.0" text-anchor="middle" class="small purple">观察 CE，按机制生成 CNP</text>
+<text x="340.0" y="592.0" text-anchor="middle" class="small purple">针对产生相应标记的发送流反馈</text>
+<path d="M48 565H36V146H46" fill="none" stroke="#6b3d9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M632 565H644V146H634" fill="none" stroke="#6b3d9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="340" y="634" text-anchor="middle" class="small purple">反馈方向：B → S2 → S1 → 对应的 A 或 C</text>
+<text x="340" y="662" text-anchor="middle" class="small purple">CNP 是拥塞通知，不是可靠传输 ACK。</text>
+<text x="340" y="699" text-anchor="middle" class="tiny muted">紫虚线仅表示返回关系；实际反向路由不必完全相同。</text>
+<rect x="28" y="748" width="624" height="198" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="48" y="780" text-anchor="start" class="label">RP 收到反馈：以 DCQCN 的状态为例</text>
+<rect x="48" y="797" width="184" height="72" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="140.0" y="828.0" text-anchor="middle" class="small blue">当前速率</text>
+<text x="140.0" y="852.0" text-anchor="middle" class="small blue">发送节奏</text>
+<rect x="248" y="797" width="184" height="72" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="828.0" text-anchor="middle" class="small blue">目标速率</text>
+<text x="340.0" y="852.0" text-anchor="middle" class="small blue">恢复参照</text>
+<rect x="448" y="797" width="184" height="72" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="540.0" y="828.0" text-anchor="middle" class="small amber">α（Alpha）</text>
+<text x="540.0" y="852.0" text-anchor="middle" class="small amber">拥塞反馈估计</text>
+<text x="340" y="899" text-anchor="middle" class="tiny muted">按算法调整与恢复；实际状态更新及反馈频次取决于实现。</text>
+<text x="340" y="927" text-anchor="middle" class="tiny muted">下一批数据按新的节奏发出，反馈经过时延才改变 S1 入流。</text>
+<text x="340" y="982" text-anchor="middle" class="tiny muted">拥塞位置在交换机；反馈识别和发送限速位于端点。</text>
+<text x="340" y="1005" text-anchor="middle" class="tiny muted">图不规定固定反馈周期、速率参数或每个 CE 都产生 CNP。</text>
+</svg>

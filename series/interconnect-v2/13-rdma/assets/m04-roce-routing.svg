@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1095" viewBox="0 0 680 1095" role="img" aria-labelledby="title desc">
+<title id="title">RoCEv1 的二层边界和 RoCEv2 的 IP 路由</title><desc id="desc">两幅独立示例复用 A/C 经 S1、S2 到 B 的连接。RoCEv1 的 S1/S2 为二层交换机，同一二层网络中 Ethernet 目的 MAC 为 B。RoCEv2 在另一示例中 S2 具有三层路由功能，A 发往 B 时 Ethernet 目的为 S2 入侧下一跳 MAC，S2 转发到 B 时重写二层源和目的 MAC。IP 源和目标在无 NAT 的例子中仍是 A、B；传统 RDMA 目标 QP 不由中间 Ethernet/IP 转发设备重写。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1075" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">二层交换与三层路由，选择的地址不同</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">复用 A/C→S1→S2→B 的拓扑 · 两个独立网络</text>
+<rect x="28" y="94" width="624" height="417" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="126" text-anchor="start" class="label">RoCEv1：同一 Ethernet 二层域</text>
+<rect x="48" y="141" width="274" height="52" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="163.5" text-anchor="middle" class="small blue">RNIC A</text>
+<text x="185.0" y="184.5" text-anchor="middle" class="small blue">源 MAC A</text>
+<rect x="358" y="141" width="274" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="495.0" y="163.5" text-anchor="middle" class="small neutral">RNIC C</text>
+<text x="495.0" y="184.5" text-anchor="middle" class="small neutral">其他业务</text>
+<path d="M185 193V208H250V220" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M495 193V208H430V220" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+<rect x="218" y="222" width="244" height="46" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="252.0" text-anchor="middle" class="small blue">S1 · L2 交换</text>
+<path d="M340 268V312" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="355" y="294" text-anchor="start" class="tiny blue">MAC A → MAC B</text>
+<rect x="218" y="315" width="244" height="46" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="345.0" text-anchor="middle" class="small blue">S2 · L2 交换</text>
+<path d="M340 361V403" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="355" y="385" text-anchor="start" class="tiny blue">MAC A → MAC B</text>
+<rect x="218" y="406" width="244" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="435.0" text-anchor="middle" class="small blue">RNIC B · MAC B</text>
+<text x="340" y="474" text-anchor="middle" class="small muted">二层目的 MAC 指引转发；本例不跨 IP 路由器。</text>
+<text x="340" y="497" text-anchor="middle" class="tiny muted">BTH 中的目标 QP 由目的 RNIC 解释。</text>
+<rect x="28" y="527" width="624" height="485" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="559" text-anchor="start" class="label">RoCEv2：S2 在本例承担三层路由</text>
+<rect x="48" y="574" width="274" height="52" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="596.5" text-anchor="middle" class="small blue">RNIC A</text>
+<text x="185.0" y="617.5" text-anchor="middle" class="small blue">IP A / MAC A</text>
+<rect x="358" y="574" width="274" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="495.0" y="596.5" text-anchor="middle" class="small neutral">RNIC C</text>
+<text x="495.0" y="617.5" text-anchor="middle" class="small neutral">其他业务</text>
+<path d="M185 626V641H250V653" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M495 626V641H430V653" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+<rect x="218" y="655" width="244" height="46" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="685.0" text-anchor="middle" class="small blue">S1 · L2 交换</text>
+<path d="M340 701V752" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="354" y="718" text-anchor="start" class="tiny blue">MAC A →</text>
+<text x="354" y="741" text-anchor="start" class="tiny blue">MAC S2 入侧</text>
+<rect x="218" y="755" width="244" height="52" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340.0" y="788.0" text-anchor="middle" class="label amber">S2 · L3 路由</text>
+<path d="M340 807V857" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="354" y="824" text-anchor="start" class="tiny blue">MAC S2 出侧 →</text>
+<text x="354" y="846" text-anchor="start" class="tiny blue">MAC B</text>
+<rect x="218" y="860" width="244" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="889.0" text-anchor="middle" class="tiny blue">RNIC B · IP B / MAC B</text>
+<path d="M48 625H38V879H215" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#green-arrow)"/>
+<text x="47" y="730" text-anchor="start" class="tiny green">IP A → IP B</text>
+<text x="47" y="752" text-anchor="start" class="tiny green">端到端地址</text>
+<text x="47" y="774" text-anchor="start" class="tiny green">保持（无 NAT）</text>
+<text x="340" y="936" text-anchor="middle" class="small muted">S2 重封装二层下一跳；IP 源和目的仍为 A、B。</text>
+<text x="340" y="960" text-anchor="middle" class="small muted">路由器处理 IP 转发，不负责 RDMA QP 的进度。</text>
+<text x="340" y="991" text-anchor="middle" class="tiny muted">C 的目的与后续转发省略；图中仅追踪 A 的业务。</text>
+<text x="340" y="1046" text-anchor="middle" class="tiny muted">蓝线：承载与逐跳转发；绿虚线：端到端 IP 地址关系。</text>
+<text x="340" y="1069" text-anchor="middle" class="tiny muted">图中不表示所有设备必然支持任意路径。</text>
+</svg>
