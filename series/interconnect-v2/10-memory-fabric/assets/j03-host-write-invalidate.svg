@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="796" viewBox="0 0 800 796" role="img" aria-labelledby="title desc">
+  <title id="title">CPU 从共享读者变成写者，先撤销设备的共享读权限</title>
+  <desc id="desc">初始核 C、设备 A 均处于 S且 y=7，主机 DRAM同为7。CPU 准备将 y 修改为8，HA 发出 H2D Req SnpInv(UQID0x31)，设备 A 撤销旧行，S变为I；然后通过 D2H Rsp RspIHitSE(UQID0x31)确认已清除干净副本。HA 确认相关权限已协调后，让 C 完成写入，核 C 进入 M，y=8，而 DRAM可暂时仍保留旧值7。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="776" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="47" text-anchor="middle" class="title">CPU 想写入，设备旧读权限必须先撤销</text>
+  <rect x="28" y="70" width="744" height="97" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="102" text-anchor="start" class="heading muted">开始：C 和 A 共享内存行（y = 7）</text>
+  <rect x="44" y="114" width="222" height="42" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="155.0" y="142.0" text-anchor="middle" class="small green">核 C：S · 7</text>
+  <rect x="289" y="114" width="222" height="42" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="400.0" y="142.0" text-anchor="middle" class="small blue">设备 A：S · 7</text>
+  <rect x="534" y="114" width="222" height="42" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="645.0" y="142.0" text-anchor="middle" class="small muted">主机 DRAM：7</text>
+  <rect x="29" y="189" width="182" height="72" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="120.0" y="217.5" text-anchor="middle" class="label">CPU 核 C</text>
+  <text x="120.0" y="246.5" text-anchor="middle" class="small">本地 Cache</text>
+  <path d="M120 261V641" fill="none" stroke="#526d82" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <rect x="309" y="189" width="182" height="72" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400.0" y="217.5" text-anchor="middle" class="label">主机 HA</text>
+  <text x="400.0" y="246.5" text-anchor="middle" class="small">一致性协调</text>
+  <path d="M400 261V641" fill="none" stroke="#526d82" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <rect x="589" y="189" width="182" height="72" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="680.0" y="217.5" text-anchor="middle" class="label">设备 A</text>
+  <text x="680.0" y="246.5" text-anchor="middle" class="small">Type 1 · Cache</text>
+  <path d="M680 261V641" fill="none" stroke="#526d82" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <text x="260.0" y="289" text-anchor="middle" class="small blue">CPU Store y = 8</text>
+  <path d="M120 301H400" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <text x="260" y="327" text-anchor="middle" class="small muted">申请写权限（主机内部）</text>
+  <text x="540.0" y="340" text-anchor="middle" class="small amber">H2D Req · SnpInv</text>
+  <path d="M400 369H680" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+  <text x="540" y="360" text-anchor="middle" class="mono amber">UQID 0x31</text>
+  <rect x="600" y="388" width="160" height="65" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="680.0" y="413.0" text-anchor="middle" class="label amber">设备撤销权限</text>
+  <text x="680.0" y="442.0" text-anchor="middle" class="num">S → I</text>
+  <text x="540.0" y="477" text-anchor="middle" class="small amber">D2H Rsp · RspIHitSE</text>
+  <path d="M680 507H400" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+  <text x="540" y="497" text-anchor="middle" class="mono amber">UQID 0x31</text>
+  <rect x="305" y="522" width="190" height="60" rx="9" fill="#fff" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="400.0" y="544.5" text-anchor="middle" class="small amber">确认失效完成</text>
+  <text x="400.0" y="573.5" text-anchor="middle" class="small">协调权限</text>
+  <text x="260.0" y="606" text-anchor="middle" class="small green">允许 C 写入</text>
+  <path d="M400 618H120" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <rect x="40" y="629" width="160" height="42" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="120.0" y="657.0" text-anchor="middle" class="label green">C · M · 8</text>
+  <rect x="28" y="686" width="744" height="97" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="718" text-anchor="start" class="heading muted">结束：C 是最新数据的责任者；后备 DRAM 还没有更新</text>
+  <rect x="44" y="730" width="222" height="42" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="155.0" y="758.0" text-anchor="middle" class="small green">核 C：M · 8</text>
+  <rect x="289" y="730" width="222" height="42" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="400.0" y="758.0" text-anchor="middle" class="small muted">设备 A：I · —</text>
+  <rect x="534" y="730" width="222" height="42" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="645.0" y="758.0" text-anchor="middle" class="small muted">主机 DRAM：7（陈旧）</text>
+</svg>

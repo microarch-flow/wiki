@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="805" viewBox="0 0 800 805" role="img" aria-labelledby="title desc">
+  <title id="title">设备 A 读取并缓存主机数据时，必须获得相应缓存状态</title>
+  <desc id="desc">主机 H 的 CPU 核 C 处于 S，持有 y=7，设备 A 为 I，主机 DRAM 存储7。A 为缓存行 HPA 0x1000 发出 D2H Req RdShared，CQID=0x21；HA 协调现有副本。在示例中，主机先以 H2D Data 返回包含 y=7 的64 B行，再以 H2D Rsp GO-S 返回状态授权，两条消息使用相同 CQID。A 选择等齐数据和 GO 后安装有效 S 副本；规范允许符合条件的读数据在 GO 前使用，并不因此授权保留或写入。最终 C/A 都为 S且 y=7，DRAM仍为7。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="785" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="47" text-anchor="middle" class="title">设备取得数据，还需要确定缓存权限</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">主机本地 64 B 行 HPA 0x1000；y @ 0x1008 = 7</text>
+  <rect x="28" y="98" width="744" height="97" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="130" text-anchor="start" class="heading muted">开始：核 C 已保存可读副本，设备 A 尚无副本</text>
+  <rect x="44" y="142" width="222" height="42" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="155.0" y="170.0" text-anchor="middle" class="small green">核 C：S · 7</text>
+  <rect x="289" y="142" width="222" height="42" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="400.0" y="170.0" text-anchor="middle" class="small muted">设备 A：I · —</text>
+  <rect x="534" y="142" width="222" height="42" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="645.0" y="170.0" text-anchor="middle" class="small muted">主机 DRAM：7</text>
+  <rect x="29" y="215" width="182" height="72" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="120.0" y="243.5" text-anchor="middle" class="label">CPU 核 C</text>
+  <text x="120.0" y="272.5" text-anchor="middle" class="small">本地 Cache</text>
+  <path d="M120 287V611" fill="none" stroke="#526d82" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <rect x="309" y="215" width="182" height="72" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400.0" y="243.5" text-anchor="middle" class="label">主机 HA</text>
+  <text x="400.0" y="272.5" text-anchor="middle" class="small">一致性协调</text>
+  <path d="M400 287V611" fill="none" stroke="#526d82" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <rect x="589" y="215" width="182" height="72" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="680.0" y="243.5" text-anchor="middle" class="label">设备 A</text>
+  <text x="680.0" y="272.5" text-anchor="middle" class="small">Type 1 · Cache</text>
+  <path d="M680 287V611" fill="none" stroke="#526d82" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <text x="540.0" y="306" text-anchor="middle" class="small blue">D2H Req · RdShared</text>
+  <path d="M680 329H400" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <text x="540" y="354" text-anchor="middle" class="mono blue">CQID 0x21 · HPA 0x1000</text>
+  <rect x="292" y="369" width="216" height="75" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400.0" y="399.0" text-anchor="middle" class="label">确认最新行数据</text>
+  <text x="400.0" y="428.0" text-anchor="middle" class="small muted">保留 C 的读权限</text>
+  <text x="540.0" y="470" text-anchor="middle" class="small green">H2D Data · CQID 0x21</text>
+  <path d="M400 482H680" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="540" y="509" text-anchor="middle" class="small green">64 B，含 y = 7</text>
+  <text x="540.0" y="541" text-anchor="middle" class="small blue">H2D Rsp · GO-S</text>
+  <path d="M400 569H680" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <text x="540" y="561" text-anchor="middle" class="mono blue">CQID 0x21</text>
+  <rect x="600" y="579" width="160" height="42" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="680.0" y="607.0" text-anchor="middle" class="label green">安装 S · 7</text>
+  <rect x="28" y="637" width="744" height="97" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="669" text-anchor="start" class="heading muted">结束：C 和 A 都持有可读的共享副本</text>
+  <rect x="44" y="681" width="222" height="42" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="155.0" y="709.0" text-anchor="middle" class="small green">核 C：S · 7</text>
+  <rect x="289" y="681" width="222" height="42" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="400.0" y="709.0" text-anchor="middle" class="small blue">设备 A：S · 7</text>
+  <rect x="534" y="681" width="222" height="42" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="645.0" y="709.0" text-anchor="middle" class="small muted">主机 DRAM：7</text>
+  <text x="400" y="762" text-anchor="middle" class="small muted">图中缓存安装等数据与 GO 两者；规范允许符合条件的数据先消费。</text>
+</svg>
