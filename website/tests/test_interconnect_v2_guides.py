@@ -263,6 +263,30 @@ class InterconnectV2GuideTests(unittest.TestCase):
             (),
         )
 
+    def test_framing_and_error_detection_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "04-link-reliability", "链路可靠传输",
+            "d01-framing-and-error-detection", "接收端怎样判断数据的边界和内容是否正确？",
+            ("framing-and-alignment.svg", "crc-detection.svg", "link-integrity-scope.svg"),
+            (),
+        )
+
+        # The toy format is a 2-bit link sequence, 8-bit data and CRC-3.
+        def remainder(word):
+            value = int(word, 2)
+            for bit in range(len(word) - 1, 2, -1):
+                if value & (1 << bit):
+                    value ^= 0b1011 << (bit - 3)
+            return f"{value:03b}"
+
+        frames = (("0010110010", "110"), ("0110100101", "011"),
+                  ("1000111100", "110"))
+        for data, crc in frames:
+            self.assertEqual(remainder(data + "000"), crc)
+            self.assertEqual(remainder(data + crc), "000")
+        self.assertEqual(remainder("0110110101011"), "001")
+        self.assertEqual(remainder("0110100100000"), "000")
+
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
         relative = PREFIX + f"{route}/{slug}/"
         url = "https://site.invalid/" + relative

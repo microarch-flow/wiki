@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="344" viewBox="0 0 756 344" role="img" aria-labelledby="title desc">
+<title id="title">固定长度不等于已经找到正确边界</title><desc id="desc">R1 连续发送三个 13 bit 帧。已知第一位，R2按13 bit计数；若从第二位起计数，第一次取出的13 bit跨越F0与F1边界。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.bit{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:16px;font-weight:600}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="2" y="2" width="752" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="378.0" y="32" class="title" text-anchor="middle">同一连续 bit 序列，起点不同就会分出不同的帧</text>
+<text x="378.0" y="58" class="note gray" text-anchor="middle">R1 发送 → R2 接收；假设每个 bit 均未翻转</text>
+<rect x="140" y="73" width="20" height="16" rx="3" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="167" y="86" class="note blue" text-anchor="start">序号 · 2 bit</text>
+<rect x="332" y="73" width="20" height="16" rx="3" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="359" y="86" class="note green" text-anchor="start">数据 · 8 bit</text>
+<rect x="524" y="73" width="20" height="16" rx="3" fill="#fff0d9" stroke="#dcab66" stroke-width="1.2"/>
+<text x="551" y="86" class="note orange" text-anchor="start">CRC · 3 bit</text>
+<text x="156.5" y="115" class="label" text-anchor="middle">F0 · 13 bit</text>
+<rect x="46" y="125" width="17" height="32" rx="0" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1"/>
+<text x="54.5" y="146.0" class="bit blue" text-anchor="middle">0</text>
+<rect x="63" y="125" width="17" height="32" rx="0" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1"/>
+<text x="71.5" y="146.0" class="bit blue" text-anchor="middle">0</text>
+<rect x="80" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="88.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="97" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="105.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="114" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="122.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="131" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="139.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="148" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="156.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="165" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="173.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="182" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="190.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="199" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="207.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="216" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="224.5" y="146.0" class="bit orange" text-anchor="middle">1</text>
+<rect x="233" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="241.5" y="146.0" class="bit orange" text-anchor="middle">1</text>
+<rect x="250" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="258.5" y="146.0" class="bit orange" text-anchor="middle">0</text>
+<line x1="46" y1="118" x2="46" y2="273" stroke="#9caebb" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="377.5" y="115" class="label" text-anchor="middle">F1 · 13 bit</text>
+<rect x="267" y="125" width="17" height="32" rx="0" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1"/>
+<text x="275.5" y="146.0" class="bit blue" text-anchor="middle">0</text>
+<rect x="284" y="125" width="17" height="32" rx="0" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1"/>
+<text x="292.5" y="146.0" class="bit blue" text-anchor="middle">1</text>
+<rect x="301" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="309.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="318" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="326.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="335" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="343.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="352" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="360.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="369" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="377.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="386" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="394.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="403" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="411.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="420" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="428.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="437" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="445.5" y="146.0" class="bit orange" text-anchor="middle">0</text>
+<rect x="454" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="462.5" y="146.0" class="bit orange" text-anchor="middle">1</text>
+<rect x="471" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="479.5" y="146.0" class="bit orange" text-anchor="middle">1</text>
+<line x1="267" y1="118" x2="267" y2="273" stroke="#9caebb" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="598.5" y="115" class="label" text-anchor="middle">F2 · 13 bit</text>
+<rect x="488" y="125" width="17" height="32" rx="0" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1"/>
+<text x="496.5" y="146.0" class="bit blue" text-anchor="middle">1</text>
+<rect x="505" y="125" width="17" height="32" rx="0" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1"/>
+<text x="513.5" y="146.0" class="bit blue" text-anchor="middle">0</text>
+<rect x="522" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="530.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="539" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="547.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="556" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="564.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="573" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="581.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="590" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="598.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="607" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="615.5" y="146.0" class="bit green" text-anchor="middle">1</text>
+<rect x="624" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="632.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="641" y="125" width="17" height="32" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1"/>
+<text x="649.5" y="146.0" class="bit green" text-anchor="middle">0</text>
+<rect x="658" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="666.5" y="146.0" class="bit orange" text-anchor="middle">1</text>
+<rect x="675" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="683.5" y="146.0" class="bit orange" text-anchor="middle">1</text>
+<rect x="692" y="125" width="17" height="32" rx="0" fill="#fff0d9" stroke="#dcab66" stroke-width="1"/>
+<text x="700.5" y="146.0" class="bit orange" text-anchor="middle">0</text>
+<line x1="488" y1="118" x2="488" y2="273" stroke="#9caebb" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="709" y1="118" x2="709" y2="185" stroke="#9caebb" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="54.5" y="175" class="tiny gray" text-anchor="middle">1</text>
+<text x="258.5" y="175" class="tiny gray" text-anchor="middle">13</text>
+<text x="275.5" y="175" class="tiny gray" text-anchor="middle">14</text>
+<text x="479.5" y="175" class="tiny gray" text-anchor="middle">26</text>
+<text x="496.5" y="175" class="tiny gray" text-anchor="middle">27</text>
+<text x="700.5" y="175" class="tiny gray" text-anchor="middle">39</text>
+<text x="46" y="200" class="label green" text-anchor="start">正确起点：从第 1 位开始计数</text>
+<rect x="46" y="211" width="221" height="30" rx="4" fill="#edf7f1" stroke="#168260" stroke-width="2"/>
+<text x="156.5" y="231" class="label green" text-anchor="middle">R2 取出 F0</text>
+<rect x="267" y="211" width="221" height="30" rx="4" fill="#edf7f1" stroke="#168260" stroke-width="2"/>
+<text x="377.5" y="231" class="label green" text-anchor="middle">R2 取出 F1</text>
+<rect x="488" y="211" width="221" height="30" rx="4" fill="#edf7f1" stroke="#168260" stroke-width="2"/>
+<text x="598.5" y="231" class="label green" text-anchor="middle">R2 取出 F2</text>
+<text x="46" y="268" class="label red" text-anchor="start">错位起点：从第 2 位开始计数</text>
+<rect x="63" y="279" width="221" height="30" rx="4" fill="#fde8e7" stroke="#c95353" stroke-width="2"/>
+<text x="173.5" y="299" class="label red" text-anchor="middle">第 2～14 位</text>
+<line x1="292" y1="294" x2="338" y2="294" stroke="#627d98" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="350" y="299" class="label red" text-anchor="start">跨过原 F0/F1 边界</text>
+<text x="46" y="329" class="note gray" text-anchor="start">两次都数到 13 bit；只有正确起点能还原原帧。</text>
+</svg>

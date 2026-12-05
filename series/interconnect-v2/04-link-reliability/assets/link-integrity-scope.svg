@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" role="img" aria-labelledby="title desc">
+<title id="title">逐跳 CRC 检查的覆盖范围</title><desc id="desc">端到端事务从C到M。R1为F1生成CRC，经所选链路到R2检查。生成之前的错误或检查之后的新错误不由本次CRC发现，局部接收通过不是目标事务完成。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.bit{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:16px;font-weight:600}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="2" y="2" width="676" height="296" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="340.0" y="31" class="title" text-anchor="middle">逐跳完整性检查不是端到端事务保证</text>
+<text x="340.0" y="58" class="note gray" text-anchor="middle">一笔事务可能通过多条链路到达目标</text>
+<rect x="180" y="82" width="320" height="116" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="340" y="103" class="label green" text-anchor="middle">本次 CRC 检查覆盖的区间</text>
+<rect x="30" y="122" width="69" height="49" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="64.5" y="144" class="label blue" text-anchor="middle">C</text>
+<text x="64.5" y="160" class="tiny blue" text-anchor="middle">发起</text>
+<rect x="186" y="122" width="95" height="49" rx="7" fill="#ffffff" stroke="#168260" stroke-width="1.2"/>
+<text x="233.5" y="143" class="label green" text-anchor="middle">R1</text>
+<text x="233.5" y="159" class="tiny green" text-anchor="middle">生成 CRC</text>
+<rect x="399" y="122" width="94" height="49" rx="7" fill="#ffffff" stroke="#168260" stroke-width="1.2"/>
+<text x="446" y="143" class="label green" text-anchor="middle">R2</text>
+<text x="446" y="159" class="tiny green" text-anchor="middle">检查 CRC</text>
+<rect x="583" y="122" width="67" height="49" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="616.5" y="144" class="label blue" text-anchor="middle">M</text>
+<text x="616.5" y="160" class="tiny blue" text-anchor="middle">目标</text>
+<line x1="99" y1="147" x2="186" y2="147" stroke="#627d98" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="281" y1="147" x2="399" y2="147" stroke="#168260" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="493" y1="147" x2="583" y2="147" stroke="#627d98" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="340" y="137" class="label green" text-anchor="middle">F1</text>
+<text x="340" y="166" class="tiny green" text-anchor="middle">码字传输</text>
+<text x="142" y="184" class="tiny red" text-anchor="middle">生成前</text>
+<text x="536" y="184" class="tiny red" text-anchor="middle">检查后</text>
+<line x1="142" y1="170" x2="142" y2="150" stroke="#c95353" stroke-width="1.7"/>
+<line x1="136" y1="175" x2="148" y2="175" stroke="#c95353" stroke-width="1.7"/>
+<line x1="536" y1="170" x2="536" y2="150" stroke="#c95353" stroke-width="1.7"/>
+<line x1="530" y1="175" x2="542" y2="175" stroke="#c95353" stroke-width="1.7"/>
+<text x="17" y="218" class="note red" text-anchor="start">生成前已有错误</text>
+<text x="17" y="240" class="tiny red" text-anchor="start">→ 可能为错误值生成合法 CRC</text>
+<text x="663" y="218" class="note red" text-anchor="end">检查后又发生错误</text>
+<text x="663" y="240" class="tiny red" text-anchor="end">→ 本次 CRC 已不能检查到</text>
+<line x1="50" y1="259" x2="630" y2="259" stroke="#79a7d0" stroke-width="1.5"/>
+<line x1="50" y1="253" x2="50" y2="265" stroke="#79a7d0" stroke-width="1.5"/>
+<line x1="630" y1="253" x2="630" y2="265" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="340.0" y="283" class="note blue" text-anchor="middle">事务完成由端点和上层协议规定（此处不表示完成时刻）</text>
+</svg>
