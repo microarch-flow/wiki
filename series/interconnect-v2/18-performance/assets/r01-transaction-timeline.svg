@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780" role="img" aria-labelledby="title desc">
+<title id="title">没有竞争的一次读取：从接纳到返回完成的 20 ns 时间</title>
+<desc id="desc">教学存储转发算例：每条链路容量 16 B/ns，传播延迟 1 ns，完整请求 16 B，完整响应 32 B，交换处理每次 1 ns，M 服务 1 ns。请求发送区间分别为 [0,1)、[3,4)、[6,7)，完整到达下游时刻为 2、5、8；响应发送区间为 [9,11)、[13,15)、[17,19)，完整到达下游时刻为 12、16、20。R1、R2 处理的四个区间为 [2,3)、[5,6)、[12,13)、[16,17)，目标服务 [8,9)。没有排队。浅灰虚线块表示末位发送结束后直到完整到达的传播尾段，传播在链路发送中已经同时发生。</desc>
+<defs><style>
+text {font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.note{font-size:19px}.small{font-size:17px}.tiny{font-size:15px}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#6b3d9b}
+</style><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087759"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#829ab1"/></marker></defs>
+<rect x="10" y="10" width="1100" height="760" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="560" y="48" class="title" text-anchor="middle">一次无竞争的读取：为什么仍需 20 ns？</text>
+<text x="560" y="80" class="note gray" text-anchor="middle">逐跳存储转发，16 B 请求、32 B 响应，每方向 16 B/ns，传播 1 ns/跳</text>
+<rect x="30" y="96" width="1060" height="43" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="45" y="108" width="28" height="18" rx="3" fill="#145b9c"/><text x="82" y="123" class="small">请求发送</text>
+<rect x="230" y="108" width="28" height="18" rx="3" fill="#087759"/><text x="267" y="123" class="small">响应发送</text>
+<rect x="415" y="108" width="28" height="18" rx="3" fill="#e2e8f0" stroke="#829ab1" stroke-dasharray="4 3"/><text x="452" y="123" class="small">末位传播尾段</text>
+<rect x="663" y="108" width="28" height="18" rx="3" fill="#8a67b0"/><text x="700" y="123" class="small">交换处理</text>
+<rect x="859" y="108" width="28" height="18" rx="3" fill="#c27c2b"/><text x="896" y="123" class="small">目标服务</text>
+<rect x="30" y="151" width="1060" height="528" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="35" y="177" class="small gray">资源 / 事件</text><text x="1053" y="176" class="tiny gray">ns</text>
+<path d="M240 180V671" stroke="#879cb0" stroke-width="1.5" /><text x="240" y="174" class="small" text-anchor="middle">0</text>
+<path d="M280 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="280" y="174" class="small" text-anchor="middle">1</text>
+<path d="M320 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="320" y="174" class="small" text-anchor="middle">2</text>
+<path d="M360 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="360" y="174" class="small" text-anchor="middle">3</text>
+<path d="M400 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="400" y="174" class="small" text-anchor="middle">4</text>
+<path d="M440 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="440" y="174" class="small" text-anchor="middle">5</text>
+<path d="M480 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="480" y="174" class="small" text-anchor="middle">6</text>
+<path d="M520 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="520" y="174" class="small" text-anchor="middle">7</text>
+<path d="M560 180V671" stroke="#879cb0" stroke-width="1.5" /><text x="560" y="174" class="small" text-anchor="middle">8</text>
+<path d="M600 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="600" y="174" class="small" text-anchor="middle">9</text>
+<path d="M640 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="640" y="174" class="small" text-anchor="middle">10</text>
+<path d="M680 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="680" y="174" class="small" text-anchor="middle">11</text>
+<path d="M720 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="720" y="174" class="small" text-anchor="middle">12</text>
+<path d="M760 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="760" y="174" class="small" text-anchor="middle">13</text>
+<path d="M800 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="800" y="174" class="small" text-anchor="middle">14</text>
+<path d="M840 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="840" y="174" class="small" text-anchor="middle">15</text>
+<path d="M880 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="880" y="174" class="small" text-anchor="middle">16</text>
+<path d="M920 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="920" y="174" class="small" text-anchor="middle">17</text>
+<path d="M960 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="960" y="174" class="small" text-anchor="middle">18</text>
+<path d="M1000 180V671" stroke="#dce5ed" stroke-width="1" stroke-dasharray="4 3"/><text x="1000" y="174" class="small" text-anchor="middle">19</text>
+<path d="M1040 180V671" stroke="#879cb0" stroke-width="1.5" /><text x="1040" y="174" class="small" text-anchor="middle">20</text>
+<path d="M40 223H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="214" class="label">R0 → R1</text>
+<rect x="240" y="194" width="40" height="25" rx="4" fill="#145b9c"/>
+<rect x="280" y="194" width="40" height="25" rx="3" fill="#e2e8f0" stroke="#829ab1" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="320" cy="206.5" r="5" fill="#243b53" stroke="#fff" stroke-width="1.5"/>
+<path d="M40 268H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="259" class="label">R1 交换</text>
+<rect x="320" y="239" width="40" height="25" rx="4" fill="#8a67b0"/>
+<path d="M40 313H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="304" class="label">R1 → R2</text>
+<rect x="360" y="284" width="40" height="25" rx="4" fill="#145b9c"/>
+<rect x="400" y="284" width="40" height="25" rx="3" fill="#e2e8f0" stroke="#829ab1" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="440" cy="296.5" r="5" fill="#243b53" stroke="#fff" stroke-width="1.5"/>
+<path d="M40 358H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="349" class="label">R2 交换</text>
+<rect x="440" y="329" width="40" height="25" rx="4" fill="#8a67b0"/>
+<path d="M40 403H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="394" class="label">R2 → R6</text>
+<rect x="480" y="374" width="40" height="25" rx="4" fill="#145b9c"/>
+<rect x="520" y="374" width="40" height="25" rx="3" fill="#e2e8f0" stroke="#829ab1" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="560" cy="386.5" r="5" fill="#243b53" stroke="#fff" stroke-width="1.5"/>
+<path d="M40 448H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="439" class="label">M 目标服务</text>
+<rect x="560" y="419" width="40" height="25" rx="4" fill="#c27c2b"/>
+<path d="M40 493H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="484" class="label">R6 → R2</text>
+<rect x="600" y="464" width="80" height="25" rx="4" fill="#087759"/>
+<rect x="680" y="464" width="40" height="25" rx="3" fill="#e2e8f0" stroke="#829ab1" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="720" cy="476.5" r="5" fill="#243b53" stroke="#fff" stroke-width="1.5"/>
+<path d="M40 538H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="529" class="label">R2 交换</text>
+<rect x="720" y="509" width="40" height="25" rx="4" fill="#8a67b0"/>
+<path d="M40 583H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="574" class="label">R2 → R1</text>
+<rect x="760" y="554" width="80" height="25" rx="4" fill="#087759"/>
+<rect x="840" y="554" width="40" height="25" rx="3" fill="#e2e8f0" stroke="#829ab1" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="880" cy="566.5" r="5" fill="#243b53" stroke="#fff" stroke-width="1.5"/>
+<path d="M40 628H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="619" class="label">R1 交换</text>
+<rect x="880" y="599" width="40" height="25" rx="4" fill="#8a67b0"/>
+<path d="M40 673H1070" stroke="#edf2f6" stroke-width="1"/>
+<text x="50" y="664" class="label">R1 → R0</text>
+<rect x="920" y="644" width="80" height="25" rx="4" fill="#087759"/>
+<rect x="1000" y="644" width="40" height="25" rx="3" fill="#e2e8f0" stroke="#829ab1" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1040" cy="656.5" r="5" fill="#243b53" stroke="#fff" stroke-width="1.5"/>
+<path d="M240 683V693H1040V683" stroke="#243b53" fill="none" stroke-width="1.8"/>
+<text x="240" y="719" class="note blue" text-anchor="middle">C 接纳</text>
+<text x="1040" y="719" class="note green" text-anchor="end">C 完成</text>
+<text x="640.0" y="719" class="label" text-anchor="middle">完整事务：20 ns（无排队）</text>
+<text x="560" y="740" class="small gray" text-anchor="middle">圆点表示整包到达；传播与发送本可重叠，虚线块仅画出发送结束后的传播尾段。</text>
+</svg>

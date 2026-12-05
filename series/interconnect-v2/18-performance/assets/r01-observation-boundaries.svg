@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="610" viewBox="0 0 960 610" role="img" aria-labelledby="title desc">
+<title id="title">同一项读取在不同边界上产生不同的观察事件</title>
+<desc id="desc">4×4 Mesh 中仅画出前两行：C 在 R0 发起，沿 R0、R1、R2、R6 到达 M；D 在 R1 发起，沿 R1、R2、R3、R7 到达 N；响应沿原路径反向返回。R1 至 R2 及 R2 至 R1 各有 16 B/ns 教学传输容量。释放需求、入口接纳、逐方向链路传输与源端事务完成是四个不同的计数边界。</desc>
+<defs><style>
+text {font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.note{font-size:19px}.small{font-size:17px}.tiny{font-size:15px}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#6b3d9b}
+</style><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087759"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#829ab1"/></marker></defs>
+<rect x="10" y="10" width="940" height="590" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="480" y="48" class="title" text-anchor="middle">同一张网络：在哪里计数，决定测量的是什么</text>
+<text x="480" y="78" class="note gray" text-anchor="middle">4×4 Mesh 局部（仅显示前两行） · 两笔读取 · 固定往返路径</text>
+<path d="M187 188H313" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M407 188H533" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M627 188H753" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M187 330H313" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M407 330H533" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M627 330H753" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M140 215V303" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M140 357V375" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M360 215V303" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M360 357V375" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M580 215V303" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M580 357V375" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M800 215V303" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M800 357V375" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M189 180L309 180" stroke="#145b9c" stroke-width="4" stroke-linecap="round" fill="none"  marker-end="url(#blue)"/>
+<path d="M311 199L191 199" stroke="#145b9c" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 4" marker-end="url(#blue)"/>
+<path d="M409 180L529 180" stroke="#b66a18" stroke-width="4" stroke-linecap="round" fill="none"  marker-end="url(#amber)"/>
+<path d="M531 199L411 199" stroke="#b66a18" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 4" marker-end="url(#amber)"/>
+<path d="M629 180L749 180" stroke="#087759" stroke-width="4" stroke-linecap="round" fill="none"  marker-end="url(#green)"/>
+<path d="M751 199L631 199" stroke="#087759" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 4" marker-end="url(#green)"/>
+<path d="M571 217L571 299" stroke="#145b9c" stroke-width="4" stroke-linecap="round" fill="none"  marker-end="url(#blue)"/>
+<path d="M590 302L590 220" stroke="#145b9c" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 4" marker-end="url(#blue)"/>
+<path d="M791 217L791 299" stroke="#087759" stroke-width="4" stroke-linecap="round" fill="none"  marker-end="url(#green)"/>
+<path d="M810 302L810 220" stroke="#087759" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="7 4" marker-end="url(#green)"/>
+<rect x="93" y="161" width="94" height="54" rx="9" fill="#e7f1fc" stroke="#8fb8df" stroke-width="1.5"/><text x="140" y="196" class="label blue" text-anchor="middle">R0</text>
+<rect x="313" y="161" width="94" height="54" rx="9" fill="#e7f6ef" stroke="#8cbcab" stroke-width="1.5"/><text x="360" y="196" class="label green" text-anchor="middle">R1</text>
+<rect x="533" y="161" width="94" height="54" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/><text x="580" y="196" class="label " text-anchor="middle">R2</text>
+<rect x="753" y="161" width="94" height="54" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/><text x="800" y="196" class="label " text-anchor="middle">R3</text>
+<rect x="93" y="303" width="94" height="54" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/><text x="140" y="338" class="label " text-anchor="middle">R4</text>
+<rect x="313" y="303" width="94" height="54" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/><text x="360" y="338" class="label " text-anchor="middle">R5</text>
+<rect x="533" y="303" width="94" height="54" rx="9" fill="#e7f1fc" stroke="#8fb8df" stroke-width="1.5"/><text x="580" y="338" class="label blue" text-anchor="middle">R6</text>
+<rect x="753" y="303" width="94" height="54" rx="9" fill="#e7f6ef" stroke="#8cbcab" stroke-width="1.5"/><text x="800" y="338" class="label green" text-anchor="middle">R7</text>
+<path d="M140 135V159" stroke="#829ab1" stroke-width="1.5"/>
+<text x="140" y="121" class="label blue" text-anchor="middle">C：请求源</text>
+<path d="M360 135V159" stroke="#829ab1" stroke-width="1.5"/>
+<text x="360" y="121" class="label green" text-anchor="middle">D：请求源</text>
+<path d="M580 357V380" stroke="#829ab1" stroke-width="1.5"/>
+<text x="580" y="413" class="label blue" text-anchor="middle">M：目标端</text>
+<path d="M800 357V380" stroke="#829ab1" stroke-width="1.5"/>
+<text x="800" y="413" class="label green" text-anchor="middle">N：目标端</text>
+<rect x="426" y="110" width="116" height="44" rx="7" fill="#fff1da" stroke="#d6af7b"/>
+<text x="484" y="127" class="tiny amber" text-anchor="middle">全双工共享段</text>
+<text x="484" y="145" class="small amber" text-anchor="middle">每向 16 B/ns</text>
+<path d="M484 154V175" fill="none" stroke="#b66a18" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="470" y="240" class="small amber" text-anchor="middle">③ 分方向计数</text>
+<text x="250" y="260" class="note blue" text-anchor="middle">C：① 发起　② 接纳</text>
+<text x="250" y="287" class="note blue" text-anchor="middle">④ 收齐响应完成</text>
+<path d="M140 215V232H154" fill="none" stroke="#829ab1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="480" y="450" class="small" text-anchor="middle">蓝：C 与 M　绿：D 与 N　橙：两路共用　实线→请求　虚线→响应</text>
+<line x1="34" y1="470" x2="926" y2="470" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="25" y="497" class="small gray">各选定边界独立统计；以下仅以源 C 为例（D 同理）</text>
+<rect x="25" y="514" width="220" height="67" rx="8" fill="#e7f1fc"/><text x="135" y="540" class="label blue" text-anchor="middle">① 需求发起</text><text x="135" y="567" class="small" text-anchor="middle">已准备提交的事务</text>
+<rect x="253" y="514" width="220" height="67" rx="8" fill="#e7f1fc"/><text x="363" y="540" class="label blue" text-anchor="middle">② 入口接纳</text><text x="363" y="567" class="small" text-anchor="middle">实际收下的事务</text>
+<rect x="481" y="514" width="220" height="67" rx="8" fill="#fff1da"/><text x="591" y="540" class="label amber" text-anchor="middle">③ 链路传输</text><text x="591" y="567" class="small" text-anchor="middle">该方向传过的字节</text>
+<rect x="709" y="514" width="220" height="67" rx="8" fill="#e7f6ef"/><text x="819" y="540" class="label green" text-anchor="middle">④ 事务完成</text><text x="819" y="567" class="small" text-anchor="middle">源端确认的事务</text>
+</svg>

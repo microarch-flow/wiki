@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" role="img" aria-labelledby="title desc">
+<title id="title">Credit 窗口与链路发送机会</title>
+<desc id="desc">每拍最多一个 16 B Flit，发送后四拍信用复用。两个信用时第0、1、4、5、8、9拍发送；四个信用时每拍均可发送。</desc>
+<rect x="1" y="1" width="798" height="308" rx="15" fill="#f5f6ef" stroke="#c3c8bb"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#233a31">
+<text x="400" y="35" text-anchor="middle" font-size="23" font-weight="bold">同一链路，Credit 窗口不同</text>
+<text x="400" y="60" text-anchor="middle" font-size="15">每拍 1 ns · 每 Flit 16 B · 复用时长 4 ns</text>
+<text x="201" y="90" text-anchor="middle" font-size="14">E0</text>
+<text x="249" y="90" text-anchor="middle" font-size="14">E1</text>
+<text x="297" y="90" text-anchor="middle" font-size="14">E2</text>
+<text x="345" y="90" text-anchor="middle" font-size="14">E3</text>
+<text x="393" y="90" text-anchor="middle" font-size="14">E4</text>
+<text x="441" y="90" text-anchor="middle" font-size="14">E5</text>
+<text x="489" y="90" text-anchor="middle" font-size="14">E6</text>
+<text x="537" y="90" text-anchor="middle" font-size="14">E7</text>
+<text x="585" y="90" text-anchor="middle" font-size="14">E8</text>
+<text x="633" y="90" text-anchor="middle" font-size="14">E9</text>
+<text x="681" y="90" text-anchor="middle" font-size="14">E10</text>
+<text x="729" y="90" text-anchor="middle" font-size="14">E11</text>
+<text x="20" y="128" font-size="18" font-weight="bold">2 个 Credit</text>
+<rect x="180" y="104" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="201" y="129" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="228" y="104" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="249" y="129" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="276" y="104" width="42" height="37" rx="4" fill="#e4e7de" stroke="#83958b"/>
+<text x="297" y="129" font-size="15" text-anchor="middle" fill="#58645e">—</text>
+<rect x="324" y="104" width="42" height="37" rx="4" fill="#e4e7de" stroke="#83958b"/>
+<text x="345" y="129" font-size="15" text-anchor="middle" fill="#58645e">—</text>
+<rect x="372" y="104" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="393" y="129" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="420" y="104" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="441" y="129" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="468" y="104" width="42" height="37" rx="4" fill="#e4e7de" stroke="#83958b"/>
+<text x="489" y="129" font-size="15" text-anchor="middle" fill="#58645e">—</text>
+<rect x="516" y="104" width="42" height="37" rx="4" fill="#e4e7de" stroke="#83958b"/>
+<text x="537" y="129" font-size="15" text-anchor="middle" fill="#58645e">—</text>
+<rect x="564" y="104" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="585" y="129" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="612" y="104" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="633" y="129" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="660" y="104" width="42" height="37" rx="4" fill="#e4e7de" stroke="#83958b"/>
+<text x="681" y="129" font-size="15" text-anchor="middle" fill="#58645e">—</text>
+<rect x="708" y="104" width="42" height="37" rx="4" fill="#e4e7de" stroke="#83958b"/>
+<text x="729" y="129" font-size="15" text-anchor="middle" fill="#58645e">—</text>
+<text x="180" y="164" font-size="17">每 4 拍发送 2 Flit → 8 GB/s</text>
+<text x="20" y="211" font-size="18" font-weight="bold">4 个 Credit</text>
+<rect x="180" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="201" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="228" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="249" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="276" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="297" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="324" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="345" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="372" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="393" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="420" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="441" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="468" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="489" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="516" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="537" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="564" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="585" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="612" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="633" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="660" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="681" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<rect x="708" y="187" width="42" height="37" rx="4" fill="#3a8067" stroke="#83958b"/>
+<text x="729" y="212" font-size="15" text-anchor="middle" fill="#fff">F</text>
+<text x="180" y="247" font-size="17">每 4 拍发送 4 Flit → 16 GB/s</text>
+<text x="400" y="285" text-anchor="middle" font-size="15">F = 实际发出一个 Flit；— = 信用尚不可用</text></g></svg>
