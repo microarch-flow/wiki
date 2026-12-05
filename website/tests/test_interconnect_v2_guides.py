@@ -254,6 +254,15 @@ class InterconnectV2GuideTests(unittest.TestCase):
             ("c07-forward-progress",),
         )
 
+    def test_multicast_distribution_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "05-multi-endpoint-communication", "多端通信与网内计算",
+            "e01-multicast-distribution", "同一份数据送往多个目的端，必须发送多份吗？",
+            ("multicast-path-comparison.svg", "multicast-branch-datapath.svg",
+             "multicast-link-traffic.svg"),
+            (),
+        )
+
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
         relative = PREFIX + f"{route}/{slug}/"
         url = "https://site.invalid/" + relative

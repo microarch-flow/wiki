@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="544" viewBox="0 0 980 544" role="img" aria-labelledby="title desc">
+<title id="title">源端重复发送与网络内复制的路径比较</title><desc id="desc">4×4 Mesh 的上方两行，行优先编号。T0 从 R0 向 T2、T6、T7 发送同一数据块 X。左图源端发三份单播，R0 至 R1、R1 至 R2 各经三包，R2 至 R6、R2 至 R3、R3 至 R7 各经一包，共九次节点间包传输。右图源端只发一份多播，R2 将数据复制到本地、南向、东向，五条有向节点间链路各经一包。三个目的端各接收一包。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker>
+<marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker>
+<marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="524" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="46" class="title" text-anchor="middle">同一数据块 X：在哪个位置开始复制？</text>
+<text x="490" y="77" class="note" text-anchor="middle">4 × 4 Mesh（仅画上方两行），两种方案均沿 XY 路径</text>
+<path d="M490 96 V474" stroke="#cbd5e1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="119" class="label" text-anchor="middle">① 源端重复发送</text>
+<path d="M102 235 H163" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M217 235 H278" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332 235 H393" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 335 H163" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M217 335 H278" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332 335 H393" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 255 V315" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 255 V315" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M305 255 V315" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M420 255 V315" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 235 H163" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="132" y="226" class="small orange" text-anchor="middle">×3</text>
+<path d="M217 235 H278" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="247" y="226" class="small orange" text-anchor="middle">×3</text>
+<path d="M332 235 H393" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="362" y="226" class="small blue" text-anchor="middle">×1</text>
+<path d="M305 255 V315" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="319" y="292" class="small blue" text-anchor="start">×1</text>
+<path d="M420 255 V315" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="434" y="292" class="small blue" text-anchor="start">×1</text>
+<rect x="48" y="215" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="75" y="242" class="small" text-anchor="middle">R0</text>
+<rect x="163" y="215" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="190" y="242" class="small" text-anchor="middle">R1</text>
+<rect x="278" y="215" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="305" y="242" class="small" text-anchor="middle">R2</text>
+<rect x="393" y="215" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="420" y="242" class="small" text-anchor="middle">R3</text>
+<rect x="48" y="315" width="54" height="40" rx="7" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="75" y="342" class="small" text-anchor="middle">R4</text>
+<rect x="163" y="315" width="54" height="40" rx="7" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="190" y="342" class="small" text-anchor="middle">R5</text>
+<rect x="278" y="315" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="305" y="342" class="small" text-anchor="middle">R6</text>
+<rect x="393" y="315" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="420" y="342" class="small" text-anchor="middle">R7</text>
+<rect x="39" y="145" width="72" height="40" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="75" y="172" class="small blue" text-anchor="middle">T0：X</text>
+<path d="M75 185 V215" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="88" y="205" class="tiny blue" text-anchor="start">×3</text>
+<rect x="269" y="145" width="72" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="305" y="172" class="small green" text-anchor="middle">T2：X</text>
+<path d="M305 215 V185" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="318" y="205" class="tiny green" text-anchor="start">×1</text>
+<rect x="269" y="385" width="72" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="305" y="412" class="small green" text-anchor="middle">T6：X</text>
+<path d="M305 355 V385" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="318" y="375" class="tiny green" text-anchor="start">×1</text>
+<rect x="384" y="385" width="72" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="420" y="412" class="small green" text-anchor="middle">T7：X</text>
+<path d="M420 355 V385" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="433" y="375" class="tiny green" text-anchor="start">×1</text>
+<text x="250" y="463" class="label orange" text-anchor="middle">共 9 次节点间包传输</text>
+<text x="730" y="119" class="label" text-anchor="middle">② 网络内部复制</text>
+<path d="M582 235 H643" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M697 235 H758" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M812 235 H873" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M582 335 H643" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M697 335 H758" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M812 335 H873" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M555 255 V315" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M670 255 V315" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M785 255 V315" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M900 255 V315" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M582 235 H643" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="612" y="226" class="small blue" text-anchor="middle">×1</text>
+<path d="M697 235 H758" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="727" y="226" class="small blue" text-anchor="middle">×1</text>
+<path d="M812 235 H873" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="842" y="226" class="small blue" text-anchor="middle">×1</text>
+<path d="M785 255 V315" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="799" y="292" class="small blue" text-anchor="start">×1</text>
+<path d="M900 255 V315" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="914" y="292" class="small blue" text-anchor="start">×1</text>
+<rect x="528" y="215" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="555" y="242" class="small" text-anchor="middle">R0</text>
+<rect x="643" y="215" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="670" y="242" class="small" text-anchor="middle">R1</text>
+<rect x="758" y="215" width="54" height="40" rx="7" fill="#f9edda" stroke="#b66a18" stroke-width="2"/>
+<text x="785" y="242" class="small" text-anchor="middle">R2</text>
+<rect x="873" y="215" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="900" y="242" class="small" text-anchor="middle">R3</text>
+<rect x="528" y="315" width="54" height="40" rx="7" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="555" y="342" class="small" text-anchor="middle">R4</text>
+<rect x="643" y="315" width="54" height="40" rx="7" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="670" y="342" class="small" text-anchor="middle">R5</text>
+<rect x="758" y="315" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="785" y="342" class="small" text-anchor="middle">R6</text>
+<rect x="873" y="315" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="900" y="342" class="small" text-anchor="middle">R7</text>
+<rect x="519" y="145" width="72" height="40" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="555" y="172" class="small blue" text-anchor="middle">T0：X</text>
+<path d="M555 185 V215" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="568" y="205" class="tiny blue" text-anchor="start">×1</text>
+<rect x="749" y="145" width="72" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="785" y="172" class="small green" text-anchor="middle">T2：X</text>
+<path d="M785 215 V185" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="798" y="205" class="tiny green" text-anchor="start">×1</text>
+<rect x="749" y="385" width="72" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="785" y="412" class="small green" text-anchor="middle">T6：X</text>
+<path d="M785 355 V385" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="798" y="375" class="tiny green" text-anchor="start">×1</text>
+<rect x="864" y="385" width="72" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="900" y="412" class="small green" text-anchor="middle">T7：X</text>
+<path d="M900 355 V385" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="913" y="375" class="tiny green" text-anchor="start">×1</text>
+<text x="730" y="463" class="label blue" text-anchor="middle">共 5 次节点间包传输</text>
+<path d="M51 492 H83" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="95" y="498" class="tiny" text-anchor="start">共享链路上的重复传输</text>
+<path d="M300 492 H332" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="344" y="498" class="tiny" text-anchor="start">数据传输</text>
+<path d="M468 492 H500" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="512" y="498" class="tiny" text-anchor="start">本地交付</text>
+<path d="M650 492 H682" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="694" y="498" class="tiny" text-anchor="start">未使用的 Mesh 连接</text>
+<text x="490" y="525" class="note gray" text-anchor="middle">×n：该方向经过 n 个完整数据包；图中不包含时间顺序。</text>
+</svg>
