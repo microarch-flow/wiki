@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="637" viewBox="0 0 1040 637" role="img" aria-labelledby="title desc">
+<title id="title">网络可达、传输成功、任务恢复，是三个不同的边界</title><desc id="desc">网络层检测故障、撤销失效路径、更新转发表，确认剩余路径可达；传输层面对旧包与操作状态不明确，若会话可继续则按契约恢复，在失败时报告状态、处置旧访问并重建端点；任务层取得成功或失败及数据完整、可见条件，恢复任务状态、重试或明确失败。三层条件不能互相替代，不应把图理解为必然严格的全局时间顺序。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="621" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">网络可达、传输成功、任务恢复，是三个不同的边界</text>
+<rect x="24" y="66" width="992" height="157" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="46" y="96" text-anchor="start" class="heading blue">网络层 · 剩余路径可达</text>
+<rect x="44" y="113" width="214" height="72" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="151.0" y="143.5" text-anchor="middle" class="label" style="fill:#243b53">故障检测</text>
+<text x="151.0" y="168.5" text-anchor="middle" class="small" style="fill:#243b53">链路 / 端口状态</text>
+<path d="M258 149H290" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<rect x="290" y="113" width="214" height="72" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="397.0" y="143.5" text-anchor="middle" class="label" style="fill:#243b53">撤销失效路径</text>
+<text x="397.0" y="168.5" text-anchor="middle" class="small" style="fill:#243b53">选择可用下一跳</text>
+<path d="M504 149H536" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<rect x="536" y="113" width="214" height="72" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="643.0" y="143.5" text-anchor="middle" class="label" style="fill:#243b53">更新转发表</text>
+<text x="643.0" y="168.5" text-anchor="middle" class="small" style="fill:#243b53">传播并安装状态</text>
+<path d="M750 149H782" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<rect x="782" y="113" width="214" height="72" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="889.0" y="143.5" text-anchor="middle" class="label" style="fill:#145b9c">检查新路径</text>
+<text x="889.0" y="168.5" text-anchor="middle" class="small" style="fill:#243b53">能到达目标</text>
+<text x="520" y="209" text-anchor="middle" class="small blue">独立完成条件：新路径可按当前网络状态转发。</text>
+<rect x="24" y="236" width="992" height="157" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="46" y="266" text-anchor="start" class="heading green">传输层 · 重新确定操作状态</text>
+<rect x="44" y="283" width="247" height="72" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="167.5" y="313.5" text-anchor="middle" class="label" style="fill:#243b53">检查旧包与操作</text>
+<text x="167.5" y="338.5" text-anchor="middle" class="small" style="fill:#243b53">是否仍有在途事务</text>
+<rect x="749" y="283" width="247" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="872.5" y="313.5" text-anchor="middle" class="label" style="fill:#0b795c">明确操作结果</text>
+<text x="872.5" y="338.5" text-anchor="middle" class="small" style="fill:#243b53">按契约完成或失败</text>
+<rect x="348" y="282" width="344" height="33" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="520" y="305" text-anchor="middle" class="small green">会话可继续：协议内恢复</text>
+<path d="M291 319H319V298H348" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gray)"/>
+<path d="M692 298H721V319H749" fill="none" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<rect x="348" y="322" width="344" height="33" rx="6" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="520" y="345" text-anchor="middle" class="small amber">操作失败：报错、清理 / 重建</text>
+<path d="M291 319H319V338H348" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gray)"/>
+<path d="M692 338H721V319H749" fill="none" stroke="#a45f0a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="520" y="379" text-anchor="middle" class="small green">独立完成条件：操作结果及旧事务处置满足传输契约。</text>
+<rect x="24" y="406" width="992" height="157" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="46" y="436" text-anchor="start" class="heading amber">任务层 · 恢复计算语义</text>
+<rect x="44" y="453" width="214" height="72" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="151.0" y="483.5" text-anchor="middle" class="label" style="fill:#243b53">获得传输状态</text>
+<text x="151.0" y="508.5" text-anchor="middle" class="small" style="fill:#243b53">成功或失败</text>
+<path d="M258 489H290" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<rect x="290" y="453" width="214" height="72" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="397.0" y="483.5" text-anchor="middle" class="label" style="fill:#243b53">检查数据状态</text>
+<text x="397.0" y="508.5" text-anchor="middle" class="small" style="fill:#243b53">完整 / 可见 / 版本</text>
+<path d="M504 489H536" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<rect x="536" y="453" width="214" height="72" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="643.0" y="483.5" text-anchor="middle" class="label" style="fill:#243b53">重建任务状态</text>
+<text x="643.0" y="508.5" text-anchor="middle" class="small" style="fill:#243b53">选择恢复或重试</text>
+<path d="M750 489H782" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<rect x="782" y="453" width="214" height="72" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="889.0" y="483.5" text-anchor="middle" class="label" style="fill:#a45f0a">任务结果</text>
+<text x="889.0" y="508.5" text-anchor="middle" class="small" style="fill:#243b53">恢复成功或明确失败</text>
+<text x="520" y="549" text-anchor="middle" class="small amber">独立完成条件：成功需数据完整且可消费；失败需上层状态明确。</text>
+<text x="520" y="592" text-anchor="middle" class="small muted">各层可交叠，也可能有不同分支；横向是示意职责，不是必然严格的全局时序。</text>
+<text x="520" y="618" text-anchor="middle" class="label amber">网络路径恢复不等于旧 RDMA 操作已经完成，更不等于计算任务已恢复。</text>
+</svg>

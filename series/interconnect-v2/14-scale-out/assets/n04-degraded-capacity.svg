@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="695" viewBox="0 0 1040 695" role="img" aria-labelledby="title desc">
+<title id="title">剩余路径可达，通信下界怎样变化？</title><desc id="desc">健康情况下，机架内4个25GiB/s节点经2条25GiB/s上联，方向截面50GiB/s；一条上联故障后上限25GiB/s。均衡16MiB的下界由312.5微秒增为625；集中目标B的25GiB/s NIC原本限制625，故障后下界仍625；两节点四卡环形共享NIC每方向6或12MiB下界仍234.375或468.75微秒。另画已成功确认8MiB耗时156.25微秒，故障停顿Δ，恢复后剩8MiB以25GiB/s传312.5微秒，总下界468.75+Δ。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="679" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">剩余路径可达，通信下界怎样变化？</text>
+<rect x="24" y="67" width="992" height="346" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="44" y="98" text-anchor="start" class="heading">同一 16 MiB 或环形流量，比较物理下界（μs）</text>
+<path d="M676 92H718" fill="none" stroke="#145b9c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="729" y="99" text-anchor="start" class="small blue">健康</text>
+<path d="M820 92H862" fill="none" stroke="#a45f0a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="873" y="99" text-anchor="start" class="small amber">一条上联故障</text>
+<text x="355" y="129" text-anchor="middle" class="tiny muted">0</text>
+<text x="645" y="129" text-anchor="middle" class="tiny muted">312.5</text>
+<text x="935" y="129" text-anchor="middle" class="tiny muted">625</text>
+<path d="M355 137V369" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M645 137V369" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M935 137V369" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<text x="45" y="162" text-anchor="start" class="small">16 MiB 均衡跨架</text>
+<rect x="355" y="145" width="290.0" height="12" rx="5" fill="#145b9c"/>
+<text x="653.0" y="157" text-anchor="start" class="tiny blue">312.5</text>
+<rect x="355" y="169" width="580.0" height="12" rx="5" fill="#a45f0a"/>
+<text x="943.0" y="181" text-anchor="start" class="tiny amber">625</text>
+<text x="45" y="220" text-anchor="start" class="small">16 MiB 集中目的 B</text>
+<rect x="355" y="203" width="580.0" height="12" rx="5" fill="#145b9c"/>
+<text x="943.0" y="215" text-anchor="start" class="tiny blue">625</text>
+<rect x="355" y="227" width="580.0" height="12" rx="5" fill="#a45f0a"/>
+<text x="943.0" y="239" text-anchor="start" class="tiny amber">625</text>
+<text x="45" y="278" text-anchor="start" class="small">相邻环（每向 6 MiB）</text>
+<rect x="355" y="261" width="217.5" height="12" rx="5" fill="#145b9c"/>
+<text x="580.5" y="273" text-anchor="start" class="tiny blue">234.375</text>
+<rect x="355" y="285" width="217.5" height="12" rx="5" fill="#a45f0a"/>
+<text x="580.5" y="297" text-anchor="start" class="tiny amber">234.375</text>
+<text x="45" y="336" text-anchor="start" class="small">交错环（每向 12 MiB）</text>
+<rect x="355" y="319" width="435.0" height="12" rx="5" fill="#145b9c"/>
+<text x="798.0" y="331" text-anchor="start" class="tiny blue">468.75</text>
+<rect x="355" y="343" width="435.0" height="12" rx="5" fill="#a45f0a"/>
+<text x="798.0" y="355" text-anchor="start" class="tiny amber">468.75</text>
+<text x="520" y="398" text-anchor="middle" class="tiny muted">前提：剩余链路、NIC 与其他资源足以服务相应流量；只计有效载荷占线。</text>
+<rect x="24" y="433" width="992" height="225" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="465" text-anchor="start" class="heading">中途故障：已确认的 8 MiB 无须重新发送时</text>
+<rect x="45" y="488" width="274" height="83" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="182.0" y="524.0" text-anchor="middle" class="label" style="fill:#0b795c">故障前：50 GiB/s</text>
+<text x="182.0" y="549.0" text-anchor="middle" class="small" style="fill:#243b53">8 MiB / 156.25 μs</text>
+<rect x="329" y="488" width="230" height="83" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="444.0" y="524.0" text-anchor="middle" class="label" style="fill:#a45f0a">暂停及恢复</text>
+<text x="444.0" y="549.0" text-anchor="middle" class="small" style="fill:#243b53">Δ（未知）</text>
+<rect x="569" y="488" width="426" height="83" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="782.0" y="524.0" text-anchor="middle" class="label" style="fill:#145b9c">恢复后：25 GiB/s</text>
+<text x="782.0" y="549.0" text-anchor="middle" class="small" style="fill:#243b53">剩余 8 MiB / 312.5 μs</text>
+<path d="M319 530H329" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gray)"/>
+<path d="M559 530H569" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gray)"/>
+<text x="520" y="604" text-anchor="middle" class="label amber">本例总下界 ≥ 156.25 + Δ + 312.5 = 468.75 + Δ（μs）</text>
+<text x="520" y="635" text-anchor="middle" class="tiny muted">已确认部分不重传，暂停期不推进载荷，恢复后无额外瓶颈；阶段长度不按比例。</text>
+<text x="520" y="681" text-anchor="middle" class="tiny muted">计算的是带明确条件的下界；除明确列出的 Δ 外，不计其他重试、同步及任务恢复开销。</text>
+</svg>

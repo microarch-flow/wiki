@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1000" viewBox="0 0 1040 1000" role="img" aria-labelledby="title desc">
+<title id="title">故障出现在哪里，决定哪些端点仍然可达</title><desc id="desc">同一个8节点双叶双脊教学拓扑。Rack0 A/C/D/E接Leaf0，Rack1 B/F/G/H接Leaf1，每Leaf各有独立链路连S0/S1，每向25GiB/s。独立情景1 Leaf0到S0的链路故障但S1可达，截面上界50变25；情景2 Leaf0整机故障，Rack0四节点外部接入全部中断，节点内部未必损坏；情景3 NIC A故障，A0与A1共用该NIC故均不能经此出口通信，其他节点未必受影响。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="984" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">故障出现在哪里，决定哪些端点仍然可达</text>
+<rect x="24" y="64" width="992" height="275" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="95" text-anchor="start" class="heading">情形 1：只坏一条 Leaf0–S0 链路</text>
+<rect x="38" y="112" width="294" height="182" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="708" y="112" width="294" height="182" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="183" y="132" text-anchor="middle" class="small blue">Rack 0</text>
+<text x="853" y="132" text-anchor="middle" class="small blue">Rack 1</text>
+<path d="M175 163H231" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M809 163H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 198H231" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M809 198H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 233H231" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M809 233H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 268H231" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M809 268H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321 183H459" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M581 183H719" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321 237H459" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M581 237H719" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="459" y="161" width="122" height="44" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="520.0" y="190.0" text-anchor="middle" class="label" style="fill:#243b53">Spine S0</text>
+<rect x="459" y="215" width="122" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="520.0" y="244.0" text-anchor="middle" class="label" style="fill:#0b795c">Spine S1</text>
+<rect x="231" y="143" width="90" height="151" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="276.0" y="225.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf0</text>
+<rect x="719" y="143" width="90" height="151" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="764.0" y="225.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf1</text>
+<rect x="48" y="149" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="170.0" text-anchor="middle" class="label" style="fill:#243b53">NIC A</text>
+<rect x="865" y="149" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="170.0" text-anchor="middle" class="label" style="fill:#243b53">NIC B</text>
+<rect x="48" y="184" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="205.0" text-anchor="middle" class="label" style="fill:#243b53">NIC C</text>
+<rect x="865" y="184" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="205.0" text-anchor="middle" class="label" style="fill:#243b53">NIC F</text>
+<rect x="48" y="219" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="240.0" text-anchor="middle" class="label" style="fill:#243b53">NIC D</text>
+<rect x="865" y="219" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="240.0" text-anchor="middle" class="label" style="fill:#243b53">NIC G</text>
+<rect x="48" y="254" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="275.0" text-anchor="middle" class="label" style="fill:#243b53">NIC E</text>
+<rect x="865" y="254" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="275.0" text-anchor="middle" class="label" style="fill:#243b53">NIC H</text>
+<path d="M383 172L405 194" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M383 194L405 172" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="394" y="168" text-anchor="middle" class="tiny amber">断链</text>
+<text x="520" y="317" text-anchor="middle" class="small amber">L0 → S1 → L1 仍通：机架间方向容量上界从 50 降为 25 GiB/s。</text>
+<rect x="24" y="363" width="992" height="275" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="394" text-anchor="start" class="heading">情形 2：Leaf0 交换机故障</text>
+<rect x="38" y="411" width="294" height="182" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="708" y="411" width="294" height="182" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="183" y="431" text-anchor="middle" class="small blue">Rack 0</text>
+<text x="853" y="431" text-anchor="middle" class="small blue">Rack 1</text>
+<path d="M175 462H231" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M809 462H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 497H231" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M809 497H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 532H231" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M809 532H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 567H231" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M809 567H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321 482H459" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M581 482H719" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321 536H459" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M581 536H719" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="459" y="460" width="122" height="44" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="520.0" y="489.0" text-anchor="middle" class="label" style="fill:#243b53">Spine S0</text>
+<rect x="459" y="514" width="122" height="44" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="520.0" y="543.0" text-anchor="middle" class="label" style="fill:#243b53">Spine S1</text>
+<rect x="231" y="442" width="90" height="151" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="276.0" y="512.0" text-anchor="middle" class="label" style="fill:#a45f0a">Leaf0</text>
+<text x="276.0" y="537.0" text-anchor="middle" class="small" style="fill:#243b53">故障</text>
+<rect x="719" y="442" width="90" height="151" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="764.0" y="524.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf1</text>
+<rect x="48" y="448" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="469.0" text-anchor="middle" class="label" style="fill:#243b53">NIC A</text>
+<rect x="865" y="448" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="469.0" text-anchor="middle" class="label" style="fill:#243b53">NIC B</text>
+<rect x="48" y="483" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="504.0" text-anchor="middle" class="label" style="fill:#243b53">NIC C</text>
+<rect x="865" y="483" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="504.0" text-anchor="middle" class="label" style="fill:#243b53">NIC F</text>
+<rect x="48" y="518" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="539.0" text-anchor="middle" class="label" style="fill:#243b53">NIC D</text>
+<rect x="865" y="518" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="539.0" text-anchor="middle" class="label" style="fill:#243b53">NIC G</text>
+<rect x="48" y="553" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="574.0" text-anchor="middle" class="label" style="fill:#243b53">NIC E</text>
+<rect x="865" y="553" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="574.0" text-anchor="middle" class="label" style="fill:#243b53">NIC H</text>
+<path d="M266 558L286 578" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M266 578L286 558" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 456L210 468" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 468L210 456" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 491L210 503" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 503L210 491" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 526L210 538" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 538L210 526" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 561L210 573" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M198 573L210 561" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="616" text-anchor="middle" class="small amber">A/C/D/E 外部接入全失；其 NIC、节点内 Scale-up 未必发生故障。</text>
+<rect x="24" y="662" width="992" height="275" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="693" text-anchor="start" class="heading">情形 3：节点 A 唯一的 NIC 故障</text>
+<rect x="38" y="710" width="294" height="182" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="708" y="710" width="294" height="182" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="183" y="730" text-anchor="middle" class="small blue">Rack 0</text>
+<text x="853" y="730" text-anchor="middle" class="small blue">Rack 1</text>
+<path d="M175 761H231" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M809 761H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 796H231" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M809 796H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 831H231" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M809 831H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 866H231" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M809 866H865" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321 781H459" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M581 781H719" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321 835H459" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M581 835H719" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="459" y="759" width="122" height="44" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="520.0" y="788.0" text-anchor="middle" class="label" style="fill:#243b53">Spine S0</text>
+<rect x="459" y="813" width="122" height="44" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="520.0" y="842.0" text-anchor="middle" class="label" style="fill:#243b53">Spine S1</text>
+<rect x="231" y="741" width="90" height="151" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="276.0" y="823.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf0</text>
+<rect x="719" y="741" width="90" height="151" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="764.0" y="823.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf1</text>
+<rect x="48" y="747" width="127" height="28" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="111.5" y="768.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<rect x="865" y="747" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="768.0" text-anchor="middle" class="label" style="fill:#243b53">NIC B</text>
+<rect x="48" y="782" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="803.0" text-anchor="middle" class="label" style="fill:#243b53">NIC C</text>
+<rect x="865" y="782" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="803.0" text-anchor="middle" class="label" style="fill:#243b53">NIC F</text>
+<rect x="48" y="817" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="838.0" text-anchor="middle" class="label" style="fill:#243b53">NIC D</text>
+<rect x="865" y="817" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="838.0" text-anchor="middle" class="label" style="fill:#243b53">NIC G</text>
+<rect x="48" y="852" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="111.5" y="873.0" text-anchor="middle" class="label" style="fill:#243b53">NIC E</text>
+<rect x="865" y="852" width="127" height="28" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="928.5" y="873.0" text-anchor="middle" class="label" style="fill:#243b53">NIC H</text>
+<path d="M196 753L212 769" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M196 769L212 753" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="915" text-anchor="middle" class="small amber">A0/A1 共用 NIC A，均失去此出口；其他节点仍有原网络路径。</text>
+<text x="520" y="962" text-anchor="middle" class="tiny muted">独立的三个情景，不是连续故障；所有物理链路每方向有效 25 GiB/s（教学假设）。</text>
+<text x="520" y="985" text-anchor="middle" class="tiny muted">绿色表示可保留的替代路径，交叉标记表示故障或因故障中断的接入。</text>
+</svg>
