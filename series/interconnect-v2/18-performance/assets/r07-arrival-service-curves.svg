@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="648" viewBox="0 0 1120 648" role="img" aria-labelledby="title desc"><title id="title">有到达包络和服务下界，才能推导条件明确的时延界</title><desc id="desc">确定性网络演算教学流体例。区间长度t大于零时到达包络alpha为128加8t字节、alpha(0)=0；服务曲线beta为16乘max(t-3,0)字节。最大垂直距离在t=3为152B；最大水平距离上确界由t趋于0正侧的alpha=128至beta(11)=128所得11ns。仅在采用兼容的字节统计边界、符合到达约束且系统确实提供相应服务下界时成立，不是任意硬件队列容量证明。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.body{font-size:20px}.note{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#7953a8}.teal{fill:#177e95}.white{fill:#ffffff}
+</style><marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#829ab1"/></marker><marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7953a8"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#177e95"/></marker></defs>
+<rect x="10" y="10" width="1100" height="628" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="560.0" y="47" text-anchor="middle" class="title">有到达包络和服务下界，才能推导条件明确的时延界</text>
+<text x="560.0" y="78" text-anchor="middle" class="note gray">兼容字节统计边界的流体示例：α(0)=0；t&gt;0 时 α(t)=128+8t；β(t)=16·max(t−3,0)</text>
+<rect x="24" y="100" width="1072" height="466" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+<path d="M105 512.0L1048 512.0" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="92" y="518.0" text-anchor="end" class="small gray">0</text>
+<path d="M105 423.54285714285714L1048 423.54285714285714" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="92" y="429.54285714285714" text-anchor="end" class="small gray">64</text>
+<path d="M105 335.0857142857143L1048 335.0857142857143" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="92" y="341.0857142857143" text-anchor="end" class="small gray">128</text>
+<path d="M105 246.62857142857143L1048 246.62857142857143" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="92" y="252.62857142857143" text-anchor="end" class="small gray">192</text>
+<path d="M105 158.17142857142858L1048 158.17142857142858" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="92" y="164.17142857142858" text-anchor="end" class="small gray">256</text>
+<path d="M105.0 125L105.0 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="105.0" y="537" text-anchor="middle" class="small gray">0</text>
+<path d="M222.875 125L222.875 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="222.875" y="537" text-anchor="middle" class="small gray">2</text>
+<path d="M281.8125 125L281.8125 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="281.8125" y="537" text-anchor="middle" class="small gray">3</text>
+<path d="M340.75 125L340.75 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="340.75" y="537" text-anchor="middle" class="small gray">4</text>
+<path d="M458.625 125L458.625 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="458.625" y="537" text-anchor="middle" class="small gray">6</text>
+<path d="M576.5 125L576.5 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="576.5" y="537" text-anchor="middle" class="small gray">8</text>
+<path d="M694.375 125L694.375 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="694.375" y="537" text-anchor="middle" class="small gray">10</text>
+<path d="M753.3125 125L753.3125 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="753.3125" y="537" text-anchor="middle" class="small gray">11</text>
+<path d="M812.25 125L812.25 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="812.25" y="537" text-anchor="middle" class="small gray">12</text>
+<path d="M930.125 125L930.125 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="930.125" y="537" text-anchor="middle" class="small gray">14</text>
+<path d="M1048.0 125L1048.0 512" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="1048.0" y="537" text-anchor="middle" class="small gray">16</text>
+<path d="M105 125L105 512" fill="none" stroke="#829ab1" stroke-width="1.7" stroke-linecap="round"  />
+<path d="M105 512L1048 512" fill="none" stroke="#829ab1" stroke-width="1.7" stroke-linecap="round"  />
+<text x="35" y="120" text-anchor="start" class="small gray">字节 B</text>
+<text x="1040" y="553" text-anchor="end" class="small gray">区间长度 t / ns →</text>
+<path d="M105.0 335.0857142857143L1048.0 158.17142857142858" fill="none" stroke="#145b9c" stroke-width="3.5" stroke-linecap="round"  />
+<path d="M105.0 512.0H281.8125L1048.0 224.51428571428568" fill="none" stroke="#087759" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="105.0" cy="335.0857142857143" r="6" fill="#ffffff" stroke="#145b9c" stroke-width="2.3"/>
+<circle cx="105.0" cy="512.0" r="5" fill="#145b9c" stroke="#ffffff" stroke-width="1.4"/>
+<text x="117.0" y="310.0857142857143" text-anchor="start" class="small blue">α(0+)=128</text>
+<text x="1039.0" y="146.17142857142858" text-anchor="end" class="label blue">到达包络 α</text>
+<text x="1039.0" y="210.51428571428568" text-anchor="end" class="label green">服务下界 β</text>
+<path d="M281.8125 512.0L281.8125 301.9142857142857" fill="none" stroke="#b66a18" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="6 4"  marker-end="url(#arrow-amber)" />
+<circle cx="281.8125" cy="301.9142857142857" r="5" fill="#b66a18" stroke="#ffffff" stroke-width="1.4"/>
+<text x="270.8125" y="289.9142857142857" text-anchor="end" class="small amber">t3：α=152，β=0</text>
+<rect x="116.0" y="411.3642857142857" width="165" height="43" rx="7" fill="#fff1da" stroke="#d6af7b" />
+<text x="198.5" y="438.3642857142857" text-anchor="middle" class="note amber">垂直差 152 B</text>
+<path d="M112.0 335.0857142857143L753.3125 335.0857142857143" fill="none" stroke="#7953a8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 4"  marker-end="url(#arrow-purple)" />
+<circle cx="753.3125" cy="335.0857142857143" r="5.6" fill="#7953a8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="763.3125" y="361.0857142857143" text-anchor="start" class="small purple">β(11)=128</text>
+<rect x="435.04999999999995" y="284.0857142857143" width="260" height="42" rx="7" fill="#f1eafa" stroke="#cbb5de" />
+<text x="565.05" y="311.0857142857143" text-anchor="middle" class="note purple">水平差上确界 11 ns</text>
+<text x="560" y="597" text-anchor="middle" class="label">纵距：最大积压上界 128 + 8×3 = 152 B　｜　横距：最大时延上界 3 + 128/16 = 11 ns</text>
+<text x="560" y="625" text-anchor="middle" class="small gray">两条曲线约束的是区间内的到达量与服务量，不是同一次执行的实测轨迹。</text>
+</svg>

@@ -438,7 +438,7 @@ python series/interconnect-v2/18-performance/examples/r06_exploration.py
 
 若进一步需要评估随机到达条件下的时延分布，或者为特定工作负载建立确定性服务保证，则还需要说明流量和服务的时间约束，以及模型的统计与数学假设。
 
-下一篇将深入这些问题。
+[下一篇：在什么条件下可以预测时延分布或者保证时延上限？（深化）](r07-advanced-traffic-and-queue-models.md)将深入这些问题。
 
 - [上一篇：怎样检验互连模型是否忠实地执行了硬件机制？](r05-model-verification-and-calibration.md)
 - [返回互连性能分析、建模与设计权衡](README.md) · [新版系列导读](../README.md)

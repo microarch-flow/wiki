@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="555" viewBox="0 0 1120 555" role="img" aria-labelledby="title desc"><title id="title">均值的置信区间与时延高分位：不是同一种证据</title><desc id="desc">教学仿真实验独立20次，每次种子1000至1019之一，预热5000个请求，随后测量20000个。重复均值的样本均值3.972693ns，均值约95% t置信区间3.868707至4.076679ns，理论均值4ns。汇总400000个观测，按nearest-rank对Wq+2的样本时延计算p95为15.238640ns、p99为22.878577ns，仅描述观测分布，不是硬上界也不是分位数置信区间。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.body{font-size:20px}.note{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#7953a8}.teal{fill:#177e95}.white{fill:#ffffff}
+</style><marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#829ab1"/></marker><marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7953a8"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#177e95"/></marker></defs>
+<rect x="10" y="10" width="1100" height="535" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="560.0" y="47" text-anchor="middle" class="title">均值的置信区间与时延高分位：不是同一种证据</text>
+<text x="560.0" y="78" text-anchor="middle" class="note gray">20 次独立重复（种子 1000–1019），每次预热 5,000、测量 20,000 个请求</text>
+<rect x="24" y="100" width="500" height="360" rx="10" fill="#ffffff" stroke="#8fb8df" />
+<rect x="542" y="100" width="554" height="360" rx="10" fill="#ffffff" stroke="#cbb5de" />
+<text x="274" y="134" text-anchor="middle" class="label blue">均值：跨重复的统计不确定性</text>
+<text x="274" y="163" text-anchor="middle" class="note gray">平均排队等待 Wq（ns）</text>
+<path d="M65.0 203L65.0 274" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="65.0" y="297" text-anchor="middle" class="small gray">3.8</text>
+<path d="M186.42857142857133 203L186.42857142857133 274" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="186.42857142857133" y="297" text-anchor="middle" class="small gray">3.9</text>
+<path d="M307.85714285714266 203L307.85714285714266 274" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="307.85714285714266" y="297" text-anchor="middle" class="small gray">4.0</text>
+<path d="M429.28571428571354 203L429.28571428571354 274" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="429.28571428571354" y="297" text-anchor="middle" class="small gray">4.1</text>
+<path d="M65 274L490 274" fill="none" stroke="#829ab1" stroke-width="1.3" stroke-linecap="round"  />
+<path d="M148.4299285714288 245L400.96735714285734 245" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round"  />
+<path d="M148.4299285714288 234L148.4299285714288 256" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round"  />
+<path d="M400.96735714285734 234L400.96735714285734 256" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round"  />
+<circle cx="274.6986428571428" cy="245" r="8" fill="#145b9c" stroke="#ffffff" stroke-width="1.4"/>
+<path d="M307.85714285714266 198L307.85714285714266 274" fill="none" stroke="#087759" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"  />
+<text x="316.85714285714266" y="202" text-anchor="start" class="small green">理论 4 ns</text>
+<text x="267.6986428571428" y="229" text-anchor="end" class="small blue">样本均值</text>
+<text x="274" y="334" text-anchor="middle" class="label blue">3.972693 ns</text>
+<text x="274" y="363" text-anchor="middle" class="body">约 95% t 置信区间</text>
+<text x="274" y="393" text-anchor="middle" class="label blue">[3.868707, 4.076679] ns</text>
+<text x="274" y="431" text-anchor="middle" class="small gray">以 20 个重复均值为统计单位。</text>
+<text x="819" y="134" text-anchor="middle" class="label purple">高分位：观测到的慢请求有多慢</text>
+<text x="819" y="163" text-anchor="middle" class="note gray">单请求总时延 Wq + 2 ns</text>
+<path d="M630.0 192L630.0 318" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="630.0" y="340" text-anchor="middle" class="small gray">0</text>
+<path d="M716.0 192L716.0 318" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="716.0" y="340" text-anchor="middle" class="small gray">5</text>
+<path d="M802.0 192L802.0 318" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="802.0" y="340" text-anchor="middle" class="small gray">10</text>
+<path d="M888.0 192L888.0 318" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="888.0" y="340" text-anchor="middle" class="small gray">15</text>
+<path d="M974.0 192L974.0 318" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="974.0" y="340" text-anchor="middle" class="small gray">20</text>
+<path d="M1060.0 192L1060.0 318" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="1060.0" y="340" text-anchor="middle" class="small gray">25</text>
+<text x="570" y="226" text-anchor="start" class="label purple">p95</text>
+<rect x="630" y="207" width="262.104608" height="26" rx="4" fill="#7953a8" stroke="none" />
+<text x="883.104608" y="226" text-anchor="end" class="small white bold">15.238640</text>
+<text x="570" y="291" text-anchor="start" class="label purple">p99</text>
+<rect x="630" y="272" width="393.5115244" height="26" rx="4" fill="#7953a8" stroke="none" />
+<text x="1014.5115244" y="291" text-anchor="end" class="small white bold">22.878577</text>
+<path d="M630 318L1060 318" fill="none" stroke="#829ab1" stroke-width="1.3" stroke-linecap="round"  />
+<text x="819" y="375" text-anchor="middle" class="body">汇总样本 400,000 个，Nearest-rank</text>
+<text x="819" y="405" text-anchor="middle" class="note purple">描述性分位数，未给出分位数置信区间</text>
+<text x="819" y="431" text-anchor="middle" class="small gray">不是可证明的最坏时延上限。</text>
+<rect x="24" y="478" width="1072" height="53" rx="8" fill="#fff1da" stroke="#d6af7b" />
+<text x="560" y="511" text-anchor="middle" class="label amber">左图是均值估计的置信区间；右图是单请求总时延的样本分布摘要。两者不可互换。</text>
+</svg>
