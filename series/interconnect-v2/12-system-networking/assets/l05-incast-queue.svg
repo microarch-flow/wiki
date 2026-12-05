@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="933" viewBox="0 0 680 933" role="img" aria-labelledby="title desc">
+<title id="title">三个入口汇聚到一个出口：六帧如何排队？</title><desc id="desc">S2 p1、p3、p4 各在 E0 和 E1 提交一帧，分别来自 A、D、E，目标 B 的 p2。每槽服务一帧，等待容量不含正在发送的帧。E0 发送 a0，d0、e0 等待。容量 2：E1 发送 d0，e0 和 a1 等待，丢 d1、e1；E2 发送 e0，E3 发送 a1，E4 完成四帧。容量 4：E1 发送 d0，e0、a1、d1、e1 等待；随后顺次发送，E6 完成六帧。最大接纳帧等待分别 2T 与 4T，从到达到完成服务分别最大 3T 与 5T。T 为 88.16 ns 的教学服务预算，不是业务延迟。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.red{fill:#b14949}</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="neutral-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+<marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b14949"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="913" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">三个入口汇聚到一个出口：六帧如何排队？</text>
+<text x="340" y="75" class="small muted" text-anchor="middle">每帧为 1082 B MAC 帧；T = 88.16 ns（服务预算）。</text>
+<rect x="30" y="93" width="620" height="198" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="44" y="111" width="155" height="39" rx="5" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="121.5" y="136" class="tiny blue" text-anchor="middle">A 经 R / p1</text>
+<path d="M200 130.5H254" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="44" y="160" width="155" height="39" rx="5" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="121.5" y="185" class="tiny purple" text-anchor="middle">D / p3</text>
+<path d="M200 179.5H254" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="44" y="209" width="155" height="39" rx="5" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="121.5" y="234" class="tiny green" text-anchor="middle">E / p4</text>
+<path d="M200 228.5H254" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="258" y="104" width="174" height="156" rx="7" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="345" y="137" class="label amber" text-anchor="middle">S2</text>
+<text x="345" y="170" class="small amber" text-anchor="middle">等待队列</text>
+<text x="345" y="200" class="tiny amber" text-anchor="middle">每槽 1 帧服务</text>
+<text x="345" y="230" class="tiny amber" text-anchor="middle">输出 p2</text>
+<path d="M433 181H494" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<rect x="498" y="147" width="135" height="67" rx="7" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="565.5" y="174" class="label green" text-anchor="middle">B / p2</text>
+<text x="565.5" y="201" class="tiny green" text-anchor="middle">100 Gb/s</text>
+<text x="340" y="280" class="tiny muted" text-anchor="middle">三个独立 100 Gb/s 入口，各在 E0 / E1 提交一帧。</text>
+<rect x="30" y="309" width="620" height="96" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="50" y="336" class="small" text-anchor="start">E0：a0、d0、e0；E1：a1、d1、e1</text>
+<text x="50" y="363" class="tiny muted" text-anchor="start">先完成旧服务，再选历史队首；其余按 a、d、e 接纳。</text>
+<text x="50" y="388" class="tiny muted" text-anchor="start">等待槽不含发射中帧；容量不足的候选帧丢弃。</text>
+<rect x="30" y="425" width="620" height="360" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="31" y="426" width="618" height="59" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M91 426L91 784" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M374 426L374 784" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="451" class="small" text-anchor="middle">边沿</text>
+<text x="232" y="448" class="label amber" text-anchor="middle">容量 2</text>
+<text x="232" y="473" class="tiny muted" text-anchor="middle">服务 / 等待</text>
+<text x="511" y="448" class="label green" text-anchor="middle">容量 4</text>
+<text x="511" y="473" class="tiny muted" text-anchor="middle">服务 / 等待</text>
+<path d="M31 486L649 486" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="510" class="small" text-anchor="middle">E0</text>
+<text x="232" y="510" class="tiny amber" text-anchor="middle">a0 | d0 e0</text>
+<text x="511" y="510" class="tiny green" text-anchor="middle">a0 | d0 e0</text>
+<path d="M31 521L649 521" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="545" class="small" text-anchor="middle">E1</text>
+<text x="232" y="545" class="tiny amber" text-anchor="middle">d0 | e0 a1</text>
+<text x="511" y="545" class="tiny green" text-anchor="middle">d0 | e0 a1 d1 e1</text>
+<text x="232" y="568" class="tiny red" text-anchor="middle">丢 d1、e1</text>
+<path d="M31 579L649 579" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="603" class="small" text-anchor="middle">E2</text>
+<text x="232" y="603" class="tiny amber" text-anchor="middle">e0 | a1</text>
+<text x="511" y="603" class="tiny green" text-anchor="middle">e0 | a1 d1 e1</text>
+<path d="M31 614L649 614" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="638" class="small" text-anchor="middle">E3</text>
+<text x="232" y="638" class="tiny amber" text-anchor="middle">a1 | —</text>
+<text x="511" y="638" class="tiny green" text-anchor="middle">a1 | d1 e1</text>
+<path d="M31 649L649 649" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="673" class="small" text-anchor="middle">E4</text>
+<text x="232" y="673" class="tiny amber" text-anchor="middle">— | —（完成4帧）</text>
+<text x="511" y="673" class="tiny green" text-anchor="middle">d1 | e1</text>
+<path d="M31 684L649 684" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="708" class="small" text-anchor="middle">E5</text>
+<text x="232" y="708" class="tiny amber" text-anchor="middle">— | —</text>
+<text x="511" y="708" class="tiny green" text-anchor="middle">e1 | —</text>
+<path d="M31 719L649 719" fill="none" stroke="#627d98" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="743" class="small" text-anchor="middle">E6</text>
+<text x="232" y="743" class="tiny amber" text-anchor="middle">— | —</text>
+<text x="511" y="743" class="tiny green" text-anchor="middle">— | —（完成6帧）</text>
+<rect x="30" y="803" width="620" height="94" rx="7" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="340" y="831" class="label amber" text-anchor="middle">最大接纳帧等待：2T / 4T</text>
+<text x="340" y="858" class="small amber" text-anchor="middle">到达至服务完成：最大 3T / 5T</text>
+<text x="340" y="884" class="tiny muted" text-anchor="middle">丢失和重传不在本时序内，不能由此比较业务尾延迟。</text>
+<text x="340" y="916" class="tiny muted" text-anchor="middle">同一出口每槽最多服务一帧；增大缓存不增加出口速率。</text>
+</svg>

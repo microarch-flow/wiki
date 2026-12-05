@@ -172,7 +172,7 @@ class SystemNetworkingTests(unittest.TestCase):
         guides.InterconnectV2GuideTests.check_article(
             self, route, "Ethernet 与通用系统网络", slug,
             "网络可能丢包，TCP 为什么还能交付连续字节流？",
-            figures, ("l03-ip-routing",),
+            figures, ("l03-ip-routing", "l05-ethernet-switch-data-plane"),
         )
         article = (guides.SOURCE / route / (slug + ".md")).read_text(encoding="utf-8")
         self.assertIn("(l01-host-nic-data-path.md#completion)", article)
@@ -219,6 +219,94 @@ class SystemNetworkingTests(unittest.TestCase):
         self.assertEqual(credit(4096, 2048, 1024), 1024)
         self.assertEqual(credit(1024, 4096, 1024), 0)
         self.assertAlmostEqual(2048 / 100e-6 / 1e6, 20.48)
+
+
+    def test_ethernet_switch_asic_article(self):
+        route = "12-system-networking"
+        slug = "l05-ethernet-switch-data-plane"
+        figures = (
+            "l05-switch-pipeline.svg",
+            "l05-forwarding-lookup.svg",
+            "l05-buffer-queues.svg",
+            "l05-cut-through.svg",
+            "l05-incast-queue.svg",
+            "l05-ecn-feedback.svg",
+        )
+        guides.InterconnectV2GuideTests.check_article(
+            self, route, "Ethernet 与通用系统网络", slug,
+            "网络交换芯片怎样同时处理来自多个端口的报文？",
+            figures, ("l04-tcp-udp-transport",),
+        )
+        for name in figures:
+            root = ET.parse(guides.SOURCE / route / "assets" / name).getroot()
+            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+
+    def test_switch_packet_rate_example(self):
+        rate = 100e9
+        small = rate / (8 * (64 + 20)) / 1e6
+        large = rate / (8 * (1082 + 20)) / 1e6
+        self.assertAlmostEqual(small, 148.81, places=2)
+        self.assertAlmostEqual(large, 11.34, places=2)
+        self.assertAlmostEqual(4 * small, 595.24, places=2)
+        self.assertAlmostEqual(4 * large, 45.37, places=2)
+        self.assertAlmostEqual(small / large, 13.12, places=2)
+        self.assertAlmostEqual((1082 + 20) * 8 / rate * 1e9, 88.16)
+
+    def test_incast_queue_and_marking_example(self):
+        # Wait slots exclude the frame being serviced. At each edge,
+        # release the old service, prefer waiting work, then admit A/D/E.
+        def simulate(capacity):
+            waiting = []
+            active = None
+            started, finished = {}, {}
+            dropped, marked = set(), set()
+            states = []
+            arrival = {}
+            offered = 0
+            for edge in range(7):
+                if active is not None:
+                    finished[active] = edge
+                active = None
+                if waiting:
+                    active = waiting.pop(0)
+                    started[active] = edge
+                if edge < 2:
+                    for source in "ade":
+                        frame = f"{source}{edge}"
+                        offered += 1
+                        arrival[frame] = edge
+                        if active is None:
+                            active = frame
+                            started[active] = edge
+                        elif len(waiting) < capacity:
+                            waiting.append(frame)
+                            if len(waiting) >= 2:  # all offered packets ECT in model
+                                marked.add(frame)
+                        else:
+                            dropped.add(frame)
+                self.assertEqual(offered, len(finished) + (active is not None)
+                                 + len(waiting) + len(dropped))
+                self.assertLessEqual(len(waiting), capacity)
+                states.append((active, tuple(waiting)))
+            wait = max(started[f] - arrival[f] for f in finished)
+            sojourn = max(finished[f] - arrival[f] for f in finished)
+            return states, dropped, marked, max(finished.values()), wait, sojourn
+
+        two = simulate(2)
+        four = simulate(4)
+        self.assertEqual(two[0],
+                         [("a0", ("d0", "e0")), ("d0", ("e0", "a1")), ("e0", ("a1",)),
+                          ("a1", ()), (None, ()), (None, ()), (None, ())])
+        self.assertEqual(four[0],
+                         [("a0", ("d0", "e0")), ("d0", ("e0", "a1", "d1", "e1")),
+                          ("e0", ("a1", "d1", "e1")), ("a1", ("d1", "e1")),
+                          ("d1", ("e1",)), ("e1", ()), (None, ())])
+        self.assertEqual(two[1:], ({"d1", "e1"}, {"e0", "a1"}, 4, 2, 3))
+        self.assertEqual(four[1:], (set(), {"e0", "a1", "d1", "e1"}, 6, 4, 5))
+        self.assertAlmostEqual(two[-2] * 88.16, 176.32)
+        self.assertAlmostEqual(four[-2] * 88.16, 352.64)
+        self.assertAlmostEqual(two[-1] * 88.16, 264.48)
+        self.assertAlmostEqual(four[-1] * 88.16, 440.80)
 
 
 if __name__ == "__main__":

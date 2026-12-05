@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="807" viewBox="0 0 680 807" role="img" aria-labelledby="title desc">
+<title id="title">一次 IP 转发与随后的二层交换</title><desc id="desc">沿 A 到 R 到 S2 到 B 跟踪一帧。R 左侧接收 SA 为 A、DA 为 R 左，IP 目的为 B，TTL 64。R 按路由表和邻接解析选择右接口，重写以太网源目的地址及 IP TTL，TTL 63。随后 S2 p1 收到该帧，按 B 的 MAC 查 FDB 得到 p2，在同一个二层域中保持 IP/TTL 与 MAC 地址。地址均简写。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.red{fill:#b14949}</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="neutral-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+<marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b14949"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="787" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">一次 IP 转发与随后的二层交换</text>
+<text x="340" y="75" class="small muted" text-anchor="middle">沿用 A → S1 → R → S2 → B 的一条连接。</text>
+<rect x="30" y="96" width="620" height="106" rx="7" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340" y="125" class="label blue" text-anchor="middle">R 左接口收到的 Ethernet 帧</text>
+<text x="340" y="153" class="small blue" text-anchor="middle">SA = …00:0a　 DA = …01:01</text>
+<text x="340" y="181" class="tiny blue" text-anchor="middle">IP: 192.0.2.10 → 198.51.100.20　TTL 64</text>
+<path d="M340 203V221" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="226" width="620" height="113" rx="7" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="340" y="255" class="label purple" text-anchor="middle">R：三层转发</text>
+<text x="340" y="282" class="small purple" text-anchor="middle">DA 命中本地接口 → IP 目的前缀查 FIB</text>
+<text x="340" y="310" class="small purple" text-anchor="middle">右接口 + B 的邻接 → 重写 SA / DA、TTL</text>
+<text x="340" y="330" class="tiny muted" text-anchor="middle">IP 首部校验和相应更新</text>
+<path d="M340 340V359" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="364" width="620" height="106" rx="7" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="340" y="394" class="label green" text-anchor="middle">R 右接口发出的帧 / S2 p1 收到的帧</text>
+<text x="340" y="422" class="small green" text-anchor="middle">SA = …01:02　 DA = …00:0b</text>
+<text x="340" y="450" class="tiny green" text-anchor="middle">IP: 192.0.2.10 → 198.51.100.20　TTL 63</text>
+<path d="M340 471V490" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="495" width="620" height="108" rx="7" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="340" y="525" class="label amber" text-anchor="middle">S2：二层交换</text>
+<text x="340" y="554" class="small amber" text-anchor="middle">二层域 + DA（B 的 MAC） → FDB 命中 p2</text>
+<text x="340" y="581" class="small amber" text-anchor="middle">不再进行 IP 路由，也不递减 TTL</text>
+<path d="M340 604V623" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="628" width="620" height="102" rx="7" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="340" y="658" class="label green" text-anchor="middle">S2 p2 发往 B 的 Ethernet 帧</text>
+<text x="340" y="687" class="small green" text-anchor="middle">SA = …01:02　 DA = …00:0b</text>
+<text x="340" y="715" class="tiny green" text-anchor="middle">IP: 192.0.2.10 → 198.51.100.20　TTL 63</text>
+<text x="340" y="760" class="small muted" text-anchor="middle">一次正常三层转发和一次正常二层转发。</text>
+<text x="340" y="787" class="tiny muted" text-anchor="middle">MAC 仅展示末两字节，原完整地址见前文。</text>
+</svg>

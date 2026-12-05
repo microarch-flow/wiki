@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="820" viewBox="0 0 680 820" role="img" aria-labelledby="title desc">
+<title id="title">一帧数据经过哪些 ASIC 职责？</title><desc id="desc">正常报文从入口 PHY/MAC 进入解析器，提取头部与入口上下文。按二层或三层查表生成转发动作及元数据，包体依实现保存在缓冲或经内部交换网络移动。流量管理负责准入、队列与调度；出口负责重写并发送。控制面维护策略、转发表及邻接状态。图为逻辑职责，不表示固定物理流水顺序。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.red{fill:#b14949}</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="neutral-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+<marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b14949"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="800" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">一帧数据经过哪些 ASIC 职责？</text>
+<text x="340" y="75" class="small muted" text-anchor="middle">职责关系示意，不指定固定流水级数或物理顺序。</text>
+<rect x="30" y="96" width="620" height="76" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="125" class="label" text-anchor="middle">入口 PHY / PCS / MAC</text>
+<text x="340" y="152" class="small muted" text-anchor="middle">恢复信号、形成可处理的帧</text>
+<path d="M340 173V191" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="196" width="620" height="77" rx="7" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340" y="225" class="label blue" text-anchor="middle">Parser + 入口上下文</text>
+<text x="340" y="254" class="small blue" text-anchor="middle">抽取 DA / SA、VLAN、IP、L4 等字段</text>
+<path d="M340 274V291" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="296" width="410" height="120" rx="7" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="235" y="325" class="label green" text-anchor="middle">转发查表与动作</text>
+<text x="235" y="354" class="small green" text-anchor="middle">L2：FDB；L3：LPM / 邻接</text>
+<text x="235" y="386" class="small green" text-anchor="middle">得到出口、重写、分类信息</text>
+<rect x="464" y="296" width="186" height="120" rx="7" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="557" y="326" class="label purple" text-anchor="middle">控制面</text>
+<text x="557" y="355" class="tiny purple" text-anchor="middle">维护 FDB / FIB</text>
+<text x="557" y="382" class="tiny purple" text-anchor="middle">邻接及策略</text>
+<path d="M463 359H442" fill="none" stroke="#6b3d9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)" stroke-dasharray="6 5"/>
+<path d="M235 417V435" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="440" width="620" height="70" rx="7" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340" y="469" class="label blue" text-anchor="middle">内部元数据 + 报文数据</text>
+<text x="340" y="495" class="tiny blue" text-anchor="middle">出口 / 队列、优先级、重写动作等</text>
+<path d="M340 511V530" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="535" width="620" height="103" rx="7" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="340" y="565" class="label amber" text-anchor="middle">缓冲 / Fabric / Traffic Manager</text>
+<text x="340" y="595" class="small amber" text-anchor="middle">接纳、分配资源、内部传输、逻辑排队</text>
+<text x="340" y="621" class="tiny amber" text-anchor="middle">报文存放与元数据组织可以分离</text>
+<path d="M340 639V658" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="663" width="620" height="94" rx="7" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="340" y="692" class="label green" text-anchor="middle">出口调度 / 重写 / MAC / PHY</text>
+<text x="340" y="723" class="small green" text-anchor="middle">满足出口服务条件后发出相应格式的帧</text>
+<text x="340" y="746" class="tiny green" text-anchor="middle">实际发送不同于前面查表选中了出口。</text>
+<text x="340" y="793" class="small muted" text-anchor="middle">控制状态、数据保存和服务资源分别受限。</text>
+</svg>

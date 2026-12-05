@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="790" viewBox="0 0 680 790" role="img" aria-labelledby="title desc">
+<title id="title">逻辑队列不等于独立的物理缓存</title><desc id="desc">上半图是共享缓存组织的教学模型：不同出口/类别的队列以描述符或指针引用共享缓存中的数据，缓存可动态分配但受阈值及策略限制。下半图为按目的出口组织的输入 VOQ：同一输入可以按出口分别排队，再经授权和交换矩阵发送至实际出口，避免一条忙出口阻挡同一输入中另一目的出口。VOQ 与共享物理缓冲是不同的组织维度，实际物理位置和结构取决于芯片。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.red{fill:#b14949}</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="neutral-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+<marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b14949"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="770" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">逻辑队列不等于独立的物理缓存</text>
+<text x="340" y="75" class="small muted" text-anchor="middle">两种组织方式是不同维度，不是互斥的 ASIC 分类。</text>
+<rect x="30" y="98" width="620" height="302" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="127" class="label" text-anchor="middle">示意 A：共享物理缓存 + 逻辑输出队列</text>
+<rect x="45" y="144" width="590" height="114" rx="7" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340" y="171" class="small blue" text-anchor="middle">共享物理存储池</text>
+<rect x="59" y="183" width="70" height="37" rx="4" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="94" y="210" class="tiny green" text-anchor="middle">p2</text>
+<rect x="140" y="183" width="70" height="37" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="175" y="210" class="tiny blue" text-anchor="middle">p1</text>
+<rect x="221" y="183" width="70" height="37" rx="4" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="256" y="210" class="tiny green" text-anchor="middle">p2</text>
+<rect x="302" y="183" width="70" height="37" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="337" y="210" class="tiny purple" text-anchor="middle">p3</text>
+<rect x="383" y="183" width="70" height="37" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="418" y="210" class="tiny muted" text-anchor="middle">空</text>
+<rect x="464" y="183" width="70" height="37" rx="4" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="499" y="210" class="tiny green" text-anchor="middle">p2</text>
+<rect x="545" y="183" width="70" height="37" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="580" y="210" class="tiny muted" text-anchor="middle">空</text>
+<text x="340" y="244" class="tiny muted" text-anchor="middle">报文存放位置可不连续</text>
+<rect x="43" y="283" width="192" height="68" rx="5" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="139" y="309" class="tiny blue" text-anchor="middle">p1 / 类别 0</text>
+<text x="139" y="333" class="tiny blue" text-anchor="middle">逻辑队列</text>
+<rect x="243" y="283" width="192" height="68" rx="5" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="339" y="309" class="tiny green" text-anchor="middle">p2 / 类别 0</text>
+<text x="339" y="333" class="tiny green" text-anchor="middle">逻辑队列</text>
+<rect x="443" y="283" width="192" height="68" rx="5" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="539" y="309" class="tiny purple" text-anchor="middle">p3 / 类别 1</text>
+<text x="539" y="333" class="tiny purple" text-anchor="middle">逻辑队列</text>
+<path d="M140 282V267H180V258" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M340 282V258" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M540 282V267H420V258" fill="none" stroke="#6b3d9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<text x="340" y="375" class="small muted" text-anchor="middle">逻辑队列描述顺序，物理槽位保存数据。</text>
+<rect x="30" y="425" width="620" height="302" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="454" class="label" text-anchor="middle">示意 B：输入侧按目标出口建立 VOQ</text>
+<rect x="42" y="477" width="247" height="172" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="165.5" y="503" class="small" text-anchor="middle">一个输入端口</text>
+<rect x="54" y="519" width="223" height="46" rx="4" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="165" y="548" class="tiny amber" text-anchor="middle">去 p2 的 VOQ（等待）</text>
+<rect x="54" y="584" width="223" height="46" rx="4" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="165" y="613" class="tiny green" text-anchor="middle">去 p3 的 VOQ（可申请）</text>
+<rect x="326" y="518" width="137" height="119" rx="7" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="394.5" y="555" class="label purple" text-anchor="middle">仲裁</text>
+<text x="394.5" y="581" class="small purple" text-anchor="middle">Fabric</text>
+<text x="394.5" y="610" class="tiny purple" text-anchor="middle">授权 / 传输</text>
+<rect x="501" y="519" width="133" height="46" rx="4" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="567.5" y="548" class="small amber" text-anchor="middle">p2 忙</text>
+<rect x="501" y="584" width="133" height="46" rx="4" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="567.5" y="613" class="small green" text-anchor="middle">p3 空闲</text>
+<path d="M278 543H325" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)" stroke-dasharray="6 5"/>
+<path d="M278 607H325" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M464 543H500" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)" stroke-dasharray="6 5"/>
+<path d="M464 607H500" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="340" y="673" class="small muted" text-anchor="middle">独立申请减少不同出口间的队头阻塞。</text>
+<text x="340" y="702" class="tiny muted" text-anchor="middle">同一出口的多份报文仍要竞争出口服务。</text>
+<text x="340" y="759" class="tiny muted" text-anchor="middle">共享分配、VOQ、缓冲位置可以组合；实现由芯片决定。</text>
+</svg>
