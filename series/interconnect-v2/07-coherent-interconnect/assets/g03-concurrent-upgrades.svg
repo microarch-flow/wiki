@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1196" viewBox="0 0 720 1196" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">两个并发 Upgrade：排队不是写权限</title><desc id="desc">A、B、C 初始都为 S，x=0；后备 L 中 x=0。A、B 几乎同时申请 Upgrade，H 接纳 tA，暂存 tB。H 探查 B、C；B 的原请求正在排队，但仍必须撤权后 Ack。H 收到 B、C 的 Ack 后授予 A M，A 写 1 并 Done。H 重新检查 B 的旧 Upgrade，此时 B 已无有效数据，要求重发 GetM。B 以新事务 tB′ 请求整行，H 向 A RecallI，A 先撤权为 I 并交付包含 x=1 的 64 B 行，H 转交 B 数据与 GrantM。B 安装 M，写 2，Done。最终 A、C 为 I，B 为 M，x=2，L 仍为 0。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:26px;font-weight:650}.head{font-size:22px;font-weight:650}.sub{font-size:17px}.label{font-size:17px;font-weight:600}.msg{font-size:18px;font-weight:600}.small{font-size:15px}.state{font-size:19px;font-weight:620}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="purple-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="amber-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="muted-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="1180" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">两个并发 Upgrade 如何串行完成？</text>
+<text x="360" y="74" class="sub muted" text-anchor="middle">同一行；A/B/C 初始 S · x=0，L 中 x=0</text>
+<rect x="24" y="91" width="672" height="30" rx="5" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="39" y="113" class="label" text-anchor="start">① H 选择先处理 A，暂存 B 的请求</text>
+<rect x="24" y="131" width="152" height="53" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="100" y="152" class="label blue" text-anchor="middle">缓存 A</text>
+<text x="100" y="174" class="sub blue" text-anchor="middle">S · x=0</text>
+<line x1="100" y1="184" x2="100" y2="251" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="194" y="131" width="152" height="53" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="270" y="152" class="label muted" text-anchor="middle">归属节点 H</text>
+<text x="270" y="174" class="sub muted" text-anchor="middle">空闲</text>
+<line x1="270" y1="184" x2="270" y2="251" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="364" y="131" width="152" height="53" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="440" y="152" class="label blue" text-anchor="middle">缓存 B</text>
+<text x="440" y="174" class="sub blue" text-anchor="middle">S · x=0</text>
+<line x1="440" y1="184" x2="440" y2="251" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="534" y="131" width="152" height="53" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="610" y="152" class="label blue" text-anchor="middle">缓存 C</text>
+<text x="610" y="174" class="sub blue" text-anchor="middle">S · x=0</text>
+<line x1="610" y1="184" x2="610" y2="251" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="100" y1="214" x2="265" y2="214" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="185.0" y="207" class="msg blue" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Upgrade tA</text>
+<line x1="440" y1="249" x2="275" y2="249" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="355.0" y="242" class="msg blue" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Upgrade tB</text>
+<rect x="195" y="260" width="150" height="59" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="270.0" y="282" class="sub amber" text-anchor="middle">tA 活跃</text>
+<text x="270.0" y="302" class="sub amber" text-anchor="middle">tB 排队</text>
+<rect x="354" y="260" width="170" height="59" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="439.0" y="282" class="sub amber" text-anchor="middle">等待本地 Store</text>
+<text x="439.0" y="302" class="sub amber" text-anchor="middle">仍有 S，未获 M</text>
+<rect x="24" y="335" width="672" height="30" rx="5" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="39" y="357" class="label" text-anchor="start">② B 即使在等自己的写请求，也要处理 A 触发的 Inv</text>
+<rect x="24" y="375" width="152" height="53" rx="7" fill="#fff0d4" stroke="#cbd5e1"/>
+<text x="100" y="396" class="label amber" text-anchor="middle">缓存 A</text>
+<text x="100" y="418" class="sub amber" text-anchor="middle">等待授权</text>
+<line x1="100" y1="428" x2="100" y2="724" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="194" y="375" width="152" height="53" rx="7" fill="#fff0d4" stroke="#cbd5e1"/>
+<text x="270" y="396" class="label amber" text-anchor="middle">归属节点 H</text>
+<text x="270" y="418" class="sub amber" text-anchor="middle">tA 活跃</text>
+<line x1="270" y1="428" x2="270" y2="724" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="364" y="375" width="152" height="53" rx="7" fill="#fff0d4" stroke="#cbd5e1"/>
+<text x="440" y="396" class="label amber" text-anchor="middle">缓存 B</text>
+<text x="440" y="418" class="sub amber" text-anchor="middle">tB 排队</text>
+<line x1="440" y1="428" x2="440" y2="724" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="534" y="375" width="152" height="53" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="610" y="396" class="label blue" text-anchor="middle">缓存 C</text>
+<text x="610" y="418" class="sub blue" text-anchor="middle">S · x=0</text>
+<line x1="610" y1="428" x2="610" y2="724" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="270" y1="452" x2="435" y2="452" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="355.0" y="445" class="msg purple" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Inv tA</text>
+<line x1="270" y1="486" x2="605" y2="486" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="440.0" y="479" class="msg purple" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Inv tA</text>
+<rect x="360" y="490" width="160" height="31" rx="6" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="440.0" y="512" class="sub purple" text-anchor="middle">先 S → I</text>
+<rect x="531" y="505" width="158" height="31" rx="6" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="610.0" y="527" class="sub purple" text-anchor="middle">先 S → I</text>
+<line x1="440" y1="547" x2="275" y2="547" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="355.0" y="540" class="msg purple" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Ack tA</text>
+<line x1="610" y1="581" x2="275" y2="581" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="440.0" y="574" class="msg purple" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Ack tA</text>
+<line x1="270" y1="614" x2="105" y2="614" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="185.0" y="607" class="msg green" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">GrantM tA</text>
+<rect x="25" y="638" width="150" height="60" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="100.0" y="660" class="sub green" text-anchor="middle">M · x=0</text>
+<text x="100.0" y="680" class="sub green" text-anchor="middle">随后写 x=1</text>
+<line x1="100" y1="721" x2="265" y2="721" stroke="#627d98" stroke-width="2.2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="185.0" y="714" class="msg muted" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Done tA</text>
+<rect x="351" y="649" width="332" height="53" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="517.0" y="671" class="sub amber" text-anchor="middle">B 原 Upgrade 的前提已失效</text>
+<text x="517.0" y="691" class="sub amber" text-anchor="middle">不能依靠无效旧副本写入</text>
+<rect x="24" y="736" width="672" height="30" rx="5" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="39" y="758" class="label" text-anchor="start">③ H 重新检查 B 的请求，B 改为新的 GetM</text>
+<rect x="24" y="776" width="152" height="53" rx="7" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="100" y="797" class="label green" text-anchor="middle">缓存 A</text>
+<text x="100" y="819" class="sub green" text-anchor="middle">M · x=1</text>
+<line x1="100" y1="829" x2="100" y2="1113" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="194" y="776" width="152" height="53" rx="7" fill="#fff0d4" stroke="#cbd5e1"/>
+<text x="270" y="797" class="label amber" text-anchor="middle">归属节点 H</text>
+<text x="270" y="819" class="sub amber" text-anchor="middle">检查旧 tB</text>
+<line x1="270" y1="829" x2="270" y2="1113" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="364" y="776" width="152" height="53" rx="7" fill="#efe6f8" stroke="#cbd5e1"/>
+<text x="440" y="797" class="label purple" text-anchor="middle">缓存 B</text>
+<text x="440" y="819" class="sub purple" text-anchor="middle">I · 待写</text>
+<line x1="440" y1="829" x2="440" y2="1113" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="534" y="776" width="152" height="53" rx="7" fill="#efe6f8" stroke="#cbd5e1"/>
+<text x="610" y="797" class="label purple" text-anchor="middle">缓存 C</text>
+<text x="610" y="819" class="sub purple" text-anchor="middle">I</text>
+<line x1="610" y1="829" x2="610" y2="1113" stroke="#9fb0c2" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="270" y1="853" x2="435" y2="853" stroke="#a05b10" stroke-width="2.2" stroke-linecap="round" marker-end="url(#amber-end)"/>
+<text x="355.0" y="846" class="msg amber" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">RetryGetM tB</text>
+<line x1="440" y1="889" x2="275" y2="889" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="355.0" y="882" class="msg blue" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">GetM tB′</text>
+<line x1="270" y1="925" x2="105" y2="925" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="185.0" y="918" class="msg purple" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">RecallI tB′</text>
+<rect x="25" y="933" width="150" height="31" rx="6" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="100.0" y="955" class="sub purple" text-anchor="middle">撤销 M → I</text>
+<line x1="100" y1="987" x2="265" y2="987" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="185.0" y="980" class="msg green" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Data(1) + 撤权</text>
+<line x1="270" y1="1025" x2="435" y2="1025" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="355.0" y="1018" class="msg green" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">64B+GrantM</text>
+<rect x="355" y="1038" width="170" height="59" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="440.0" y="1060" class="sub green" text-anchor="middle">安装 M · x=1</text>
+<text x="440.0" y="1080" class="sub green" text-anchor="middle">随后写 x=2</text>
+<line x1="440" y1="1113" x2="275" y2="1113" stroke="#627d98" stroke-width="2.2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="355.0" y="1106" class="msg muted" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">Done tB′</text>
+<rect x="24" y="1134" width="672" height="44" rx="8" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="360" y="1162" class="state green" text-anchor="middle">最终 A=I，B=M · x=2，C=I；后备 L 仍为 0</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1129" viewBox="0 0 720 1129" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">写回途中遇到探查，怎样交接数据？</title><desc id="desc">自定义教学合并变体。A 独占并修改 x=1，B 为 I，L 的 x=0。A 把整行转入写回缓冲，撤销本地访问，将 PutM(tW) 发出。H 先接收 B 的 GetS(tR)，向 A 发 RecallS(tR)。A 通过 EvictNotice(tR,tW) 指认在途写回。H 将两条相互关联的消息作为活动事务的响应接收，必须核实发送者及当前数据责任，等待 EvictNotice 与带数据的 PutM 均到达，再把 x=1 更新至后备。H 返回 PutAck(tW) 允许 A 释放缓冲，并把 Data 与 GrantS 给 B，B 安装 S、返回 Done。最终 A 为 I，B 为 S x=1，L 为 x=1。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="1113" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">写回途中遇到探查，怎样交接数据？</text>
+<text x="360" y="74" class="sub" text-anchor="middle">自定义教学合并变体 · 写回 tW 与读取 tR 两笔事务</text>
+<rect x="23.0" y="99" width="206" height="69" rx="7" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="126" y="126" class="actor" text-anchor="middle">缓存 A</text>
+<text x="126" y="152" class="state green" text-anchor="middle">M · x=1</text>
+<line x1="126" y1="168" x2="126" y2="1035" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="257.0" y="99" width="206" height="69" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="126" class="actor" text-anchor="middle">归属节点 H</text>
+<text x="360" y="152" class="state muted" text-anchor="middle">后备 L · x=0</text>
+<line x1="360" y1="168" x2="360" y2="1035" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="491.0" y="99" width="206" height="69" rx="7" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="594" y="126" class="actor" text-anchor="middle">缓存 B</text>
+<text x="594" y="152" class="state purple" text-anchor="middle">I</text>
+<line x1="594" y1="168" x2="594" y2="1035" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="25.0" y="189" width="202" height="85" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="126" y="211" class="note amber" text-anchor="middle">① 转入写回缓冲</text>
+<text x="126" y="234" class="note amber" text-anchor="middle">禁止本地访问</text>
+<text x="126" y="257" class="note amber" text-anchor="middle">PutM(tW) 已发出</text>
+<text x="126" y="290" class="small amber" text-anchor="middle">整行保留，等待写回完成</text>
+<circle cx="594" cy="326" r="3.2" fill="#145b9c"/>
+<line x1="594" y1="326" x2="365" y2="326" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="477.0" y="317" class="msg blue" text-anchor="middle">② GetS(tR)</text>
+<rect x="259.0" y="339" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="361" class="note amber" text-anchor="middle">tR 先到达</text>
+<text x="360" y="384" class="note amber" text-anchor="middle">仍登记 A 为负责人</text>
+<circle cx="360" cy="438" r="3.2" fill="#145b9c"/>
+<line x1="360" y1="438" x2="131" y2="438" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.0" y="429" class="msg blue" text-anchor="middle">③ RecallS(tR)</text>
+<circle cx="126" cy="498" r="3.2" fill="#6b3d9b"/>
+<line x1="126" y1="498" x2="355" y2="498" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="243.0" y="489" class="msg purple" text-anchor="middle">④ EvictNotice</text>
+<text x="243.0" y="522" class="small purple" text-anchor="middle">(tR, tW)</text>
+<rect x="259.0" y="534" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="556" class="note amber" text-anchor="middle">登记通知与关联 ID</text>
+<text x="360" y="579" class="note amber" text-anchor="middle">尚未收到整行</text>
+<circle cx="126" cy="633" r="3.2" fill="#0b795c"/>
+<line x1="126" y1="633" x2="355" y2="633" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.0" y="624" class="msg green" text-anchor="middle">⑤ PutM(tW)</text>
+<text x="243.0" y="657" class="small green" text-anchor="middle">① 发出的 64 B · x=1 到达</text>
+<rect x="259.0" y="668" width="202" height="108" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="690" class="note green" text-anchor="middle">当前事务中接纳两消息</text>
+<text x="360" y="713" class="note green" text-anchor="middle">核实 A 是当前负责人</text>
+<text x="360" y="736" class="note green" text-anchor="middle">确认关联 ID、整行齐全</text>
+<text x="360" y="759" class="note green" text-anchor="middle">接管整行，更新 L=1</text>
+<circle cx="360" cy="808" r="3.2" fill="#6b3d9b"/>
+<line x1="360" y1="808" x2="131" y2="808" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="243.0" y="799" class="msg purple" text-anchor="middle">⑥ PutAck(tW)</text>
+<rect x="25.0" y="821" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="126" y="843" class="note purple" text-anchor="middle">释放写回缓冲</text>
+<text x="126" y="866" class="note purple" text-anchor="middle">进入 I</text>
+<circle cx="360" cy="925" r="3.2" fill="#0b795c"/>
+<line x1="360" y1="925" x2="589" y2="925" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="477.0" y="916" class="msg green" text-anchor="middle">⑦ Data + GrantS</text>
+<text x="477.0" y="949" class="small green" text-anchor="middle">64 B · x=1</text>
+<rect x="493.0" y="959" width="202" height="39" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="594" y="981" class="note blue" text-anchor="middle">安装 S · x=1</text>
+<circle cx="594" cy="1035" r="3.2" fill="#627d98"/>
+<line x1="594" y1="1035" x2="365" y2="1035" stroke="#627d98" stroke-width="2.2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="477.0" y="1026" class="msg muted" text-anchor="middle">⑧ Done(tR)</text>
+<line x1="24" y1="1048" x2="696" y2="1048" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="360" y="1071" class="small muted" text-anchor="middle">PutM 与通知可按任意次序到达；H 只在两者均验证后完成交接。</text>
+<text x="360" y="1098" class="note" text-anchor="middle">最终：A 为 I，B 为 S · x=1，后备 L · x=1。</text>
+</svg>

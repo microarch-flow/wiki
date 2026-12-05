@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="779" viewBox="0 0 720 779" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">广播探查与目录定向探查</title><desc id="desc">八个私有缓存 A、B、C、D、E、F、G、J；Home H 单独表示，后备存储 L 省略。初始 A、B、C 均为 S，值为 0，其余 I。A 申请 Upgrade。广播让其他七个缓存都查询并回应，其中 B、C 撤销有效副本，其余没有副本；目录精确记录 A、B、C，只有 B、C 接收探查并回应。仅计目的端探查与回应数量，分别为七加七和二加二；不含申请、授权及 Done，也不是包数或链路流量。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:26px;font-weight:650}.head{font-size:22px;font-weight:650}.sub{font-size:17px}.label{font-size:17px;font-weight:600}.msg{font-size:18px;font-weight:600}.small{font-size:15px}.state{font-size:19px;font-weight:620}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="purple-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="amber-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="muted-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="763" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">八个私有 Cache：谁需要收到 Inv？</text>
+<text x="360" y="74" class="sub muted" text-anchor="middle">同一 64 B 缓存行，A/B/C 初始 S · x=0</text>
+<rect x="30" y="93" width="160" height="76" rx="8" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="110" y="121" class="head blue" text-anchor="middle">缓存 A</text>
+<text x="110" y="148" class="state blue" text-anchor="middle">S · x=0</text>
+<line x1="196" y1="131" x2="304" y2="131" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="254" y="120" class="label blue" text-anchor="middle">Upgrade</text>
+<rect x="312" y="93" width="376" height="76" rx="8" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="500" y="120" class="head" text-anchor="middle">归属节点 H</text>
+<text x="500" y="148" class="sub muted" text-anchor="middle">协调请求，不属于八个私有缓存</text>
+<rect x="24" y="183" width="672" height="252" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="43" y="215" class="head" text-anchor="start">① 广播：探查所有其他缓存</text>
+<text x="43" y="241" class="sub muted" text-anchor="start">无需事先精确知道共享者，逐端点查询</text>
+<text x="43" y="268" class="label blue" text-anchor="start">探查目的端与结果：</text>
+<rect x="42" y="280" width="84" height="88" rx="7" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="84" y="303" class="head purple" text-anchor="middle">B</text>
+<text x="84" y="326" class="state purple" text-anchor="middle">S → I</text>
+<text x="84" y="349" class="label purple" text-anchor="middle">Ack</text>
+<rect x="133" y="280" width="84" height="88" rx="7" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="175" y="303" class="head purple" text-anchor="middle">C</text>
+<text x="175" y="326" class="state purple" text-anchor="middle">S → I</text>
+<text x="175" y="349" class="label purple" text-anchor="middle">Ack</text>
+<rect x="224" y="280" width="84" height="88" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="266" y="303" class="head muted" text-anchor="middle">D</text>
+<text x="266" y="326" class="sub muted" text-anchor="middle">I → I</text>
+<text x="266" y="349" class="small muted" text-anchor="middle">Ack</text>
+<rect x="315" y="280" width="84" height="88" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="357" y="303" class="head muted" text-anchor="middle">E</text>
+<text x="357" y="326" class="sub muted" text-anchor="middle">I → I</text>
+<text x="357" y="349" class="small muted" text-anchor="middle">Ack</text>
+<rect x="406" y="280" width="84" height="88" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="448" y="303" class="head muted" text-anchor="middle">F</text>
+<text x="448" y="326" class="sub muted" text-anchor="middle">I → I</text>
+<text x="448" y="349" class="small muted" text-anchor="middle">Ack</text>
+<rect x="497" y="280" width="84" height="88" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="539" y="303" class="head muted" text-anchor="middle">G</text>
+<text x="539" y="326" class="sub muted" text-anchor="middle">I → I</text>
+<text x="539" y="349" class="small muted" text-anchor="middle">Ack</text>
+<rect x="588" y="280" width="84" height="88" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="630" y="303" class="head muted" text-anchor="middle">J</text>
+<text x="630" y="326" class="sub muted" text-anchor="middle">I → I</text>
+<text x="630" y="349" class="small muted" text-anchor="middle">Ack</text>
+<rect x="42" y="378" width="287" height="43" rx="8" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="185.5" y="405" class="head blue" text-anchor="middle">7 个目的端探查</text>
+<rect x="343" y="378" width="287" height="43" rx="8" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="486.5" y="405" class="head green" text-anchor="middle">7 个目的端回应</text>
+<rect x="24" y="449" width="672" height="252" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="43" y="481" class="head" text-anchor="start">② 目录：定向探查</text>
+<text x="43" y="507" class="sub muted" text-anchor="start">目录记录共享者 {A, B, C}，排除请求者 A</text>
+<text x="43" y="534" class="label blue" text-anchor="start">探查目的端与结果：</text>
+<rect x="42" y="546" width="84" height="88" rx="7" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="84" y="569" class="head purple" text-anchor="middle">B</text>
+<text x="84" y="592" class="state purple" text-anchor="middle">S → I</text>
+<text x="84" y="615" class="label purple" text-anchor="middle">Ack</text>
+<rect x="133" y="546" width="84" height="88" rx="7" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="175" y="569" class="head purple" text-anchor="middle">C</text>
+<text x="175" y="592" class="state purple" text-anchor="middle">S → I</text>
+<text x="175" y="615" class="label purple" text-anchor="middle">Ack</text>
+<rect x="224" y="546" width="84" height="88" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="266" y="569" class="head muted" text-anchor="middle">D</text>
+<text x="266" y="592" class="sub muted" text-anchor="middle">I → I</text>
+<text x="266" y="615" class="small muted" text-anchor="middle">无探查</text>
+<rect x="315" y="546" width="84" height="88" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="357" y="569" class="head muted" text-anchor="middle">E</text>
+<text x="357" y="592" class="sub muted" text-anchor="middle">I → I</text>
+<text x="357" y="615" class="small muted" text-anchor="middle">无探查</text>
+<rect x="406" y="546" width="84" height="88" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="448" y="569" class="head muted" text-anchor="middle">F</text>
+<text x="448" y="592" class="sub muted" text-anchor="middle">I → I</text>
+<text x="448" y="615" class="small muted" text-anchor="middle">无探查</text>
+<rect x="497" y="546" width="84" height="88" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="539" y="569" class="head muted" text-anchor="middle">G</text>
+<text x="539" y="592" class="sub muted" text-anchor="middle">I → I</text>
+<text x="539" y="615" class="small muted" text-anchor="middle">无探查</text>
+<rect x="588" y="546" width="84" height="88" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="630" y="569" class="head muted" text-anchor="middle">J</text>
+<text x="630" y="592" class="sub muted" text-anchor="middle">I → I</text>
+<text x="630" y="615" class="small muted" text-anchor="middle">无探查</text>
+<rect x="42" y="644" width="287" height="43" rx="8" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="185.5" y="671" class="head blue" text-anchor="middle">2 个目的端探查</text>
+<rect x="343" y="644" width="287" height="43" rx="8" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="486.5" y="671" class="head green" text-anchor="middle">2 个目的端回应</text>
+<text x="360" y="728" class="sub muted" text-anchor="middle">不计 A 的 Upgrade / GrantM / Done。</text>
+<text x="360" y="754" class="small muted" text-anchor="middle">假定被查端点均回应；不是网络包数、链路流量或硬件延迟。</text>
+</svg>
