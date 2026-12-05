@@ -278,7 +278,7 @@ UALink 联盟在 2026 年发布的 Common 2.0 规范引入 In-Network Compute，
 
 如果三个提供部分结果的 Tile 都需要最终结果，还可以在归约后将结果分发出去。这就建立了理解 AllReduce 所需的两个基本机制：归约与分发。
 
-下一篇将讨论**AllReduce 和 All-to-All 的数据究竟经过哪些链路？** 在不同拓扑和集合通信阶段中，进一步追踪链路实际承担的流量。
+下一篇[《AllReduce 和 All-to-All 的数据究竟经过哪些链路？》](e04-collective-traffic.md)将在不同拓扑和集合通信阶段中，进一步追踪链路实际承担的流量。
 
 - [上一篇：一个多播分支被阻塞，其他分支还能继续吗？](e02-multicast-progress.md)
 - [返回多端通信与网内计算](README.md) · [新版系列导读](../README.md)

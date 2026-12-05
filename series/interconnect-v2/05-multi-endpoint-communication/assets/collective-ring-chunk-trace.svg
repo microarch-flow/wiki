@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="625" viewBox="0 0 980 625" role="img" aria-labelledby="title desc">
+<title id="title">逻辑 Ring：跟随块 C0 的六步交付</title><desc id="desc">四个 Tile 的 64 B 输入分别切成四个 16 B 块；C0 最终归属 T0，图中仅跟踪各块的首元素。T2 的 C0 从 1 出发，沿环依次加上 T6 的 10、T7 的 100、T0 的 1000，第三步 T0 得到 1111。随后三步复制 1111，所有参与者得到该块。其他三个块错开，6 步每 Tile 均各发送一块。逻辑步不等同硬件时钟周期。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}.medium{font-size:20px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#b66a18}.purple{fill:#74429b}.gray{fill:#627d98}</style>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b66a18"/></marker>
+<marker id="purple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#74429b"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="605" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="44" class="title" text-anchor="middle">同一块 C0 怎样经过环上的六步？</text>
+<text x="490" y="75" class="note" text-anchor="middle">每 Tile 输入 C0、C1、C2、C3 四个块（共 64 B）；C0 的归属为 T0</text>
+<text x="490" y="106" class="small gray" text-anchor="middle">逻辑环顺序；以下数值只表示 C0 首元素，实际传输的是整个 16 B 块</text>
+<rect x="74" y="127" width="142" height="52" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="145" y="149" class="label blue" text-anchor="middle">T0</text>
+<text x="145" y="169" class="tiny" text-anchor="middle">本地：1000</text>
+<path d="M217 153L302 153" stroke="#145b9c" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="304" y="127" width="142" height="52" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="375" y="149" class="label blue" text-anchor="middle">T2</text>
+<text x="375" y="169" class="tiny" text-anchor="middle">本地：1</text>
+<path d="M447 153L532 153" stroke="#145b9c" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="534" y="127" width="142" height="52" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="605" y="149" class="label blue" text-anchor="middle">T6</text>
+<text x="605" y="169" class="tiny" text-anchor="middle">本地：10</text>
+<path d="M677 153L762 153" stroke="#145b9c" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="764" y="127" width="142" height="52" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="835" y="149" class="label blue" text-anchor="middle">T7</text>
+<text x="835" y="169" class="tiny" text-anchor="middle">本地：100</text>
+<path d="M835 179 V196 H145 V180" stroke="#145b9c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="490" y="216" class="small gray" text-anchor="middle">每步全部 Tile 各向自己的下一个逻辑邻居发送一块；下方只追踪 C0</text>
+<rect x="32" y="238" width="436" height="314" rx="12" fill="#f1eaf8" stroke="#bda4d8" stroke-width="1.3"/>
+<text x="250" y="270" class="label purple" text-anchor="middle">① ReduceScatter</text>
+<text x="250" y="296" class="small purple" text-anchor="middle">逐元素合并部分和</text>
+<path d="M50 310L450 310" stroke="#9caebb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="512" y="238" width="436" height="314" rx="12" fill="#e4f4ec" stroke="#7bb8a1" stroke-width="1.3"/>
+<text x="730" y="270" class="label green" text-anchor="middle">② AllGather</text>
+<text x="730" y="296" class="small green" text-anchor="middle">复制已经完整的结果</text>
+<path d="M530 310L930 310" stroke="#9caebb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="49" y="321" width="43" height="35" rx="7" fill="#f8fafc" stroke="#bda4d8" stroke-width="1.3"/>
+<text x="70.5" y="344" class="medium purple" text-anchor="middle">1</text>
+<text x="118" y="344" class="medium purple" text-anchor="start">T2 → T6</text>
+<text x="439" y="344" class="small" text-anchor="end">1 + 10 = 11</text>
+<path d="M50 370L450 370" stroke="#9caebb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="49" y="386" width="43" height="35" rx="7" fill="#f8fafc" stroke="#bda4d8" stroke-width="1.3"/>
+<text x="70.5" y="409" class="medium purple" text-anchor="middle">2</text>
+<text x="118" y="409" class="medium purple" text-anchor="start">T6 → T7</text>
+<text x="439" y="409" class="small" text-anchor="end">11 + 100 = 111</text>
+<path d="M50 435L450 435" stroke="#9caebb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="49" y="451" width="43" height="35" rx="7" fill="#f8fafc" stroke="#bda4d8" stroke-width="1.3"/>
+<text x="70.5" y="474" class="medium purple" text-anchor="middle">3</text>
+<text x="118" y="474" class="medium purple" text-anchor="start">T7 → T0</text>
+<text x="439" y="474" class="small" text-anchor="end">111 + 1000 = 1111</text>
+<text x="250" y="529" class="small purple" text-anchor="middle">T0 已得到 C0 的完整和</text>
+<rect x="529" y="321" width="43" height="35" rx="7" fill="#f8fafc" stroke="#7bb8a1" stroke-width="1.3"/>
+<text x="550.5" y="344" class="medium green" text-anchor="middle">4</text>
+<text x="598" y="344" class="medium green" text-anchor="start">T0 → T2</text>
+<text x="919" y="344" class="small" text-anchor="end">复制 1111</text>
+<path d="M530 370L930 370" stroke="#9caebb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="529" y="386" width="43" height="35" rx="7" fill="#f8fafc" stroke="#7bb8a1" stroke-width="1.3"/>
+<text x="550.5" y="409" class="medium green" text-anchor="middle">5</text>
+<text x="598" y="409" class="medium green" text-anchor="start">T2 → T6</text>
+<text x="919" y="409" class="small" text-anchor="end">复制 1111</text>
+<path d="M530 435L930 435" stroke="#9caebb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="529" y="451" width="43" height="35" rx="7" fill="#f8fafc" stroke="#7bb8a1" stroke-width="1.3"/>
+<text x="550.5" y="474" class="medium green" text-anchor="middle">6</text>
+<text x="598" y="474" class="medium green" text-anchor="start">T6 → T7</text>
+<text x="919" y="474" class="small" text-anchor="end">复制 1111</text>
+<text x="730" y="529" class="small green" text-anchor="middle">每个 Tile 都有 C0 的完整和</text>
+<text x="490" y="578" class="small" text-anchor="middle">其余三块错开起点，前三步分别归属 T2 / T6 / T7，后三步各自分发</text>
+<text x="490" y="604" class="small gray" text-anchor="middle">逻辑步骤表示依赖次序，不是等长物理时钟周期，也不强制全组逐步 Barrier</text>
+</svg>

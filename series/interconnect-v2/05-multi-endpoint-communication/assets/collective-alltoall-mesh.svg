@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660" role="img" aria-labelledby="title desc">
+<title id="title">All-to-All：从通信矩阵到 Mesh 方向负载</title><desc id="desc">四个 Tile T0、T2、T6、T7 各向其他三个发送一个独立的 16 B 数据块，封包后每个 32 B。对角为本地数据，不进入网络。固定 XY 路由，R0 到 R1、R1 到 R2、R7 到 R6 各三包；R2 到 R6、R2 到 R3、R3 到 R7、R6 到 R5、R5 到 R4、R4 到 R0、R6 到 R2 各两包；R2 到 R1、R1 到 R0、R6 到 R7 各一包。方向分别计数，总共 26 个包跳，832 B·hop，最大每方向 96 B。每个 Tile 发出并接收 96 B。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#243b53;font-size:22px}.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker>
+<marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+<marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="640" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490.00" y="45.00" class="title" text-anchor="middle">All-to-All：通信矩阵怎样变成物理链路流量？</text>
+<text x="490.00" y="76.00" class="note" text-anchor="middle">每个源发给其他三个 Tile 各 16 B；每份独立封包（16 B 头＋16 B 载荷）＝32 B</text>
+<text x="208.00" y="124.00" class="label" text-anchor="middle">① 端点通信矩阵（块数）</text>
+<text x="688.00" y="124.00" class="label" text-anchor="middle">② 固定 XY 路由的方向负载</text>
+<text x="688" y="151" class="tiny gray" text-anchor="middle">4 × 4 Mesh（仅画上方两行）</text>
+<path d="M401.00 106.00 L401.00 555.00" stroke="#cbd5e1" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<text x="214.00" y="153.00" class="small gray" text-anchor="middle">行：源 Tile；列：目标 Tile</text>
+<text x="119.00" y="179.00" class="small blue" text-anchor="middle">T0</text>
+<text x="183.00" y="179.00" class="small blue" text-anchor="middle">T2</text>
+<text x="247.00" y="179.00" class="small blue" text-anchor="middle">T6</text>
+<text x="311.00" y="179.00" class="small blue" text-anchor="middle">T7</text>
+<text x="71.00" y="224.00" class="small blue" text-anchor="end">T0</text>
+<rect x="87" y="185" width="61" height="61" rx="5" fill="#eef3f8" stroke="#c5ced9" stroke-width="1"/>
+<text x="117.50" y="223.00" class="tiny gray" text-anchor="middle">本地</text>
+<rect x="151" y="185" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="181.50" y="223.00" class="label blue" text-anchor="middle">1</text>
+<rect x="215" y="185" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="245.50" y="223.00" class="label blue" text-anchor="middle">1</text>
+<rect x="279" y="185" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="309.50" y="223.00" class="label blue" text-anchor="middle">1</text>
+<text x="71.00" y="288.00" class="small blue" text-anchor="end">T2</text>
+<rect x="87" y="249" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="117.50" y="287.00" class="label blue" text-anchor="middle">1</text>
+<rect x="151" y="249" width="61" height="61" rx="5" fill="#eef3f8" stroke="#c5ced9" stroke-width="1"/>
+<text x="181.50" y="287.00" class="tiny gray" text-anchor="middle">本地</text>
+<rect x="215" y="249" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="245.50" y="287.00" class="label blue" text-anchor="middle">1</text>
+<rect x="279" y="249" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="309.50" y="287.00" class="label blue" text-anchor="middle">1</text>
+<text x="71.00" y="352.00" class="small blue" text-anchor="end">T6</text>
+<rect x="87" y="313" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="117.50" y="351.00" class="label blue" text-anchor="middle">1</text>
+<rect x="151" y="313" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="181.50" y="351.00" class="label blue" text-anchor="middle">1</text>
+<rect x="215" y="313" width="61" height="61" rx="5" fill="#eef3f8" stroke="#c5ced9" stroke-width="1"/>
+<text x="245.50" y="351.00" class="tiny gray" text-anchor="middle">本地</text>
+<rect x="279" y="313" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="309.50" y="351.00" class="label blue" text-anchor="middle">1</text>
+<text x="71.00" y="416.00" class="small blue" text-anchor="end">T7</text>
+<rect x="87" y="377" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="117.50" y="415.00" class="label blue" text-anchor="middle">1</text>
+<rect x="151" y="377" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="181.50" y="415.00" class="label blue" text-anchor="middle">1</text>
+<rect x="215" y="377" width="61" height="61" rx="5" fill="#eaf3fb" stroke="#a7c8e4" stroke-width="1"/>
+<text x="245.50" y="415.00" class="label blue" text-anchor="middle">1</text>
+<rect x="279" y="377" width="61" height="61" rx="5" fill="#eef3f8" stroke="#c5ced9" stroke-width="1"/>
+<text x="309.50" y="415.00" class="tiny gray" text-anchor="middle">本地</text>
+<text x="208.00" y="468.00" class="small" text-anchor="middle">每行、每列：3 个远端块</text>
+<text x="208.00" y="496.00" class="small blue" text-anchor="middle">每个 Tile 注入 / 接收各 96 B</text>
+<text x="208.00" y="527.00" class="small gray" text-anchor="middle">全体 12 个远端包；对角不入网</text>
+<path d="M487.00 260.00 L581.00 260.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M460.00 280.00 L460.00 405.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M635.00 260.00 L729.00 260.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M608.00 280.00 L608.00 405.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M783.00 260.00 L877.00 260.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M756.00 280.00 L756.00 405.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M904.00 280.00 L904.00 405.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M487.00 425.00 L581.00 425.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M635.00 425.00 L729.00 425.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M783.00 425.00 L877.00 425.00" stroke="#c2ced9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M487.00 251.00 L581.00 251.00" stroke="#b66a18" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#orange)"/>
+<text x="534.00" y="240.00" class="small orange" text-anchor="middle">×3</text>
+<path d="M635.00 251.00 L729.00 251.00" stroke="#b66a18" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#orange)"/>
+<text x="682.00" y="240.00" class="small orange" text-anchor="middle">×3</text>
+<path d="M877.00 434.00 L783.00 434.00" stroke="#b66a18" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#orange)"/>
+<text x="830.00" y="459.00" class="small orange" text-anchor="middle">×3</text>
+<path d="M747.00 280.00 L747.00 405.00" stroke="#74429b" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#purple)"/>
+<text x="736.00" y="347.50" class="small purple" text-anchor="end">×2</text>
+<path d="M783.00 251.00 L877.00 251.00" stroke="#74429b" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#purple)"/>
+<text x="830.00" y="240.00" class="small purple" text-anchor="middle">×2</text>
+<path d="M895.00 280.00 L895.00 405.00" stroke="#74429b" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#purple)"/>
+<text x="884.00" y="347.50" class="small purple" text-anchor="end">×2</text>
+<path d="M729.00 434.00 L635.00 434.00" stroke="#74429b" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#purple)"/>
+<text x="682.00" y="459.00" class="small purple" text-anchor="middle">×2</text>
+<path d="M581.00 434.00 L487.00 434.00" stroke="#74429b" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#purple)"/>
+<text x="534.00" y="459.00" class="small purple" text-anchor="middle">×2</text>
+<path d="M469.00 405.00 L469.00 280.00" stroke="#74429b" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#purple)"/>
+<text x="480.00" y="347.50" class="small purple" text-anchor="start">×2</text>
+<path d="M765.00 405.00 L765.00 280.00" stroke="#74429b" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#purple)"/>
+<text x="776.00" y="347.50" class="small purple" text-anchor="start">×2</text>
+<path d="M729.00 269.00 L635.00 269.00" stroke="#145b9c" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#blue)"/>
+<text x="682.00" y="294.00" class="small blue" text-anchor="middle">×1</text>
+<path d="M581.00 269.00 L487.00 269.00" stroke="#145b9c" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#blue)"/>
+<text x="534.00" y="294.00" class="small blue" text-anchor="middle">×1</text>
+<path d="M783.00 416.00 L877.00 416.00" stroke="#145b9c" stroke-width="3.4" fill="none" stroke-linecap="round" marker-end="url(#blue)"/>
+<text x="830.00" y="405.00" class="small blue" text-anchor="middle">×1</text>
+<rect x="433.0" y="240.0" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="460.00" y="266.00" class="small blue" text-anchor="middle">R0</text>
+<rect x="581.0" y="240.0" width="54" height="40" rx="7" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="608.00" y="266.00" class="small" text-anchor="middle">R1</text>
+<rect x="729.0" y="240.0" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="756.00" y="266.00" class="small blue" text-anchor="middle">R2</text>
+<rect x="877.0" y="240.0" width="54" height="40" rx="7" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="904.00" y="266.00" class="small" text-anchor="middle">R3</text>
+<rect x="433.0" y="405.0" width="54" height="40" rx="7" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="460.00" y="431.00" class="small" text-anchor="middle">R4</text>
+<rect x="581.0" y="405.0" width="54" height="40" rx="7" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="608.00" y="431.00" class="small" text-anchor="middle">R5</text>
+<rect x="729.0" y="405.0" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="756.00" y="431.00" class="small blue" text-anchor="middle">R6</text>
+<rect x="877.0" y="405.0" width="54" height="40" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="904.00" y="431.00" class="small blue" text-anchor="middle">R7</text>
+<rect x="427.0" y="171.5" width="66" height="37" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="460.00" y="196.00" class="small blue" text-anchor="middle">T0</text>
+<path d="M452.00 208.50 L452.00 240.00" stroke="#145b9c" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#blue)"/>
+<path d="M468.00 240.00 L468.00 208.50" stroke="#087759" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#green)"/>
+<rect x="723.0" y="171.5" width="66" height="37" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="756.00" y="196.00" class="small blue" text-anchor="middle">T2</text>
+<path d="M748.00 208.50 L748.00 240.00" stroke="#145b9c" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#blue)"/>
+<path d="M764.00 240.00 L764.00 208.50" stroke="#087759" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#green)"/>
+<rect x="723.0" y="475.5" width="66" height="37" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="756.00" y="500.00" class="small blue" text-anchor="middle">T6</text>
+<path d="M748.00 475.50 L748.00 445.00" stroke="#145b9c" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#blue)"/>
+<path d="M764.00 445.00 L764.00 475.50" stroke="#087759" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#green)"/>
+<rect x="871.0" y="475.5" width="66" height="37" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="904.00" y="500.00" class="small blue" text-anchor="middle">T7</text>
+<path d="M896.00 475.50 L896.00 445.00" stroke="#145b9c" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#blue)"/>
+<path d="M912.00 445.00 L912.00 475.50" stroke="#087759" stroke-width="2.8" fill="none" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="688.00" y="550.00" class="small gray" text-anchor="middle">每一条端点接入方向：各传 3 包（96 B）</text>
+<text x="490.00" y="589.00" class="label blue" text-anchor="middle">交换节点间累计：26 包跳 × 32 B＝832 B·hop</text>
+<text x="490.00" y="620.00" class="small orange" text-anchor="middle">最忙链路方向：3 包＝96 B；正反两向独立记账</text>
+<text x="490.00" y="643.00" class="tiny gray" text-anchor="middle">×n 表示该方向经过 n 个包；灰线为物理连接，不表示包数。</text>
+</svg>
