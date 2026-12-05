@@ -115,6 +115,7 @@ class P08Examples(unittest.TestCase):
         for i in range(1,9):
             self.assertRegex(guide,rf'\| P{i:02d} \| \[.+\]\(p{i:02d}-.+\.md\).*\| 已发布 \|')
         self.assertNotRegex(source,r'\bP0[1-8]\b')
+        self.assertNotIn('$$',source)  # The site math renderer is not enabled for this series.
         for paragraph in re.split(r'\n\s*\n',source):
             if paragraph.startswith(('#','-','|','<','[','$$')):
                 continue
@@ -128,6 +129,9 @@ class P08PublicPage(unittest.TestCase):
         guides.InterconnectV2GuideTests.check_article(
             self,'16-electrical-links','电信号传输与高速电链路',SLUG,TITLE,FIGURES,
             (p02.SLUG,p04.SLUG,p06.SLUG,p07.SLUG))
+        page=(guides.SITE / 'interconnect-v2/16-electrical-links' / SLUG / 'index.html').read_text()
+        self.assertNotIn('$$',page.split('<article ',1)[1].split('</article>',1)[0])
+        self.assertIn('0.7a[k] + 0.2a[k−1]',page)
         guides.InterconnectV2GuideTests.check_article(
             self,'16-electrical-links','电信号传输与高速电链路',
             p07.SLUG,p07.TITLE,p07.FIGURES,(SLUG,p06.SLUG))
