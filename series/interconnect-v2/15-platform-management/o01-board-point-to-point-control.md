@@ -240,7 +240,7 @@ UART 常见配置采用最低有效位先发。因此接收端从 bit 0 开始�
 
 ## 接下来怎么读
 
-- 本篇通过板上的一次寄存器读取和启动日志，建立了电压驱动、采样、片选、异步帧与传输完成的认知。下一篇将解释 I²C 中的共享线路、开漏与上拉、地址选择和仲裁，以及 I3C、SMBus 的使用范围。
+- 本篇通过板上的一次寄存器读取和启动日志，建立了电压驱动、采样、片选、异步帧与传输完成的认知。下一篇[《多个设备怎样共享两根控制信号线？》](o02-board-shared-control-bus.md)将解释 I²C 中的共享线路、开漏与上拉、地址选择和仲裁，以及 I3C、SMBus 的使用范围。
 - [回到板级外围与系统管理互连](README.md) · [新版系列导读](../README.md)。
 - 可按需回顾[逻辑门中的逻辑电平](../../semiconductor-foundations/cmos-logic-gates/README.md#levels)、[触发器的建立与保持](../../semiconductor-foundations/latch-and-divider/README.md#timing)和[片上寄存器访问](../06-soc-interconnect/f01-soc-address-and-register-access.md)。
 - 对照[设备完成与错误处理](../../compiler-runtime/05-device-driver/e04-completion-and-error-handling.md#completion-notification)，理解软件为何不能只靠一个中断推断操作完成。

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 510" role="img" aria-labelledby="title desc">
+<title id="title">I²C 起止、地址字节与应答</title><desc id="desc">START 和 STOP 发生在 SCL 为高期间；每个数据位的 SDA 应在 SCL 为高期间稳定；第九位由接收方给 ACK 或 NACK。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1110" height="510" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="26" y="41" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">先约定开始，再发送 8 位；第 9 位交给接收方确认</text>
+<text x="26" y="73" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">示例：发送地址字节 0x90（7 位 0x48 + 写位 0），目标确认后结束。</text>
+<rect x="241" y="104" width="74" height="41" rx="3" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="278.0" y="130" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700">A6</text>
+<line x1="241" y1="148" x2="241" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="315" y="104" width="74" height="41" rx="3" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="352.0" y="130" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700">A5</text>
+<line x1="315" y1="148" x2="315" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="389" y="104" width="74" height="41" rx="3" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="426.0" y="130" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700">A4</text>
+<line x1="389" y1="148" x2="389" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="463" y="104" width="74" height="41" rx="3" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="500.0" y="130" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700">A3</text>
+<line x1="463" y1="148" x2="463" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="537" y="104" width="74" height="41" rx="3" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="574.0" y="130" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700">A2</text>
+<line x1="537" y1="148" x2="537" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="611" y="104" width="74" height="41" rx="3" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="648.0" y="130" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700">A1</text>
+<line x1="611" y1="148" x2="611" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="685" y="104" width="74" height="41" rx="3" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="722.0" y="130" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700">A0</text>
+<line x1="685" y1="148" x2="685" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="759" y="104" width="74" height="41" rx="3" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="796.0" y="130" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700">W</text>
+<line x1="759" y1="148" x2="759" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="833" y="104" width="74" height="41" rx="3" fill="#fff4dc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="870.0" y="130" text-anchor="middle" font-size="16" fill="#a6550f" font-weight="700">ACK</text>
+<line x1="833" y1="148" x2="833" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="907" y1="148" x2="907" y2="337" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="155" y="129" text-anchor="middle" font-size="20" fill="#7543a3" font-weight="700" class="mono">S</text>
+<text x="1003" y="129" text-anchor="middle" font-size="20" fill="#7543a3" font-weight="700" class="mono">P</text>
+<text x="24" y="198" text-anchor="start" font-size="20" fill="#147d61" font-weight="700" class="mono">SCL</text>
+<text x="24" y="222" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">H 提供时钟</text>
+<polyline points="122,172 241,172 241,222 278.0,222 278.0,172 315,172 315,222 352.0,222 352.0,172 389,172 389,222 426.0,222 426.0,172 463,172 463,222 500.0,222 500.0,172 537,172 537,222 574.0,222 574.0,172 611,172 611,222 648.0,222 648.0,172 685,172 685,222 722.0,222 722.0,172 759,172 759,222 796.0,222 796.0,172 833,172 833,222 870.0,222 870.0,172 907,172 907,222 973,222 973,172 1082,172" fill="none" stroke="#147d61" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="24" y="282" text-anchor="start" font-size="20" fill="#7543a3" font-weight="700" class="mono">SDA</text>
+<text x="24" y="306" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">数据 / 边界</text>
+<text x="289.84000000000003" y="333" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700" class="mono">1</text>
+<circle cx="289.84000000000003" cy="254" r="4.3" fill="#1664aa"/>
+<text x="363.84000000000003" y="333" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700" class="mono">0</text>
+<circle cx="363.84000000000003" cy="306" r="4.3" fill="#1664aa"/>
+<text x="437.84000000000003" y="333" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700" class="mono">0</text>
+<circle cx="437.84000000000003" cy="306" r="4.3" fill="#1664aa"/>
+<text x="511.84000000000003" y="333" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700" class="mono">1</text>
+<circle cx="511.84000000000003" cy="254" r="4.3" fill="#1664aa"/>
+<text x="585.84" y="333" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700" class="mono">0</text>
+<circle cx="585.84" cy="306" r="4.3" fill="#1664aa"/>
+<text x="659.84" y="333" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700" class="mono">0</text>
+<circle cx="659.84" cy="306" r="4.3" fill="#1664aa"/>
+<text x="733.84" y="333" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700" class="mono">0</text>
+<circle cx="733.84" cy="306" r="4.3" fill="#1664aa"/>
+<text x="807.84" y="333" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="700" class="mono">0</text>
+<circle cx="807.84" cy="306" r="4.3" fill="#1664aa"/>
+<text x="881.84" y="333" text-anchor="middle" font-size="16" fill="#a6550f" font-weight="700" class="mono">0</text>
+<circle cx="881.84" cy="306" r="4.3" fill="#a6550f"/>
+<polyline points="122,254 160,254 160,306 249,306 249,306 249,254 315,254 323,254 323,306 389,306 463,306 471,306 471,254 537,254 545,254 545,306 611,306 685,306 759,306 833,306 907,306 1007,306 1007,254 1082,254" fill="none" stroke="#7543a3" stroke-width="3" stroke-linejoin="round"/>
+<line x1="160" y1="151" x2="160" y2="337" stroke="#7543a3" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="160" y="355" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="700">SDA↓</text>
+<text x="160" y="377" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">SCL=1</text>
+<line x1="1007" y1="151" x2="1007" y2="337" stroke="#7543a3" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="1007" y="355" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="700">SDA↑</text>
+<text x="1007" y="377" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">SCL=1</text>
+<rect x="241" y="348" width="592" height="37" rx="4" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<text x="537" y="372" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="700">H 发送 8 位（0 拉低、1 释放）</text>
+<rect x="833" y="348" width="74" height="37" rx="4" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="870.0" y="372" text-anchor="middle" font-size="15" fill="#a6550f" font-weight="700">目标</text>
+<rect x="26" y="400" width="1058" height="85" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="42" y="424" text-anchor="start" font-size="17" fill="#172b4d" font-weight="600">第 9 个时钟：原发送方释放 SDA，由接收方决定应答值。</text>
+<rect x="42" y="437" width="465" height="34" rx="4" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="274" y="460" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="700">ACK = 0：接收方主动拉低</text>
+<rect x="525" y="437" width="543" height="34" rx="4" fill="#e7f7f1" stroke="#147d61" stroke-width="1.4"/>
+<text x="796" y="460" text-anchor="middle" font-size="17" fill="#147d61" font-weight="700">NACK = 1：接收方也释放（电阻上拉）</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 532" role="img" aria-labelledby="title desc">
+<title id="title">TMP117 组合格式温度寄存器读取</title><desc id="desc">写地址 0x90、写指针 0x00、重复起始、读地址 0x91、返回 0x0C 和 0x80，最后由主控 NACK 然后 STOP。所有 5 字节含应答均占 45 个时钟。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1120" height="532" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="24" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">真实器件读取：先选寄存器，再改变数据方向</text>
+<text x="24" y="72" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">TMP117，7 位目标地址 0x48；温度寄存器指针 0x00；最高位先传。</text>
+<text x="26" y="114" text-anchor="start" font-size="16" fill="#465a72" font-weight="600">事务边界</text>
+<text x="26" y="203" text-anchor="start" font-size="16" fill="#465a72" font-weight="600">8 数据位</text>
+<text x="26" y="242" text-anchor="start" font-size="16" fill="#465a72" font-weight="600">方向 / 含义</text>
+<text x="26" y="321" text-anchor="start" font-size="16" fill="#465a72" font-weight="600">第 9 位</text>
+<rect x="142" y="91" width="180" height="35" rx="4" fill="#f2eafa" stroke="#7543a3" stroke-width="1.4"/>
+<text x="232.0" y="114" text-anchor="middle" font-size="16" fill="#7543a3" font-weight="700">S（起始）</text>
+<rect x="142" y="138" width="180" height="145" rx="7" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.8"/>
+<text x="232.0" y="167" text-anchor="middle" font-size="22" fill="#1664aa" font-weight="700" class="mono">0x90</text>
+<text x="232.0" y="197" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="600" class="mono">10010000</text>
+<text x="232.0" y="230" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="600">H → T</text>
+<text x="232.0" y="259" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">地址 + W</text>
+<rect x="142" y="291" width="180" height="67" rx="6" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="232.0" y="317" text-anchor="middle" font-size="15" fill="#a6550f" font-weight="600">T 拉低</text>
+<text x="232.0" y="342" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="700" class="mono">ACK=0</text>
+<text x="232.0" y="383" text-anchor="middle" font-size="14" fill="#465a72" font-weight="500">时钟 1–9</text>
+<line x1="338" y1="109" x2="518" y2="109" stroke="#a5b6c9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="338" y="138" width="180" height="145" rx="7" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.8"/>
+<text x="428.0" y="167" text-anchor="middle" font-size="22" fill="#1664aa" font-weight="700" class="mono">0x00</text>
+<text x="428.0" y="197" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="600" class="mono">00000000</text>
+<text x="428.0" y="230" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="600">H → T</text>
+<text x="428.0" y="259" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">寄存器指针</text>
+<rect x="338" y="291" width="180" height="67" rx="6" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="428.0" y="317" text-anchor="middle" font-size="15" fill="#a6550f" font-weight="600">T 拉低</text>
+<text x="428.0" y="342" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="700" class="mono">ACK=0</text>
+<text x="428.0" y="383" text-anchor="middle" font-size="14" fill="#465a72" font-weight="500">时钟 10–18</text>
+<rect x="534" y="91" width="180" height="35" rx="4" fill="#f2eafa" stroke="#7543a3" stroke-width="1.4"/>
+<text x="624.0" y="114" text-anchor="middle" font-size="16" fill="#7543a3" font-weight="700">Sr（重复起始）</text>
+<rect x="534" y="138" width="180" height="145" rx="7" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.8"/>
+<text x="624.0" y="167" text-anchor="middle" font-size="22" fill="#1664aa" font-weight="700" class="mono">0x91</text>
+<text x="624.0" y="197" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="600" class="mono">10010001</text>
+<text x="624.0" y="230" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="600">H → T</text>
+<text x="624.0" y="259" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">地址 + R</text>
+<rect x="534" y="291" width="180" height="67" rx="6" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="624.0" y="317" text-anchor="middle" font-size="15" fill="#a6550f" font-weight="600">T 拉低</text>
+<text x="624.0" y="342" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="700" class="mono">ACK=0</text>
+<text x="624.0" y="383" text-anchor="middle" font-size="14" fill="#465a72" font-weight="500">时钟 19–27</text>
+<line x1="730" y1="109" x2="910" y2="109" stroke="#a5b6c9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="730" y="138" width="180" height="145" rx="7" fill="#fff4dc" stroke="#a6550f" stroke-width="1.8"/>
+<text x="820.0" y="167" text-anchor="middle" font-size="22" fill="#a6550f" font-weight="700" class="mono">0x0C</text>
+<text x="820.0" y="197" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="600" class="mono">00001100</text>
+<text x="820.0" y="230" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="600">T → H</text>
+<text x="820.0" y="259" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">温度高字节</text>
+<rect x="730" y="291" width="180" height="67" rx="6" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<text x="820.0" y="317" text-anchor="middle" font-size="15" fill="#1664aa" font-weight="600">H 拉低</text>
+<text x="820.0" y="342" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="700" class="mono">ACK=0</text>
+<text x="820.0" y="383" text-anchor="middle" font-size="14" fill="#465a72" font-weight="500">时钟 28–36</text>
+<line x1="926" y1="109" x2="1106" y2="109" stroke="#a5b6c9" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="926" y="138" width="180" height="145" rx="7" fill="#fff4dc" stroke="#a6550f" stroke-width="1.8"/>
+<text x="1016.0" y="167" text-anchor="middle" font-size="22" fill="#a6550f" font-weight="700" class="mono">0x80</text>
+<text x="1016.0" y="197" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="600" class="mono">10000000</text>
+<text x="1016.0" y="230" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="600">T → H</text>
+<text x="1016.0" y="259" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">温度低字节</text>
+<rect x="926" y="291" width="180" height="67" rx="6" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<text x="1016.0" y="317" text-anchor="middle" font-size="15" fill="#1664aa" font-weight="600">H 释放</text>
+<text x="1016.0" y="342" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="700" class="mono">NACK=1</text>
+<text x="1016.0" y="383" text-anchor="middle" font-size="14" fill="#465a72" font-weight="500">时钟 37–45</text>
+<rect x="925" y="399" width="185" height="35" rx="5" fill="#f2eafa" stroke="#7543a3" stroke-width="1.4"/>
+<text x="1017.5" y="422" text-anchor="middle" font-size="16" fill="#7543a3" font-weight="700">P（停止）</text>
+<text x="26" y="414" text-anchor="start" font-size="18" fill="#172b4d" font-weight="700">两个返回字节 0x0C、0x80 → 0x0C80 = 3200</text>
+<text x="26" y="441" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">温度 = 3200 × 1/128 °C = 25 °C；为教学假定的寄存器值。</text>
+<rect x="26" y="455" width="1082" height="60" rx="5" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="567" y="479" text-anchor="middle" font-size="17" fill="#172b4d" font-weight="600">合计 5 × (8+1) = 45 个时钟；S、Sr、P 不是额外数据字节。</text>
+<text x="567" y="502" text-anchor="middle" font-size="16" fill="#465a72" font-weight="400">H 提供 SCL；TMP117 不会主动下拉 SCL。</text>
+</svg>

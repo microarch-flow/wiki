@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img" aria-labelledby="title desc">
+<title id="title">开漏输出与共享上拉</title><desc id="desc">SDA 通过一个上拉电阻接 VDD；两个器件分别可以通过 NMOS 下拉。只有所有下拉都断开时，线路才能由电阻拉高。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1060" height="510" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="26" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">多个输出怎样共用一根线而不发生高低争用？</text>
+<text x="26" y="72" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">共享 SDA；每个下拉管独立受本器件控制。</text>
+<rect x="26" y="92" width="536" height="354" rx="9" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="295" y="119" text-anchor="middle" font-size="18" fill="#465a72" font-weight="600">3.3 V</text>
+<line x1="295" y1="128" x2="295" y2="141" stroke="#7543a3" stroke-width="2"/>
+<polyline points="295,141 295,147 288,152.11111111111111 302,157.22222222222223 288,162.33333333333334 302,167.44444444444446 288,172.55555555555554 302,177.66666666666666 288,182.77777777777777 302,187.88888888888889 295,193 295,199" fill="none" stroke="#7543a3" stroke-width="2.3" stroke-linejoin="round"/>
+<text x="324" y="176" text-anchor="start" font-size="17" fill="#7543a3" font-weight="500">上拉电阻 Rₚ</text>
+<line x1="295" y1="199" x2="295" y2="229" stroke="#7543a3" stroke-width="2"/>
+<line x1="120" y1="229" x2="518" y2="229" stroke="#7543a3" stroke-width="3"/>
+<circle cx="295" cy="229" r="4.5" fill="#7543a3"/>
+<text x="509" y="217" text-anchor="end" font-size="16" fill="#7543a3" font-weight="700" class="mono">SDA</text>
+<circle cx="190" cy="229" r="4.5" fill="#7543a3"/>
+<line x1="190" y1="229" x2="190" y2="278" stroke="#7543a3" stroke-width="2"/>
+<line x1="190" y1="278" x2="190" y2="287" stroke="#172b4d" stroke-width="3"/>
+<line x1="190" y1="292" x2="190" y2="302" stroke="#172b4d" stroke-width="3"/>
+<line x1="190" y1="307" x2="190" y2="316" stroke="#172b4d" stroke-width="3"/>
+<line x1="190" y1="316" x2="190" y2="338" stroke="#7543a3" stroke-width="2"/>
+<line x1="178" y1="282" x2="178" y2="312" stroke="#172b4d" stroke-width="2.7"/>
+<line x1="136" y1="297" x2="178" y2="297" stroke="#1664aa" stroke-width="2"/>
+<text x="133" y="290" text-anchor="end" font-size="14" fill="#1664aa" font-weight="600">栅</text>
+<text x="203" y="282" text-anchor="start" font-size="12" fill="#465a72" font-weight="400">D</text>
+<text x="203" y="319" text-anchor="start" font-size="12" fill="#465a72" font-weight="400">S</text>
+<text x="203" y="303" text-anchor="start" font-size="13" fill="#7543a3" font-weight="600">NMOS</text>
+<line x1="190" y1="338" x2="190" y2="355" stroke="#7543a3" stroke-width="2"/>
+<line x1="190" y1="355" x2="190" y2="363" stroke="#465a72" stroke-width="1.5"/>
+<line x1="178" y1="363" x2="202" y2="363" stroke="#465a72" stroke-width="1.5"/>
+<line x1="182" y1="368" x2="198" y2="368" stroke="#465a72" stroke-width="1.5"/>
+<line x1="186" y1="373" x2="194" y2="373" stroke="#465a72" stroke-width="1.5"/>
+<text x="190" y="397" text-anchor="middle" font-size="17" fill="#172b4d" font-weight="600">器件 A</text>
+<circle cx="402" cy="229" r="4.5" fill="#7543a3"/>
+<line x1="402" y1="229" x2="402" y2="278" stroke="#7543a3" stroke-width="2"/>
+<line x1="402" y1="278" x2="402" y2="287" stroke="#172b4d" stroke-width="3"/>
+<line x1="402" y1="292" x2="402" y2="302" stroke="#172b4d" stroke-width="3"/>
+<line x1="402" y1="307" x2="402" y2="316" stroke="#172b4d" stroke-width="3"/>
+<line x1="402" y1="316" x2="402" y2="338" stroke="#7543a3" stroke-width="2"/>
+<line x1="390" y1="282" x2="390" y2="312" stroke="#172b4d" stroke-width="2.7"/>
+<line x1="348" y1="297" x2="390" y2="297" stroke="#1664aa" stroke-width="2"/>
+<text x="345" y="290" text-anchor="end" font-size="14" fill="#1664aa" font-weight="600">栅</text>
+<text x="415" y="282" text-anchor="start" font-size="12" fill="#465a72" font-weight="400">D</text>
+<text x="415" y="319" text-anchor="start" font-size="12" fill="#465a72" font-weight="400">S</text>
+<text x="415" y="303" text-anchor="start" font-size="13" fill="#7543a3" font-weight="600">NMOS</text>
+<line x1="402" y1="338" x2="402" y2="355" stroke="#7543a3" stroke-width="2"/>
+<line x1="402" y1="355" x2="402" y2="363" stroke="#465a72" stroke-width="1.5"/>
+<line x1="390" y1="363" x2="414" y2="363" stroke="#465a72" stroke-width="1.5"/>
+<line x1="394" y1="368" x2="410" y2="368" stroke="#465a72" stroke-width="1.5"/>
+<line x1="398" y1="373" x2="406" y2="373" stroke="#465a72" stroke-width="1.5"/>
+<text x="402" y="397" text-anchor="middle" font-size="17" fill="#172b4d" font-weight="600">器件 B</text>
+<text x="295" y="426" text-anchor="middle" font-size="16" fill="#465a72" font-weight="600">开漏只下拉；关闭时释放，不主动输出高电平</text>
+<rect x="584" y="92" width="450" height="354" rx="9" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="809" y="124" text-anchor="middle" font-size="20" fill="#172b4d" font-weight="700">稳定后线路的逻辑值</text>
+<rect x="607" y="148" width="93" height="44" rx="0" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="653.5" y="176" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="600">A 下拉</text>
+<rect x="700" y="148" width="93" height="44" rx="0" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="746.5" y="176" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="600">B 下拉</text>
+<rect x="793" y="148" width="77" height="44" rx="0" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="831.5" y="176" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="600">SDA</text>
+<rect x="870" y="148" width="144" height="44" rx="0" fill="#e9f3fc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="942.0" y="176" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="600">谁维持电平</text>
+<rect x="607" y="192" width="93" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="653.5" y="223" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">关</text>
+<rect x="700" y="192" width="93" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="746.5" y="223" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">关</text>
+<rect x="793" y="192" width="77" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="831.5" y="223" text-anchor="middle" font-size="15" fill="#147d61" font-weight="700">1</text>
+<rect x="870" y="192" width="144" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="942.0" y="223" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">电阻上拉</text>
+<rect x="607" y="240" width="93" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="653.5" y="271" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">开</text>
+<rect x="700" y="240" width="93" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="746.5" y="271" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">关</text>
+<rect x="793" y="240" width="77" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="831.5" y="271" text-anchor="middle" font-size="15" fill="#a3353d" font-weight="700">0</text>
+<rect x="870" y="240" width="144" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="942.0" y="271" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">A 下拉</text>
+<rect x="607" y="288" width="93" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="653.5" y="319" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">关</text>
+<rect x="700" y="288" width="93" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="746.5" y="319" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">开</text>
+<rect x="793" y="288" width="77" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="831.5" y="319" text-anchor="middle" font-size="15" fill="#a3353d" font-weight="700">0</text>
+<rect x="870" y="288" width="144" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="942.0" y="319" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">B 下拉</text>
+<rect x="607" y="336" width="93" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="653.5" y="367" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">开</text>
+<rect x="700" y="336" width="93" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="746.5" y="367" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">开</text>
+<rect x="793" y="336" width="77" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="831.5" y="367" text-anchor="middle" font-size="15" fill="#a3353d" font-weight="700">0</text>
+<rect x="870" y="336" width="144" height="48" rx="0" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="942.0" y="367" text-anchor="middle" font-size="15" fill="#172b4d" font-weight="400">A、B 下拉</text>
+<text x="809" y="419" text-anchor="middle" font-size="17" fill="#7543a3" font-weight="700">只要一个器件下拉，SDA 就为低。</text>
+<text x="26" y="480" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">SDA=1 必须由所有参与者释放后等待上拉；SDA=0 可由任一器件拉低。示意省略体区连接、寄生和实际压降。</text>
+</svg>

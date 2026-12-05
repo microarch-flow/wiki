@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 650" role="img" aria-labelledby="title desc">
+<title id="title">原有加速卡增加共享双线控制总线</title><desc id="desc">原板载 ADT7310 继续使用独立 SPI；H 与新增 TMP117 及假设的 P 共用 SDA、SCL，每根线各由一只电阻上拉，不增加单独的片选线。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1060" height="650" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="26" y="41" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">从独立外设信号线，扩展到多器件共享总线</text>
+<text x="26" y="71" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">同一块加速卡中新增 I²C 分支；原有 SPI 温度传感器不变。</text>
+<rect x="28" y="92" width="1004" height="516" rx="12" fill="#eef4fa" stroke="#a5b6c9" stroke-width="1.4"/>
+<rect x="50" y="113" width="244" height="318" rx="10" fill="#e9f3fc" stroke="#1664aa" stroke-width="2"/>
+<text x="172" y="143" text-anchor="middle" font-size="22" fill="#1664aa" font-weight="700">控制子系统 H</text>
+<rect x="70" y="160" width="204" height="65" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="172" y="184" text-anchor="middle" font-size="19" fill="#1664aa" font-weight="600">SPI 控制器</text>
+<text x="172" y="208" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">旧有接口</text>
+<rect x="70" y="264" width="204" height="139" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="172" y="290" text-anchor="middle" font-size="20" fill="#1664aa" font-weight="700">I²C 控制器</text>
+<text x="172" y="316" text-anchor="middle" font-size="16" fill="#7543a3" font-weight="600" class="mono">SDA</text>
+<text x="172" y="362" text-anchor="middle" font-size="16" fill="#147d61" font-weight="600" class="mono">SCL</text>
+<rect x="720" y="110" width="281" height="106" rx="9" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="861" y="144" text-anchor="middle" font-size="19" fill="#a6550f" font-weight="700">原温度传感器 ADT7310</text>
+<text x="861" y="174" text-anchor="middle" font-size="17" fill="#465a72" font-weight="400">四线 SPI（不变）</text>
+<line x1="294" y1="187" x2="720" y2="187" stroke="#a6550f" stroke-width="2.1" marker-end="url(#arrow-a6550f)" marker-start="url(#arrow-a6550f)"/>
+<text x="500" y="177" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="600">CS、SCLK、DIN、DOUT</text>
+<line x1="344" y1="218" x2="568" y2="218" stroke="#465a72" stroke-width="2"/>
+<text x="462" y="209" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600">3.3 V</text>
+<line x1="405" y1="218" x2="405" y2="239" stroke="#7543a3" stroke-width="2"/>
+<polyline points="405,239 405,245 398,250.11111111111111 412,255.22222222222223 398,260.3333333333333 412,265.44444444444446 398,270.55555555555554 412,275.6666666666667 398,280.77777777777777 412,285.8888888888889 405,291 405,297" fill="none" stroke="#7543a3" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="405" y1="297" x2="405" y2="331" stroke="#7543a3" stroke-width="2"/>
+<line x1="535" y1="218" x2="535" y2="239" stroke="#147d61" stroke-width="2"/>
+<polyline points="535,239 535,245 528,250.11111111111111 542,255.22222222222223 528,260.3333333333333 542,265.44444444444446 528,270.55555555555554 542,275.6666666666667 528,280.77777777777777 542,285.8888888888889 535,291 535,297" fill="none" stroke="#147d61" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="535" y1="297" x2="535" y2="322" stroke="#147d61" stroke-width="2"/>
+<line x1="294" y1="331" x2="1000" y2="331" stroke="#7543a3" stroke-width="3"/>
+<line x1="535" y1="340" x2="535" y2="377" stroke="#147d61" stroke-width="2"/>
+<polyline points="535,322 545,322 545,340 535,340" fill="none" stroke="#147d61" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="405" y="249" text-anchor="start" font-size="14" fill="#172b4d" font-weight="400"></text>
+<text x="365" y="280" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="600">Rₚ</text>
+<text x="575" y="280" text-anchor="middle" font-size="15" fill="#147d61" font-weight="600">Rₚ</text>
+<circle cx="405" cy="331" r="4.5" fill="#7543a3"/>
+<line x1="294" y1="377" x2="1000" y2="377" stroke="#147d61" stroke-width="3"/>
+<circle cx="535" cy="377" r="4.5" fill="#147d61"/>
+<text x="310" y="322" text-anchor="start" font-size="15" fill="#7543a3" font-weight="700">SDA（双向数据）</text>
+<text x="310" y="368" text-anchor="start" font-size="15" fill="#147d61" font-weight="700">SCL（时钟线）</text>
+<rect x="358" y="453" width="302" height="120" rx="8" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="509" y="479" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">新增温度器件 T（TMP117）</text>
+<text x="509" y="502" text-anchor="middle" font-size="18" fill="#172b4d" font-weight="700" class="mono">7 位地址 0x48</text>
+<text x="509" y="528" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">ADD0 接 GND</text>
+<text x="509" y="552" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">温度寄存器指针 0x00</text>
+<rect x="694" y="453" width="306" height="120" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.4"/>
+<text x="847" y="479" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">假设的电源控制器 P</text>
+<text x="847" y="502" text-anchor="middle" font-size="18" fill="#172b4d" font-weight="700" class="mono">7 位地址 0x40</text>
+<text x="847" y="528" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">地址由器件方案确定</text>
+<text x="847" y="552" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">电源配置 / 状态</text>
+<line x1="455" y1="331" x2="455" y2="368" stroke="#7543a3" stroke-width="2"/>
+<polyline points="455,368 465,368 465,386 455,386" fill="none" stroke="#7543a3" stroke-width="2" stroke-linejoin="round"/>
+<line x1="455" y1="386" x2="455" y2="453" stroke="#7543a3" stroke-width="2"/>
+<line x1="515" y1="377" x2="515" y2="453" stroke="#147d61" stroke-width="2"/>
+<circle cx="455" cy="331" r="4.5" fill="#7543a3"/>
+<circle cx="515" cy="377" r="4.5" fill="#147d61"/>
+<text x="455" y="442" text-anchor="middle" font-size="13" fill="#7543a3" font-weight="600" class="mono">SDA</text>
+<text x="515" y="442" text-anchor="middle" font-size="13" fill="#147d61" font-weight="600" class="mono">SCL</text>
+<line x1="796" y1="331" x2="796" y2="368" stroke="#7543a3" stroke-width="2"/>
+<polyline points="796,368 806,368 806,386 796,386" fill="none" stroke="#7543a3" stroke-width="2" stroke-linejoin="round"/>
+<line x1="796" y1="386" x2="796" y2="453" stroke="#7543a3" stroke-width="2"/>
+<line x1="856" y1="377" x2="856" y2="453" stroke="#147d61" stroke-width="2"/>
+<circle cx="796" cy="331" r="4.5" fill="#7543a3"/>
+<circle cx="856" cy="377" r="4.5" fill="#147d61"/>
+<text x="796" y="442" text-anchor="middle" font-size="13" fill="#7543a3" font-weight="600" class="mono">SDA</text>
+<text x="856" y="442" text-anchor="middle" font-size="13" fill="#147d61" font-weight="600" class="mono">SCL</text>
+<line x1="474" y1="573" x2="474" y2="578" stroke="#465a72" stroke-width="1.5"/>
+<line x1="474" y1="578" x2="474" y2="586" stroke="#465a72" stroke-width="1.5"/>
+<line x1="462" y1="586" x2="486" y2="586" stroke="#465a72" stroke-width="1.5"/>
+<line x1="466" y1="591" x2="482" y2="591" stroke="#465a72" stroke-width="1.5"/>
+<line x1="470" y1="596" x2="478" y2="596" stroke="#465a72" stroke-width="1.5"/>
+<line x1="813" y1="573" x2="813" y2="578" stroke="#465a72" stroke-width="1.5"/>
+<line x1="813" y1="578" x2="813" y2="586" stroke="#465a72" stroke-width="1.5"/>
+<line x1="801" y1="586" x2="825" y2="586" stroke="#465a72" stroke-width="1.5"/>
+<line x1="805" y1="591" x2="821" y2="591" stroke="#465a72" stroke-width="1.5"/>
+<line x1="809" y1="596" x2="817" y2="596" stroke="#465a72" stroke-width="1.5"/>
+<line x1="172" y1="431" x2="172" y2="447" stroke="#465a72" stroke-width="1.5"/>
+<line x1="172" y1="447" x2="172" y2="455" stroke="#465a72" stroke-width="1.5"/>
+<line x1="160" y1="455" x2="184" y2="455" stroke="#465a72" stroke-width="1.5"/>
+<line x1="164" y1="460" x2="180" y2="460" stroke="#465a72" stroke-width="1.5"/>
+<line x1="168" y1="465" x2="176" y2="465" stroke="#465a72" stroke-width="1.5"/>
+<text x="50" y="525" text-anchor="start" font-size="17" fill="#172b4d" font-weight="700">备 注</text>
+<text x="50" y="552" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">所有器件共地。</text>
+<text x="50" y="576" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">有圆点才表示线相连。</text>
+<text x="30" y="635" text-anchor="start" font-size="16" fill="#172b4d" font-weight="600">SDA、SCL 各自上拉；共享的是电气网络，不是每个目标独立的一组片选线。</text>
+</svg>
