@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="531" viewBox="0 0 920 531" role="img" aria-labelledby="title desc">
+<title id="title">接收电压和采样时刻都会影响误码</title><desc id="desc">对比概念眼图，正常中心采样远离阈值；受损波形和时间偏移可导致样值越过阈值。非实测、非本例仿真。</desc><defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#526d82"/></marker></defs>
+<rect x="10" y="10" width="900" height="511" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><text x="460" y="43" text-anchor="middle" class="title" style="fill:#243b53;" >接收电压和采样时刻都会影响误码</text><text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53;" >用概念眼图比较正常情况与带宽、噪声、抖动带来的退化</text>
+<rect x="32" y="96" width="414" height="368" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="239" y="127" text-anchor="middle" class="heading" style="fill:#243b53;" >较理想的接收情况</text>
+<path d="M63 397L415 397" fill="none" stroke="#526d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 162L63 397" fill="none" stroke="#526d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 280L415 280" fill="none" stroke="#a64915" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="71" y="272" text-anchor="start" class="tiny" style="fill:#a64915;" >判决阈值</text>
+<path d="M239.0 162L239.0 397" fill="none" stroke="#526d82" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="239.0" y="419" text-anchor="middle" class="small" style="fill:#526d82;" >中心采样</text>
+<text x="63" y="153" text-anchor="start" class="tiny" style="fill:#526d82;" >电压</text>
+<text x="415" y="419" text-anchor="end" class="tiny" style="fill:#526d82;" >时间</text>
+<path d="M63 280 C98 197 175.0 194 239.0 194 S380 197 415 280" fill="none" stroke="#087a5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 280 C98 347 175.0 348 239.0 348 S380 347 415 280" fill="none" stroke="#087a5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 194 Q239.0 188 415 194" fill="none" stroke="#087a5d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 348 Q239.0 354 415 348" fill="none" stroke="#087a5d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 280 C98 205 175.0 202 239.0 202 S380 205 415 280" fill="none" stroke="#087a5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 280 C98 355 175.0 356 239.0 356 S380 355 415 280" fill="none" stroke="#087a5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 202 Q239.0 196 415 202" fill="none" stroke="#087a5d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 356 Q239.0 362 415 356" fill="none" stroke="#087a5d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 280 C98 213 175.0 210 239.0 210 S380 213 415 280" fill="none" stroke="#087a5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 280 C98 363 175.0 364 239.0 364 S380 363 415 280" fill="none" stroke="#087a5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 210 Q239.0 204 415 210" fill="none" stroke="#087a5d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 364 Q239.0 370 415 364" fill="none" stroke="#087a5d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="239.0" cy="202" r="5.5" fill="white" stroke="#087a5d" stroke-width="2.2"/>
+<circle cx="239.0" cy="356" r="5.5" fill="white" stroke="#087a5d" stroke-width="2.2"/>
+<path d="M255.0 213L255.0 345" fill="none" stroke="#087a5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="263.0" y="244" text-anchor="start" class="tiny" style="fill:#087a5d;" >判决</text>
+<text x="263.0" y="262" text-anchor="start" class="tiny" style="fill:#087a5d;" >余量</text>
+<text x="239" y="446" text-anchor="middle" class="small" style="fill:#087a5d;" >眼口较大，中心采样远离阈值</text>
+<rect x="474" y="96" width="414" height="368" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="681" y="127" text-anchor="middle" class="heading" style="fill:#243b53;" >受损的接收情况</text>
+<path d="M505 397L857 397" fill="none" stroke="#526d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 162L505 397" fill="none" stroke="#526d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 280L857 280" fill="none" stroke="#a64915" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="513" y="272" text-anchor="start" class="tiny" style="fill:#a64915;" >判决阈值</text>
+<path d="M681.0 162L681.0 397" fill="none" stroke="#526d82" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="681.0" y="419" text-anchor="middle" class="small" style="fill:#526d82;" >中心采样</text>
+<text x="505" y="153" text-anchor="start" class="tiny" style="fill:#526d82;" >电压</text>
+<text x="857" y="419" text-anchor="end" class="tiny" style="fill:#526d82;" >时间</text>
+<path d="M505 268.0 C561 201 627.0 213 659.0 214 S760 213 857 268.0" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 292.0 C603 300 675.0 302 703.0 303 S807 300 857 292.0" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 274.0 C572 213 638.0 225 670.0 226 S771 225 857 274.0" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 286.0 C592 312 664.0 314 692.0 315 S796 312 857 286.0" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 280.0 C583 225 649.0 237 681.0 238 S782 237 857 280.0" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 280.0 C581 324 653.0 326 681.0 327 S785 324 857 280.0" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 285.5 C592 236 658.0 248 690.0 249 S791 248 857 285.5" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 274.5 C572 335 644.0 337 672.0 338 S776 335 857 274.5" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 291.5 C605 248 671.0 260 703.0 261 S804 260 857 291.5" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 268.5 C559 347 631.0 349 659.0 350 S763 347 857 268.5" fill="none" stroke="#6846a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505 280 C570 260 616.0 255 663.0 264 C686.0 291 701.0 297 714.0 284 S809 266 857 280" fill="none" stroke="#b42318" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M705.0 162L705.0 397" fill="none" stroke="#b42318" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<circle cx="705.0" cy="293" r="6" fill="white" stroke="#b42318" stroke-width="2.3"/>
+<path d="M710.0 298L760.0 359" fill="none" stroke="#b42318" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="848" y="361" text-anchor="end" class="tiny" style="fill:#b42318;" >越过阈值</text>
+<text x="675.0" y="152" text-anchor="middle" class="tiny" style="fill:#6846a0;" >有限带宽 / 噪声</text>
+<text x="711.0" y="177" text-anchor="start" class="tiny" style="fill:#b42318;" >时刻偏移</text>
+<text x="681" y="446" text-anchor="middle" class="small" style="fill:#b42318;" >眼口缩小，电压或时刻偏移可能误判</text>
+<text x="460" y="490" text-anchor="middle" class="detail" style="fill:#243b53;" >眼图由多个符号窗口叠加而成；图中波形仅用来说明判决条件。</text>
+<text x="460" y="514" text-anchor="middle" class="small" style="fill:#526d82;" >不是实测曲线，也不是本例依据 10 GBd 参数进行的链路仿真。</text>
+</svg>

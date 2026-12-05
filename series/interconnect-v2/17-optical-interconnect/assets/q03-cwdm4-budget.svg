@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="589" viewBox="0 0 920 589" role="img" aria-labelledby="title desc">
+<title id="title">100G CWDM4 的规范功率预算如何得到？</title><desc id="desc">最坏TDP 3 dB 且OMA减TDP≥−5 dBm时OMA至少−2 dBm；对−10 dBm Rx OMA灵敏度，8 dB分给5 dB通道、3 dB TDP，额外0余量。</desc><defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#526d82"/></marker></defs>
+<rect x="10" y="10" width="900" height="569" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><text x="460" y="43" text-anchor="middle" class="title" style="fill:#243b53;" >100G CWDM4 的规范功率预算如何得到？</text><text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53;" >CWDM4 MSA Rev. 1.1；表 2-3、2-4、2-5 的每波长最坏 TDP 条件</text>
+<rect x="32" y="96" width="856" height="162" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="460" y="124" text-anchor="middle" class="heading" style="fill:#243b53;" >发送端的两条约束必须同时满足</text>
+<rect x="52" y="144" width="389" height="69" rx="10" fill="#fff0df" stroke="#dfc79d"/><text x="246.5" y="175.5" text-anchor="middle" class="heading" style="fill:#a64915;" >OMA ≥ −4.0 dBm</text><text x="246.5" y="200.5" text-anchor="middle" class="small" style="fill:#243b53;" >独立发射 OMA 下限</text>
+<rect x="479" y="144" width="389" height="69" rx="10" fill="#fff0df" stroke="#dfc79d"/><text x="673.5" y="175.5" text-anchor="middle" class="heading" style="fill:#a64915;" >OMA − TDP ≥ −5.0 dBm</text><text x="673.5" y="200.5" text-anchor="middle" class="small" style="fill:#243b53;" >TDP 最大值 3.0 dB</text>
+<text x="460" y="241" text-anchor="middle" class="detail" style="fill:#243b53;" >若 TDP = 3.0 dB，则 Tx OMA 至少为 −2.0 dBm（不能取 −4 dBm）。</text>
+<rect x="32" y="274" width="856" height="211" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="52" y="304" text-anchor="start" class="heading" style="fill:#a64915;" >Tx OMA：−2 dBm</text>
+<text x="868" y="304" text-anchor="end" class="heading" style="fill:#6846a0;" >Rx OMA 灵敏度：−10 dBm</text>
+<text x="460" y="332" text-anchor="middle" class="heading" style="fill:#243b53;" >总预算 = 8 dB</text>
+<rect x="72" y="351" width="485" height="75" rx="5" fill="#e5f4ec" stroke="#99c9b6"/>
+<rect x="557" y="351" width="291" height="75" rx="5" fill="#fff0df" stroke="#dfc79d"/>
+<text x="314.5" y="380" text-anchor="middle" class="heading" style="fill:#087a5d;" >5 dB 外部通道损耗</text>
+<text x="314.5" y="405" text-anchor="middle" class="small" style="fill:#243b53;" >预算中可含最多 1 dB MPI</text>
+<text x="702.5" y="380" text-anchor="middle" class="heading" style="fill:#a64915;" >3 dB TDP</text>
+<text x="702.5" y="405" text-anchor="middle" class="small" style="fill:#243b53;" >发送端与色散代价</text>
+<text x="460" y="457" text-anchor="middle" class="heading" style="fill:#243b53;" >5 + 3 = 8 dB；最坏预算的额外余量 = 0 dB</text>
+<rect x="32" y="501" width="856" height="70" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="460" y="527" text-anchor="middle" class="detail" style="fill:#243b53;" >Rx 灵敏度对应 BER = 5 × 10⁻⁵（FEC 前）。</text>
+<text x="460" y="553" text-anchor="middle" class="detail" style="fill:#243b53;" >同一预算中不应再扣 MPI，也不应混入受压灵敏度。</text>
+</svg>

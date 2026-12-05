@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="title desc">
+<title id="title">接收光口与探测器有源面不是同一参考面</title><desc id="desc">Tx P0=.1 mW，P1=1 mW，经3 dB通道到Rx；内部半功率后到有源面，再经PD、TIA、采样。</desc><defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#526d82"/></marker></defs>
+<rect x="10" y="10" width="900" height="500" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><text x="460" y="43" text-anchor="middle" class="title" style="fill:#243b53;" >接收光口与探测器有源面不是同一参考面</text><text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53;" >沿用上一节的 L2 波长（1311 nm）及额外 1 dB 外部损耗</text>
+<rect x="32" y="95" width="856" height="263" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="460" y="122" text-anchor="middle" class="heading" style="fill:#243b53;" >光通道与接收机的边界</text>
+<path d="M84 146L84 260" fill="none" stroke="#a64915" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="84" y="143" text-anchor="middle" class="small" style="fill:#a64915;" >Tx 光口</text>
+<circle cx="84" cy="215" r="5" fill="#a64915" stroke="none" stroke-width="1"/>
+<path d="M390 146L390 260" fill="none" stroke="#6846a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="390" y="143" text-anchor="middle" class="small" style="fill:#6846a0;" >Rx 光口</text>
+<circle cx="390" cy="215" r="5" fill="#6846a0" stroke="none" stroke-width="1"/>
+<path d="M824 146L824 260" fill="none" stroke="#087a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="824" y="143" text-anchor="middle" class="small" style="fill:#087a5d;" >PD 有源面</text>
+<circle cx="824" cy="215" r="5" fill="#087a5d" stroke="none" stroke-width="1"/>
+<rect x="130" y="177" width="210" height="76" rx="10" fill="#e5f4ec" stroke="#99c9b6"/><text x="235.0" y="212.0" text-anchor="middle" class="heading" style="fill:#087a5d;" >外部光通道</text><text x="235.0" y="237.0" text-anchor="middle" class="small" style="fill:#243b53;" >3.0 dB</text>
+<rect x="445" y="177" width="324" height="76" rx="10" fill="#f3edfc" stroke="#d2c2ee"/><text x="607.0" y="212.0" text-anchor="middle" class="heading" style="fill:#6846a0;" >接收内部：分波／耦合</text><text x="607.0" y="237.0" text-anchor="middle" class="small" style="fill:#243b53;" >功率恰好减半（约 3.01 dB）</text>
+<path d="M84 215L126 215" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M340 215L386 215" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M390 215L441 215" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M769 215L820 215" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="84" y="278" text-anchor="middle" class="small" style="fill:#a64915;" >P₀ = 0.1</text>
+<text x="84" y="300" text-anchor="middle" class="small" style="fill:#a64915;" >P₁ = 1.0 mW</text>
+<text x="390" y="278" text-anchor="middle" class="small" style="fill:#6846a0;" >P₀ ≈ 0.0501</text>
+<text x="390" y="300" text-anchor="middle" class="small" style="fill:#6846a0;" >P₁ ≈ 0.501 mW</text>
+<text x="824" y="278" text-anchor="middle" class="small" style="fill:#087a5d;" >P₀ ≈ 0.0251</text>
+<text x="824" y="300" text-anchor="middle" class="small" style="fill:#087a5d;" >P₁ ≈ 0.2506 mW</text>
+<text x="460" y="335" text-anchor="middle" class="small" style="fill:#243b53;" >外部通道仅在 Tx 与 Rx 光口之间核算；接收内部损耗另用于光电转换模型。</text>
+<rect x="32" y="374" width="856" height="128" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<rect x="63" y="392" width="210" height="66" rx="10" fill="#e5f4ec" stroke="#99c9b6"/><text x="168.0" y="422.0" text-anchor="middle" class="heading" style="fill:#087a5d;" >光电探测器（PD）</text><text x="168.0" y="447.0" text-anchor="middle" class="small" style="fill:#243b53;" >光功率 → 光电流</text>
+<rect x="355" y="392" width="210" height="66" rx="10" fill="#e7f0fa" stroke="#a9c5e5"/><text x="460.0" y="422.0" text-anchor="middle" class="heading" style="fill:#1764ad;" >跨阻放大器（TIA）</text><text x="460.0" y="447.0" text-anchor="middle" class="small" style="fill:#243b53;" >电流 → 电压</text>
+<rect x="647" y="392" width="210" height="66" rx="10" fill="#f3edfc" stroke="#d2c2ee"/><text x="752.0" y="422.0" text-anchor="middle" class="heading" style="fill:#6846a0;" >采样与判决</text><text x="752.0" y="447.0" text-anchor="middle" class="small" style="fill:#243b53;" >模拟量 → 比特</text>
+<path d="M273 425L351 425" fill="none" stroke="#526d82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M565 425L643 425" fill="none" stroke="#526d82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="460" y="484" text-anchor="middle" class="small" style="fill:#243b53;" >若灵敏度已定义在 Rx 光口，不能再从该预算中扣除接收机内部损耗。</text>
+</svg>

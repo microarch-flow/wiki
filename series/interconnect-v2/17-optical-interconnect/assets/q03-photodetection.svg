@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="574" viewBox="0 0 920 574" role="img" aria-labelledby="title desc">
+<title id="title">光电探测器如何把入射光变成电流</title><desc id="desc">反偏PIN光电探测器中光子产生电子与空穴，电子向n区，空穴向p区，外部每对完整收集产生q的转移电荷。</desc><defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#526d82"/></marker></defs>
+<rect x="10" y="10" width="900" height="554" rx="18" fill="#f8fafc" stroke="#cbd5e1"/><text x="460" y="43" text-anchor="middle" class="title" style="fill:#243b53;" >光电探测器如何把入射光变成电流</text><text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53;" >吸收光子 → 产生电子—空穴对 → 反偏电场分离、收集载流子</text>
+<rect x="32" y="96" width="856" height="345" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="460" y="124" text-anchor="middle" class="heading" style="fill:#243b53;" >反偏 PIN 光电二极管：结构与载流子收集示意</text>
+<rect x="155" y="198" width="132" height="116" rx="2" fill="#f3edfc" stroke="#d2c2ee"/>
+<rect x="287" y="198" width="346" height="116" rx="2" fill="#e5f4ec" stroke="#99c9b6"/>
+<rect x="633" y="198" width="132" height="116" rx="2" fill="#e7f0fa" stroke="#a9c5e5"/>
+<text x="221" y="215" text-anchor="middle" class="heading" style="fill:#6846a0;" >p 区</text>
+<text x="460" y="215" text-anchor="middle" class="heading" style="fill:#087a5d;" >吸收／耗尽区</text>
+<text x="699" y="215" text-anchor="middle" class="heading" style="fill:#1764ad;" >n 区</text>
+<rect x="142" y="224" width="13" height="68" rx="2" fill="#526d82" stroke="#526d82"/>
+<rect x="765" y="224" width="13" height="68" rx="2" fill="#526d82" stroke="#526d82"/>
+<text x="121" y="244" text-anchor="middle" class="title" style="fill:#6846a0;" >−</text>
+<text x="799" y="244" text-anchor="middle" class="title" style="fill:#1764ad;" >+</text>
+<path d="M460 138 l-7 9 14 9 -14 9 14 9 -7 9 v12" fill="none" stroke="#087a5d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="484" y="154" text-anchor="start" class="small" style="fill:#087a5d;" >入射光子</text>
+<circle cx="460" cy="255" r="20" fill="#fff" stroke="#9fc7b0" stroke-width="1.6"/>
+<text x="460" y="261" text-anchor="middle" class="small" style="fill:#087a5d;" >hν</text>
+<path d="M439 255H334" fill="none" stroke="#6846a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M481 255H586" fill="none" stroke="#1764ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="324" cy="255" r="10" fill="white" stroke="#6846a0" stroke-width="2"/>
+<text x="324" y="260" text-anchor="middle" class="tiny" style="fill:#6846a0;" >+</text>
+<circle cx="596" cy="255" r="10" fill="#1764ad" stroke="none" stroke-width="1"/>
+<text x="596" y="260" text-anchor="middle" class="tiny" style="fill:white;" >−</text>
+<text x="360" y="242" text-anchor="middle" class="small" style="fill:#6846a0;" >空穴向 p 侧</text>
+<text x="560" y="242" text-anchor="middle" class="small" style="fill:#1764ad;" >电子向 n 侧</text>
+<path d="M568 298L352 298" fill="none" stroke="#526d82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="460" y="291" text-anchor="middle" class="tiny" style="fill:#526d82;" >反偏形成的电场</text>
+<path d="M142 258 H107 V387 H410" fill="none" stroke="#526d82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M778 258H813 V387 H510" fill="none" stroke="#526d82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410 387L437 387" fill="none" stroke="#526d82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M483 387L510 387" fill="none" stroke="#526d82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M437 374L437 400" fill="none" stroke="#526d82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M483 365L483 409" fill="none" stroke="#526d82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="421" y="374" text-anchor="middle" class="tiny" style="fill:#243b53;" >−</text>
+<text x="500" y="374" text-anchor="middle" class="tiny" style="fill:#243b53;" >+</text>
+<text x="460" y="430" text-anchor="middle" class="small" style="fill:#243b53;" >外加反向偏置</text>
+<path d="M212 387L343 387" fill="none" stroke="#526d82" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="277.5" y="362" text-anchor="middle" class="small" style="fill:#243b53;" >外电路光电流方向</text>
+<text x="460" y="342" text-anchor="middle" class="small" style="fill:#526d82;" >结区内光电流（传统电流方向）由 n 朝 p。</text>
+<rect x="32" y="454" width="856" height="101" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="52" y="483" text-anchor="start" class="detail" style="fill:#243b53;" >对 1311 nm 光，采用适合该波段的吸收材料，例如 InGaAs 或 Ge。</text>
+<text x="52" y="515" text-anchor="start" class="detail" style="fill:#243b53;" >一对电子和空穴被完整收集时，外电路转移的电荷量为 q，不是 2q。</text>
+<text x="52" y="540" text-anchor="start" class="tiny" style="fill:#526d82;" >图示忽略实际层序、接触与光耦合结构，仅说明产生和收集载流子的物理机制。</text>
+</svg>
