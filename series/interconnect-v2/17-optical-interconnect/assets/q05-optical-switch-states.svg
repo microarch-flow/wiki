@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="548" viewBox="0 0 920 548" role="img" aria-labelledby="title desc"><title id="title">空间光路交换：重配输入和输出之间的光路</title><desc id="desc">直通状态 A→B,D→C，交叉状态A→C,D→B，两条输入不可同时占用同一输出。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}</style>
+<marker id="arr-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+<marker id="arr-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#245ea0"/></marker>
+<marker id="arr-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087a5d"/></marker>
+<marker id="arr-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#6846a0"/></marker>
+<marker id="arr-orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a64915"/></marker>
+<marker id="arr-red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b42318"/></marker>
+</defs>
+<rect x="10" y="10" width="900" height="528" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="460" y="44" text-anchor="middle" class="title" style="fill:#243b53">空间光路交换：重配输入和输出之间的光路</text>
+<text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53">2 × 2 教学 OCS；每根输入纤携带四个波长，共 40 Gb/s 单向原始容量</text>
+<rect x="30" y="100" width="418" height="306" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="239" y="128" text-anchor="middle" class="heading" style="fill:#243b53">直通：A → B，D → C</text>
+<rect x="133" y="166" width="212" height="158" rx="10" fill="#eef6f3" stroke="#99c9b6"/>
+<text x="239" y="345" text-anchor="middle" class="small" style="fill:#087a5d">2 × 2 空间光路交换</text>
+<circle cx="106" cy="211" r="19" fill="#eaf2fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="106" y="217" text-anchor="middle" class="heading" style="fill:#245ea0">A</text>
+<path d="M125 211L152 211" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="106" cy="292" r="19" fill="#eaf2fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="106" y="298" text-anchor="middle" class="heading" style="fill:#245ea0">D</text>
+<path d="M125 292L152 292" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="373" cy="211" r="19" fill="#f3edfc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="373" y="217" text-anchor="middle" class="heading" style="fill:#6846a0">B</text>
+<path d="M326 211L354 211" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-green)"/>
+<circle cx="373" cy="292" r="19" fill="#f3edfc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="373" y="298" text-anchor="middle" class="heading" style="fill:#6846a0">C</text>
+<path d="M326 292L354 292" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-green)"/>
+<path d="M152 211L326 211" stroke="#087a5d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M152 292L326 292" stroke="#245ea0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="239" y="377" text-anchor="middle" class="small" style="fill:#526d82">每条建立的空间光路接通整根纤</text>
+<rect x="472" y="100" width="418" height="306" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="681" y="128" text-anchor="middle" class="heading" style="fill:#243b53">交叉：A → C，D → B</text>
+<rect x="575" y="166" width="212" height="158" rx="10" fill="#eef6f3" stroke="#99c9b6"/>
+<text x="681" y="345" text-anchor="middle" class="small" style="fill:#087a5d">2 × 2 空间光路交换</text>
+<circle cx="548" cy="211" r="19" fill="#eaf2fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="548" y="217" text-anchor="middle" class="heading" style="fill:#245ea0">A</text>
+<path d="M567 211L594 211" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="548" cy="292" r="19" fill="#eaf2fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="548" y="298" text-anchor="middle" class="heading" style="fill:#245ea0">D</text>
+<path d="M567 292L594 292" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="815" cy="211" r="19" fill="#f3edfc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="815" y="217" text-anchor="middle" class="heading" style="fill:#6846a0">B</text>
+<path d="M768 211L796 211" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-green)"/>
+<circle cx="815" cy="292" r="19" fill="#f3edfc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="815" y="298" text-anchor="middle" class="heading" style="fill:#6846a0">C</text>
+<path d="M768 292L796 292" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-green)"/>
+<path d="M594 211L768 292" stroke="#087a5d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M594 292L768 211" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M594 292L768 211" stroke="#245ea0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="681" y="377" text-anchor="middle" class="small" style="fill:#526d82">每条建立的空间光路接通整根纤</text>
+<rect x="30" y="422" width="860" height="66" rx="8" fill="#fff3e6" stroke="#e6c18b"/>
+<text x="460" y="447" text-anchor="middle" class="small" style="fill:#a64915">同一时刻，不可将 A 和 D 都接到同一输出。</text>
+<text x="460" y="472" text-anchor="middle" class="small" style="fill:#243b53">输出冲突需由端点或电子网络调度；交换单元不自动读取分组、缓存或重传。</text>
+</svg>

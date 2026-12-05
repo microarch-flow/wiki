@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="670" viewBox="0 0 920 670" role="img" aria-labelledby="title desc"><title id="title">星座点、偏振和波长数怎样共同扩大容量？</title><desc id="desc">QPSK和16QAM星座及双偏振两路I/Q，并列计算不同调制方式的原始比特率。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}</style>
+<marker id="arr-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+<marker id="arr-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#245ea0"/></marker>
+<marker id="arr-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087a5d"/></marker>
+<marker id="arr-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#6846a0"/></marker>
+<marker id="arr-orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a64915"/></marker>
+<marker id="arr-red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b42318"/></marker>
+</defs>
+<rect x="10" y="10" width="900" height="650" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="460" y="44" text-anchor="middle" class="title" style="fill:#243b53">星座点、偏振和波长数怎样共同扩大容量？</text>
+<text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53">每独立数据偏振 10 GBd，共四波长；下方为原始线路比特率</text>
+<rect x="30" y="92" width="264" height="236" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="307" y="92" width="264" height="236" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="584" y="92" width="306" height="236" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="162" y="118" text-anchor="middle" class="heading" style="fill:#243b53">QPSK</text>
+<path d="M67 209L261 209" stroke="#526d82" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-gray)"/>
+<path d="M162 295L162 125" stroke="#526d82" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-gray)"/>
+<text x="262" y="229" text-anchor="middle" class="tiny" style="fill:#526d82">I</text>
+<text x="176" y="132" text-anchor="middle" class="tiny" style="fill:#526d82">Q</text>
+<circle cx="117" cy="254" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="117" cy="164" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="207" cy="254" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="207" cy="164" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<text x="162" y="306" text-anchor="middle" class="small" style="fill:#245ea0">4 个状态 → 2 bit/符号</text>
+<text x="439" y="118" text-anchor="middle" class="heading" style="fill:#243b53">16QAM</text>
+<path d="M344 209L538 209" stroke="#526d82" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-gray)"/>
+<path d="M439 295L439 125" stroke="#526d82" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-gray)"/>
+<text x="539" y="229" text-anchor="middle" class="tiny" style="fill:#526d82">I</text>
+<text x="453" y="132" text-anchor="middle" class="tiny" style="fill:#526d82">Q</text>
+<circle cx="373" cy="275" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="373" cy="231" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="373" cy="187" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="373" cy="143" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="417" cy="275" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="417" cy="231" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="417" cy="187" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="417" cy="143" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="461" cy="275" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="461" cy="231" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="461" cy="187" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="461" cy="143" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="505" cy="275" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="505" cy="231" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="505" cy="187" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<circle cx="505" cy="143" r="5.8" fill="#245ea0" stroke="none" stroke-width="1"/>
+<text x="439" y="306" text-anchor="middle" class="small" style="fill:#245ea0">16 个状态 → 4 bit/符号</text>
+<text x="737" y="118" text-anchor="middle" class="heading" style="fill:#243b53">双偏振（DP）</text>
+<rect x="606" y="141" width="261" height="71" rx="8" fill="#eaf2fc" stroke="#cbd5e1"/>
+<text x="736" y="164" text-anchor="middle" class="small" style="fill:#245ea0">偏振 x</text>
+<text x="736" y="194" text-anchor="middle" class="heading" style="fill:#245ea0">Iₓ + jQₓ</text>
+<rect x="606" y="226" width="261" height="71" rx="8" fill="#f3edfc" stroke="#cbd5e1"/>
+<text x="736" y="249" text-anchor="middle" class="small" style="fill:#6846a0">偏振 y</text>
+<text x="736" y="279" text-anchor="middle" class="heading" style="fill:#6846a0">Iᵧ + jQᵧ</text>
+<text x="737" y="317" text-anchor="middle" class="small" style="fill:#243b53">每波长两路独立符号流</text>
+<rect x="30" y="342" width="860" height="237" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="47" y="370" text-anchor="start" class="small" style="fill:#243b53">假设四波长同时工作，10 GBd × 4 λ × bit/符号 × 独立偏振路数</text>
+<text x="48" y="410" text-anchor="start" class="small" style="fill:#243b53">NRZ</text>
+<rect x="264" y="392" width="510" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<rect x="264" y="392" width="63.75" height="22" rx="4" fill="#087a5d" stroke="none"/>
+<text x="867" y="410" text-anchor="end" class="small" style="fill:#087a5d">40 Gb/s</text>
+<text x="48" y="446" text-anchor="start" class="small" style="fill:#243b53">PAM4</text>
+<rect x="264" y="428" width="510" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<rect x="264" y="428" width="127.5" height="22" rx="4" fill="#087a5d" stroke="none"/>
+<text x="867" y="446" text-anchor="end" class="small" style="fill:#087a5d">80 Gb/s</text>
+<text x="48" y="482" text-anchor="start" class="small" style="fill:#243b53">QPSK（单偏振）</text>
+<rect x="264" y="464" width="510" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<rect x="264" y="464" width="127.5" height="22" rx="4" fill="#245ea0" stroke="none"/>
+<text x="867" y="482" text-anchor="end" class="small" style="fill:#245ea0">80 Gb/s</text>
+<text x="48" y="518" text-anchor="start" class="small" style="fill:#243b53">DP-QPSK</text>
+<rect x="264" y="500" width="510" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<rect x="264" y="500" width="255.0" height="22" rx="4" fill="#245ea0" stroke="none"/>
+<text x="867" y="518" text-anchor="end" class="small" style="fill:#245ea0">160 Gb/s</text>
+<text x="48" y="554" text-anchor="start" class="small" style="fill:#243b53">DP-16QAM</text>
+<rect x="264" y="536" width="510" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<rect x="264" y="536" width="510.0" height="22" rx="4" fill="#6846a0" stroke="none"/>
+<text x="867" y="554" text-anchor="end" class="small" style="fill:#6846a0">320 Gb/s</text>
+<rect x="30" y="591" width="860" height="66" rx="8" fill="#fff3e6" stroke="#e6c18b"/>
+<text x="460" y="616" text-anchor="middle" class="small" style="fill:#a64915">数值只比较原始容量；编码、FEC、有效吞吐、信噪比与功耗需分别分析。</text>
+<text x="460" y="641" text-anchor="middle" class="small" style="fill:#243b53">各调制方式能否维持同样的距离、误码要求和符号率，必须重新验证。</text>
+</svg>

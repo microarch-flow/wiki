@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="596" viewBox="0 0 920 596" role="img" aria-labelledby="title desc"><title id="title">MZM：相位差怎样改变选定输出端的光功率？</title><desc id="desc">理想MZM由分束、相位调节、合束组成。选定端功率为输入功率乘以相位差半角余弦平方。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}</style>
+<marker id="arr-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+<marker id="arr-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#245ea0"/></marker>
+<marker id="arr-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087a5d"/></marker>
+<marker id="arr-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#6846a0"/></marker>
+<marker id="arr-orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a64915"/></marker>
+<marker id="arr-red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b42318"/></marker>
+</defs>
+<rect x="10" y="10" width="900" height="576" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="460" y="44" text-anchor="middle" class="title" style="fill:#243b53">MZM：相位差怎样改变选定输出端的光功率？</text>
+<text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53">理想无损、两次 50/50 耦合；中心波长 1311 nm，输入端功率 1 mW</text>
+<rect x="30" y="92" width="860" height="233" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="74" y="115" text-anchor="middle" class="small" style="fill:#087a5d">输入光</text>
+<path d="M55 195L135 195" stroke="#087a5d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-green)"/>
+<rect x="137" y="169" width="114" height="52" rx="8" fill="#e5f4ec" stroke="#cbd5e1"/>
+<text x="194.0" y="201.0" text-anchor="middle" class="small" style="fill:#087a5d">50/50 分束</text>
+<path d="M251 195C279 195 278 146 307 146L630 146" stroke="#087a5d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M251 195C279 195 278 244 307 244L630 244" stroke="#087a5d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="315" y="123" width="210" height="47" rx="8" fill="#f3edfc" stroke="#d2c2ee"/>
+<text x="420" y="153" text-anchor="middle" class="heading" style="fill:#6846a0">电控相位 φ₁</text>
+<rect x="315" y="221" width="210" height="47" rx="8" fill="#eaf2fc" stroke="#b8cce6"/>
+<text x="420" y="251" text-anchor="middle" class="heading" style="fill:#245ea0">另一臂相位 φ₂</text>
+<text x="420" y="202" text-anchor="middle" class="heading" style="fill:#243b53">Δφ = φ₁ − φ₂</text>
+<path d="M630 146C650 146 650 195 675 195" stroke="#087a5d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M630 244C650 244 650 195 675 195" stroke="#087a5d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="675" y="169" width="112" height="52" rx="8" fill="#e5f4ec" stroke="#cbd5e1"/>
+<text x="731.0" y="201.0" text-anchor="middle" class="small" style="fill:#087a5d">50/50 合束</text>
+<path d="M787 195C811 195 811 146 833 146L865 146" stroke="#087a5d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-green)"/>
+<path d="M787 195C811 195 811 244 833 244L865 244" stroke="#6846a0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#arr-purple)"/>
+<text x="778" y="115" text-anchor="middle" class="small" style="fill:#087a5d">选定端</text>
+<text x="778" y="288" text-anchor="middle" class="small" style="fill:#6846a0">互补端</text>
+<text x="460" y="308" text-anchor="middle" class="heading" style="fill:#243b53">P选 = P入 cos²(Δφ/2)；P互补 = P入 sin²(Δφ/2)</text>
+<rect x="30" y="341" width="418" height="143" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="472" y="341" width="418" height="143" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="239" y="367" text-anchor="middle" class="heading" style="fill:#243b53">同相：Δφ = 0</text>
+<text x="681" y="367" text-anchor="middle" class="heading" style="fill:#243b53">相差约 2.498 rad（143.13°）</text>
+<text x="52" y="397" text-anchor="start" class="small" style="fill:#087a5d">选定端</text>
+<rect x="152" y="380" width="188" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<rect x="152" y="380" width="188" height="22" rx="4" fill="#087a5d" stroke="none"/>
+<text x="417" y="397" text-anchor="end" class="small" style="fill:#087a5d">1.0 mW</text>
+<text x="52" y="441" text-anchor="start" class="small" style="fill:#6846a0">互补端</text>
+<rect x="152" y="424" width="188" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<text x="417" y="441" text-anchor="end" class="small" style="fill:#6846a0">0.0 mW</text>
+<text x="494" y="397" text-anchor="start" class="small" style="fill:#087a5d">选定端</text>
+<rect x="594" y="380" width="188" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<rect x="594" y="380" width="18.8" height="22" rx="4" fill="#087a5d" stroke="none"/>
+<text x="859" y="397" text-anchor="end" class="small" style="fill:#087a5d">0.1 mW</text>
+<text x="494" y="441" text-anchor="start" class="small" style="fill:#6846a0">互补端</text>
+<rect x="594" y="424" width="188" height="22" rx="4" fill="#edf2f7" stroke="none"/>
+<rect x="594" y="424" width="169.20000000000002" height="22" rx="4" fill="#6846a0" stroke="none"/>
+<text x="859" y="441" text-anchor="end" class="small" style="fill:#6846a0">0.9 mW</text>
+<rect x="30" y="498" width="860" height="66" rx="8" fill="#fff3e6" stroke="#e6c18b"/>
+<text x="460" y="523" text-anchor="middle" class="small" style="fill:#a64915">理想模型中功率在两个输出端重新分配；降低一路输出不等于光全部被吸收。</text>
+<text x="460" y="548" text-anchor="middle" class="small" style="fill:#243b53">1 mW 是调制器输入端的教学假设，不是实际 Tx 光口预算。</text>
+</svg>
