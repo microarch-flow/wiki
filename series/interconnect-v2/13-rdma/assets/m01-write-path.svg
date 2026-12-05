@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="990" viewBox="0 0 680 990" role="img" aria-labelledby="title desc">
+<title id="title">RDMA Write 的逻辑路径</title><desc id="desc">普通 RDMA Write，A 准备 4 KiB 已注册的源数据，B 已注册并授权写入的 8 KiB MR 中的偏移 2 KiB 到 6 KiB 为目标。A 提交 WQE 后，RNIC A 检查本地权限、DMA 读数据并按承载进行分组。RNIC B 依据 QP 与 MR 检查访问，DMA 写目标。成功的本地 CQE 在满足相关传输操作的完成条件且请求产生完成报告时生成；普通 Write 不产生远端接收 CQE，B 需要另建应用通知与同步约定。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="970" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">一次普通 RDMA Write 的逻辑数据路径</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">A 发起；B 已注册并授权 · 4 KiB · 不包含 Immediate</text>
+<rect x="28" y="94" width="624" height="304" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">主机 A：先准备源数据，再提交任务</text>
+<rect x="48" y="145" width="276" height="63" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="186.0" y="172.0" text-anchor="middle" class="small purple">SQ 中的 WQE</text>
+<text x="186.0" y="195.0" text-anchor="middle" class="small purple">Write · 目标及长度等</text>
+<rect x="356" y="145" width="276" height="63" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="494.0" y="172.0" text-anchor="middle" class="small green">源缓冲区 / MR</text>
+<text x="494.0" y="195.0" text-anchor="middle" class="small green">4 KiB</text>
+<path d="M186 208V235" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M494 208V261H482" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="238" width="434" height="72" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="265.0" y="268.5" text-anchor="middle" class="small blue">RNIC A</text>
+<text x="265.0" y="293.5" text-anchor="middle" class="small blue">取任务、检查本地访问并 DMA 读源数据</text>
+<path d="M265 310V334" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="337" width="584" height="45" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="366.5" text-anchor="middle" class="small blue">RNIC A：按承载协议组织与发送数据包</text>
+<path d="M340 398V419" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="422" width="584" height="48" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="453.0" text-anchor="middle" class="label blue">网络：按相应传输服务交付数据包</text>
+<path d="M340 470V491" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="28" y="494" width="624" height="221" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="525" text-anchor="start" class="label">主机 B：收到并处理写入操作</text>
+<rect x="48" y="542" width="584" height="64" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="569.0" text-anchor="middle" class="small blue">RNIC B：处理 QP 的传输状态</text>
+<text x="340.0" y="593.0" text-anchor="middle" class="small blue">检查远端地址、长度、密钥及权限</text>
+<path d="M340 606V632" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="635" width="584" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340.0" y="662.0" text-anchor="middle" class="small green">DMA 写入目标 MR</text>
+<text x="340.0" y="686.0" text-anchor="middle" class="small green">偏移 2 KiB ~ 6 KiB：4 KiB</text>
+<rect x="28" y="737" width="304" height="177" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="180" y="770" text-anchor="middle" class="label purple">A 的本地完成</text>
+<text x="180" y="799" text-anchor="middle" class="small purple">满足适用完成条件后</text>
+<text x="180" y="825" text-anchor="middle" class="small purple">若该请求报告完成</text>
+<text x="180" y="851" text-anchor="middle" class="small purple">RNIC 产生本地 CQE</text>
+<text x="180" y="891" text-anchor="middle" class="tiny muted">检查状态后再复用源缓冲</text>
+<rect x="348" y="737" width="304" height="177" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="500" y="770" text-anchor="middle" class="label amber">B 的消费者</text>
+<text x="500" y="799" text-anchor="middle" class="small amber">普通 Write 不产生</text>
+<text x="500" y="825" text-anchor="middle" class="small amber">B 的接收 CQE</text>
+<text x="500" y="851" text-anchor="middle" class="small amber">按应用约定通知及同步</text>
+<text x="500" y="891" text-anchor="middle" class="tiny muted">满足可见性条件后消费</text>
+<text x="340" y="942" text-anchor="middle" class="tiny muted">图中箭头表示数据路径，不规定确认与 DMA 的内部时序。</text>
+<text x="340" y="966" text-anchor="middle" class="tiny muted">具体完成保证取决于操作、传输服务及平台内存同步契约。</text>
+</svg>

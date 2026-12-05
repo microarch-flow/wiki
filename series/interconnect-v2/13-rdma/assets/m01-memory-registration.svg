@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="892" viewBox="0 0 680 892" role="img" aria-labelledby="title desc">
+<title id="title">地址范围、访问权限和设备地址映射</title><desc id="desc">B 的内存区域是 8 KiB，使用 4 KiB 的逻辑页边界。4 KiB 写入位于区域偏移 2 KiB 到 6 KiB，跨两个逻辑页各 2 KiB。RNIC 按 MR 与 QP 的上下文、密钥、范围及权限检查，并将有效范围映射到允许访问的设备地址；实际物理页可以不连续。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="872" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">注册内存不等于授权访问任意内存</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">主机 B · 8 KiB 的 MR · 假设页大小为 4 KiB</text>
+<rect x="28" y="96" width="624" height="200" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="126" text-anchor="start" class="label">① 内存注册：建立 MR 与映射关联</text>
+<text x="48" y="153" text-anchor="start" class="small muted">逻辑注册范围（以 MR 起点为零）</text>
+<rect x="52" y="184" width="288" height="72" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="340" y="184" width="288" height="72" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="196" y="184" width="144" height="72" rx="0" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<rect x="340" y="184" width="144" height="72" rx="0" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="52" y="178" text-anchor="start" class="small">0</text>
+<text x="196" y="178" text-anchor="middle" class="small">2 KiB</text>
+<text x="340" y="178" text-anchor="middle" class="small">4 KiB</text>
+<text x="484" y="178" text-anchor="middle" class="small">6 KiB</text>
+<text x="628" y="178" text-anchor="end" class="small">8 KiB</text>
+<text x="268" y="210" text-anchor="middle" class="label blue">2 KiB</text>
+<text x="412" y="210" text-anchor="middle" class="label blue">2 KiB</text>
+<text x="196" y="242" text-anchor="middle" class="small">逻辑页 0</text>
+<text x="484" y="242" text-anchor="middle" class="small">逻辑页 1</text>
+<text x="340" y="280" text-anchor="middle" class="small blue">目标 4 KiB = 两个逻辑页各 2 KiB</text>
+<path d="M340 296V322" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="28" y="325" width="624" height="223" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="355" text-anchor="start" class="label">② RNIC 处理远端写请求</text>
+<rect x="48" y="370" width="584" height="51" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="402.5" text-anchor="middle" class="small purple">请求语义：目标地址、长度、对应访问密钥</text>
+<path d="M340 421V447" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="48" y="450" width="584" height="79" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340.0" y="483.5" text-anchor="middle" class="small amber">MR 范围 + 访问权限 + 密钥 + PD 与 QP 关系</text>
+<text x="340.0" y="509.5" text-anchor="middle" class="small amber">满足所需条件，才允许本次内存访问</text>
+<path d="M340 548V571" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="28" y="574" width="624" height="255" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="605" text-anchor="start" class="label">③ 映射：将两个逻辑页定位到已授权地址</text>
+<rect x="48" y="624" width="275" height="48" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.5" y="655.0" text-anchor="middle" class="small blue">逻辑页 0 后半段</text>
+<rect x="357" y="624" width="275" height="48" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="494.5" y="655.0" text-anchor="middle" class="small blue">逻辑页 1 前半段</text>
+<path d="M185 672V707" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M494 672V707" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="710" width="243" height="70" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="169.5" y="710" width="121.5" height="70" rx="0" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="169" y="737" text-anchor="middle" class="small">映射页 X</text>
+<text x="230" y="764" text-anchor="middle" class="tiny blue">2 KiB</text>
+<rect x="389" y="710" width="243" height="70" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="389" y="710" width="121.5" height="70" rx="0" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="510" y="737" text-anchor="middle" class="small">映射页 Y</text>
+<text x="450" y="764" text-anchor="middle" class="tiny blue">2 KiB</text>
+<text x="340" y="805" text-anchor="middle" class="tiny muted">两个映射页不必在物理内存中连续</text>
+<text x="340" y="863" text-anchor="middle" class="tiny muted">这是逻辑条件与地址映射示意，不规定网卡内部查找流水线。</text>
+</svg>

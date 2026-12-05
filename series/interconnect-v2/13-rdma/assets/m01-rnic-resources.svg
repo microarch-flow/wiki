@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="895" viewBox="0 0 680 895" role="img" aria-labelledby="title desc">
+<title id="title">RNIC 端点资源组织</title><desc id="desc">本地图中的应用将工作请求交给 SQ 或 RQ。QP 具有发送与接收工作队列，通常另有与其关联的完成队列 CQ。WQE 描述操作或可供接收的缓冲区；RNIC 获取队列内容并通过 DMA 搬运应用缓冲区。依照相关操作语义报告 CQE，由软件读取。图中使用独立 RQ 与一个 CQ 的逻辑教学模型，不约束内部实现。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="875" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">一条 WQE 描述操作，不等于数据本身</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">端点资源示意 · 本例展示独立 RQ 与一个 CQ</text>
+<rect x="42" y="99" width="596" height="63" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="125.5" text-anchor="middle" class="label purple">应用 / RDMA 软件</text>
+<text x="340.0" y="149.5" text-anchor="middle" class="label purple">准备与提交任务、处理完成</text>
+<path d="M185 162V202" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M495 162V202" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="340" y="188" text-anchor="middle" class="tiny purple">提交</text>
+<rect x="28" y="204" width="624" height="257" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="235" text-anchor="start" class="label">QP（Queue Pair）：发送和接收工作队列</text>
+<rect x="48" y="252" width="274" height="174" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="358" y="252" width="274" height="174" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="185" y="280" text-anchor="middle" class="label blue">SQ · 发送队列</text>
+<text x="495" y="280" text-anchor="middle" class="label purple">RQ · 接收队列</text>
+<rect x="60" y="296" width="78" height="40" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="99.0" y="323.0" text-anchor="middle" class="tiny blue">WQE 0</text>
+<rect x="143" y="296" width="78" height="40" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="182.0" y="323.0" text-anchor="middle" class="tiny blue">WQE 1</text>
+<rect x="226" y="296" width="78" height="40" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="265.0" y="323.0" text-anchor="middle" class="tiny neutral">空</text>
+<rect x="370" y="296" width="78" height="40" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="409.0" y="323.0" text-anchor="middle" class="tiny purple">Recv R0</text>
+<rect x="453" y="296" width="78" height="40" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="492.0" y="323.0" text-anchor="middle" class="tiny neutral">空</text>
+<rect x="536" y="296" width="78" height="40" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="575.0" y="323.0" text-anchor="middle" class="tiny neutral">空</text>
+<text x="185" y="365" text-anchor="middle" class="small blue">描述执行什么操作</text>
+<text x="185" y="389" text-anchor="middle" class="small blue">以及源/目标等信息</text>
+<text x="495" y="365" text-anchor="middle" class="small purple">描述可供接收的</text>
+<text x="495" y="389" text-anchor="middle" class="small purple">本地目标缓冲区</text>
+<text x="340" y="448" text-anchor="middle" class="tiny muted">队列长度有限；QP 还关联连接/传输状态等上下文。</text>
+<path d="M626 162H663V525H640" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="646" y="191" text-anchor="end" class="tiny purple">门铃</text>
+<path d="M185 461V498" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M495 461V498" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="340" y="487" text-anchor="middle" class="small purple">获取并处理 WQE</text>
+<rect x="42" y="501" width="596" height="111" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340" y="534" text-anchor="middle" class="label blue">RNIC：任务、传输与内存访问处理</text>
+<text x="340" y="565" text-anchor="middle" class="small blue">维护 QP 状态；检查 MR 访问条件；</text>
+<text x="340" y="589" text-anchor="middle" class="small blue">处理数据包与 DMA 请求（可并行进行）。</text>
+<rect x="28" y="656" width="292" height="129" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="360" y="656" width="292" height="129" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="174" y="688" text-anchor="middle" class="label green">应用数据缓冲区 / MR</text>
+<text x="506" y="688" text-anchor="middle" class="label purple">CQ · 完成队列</text>
+<rect x="48" y="705" width="252" height="53" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="174.0" y="738.5" text-anchor="middle" class="small green">源或目的有效数据</text>
+<rect x="378" y="705" width="256" height="53" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="506.0" y="738.5" text-anchor="middle" class="small purple">CQE · 状态及工作身份</text>
+<path d="M151 612V653" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M173 653V612" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="185" y="639" text-anchor="start" class="tiny green">DMA 读 / 写</text>
+<path d="M506 612V653" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="516" y="639" text-anchor="start" class="tiny purple">报告</text>
+<text x="651" y="804" text-anchor="end" class="small purple">软件轮询或由事件提示读取 CQ</text>
+<path d="M45 837H96" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="107" y="844" text-anchor="start" class="small">有效数据访问</text>
+<path d="M357 837H408" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="419" y="844" text-anchor="start" class="small">任务与状态</text>
+<text x="340" y="873" text-anchor="middle" class="tiny muted">逻辑资源关系，不表示每个队列都独占一组物理存储。</text>
+</svg>

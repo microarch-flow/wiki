@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="817" viewBox="0 0 680 817" role="img" aria-labelledby="title desc">
+<title id="title">两种主机间数据搬运路径</title><desc id="desc">以两台主机间的 4 KiB 数据搬运为例；普通缓冲式网络路径含内核协议栈中转，典型 RDMA 路径由 RNIC 直接 DMA 访问已注册的应用缓冲区。虚线表示控制路径；CPU 处理注册、提交和完成处理等控制工作。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="797" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">4 KiB 数据怎样从主机 A 搬到主机 B？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">两路对照：相同的应用数据量 · 省略协议开销</text>
+<rect x="28" y="94" width="302" height="604" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="350" y="94" width="302" height="604" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="179" y="125" text-anchor="middle" class="label">普通缓冲式网络</text>
+<text x="501" y="125" text-anchor="middle" class="label">典型 RDMA 路径</text>
+<text x="45" y="151" text-anchor="start" class="small muted">主机 A</text>
+<text x="367" y="151" text-anchor="start" class="small muted">主机 A</text>
+<rect x="44" y="165" width="270" height="60" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="179.0" y="202.0" text-anchor="middle" class="small green">应用源缓冲区 · 4 KiB</text>
+<rect x="366" y="165" width="270" height="60" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="501.0" y="202.0" text-anchor="middle" class="small green">已注册源缓冲区 · 4 KiB</text>
+<path d="M179 225V259" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="192" y="251" text-anchor="start" class="tiny green">复制</text>
+<rect x="44" y="261" width="270" height="60" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="179.0" y="287.0" text-anchor="middle" class="small purple">内核协议栈</text>
+<text x="179.0" y="309.0" text-anchor="middle" class="small purple">发送缓冲区</text>
+<path d="M179 321V350" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="192" y="343" text-anchor="start" class="tiny green">DMA 读</text>
+<rect x="44" y="353" width="270" height="48" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="179.0" y="384.0" text-anchor="middle" class="label blue">NIC A</text>
+<path d="M501 225V350" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="511" y="287" text-anchor="start" class="tiny green">DMA 读</text>
+<rect x="366" y="353" width="270" height="48" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="501.0" y="384.0" text-anchor="middle" class="label blue">RNIC A</text>
+<path d="M418 225V245H386V351" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="393" y="271" text-anchor="start" class="tiny purple">CPU</text>
+<text x="393" y="292" text-anchor="start" class="tiny purple">提交</text>
+<path d="M179 401V423" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="44" y="426" width="270" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="179.0" y="455.0" text-anchor="middle" class="small blue">网络传输</text>
+<path d="M179 470V492" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M501 401V423" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="366" y="426" width="270" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="501.0" y="455.0" text-anchor="middle" class="small blue">网络传输</text>
+<path d="M501 470V492" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="44" y="495" width="270" height="48" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="179.0" y="526.0" text-anchor="middle" class="label blue">NIC B</text>
+<rect x="366" y="495" width="270" height="48" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="501.0" y="526.0" text-anchor="middle" class="label blue">RNIC B</text>
+<text x="53" y="487" text-anchor="start" class="tiny muted">主机 B</text>
+<text x="375" y="487" text-anchor="start" class="tiny muted">主机 B</text>
+<path d="M179 543V570" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="192" y="562" text-anchor="start" class="tiny green">DMA 写</text>
+<rect x="44" y="573" width="270" height="56" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="179.0" y="597.5" text-anchor="middle" class="small purple">内核协议栈</text>
+<text x="179.0" y="618.5" text-anchor="middle" class="small purple">接收缓冲区</text>
+<path d="M179 629V650" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="192" y="646" text-anchor="start" class="tiny green">复制</text>
+<rect x="44" y="653" width="270" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="179.0" y="680.0" text-anchor="middle" class="small green">应用目的缓冲区</text>
+<path d="M501 543V650" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="511" y="600" text-anchor="start" class="tiny green">DMA 写</text>
+<rect x="366" y="653" width="270" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="501.0" y="680.0" text-anchor="middle" class="small green">已授权应用缓冲区</text>
+<rect x="376" y="575" width="112" height="51" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="432.0" y="597.0" text-anchor="middle" class="tiny purple">软件协调</text>
+<text x="432.0" y="618.0" text-anchor="middle" class="tiny purple">消费同步</text>
+<path d="M432 626V650" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M45 723H96" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="107" y="729" text-anchor="start" class="small">主机内有效数据</text>
+<path d="M357 723H408" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="419" y="729" text-anchor="start" class="small">控制与协调</text>
+<text x="340" y="765" text-anchor="middle" class="tiny muted">普通网络也可卸载或零拷贝；这里选常见缓冲式路径。</text>
+<text x="340" y="789" text-anchor="middle" class="tiny muted">RDMA 不省去注册、任务提交或同步等控制工作。</text>
+</svg>
