@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1128" viewBox="0 0 800 1128" role="img" aria-labelledby="title desc">
+  <title id="title">写指令执行、数据可见、写回响应及持久化完成是不同边界</title>
+  <desc id="desc">前面的动态容量算例为DRAM，断电不可保证保留数据。另设支持持久内存的独立平台例：CPU Store更新缓存，其他消费者可在满足一致性及同步条件时观察最新值，不要求已写回介质。脏行写回、设备接收或返回相应事务确认不证明写入进入了系统规定的持久化域。图示假设主机缓存及写缓冲均在持久化域之外，受保护的介质在域内，实际持久域因平台而异。GPF是支持持久内存时的硬件机制，在适用条件下第一阶段停止注入并写回缓存，主机设置屏障，第二阶段刷新设备缓冲到持久化域；不代表普通每次写入均触发GPF。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.red{fill:#b42318}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+    <marker id="red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b42318"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="1108" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">写完、别人读到、写回与持久化不是同一件事</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">独立持久内存示例 · 实际持久化域由平台定义</text>
+  <rect x="44" y="110" width="346" height="114" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="145.0" text-anchor="middle" class="label blue">① CPU Store</text>
+  <text x="217.0" y="174.0" text-anchor="middle" class="small">主机 Cache 中的脏行</text>
+  <text x="217.0" y="203.0" text-anchor="middle" class="small muted">最新值尚未到介质</text>
+  <rect x="434" y="110" width="322" height="114" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="595.0" y="145.0" text-anchor="middle" class="label amber">② 其他消费者可见</text>
+  <text x="595.0" y="174.0" text-anchor="middle" class="small">按一致性与同步条件</text>
+  <text x="595.0" y="203.0" text-anchor="middle" class="small">可以取得最新值</text>
+  <path d="M390 168H434" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+  <text x="400" y="251" text-anchor="middle" class="small muted">另一个消费者看到数据，不意味着数据已经写入后备介质。</text>
+  <path d="M90 224V285" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <rect x="44" y="285" width="712" height="108" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400.0" y="317.0" text-anchor="middle" class="label blue">③ 脏行写回／设备事务处理</text>
+  <text x="400.0" y="346.0" text-anchor="middle" class="small">互连转发、设备控制器与写缓冲</text>
+  <text x="400.0" y="375.0" text-anchor="middle" class="small red">普通事务确认不能证明持久化</text>
+  <path d="M400 393V433" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <rect x="28" y="433" width="744" height="203" rx="12" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="44" y="466" text-anchor="start" class="heading green">本例假设的持久化域</text>
+  <rect x="44" y="494" width="712" height="86" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="400.0" y="529.5" text-anchor="middle" class="label green">④ 数据进入平台规定的受保护持久资源</text>
+  <text x="400.0" y="558.5" text-anchor="middle" class="small green">并满足必要刷新、顺序与完成条件</text>
+  <text x="400" y="614" text-anchor="middle" class="small muted">这里才满足本例定义的持久性条件；实际保护范围需核查。</text>
+  <rect x="28" y="654" width="744" height="110" rx="12" fill="#fce8e6" stroke="#de9b94" stroke-width="1.5"/>
+  <text x="44" y="686" text-anchor="start" class="heading red">对照：前面的 DCD 是 DRAM（易失性内存）</text>
+  <text x="400" y="720" text-anchor="middle" class="small red">数据即使已写入 DRAM，也不保证断电后还在。</text>
+  <rect x="28" y="782" width="744" height="278" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="814" text-anchor="start" class="heading muted">选读：Global Persistent Flush（GPF）</text>
+  <rect x="44" y="834" width="712" height="64" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400.0" y="873.0" text-anchor="middle" class="label">Phase 1：停新 CXL.cache 请求、必要写回</text>
+  <path d="M400 898V927" fill="none" stroke="#526d82" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted)"/>
+  <text x="423" y="919" text-anchor="start" class="small muted">主机设置阶段屏障</text>
+  <rect x="44" y="927" width="712" height="64" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="400.0" y="966.0" text-anchor="middle" class="label green">Phase 2：持久设备将其写缓冲刷新到持久域</text>
+  <text x="400" y="1031" text-anchor="middle" class="small muted">GPF 是适用情况下的系统机制，不是普通每次 Store 的必经路径。</text>
+  <text x="400" y="1097" text-anchor="middle" class="small muted">持久性仍取决于介质、被保护组件、系统能源、恢复及协议条件。</text>
+</svg>

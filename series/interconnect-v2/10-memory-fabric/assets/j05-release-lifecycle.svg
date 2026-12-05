@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1211" viewBox="0 0 800 1211" role="img" aria-labelledby="title desc">
+  <title id="title">LD-FAM DCD友好释放容量需要旧主机与设备协作，失败不应交接</title>
+  <desc id="desc">普通非强制回收。FM发出Initiate Dynamic Capacity Release管理请求，DCD通知H0 Release Capacity Event。H0先阻止新的业务使用与页分配，退出访问者、迁移或撤销旧映射并执行必要的地址翻译失效，等待旧CPU、DMA等在途请求与缓存一致性处理满足要求。若仍有固定页面或在途请求未排空，释放未完成，应保留旧容量归属并继续处理或报告失败。成功下线及必要一致性管理完成后，宿主发送Release Dynamic Capacity指定Extent List；设备撤销许可并验证必要数据清除与资源状态，FM确认后方能将该容量授予H1。保留的decoder窗口不需要因只缩减extent而一律删除。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.red{fill:#b42318}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+    <marker id="red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b42318"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="1191" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">管理器要求退出，不等于容量已经可以交接</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">非强制释放：回收 H0 新增的 16 GiB extent [32, 48)</text>
+  <rect x="44" y="104" width="216" height="78" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="152.0" y="135.5" text-anchor="middle" class="label muted">FM</text>
+  <text x="152.0" y="164.5" text-anchor="middle" class="small">发出释放管理请求</text>
+  <rect x="292" y="104" width="216" height="78" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="400.0" y="135.5" text-anchor="middle" class="label green">DCD</text>
+  <text x="400.0" y="164.5" text-anchor="middle" class="small">通知容量释放</text>
+  <rect x="540" y="104" width="216" height="78" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="648.0" y="135.5" text-anchor="middle" class="label blue">H0</text>
+  <text x="648.0" y="164.5" text-anchor="middle" class="small">接收释放事件</text>
+  <path d="M260 143H292" fill="none" stroke="#526d82" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted)" stroke-dasharray="7 5"/>
+  <path d="M508 143H540" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="400" y="212" text-anchor="middle" class="mono muted">Initiate Dynamic Capacity Release → Release Capacity Event</text>
+  <path d="M732 182V231H400V250" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <rect x="28" y="250" width="744" height="375" rx="12" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="44" y="282" text-anchor="start" class="heading blue">H0：退出旧使用者，并完成必要的一致性处理</text>
+  <rect x="44" y="297" width="712" height="80" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="400.0" y="329.5" text-anchor="middle" class="label blue">阻止新业务使用／停止分配待回收的页面</text>
+  <text x="400.0" y="358.5" text-anchor="middle" class="small muted">但原访问者可能尚未完全退出</text>
+  <path d="M400 377V399" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <rect x="44" y="399" width="712" height="83" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="400.0" y="433.0" text-anchor="middle" class="label blue">迁移可迁移页；撤销旧映射</text>
+  <text x="400.0" y="462.0" text-anchor="middle" class="small muted">失效残留翻译，处理固定页及设备访问</text>
+  <path d="M400 482V504" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <rect x="44" y="504" width="712" height="83" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="400.0" y="538.0" text-anchor="middle" class="label blue">排空旧事务；处理必要的脏缓存与数据交接</text>
+  <text x="400.0" y="567.0" text-anchor="middle" class="small muted">确认容量已下线且一致性管理满足要求</text>
+  <text x="400" y="613" text-anchor="middle" class="small muted">具体内部步骤由平台与存储／软件接口约束，图非通用拔卡脚本。</text>
+  <path d="M400 625V651" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <rect x="44" y="651" width="712" height="61" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400.0" y="688.5" text-anchor="middle" class="label">旧使用者已退出、必要处理均完成？</text>
+  <path d="M237 712V745" fill="none" stroke="#b42318" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#red)"/>
+  <path d="M582 712V745" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="216" y="735" text-anchor="end" class="label red">否</text>
+  <text x="603" y="735" text-anchor="start" class="label green">是</text>
+  <rect x="44" y="745" width="346" height="116" rx="9" fill="#fce8e6" stroke="#de9b94" stroke-width="1.5"/>
+  <text x="217.0" y="781.0" text-anchor="middle" class="label red">仍有 Pin／在途事务</text>
+  <text x="217.0" y="810.0" text-anchor="middle" class="small">不报告该范围已释放</text>
+  <text x="217.0" y="839.0" text-anchor="middle" class="small red">未归还，旧归属保持</text>
+  <rect x="410" y="745" width="346" height="116" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="583.0" y="781.0" text-anchor="middle" class="label green">H0 → DCD</text>
+  <text x="583.0" y="810.0" text-anchor="middle" class="small">Release Dynamic Capacity</text>
+  <text x="583.0" y="839.0" text-anchor="middle" class="small green">包含成功释放的 Extent List</text>
+  <path d="M583 861V883" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <rect x="410" y="883" width="346" height="106" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="583.0" y="914.0" text-anchor="middle" class="label green">设备撤销 H0 的访问授权</text>
+  <text x="583.0" y="943.0" text-anchor="middle" class="small">检查资源状态与</text>
+  <text x="583.0" y="972.0" text-anchor="middle" class="small">必要的数据保护／清除</text>
+  <path d="M583 989V1015" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <rect x="410" y="1015" width="346" height="88" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="583.0" y="1051.5" text-anchor="middle" class="label green">FM 确认交接完成后</text>
+  <text x="583.0" y="1080.5" text-anchor="middle" class="small green">才可按流程授予 H1</text>
+  <rect x="44" y="898" width="346" height="178" rx="9" fill="#fce8e6" stroke="#de9b94" stroke-width="1.5"/>
+  <text x="217.0" y="950.5" text-anchor="middle" class="label red">失败时不能直接改归属</text>
+  <text x="217.0" y="979.5" text-anchor="middle" class="small">保留旧分配或继续协调</text>
+  <text x="217.0" y="1008.5" text-anchor="middle" class="small">错误／强制释放另行处理</text>
+  <text x="217.0" y="1037.5" text-anchor="middle" class="small muted">不能伪造成功退出</text>
+  <text x="400" y="1148" text-anchor="middle" class="small muted">最大 decoder 窗口可保持原样；改变的是被授予的 extent 与访问资格。</text>
+  <text x="400" y="1179" text-anchor="middle" class="small muted">以上为概念性成功交接与失败分支，不包含实际设备修改命令。</text>
+</svg>

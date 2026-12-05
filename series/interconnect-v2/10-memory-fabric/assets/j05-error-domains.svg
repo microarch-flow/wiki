@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="886" viewBox="0 0 800 886" role="img" aria-labelledby="title desc">
+  <title id="title">链路传输错误和设备内存数据错误属于不同故障域</title>
+  <desc id="desc">同一64 B读请求视角下，场景一设备读出正确数据但链路传输受损，链路CRC检出且适用重放机制恢复传输；该机制仅针对链路传输。场景二设备内部DRAM数据发生不可纠正ECC错误，设备发出S2M DRS MemData，Poison=1表示含错误数据，消息在链路上成功传输。主机仍不得将返回的载荷当作正常数据使用。二者均为逻辑示例，不展示实际故障注入。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.red{fill:#b42318}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+    <marker id="red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b42318"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="866" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">消息正确到达，并不保证内容本来就正确</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">同一 CXL.mem 读请求：HPA 0x28_0000_1000，64 B 行</text>
+  <rect x="28" y="104" width="744" height="320" rx="12" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="44" y="136" text-anchor="start" class="heading blue">情形一：链路传输中的错误</text>
+  <rect x="44" y="159" width="215" height="116" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="151.5" y="195.0" text-anchor="middle" class="label">设备控制器</text>
+  <text x="151.5" y="224.0" text-anchor="middle" class="small">已取得 64 B</text>
+  <text x="151.5" y="253.0" text-anchor="middle" class="label green">w = 123</text>
+  <rect x="292" y="159" width="215" height="116" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="399.5" y="195.0" text-anchor="middle" class="label">CXL 链路</text>
+  <text x="399.5" y="224.0" text-anchor="middle" class="small red">传输受损</text>
+  <text x="399.5" y="253.0" text-anchor="middle" class="small amber">CRC 等检出</text>
+  <rect x="540" y="159" width="215" height="116" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="647.5" y="209.5" text-anchor="middle" class="label">主机 H0</text>
+  <text x="647.5" y="238.5" text-anchor="middle" class="small amber">发现消息不可靠</text>
+  <path d="M259 217H292" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M507 217H540" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+  <rect x="44" y="298" width="465" height="53" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="276.5" y="331.5" text-anchor="middle" class="label blue">适用的链路重放／恢复机制</text>
+  <rect x="540" y="298" width="215" height="53" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="647.5" y="331.5" text-anchor="middle" class="label green">可靠接收</text>
+  <path d="M509 324H540" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="400" y="393" text-anchor="middle" class="small muted">恢复的是消息传输，不代表链路有能力修复设备内的错误数据。</text>
+  <rect x="28" y="441" width="744" height="363" rx="12" fill="#fce8e6" stroke="#de9b94" stroke-width="1.5"/>
+  <text x="44" y="473" text-anchor="start" class="heading red">情形二：DRAM 数据已损坏，链路却正常</text>
+  <rect x="44" y="496" width="215" height="130" rx="9" fill="#fce8e6" stroke="#de9b94" stroke-width="1.5"/>
+  <text x="151.5" y="539.0" text-anchor="middle" class="label">设备控制器</text>
+  <text x="151.5" y="568.0" text-anchor="middle" class="small">读 DRAM 时</text>
+  <text x="151.5" y="597.0" text-anchor="middle" class="label red">ECC 不可纠正</text>
+  <rect x="292" y="496" width="215" height="130" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="399.5" y="539.0" text-anchor="middle" class="label">CXL.mem 响应</text>
+  <text x="399.5" y="568.0" text-anchor="middle" class="small">S2M DRS</text>
+  <text x="399.5" y="597.0" text-anchor="middle" class="num">MemData</text>
+  <rect x="540" y="496" width="215" height="130" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="647.5" y="539.0" text-anchor="middle" class="label">CXL 链路</text>
+  <text x="647.5" y="568.0" text-anchor="middle" class="small green">消息成功传输</text>
+  <text x="647.5" y="597.0" text-anchor="middle" class="small green">校验通过</text>
+  <path d="M259 560H292" fill="none" stroke="#b42318" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#red)"/>
+  <path d="M507 560H540" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <rect x="44" y="649" width="465" height="57" rx="9" fill="#fce8e6" stroke="#de9b94" stroke-width="1.5"/>
+  <text x="276.5" y="684.5" text-anchor="middle" class="label red">响应携带 Poison = 1：数据含错误</text>
+  <rect x="540" y="649" width="215" height="57" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="647.5" y="684.5" text-anchor="middle" class="label">主机 H0</text>
+  <path d="M648 626V649" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <path d="M509 678H540" fill="none" stroke="#b42318" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#red)"/>
+  <text x="400" y="749" text-anchor="middle" class="small red">传输成功不等于读取成功：主机不能将错误载荷当作可信的 w。</text>
+  <text x="400" y="779" text-anchor="middle" class="small muted">按平台定义报告与处置错误，不能靠链路重试找回原值。</text>
+  <text x="400" y="853" text-anchor="middle" class="small muted">逻辑对比示例；未展示故障注入、恢复时序或特定链路实现。</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="876" viewBox="0 0 800 876" role="img" aria-labelledby="title desc">
+  <title id="title">预配置的64GiB窗口与当前授予的容量不是同一个量</title>
+  <desc id="desc">H0已授予DCD窗口前48GiB，其中新增区段[32,48)GiB是要回收的16GiB，后16GiB从未授予。完成普通释放及隔离清除后，H0的授权变为前32GiB，原新增区段不再属于H0，其64GiB潜在解码窗口仍可保留。此后FM才可将已经安全归还的物理16GiB授予H1，在新LD或资源路径下建立适用独立地址映射。不能直接复用H0的旧HPA或DPA编号，也不保证未授予部分已无其他分配限制。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.red{fill:#b42318}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+    <marker id="red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b42318"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="856" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">释放 16 GiB，不必跟着缩小最大地址窗口</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">同一 DCD：H0 的窗口上限 64 GiB；观察与 H0 相关的授权</text>
+  <rect x="28" y="104" width="744" height="185" rx="12" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="44" y="136" text-anchor="start" class="heading blue">开始：H0 已授予 48 GiB</text>
+  <rect x="44" y="160" width="356.0" height="75" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="222.0" y="204.5" text-anchor="middle" class="small blue">原授予 32 GiB</text>
+  <rect x="400.0" y="160" width="178.0" height="75" rx="4" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="489.0" y="191.5" text-anchor="middle" class="small amber">待释放</text>
+  <text x="489.0" y="217.5" text-anchor="middle" class="small amber">16 GiB</text>
+  <rect x="578.0" y="160" width="178.0" height="75" rx="4" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="667.0" y="191.5" text-anchor="middle" class="small muted">未授予</text>
+  <text x="667.0" y="217.5" text-anchor="middle" class="small muted">16 GiB</text>
+  <text x="44" y="266" text-anchor="start" class="mono muted">0</text>
+  <text x="400" y="266" text-anchor="middle" class="mono muted">32</text>
+  <text x="578" y="266" text-anchor="middle" class="mono muted">48</text>
+  <text x="756" y="266" text-anchor="end" class="mono muted">64 GiB</text>
+  <path d="M400 289V334" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="419" y="320" text-anchor="start" class="small green">旧访问退出，释放流程完成</text>
+  <rect x="28" y="334" width="744" height="185" rx="12" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="44" y="366" text-anchor="start" class="heading green">之后：H0 只保有前 32 GiB</text>
+  <rect x="44" y="390" width="356.0" height="75" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="222.0" y="434.5" text-anchor="middle" class="small blue">H0 授予 32 GiB</text>
+  <rect x="400.0" y="390" width="178.0" height="75" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="489.0" y="421.5" text-anchor="middle" class="small green">已归还</text>
+  <text x="489.0" y="447.5" text-anchor="middle" class="small green">16 GiB</text>
+  <rect x="578.0" y="390" width="178.0" height="75" rx="4" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="667.0" y="421.5" text-anchor="middle" class="small muted">仍未授予</text>
+  <text x="667.0" y="447.5" text-anchor="middle" class="small muted">16 GiB</text>
+  <text x="44" y="496" text-anchor="start" class="mono muted">0</text>
+  <text x="400" y="496" text-anchor="middle" class="mono muted">32</text>
+  <text x="578" y="496" text-anchor="middle" class="mono muted">48</text>
+  <text x="756" y="496" text-anchor="end" class="mono muted">64 GiB</text>
+  <path d="M489 519V547H400V569" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <rect x="44" y="569" width="712" height="104" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="400.0" y="613.5" text-anchor="middle" class="label green">释放的 16 GiB 物理容量可考虑分配给 H1</text>
+  <text x="400.0" y="642.5" text-anchor="middle" class="small muted">完成安全交接、资源检查及管理授权后</text>
+  <path d="M400 673V699" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <rect x="44" y="699" width="712" height="101" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="400.0" y="742.0" text-anchor="middle" class="label purple">H1：建立独立的内存资源映射与软件接入</text>
+  <text x="400.0" y="771.0" text-anchor="middle" class="small muted">新 HPA／DPA 映射须按其实际设备或 LD 的配置解释</text>
+  <text x="400" y="835" text-anchor="middle" class="small muted">H0 的 64 GiB 潜在窗口可以保留，但已释放范围不可再作为 H0 RAM。</text>
+</svg>
