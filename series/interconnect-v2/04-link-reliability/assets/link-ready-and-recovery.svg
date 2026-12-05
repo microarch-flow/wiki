@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="515" viewBox="0 0 720 515" role="img" aria-labelledby="title desc">
+<title id="title">物理及协议就绪与恢复路径</title><desc id="desc">初始化建立物理和共同能力，再初始化逻辑状态、信用，才允许业务。可恢复错误重放；持续异常暂停，若双方保留相容状态则恢复原会话，否则隔离旧会话、重建；失败保持不可用。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style>
+ <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+ <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#087759"/></marker>
+ <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#a82731"/></marker>
+ <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+ </defs>
+<rect x="2" y="2" width="716" height="511" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="31" class="title" text-anchor="middle">恢复的究竟是传输能力，还是完整的协议状态？</text>
+<text x="360" y="55" class="note gray" text-anchor="middle">按服务条件划分的抽象状态，不对应具体协议状态机</text>
+<rect x="26" y="80" width="190" height="48" rx="6" fill="#f1f5f9" stroke="#b7c4cf" stroke-width="1.2"/>
+<text x="121.0" y="109.0" class="label gray" text-anchor="middle">启动 / 新会话</text>
+<rect x="265" y="80" width="190" height="48" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="360.0" y="109.0" class="note blue" text-anchor="middle">物理就绪 · 模式一致</text>
+<rect x="504" y="80" width="190" height="48" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="599.0" y="109.0" class="note green" text-anchor="middle">逻辑状态 · 信用就绪</text>
+<line x1="216" y1="104" x2="264" y2="104" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<line x1="455" y1="104" x2="503" y2="104" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<line x1="599" y1="128" x2="599" y2="151" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<rect x="504" y="155" width="190" height="42" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="599.0" y="181.0" class="label green" text-anchor="middle">业务允许传输</text>
+<line x1="504" y1="166" x2="380" y2="166" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<text x="442" y="158" class="tiny gray" text-anchor="middle">异常</text>
+<line x1="380" y1="189" x2="503" y2="189" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<text x="442" y="204" class="tiny green" text-anchor="middle">重放成功</text>
+<rect x="140" y="155" width="239" height="42" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="259.5" y="181.0" class="label blue" text-anchor="middle">检测与重放</text>
+<line x1="259.5" y1="197" x2="259.5" y2="215" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<text x="270" y="212" class="tiny gray" text-anchor="start">持续异常 / 失去同步</text>
+<rect x="140" y="220" width="239" height="42" rx="6" fill="#fff0d9" stroke="#dcab66" stroke-width="1.2"/>
+<text x="259.5" y="246.0" class="note orange" text-anchor="middle">暂停普通业务 · 尝试恢复</text>
+<line x1="379" y1="241" x2="506" y2="241" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<text x="441" y="231" class="tiny green" text-anchor="middle">可恢复</text>
+<rect x="506" y="220" width="188" height="42" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="600.0" y="246.0" class="note blue" text-anchor="middle">恢复正常传输能力</text>
+<line x1="600" y1="262" x2="600" y2="282" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="391" y="286" width="303" height="42" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="542.5" y="312.0" class="label blue" text-anchor="middle">还能维持原可靠性会话？</text>
+<line x1="391" y1="307" x2="175" y2="307" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<text x="282" y="297" class="tiny green" text-anchor="middle">是 · 状态相容</text>
+<line x1="543" y1="328" x2="543" y2="349" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<text x="551" y="343" class="tiny red" text-anchor="start">否 · 状态失效</text>
+<rect x="26" y="286" width="149" height="42" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="100.5" y="312.0" class="label green" text-anchor="middle">继续原会话</text>
+<rect x="391" y="353" width="303" height="42" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="542.5" y="379.0" class="label red" text-anchor="middle">隔离并处置旧会话</text>
+<line x1="542" y1="395" x2="542" y2="416" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="391" y="420" width="303" height="38" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="542.5" y="444.0" class="label blue" text-anchor="middle">重新初始化新会话</text>
+<text x="542" y="475" class="note gray" text-anchor="middle">回到顶部 · 按规定重新授权</text>
+<line x1="140" y1="241" x2="12" y2="241" stroke="#a82731" stroke-width="1.8"/>
+<line x1="12" y1="241" x2="12" y2="374" stroke="#a82731" stroke-width="1.8"/>
+<line x1="12" y1="374" x2="25" y2="374" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<text x="20" y="263" class="tiny red" text-anchor="start">失败</text>
+<rect x="26" y="353" width="310" height="42" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="181.0" y="379.0" class="label red" text-anchor="middle">报告错误 / 保持不可用</text>
+<text x="181" y="418" class="note red" text-anchor="middle">不会保证所有异常均能恢复</text>
+<text x="360" y="500" class="note gray" text-anchor="middle">可恢复错误可在原会话内重放；复位会话前必须判断并处置旧状态。</text>
+</svg>

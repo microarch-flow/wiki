@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="394" viewBox="0 0 720 394" role="img" aria-labelledby="title desc">
+<title id="title">链路恢复后盲重试导致非幂等操作重复</title><desc id="desc">C请求计数器X从42加1，A未执行X42，B已执行X43但无响应。C两种情况都未收到成功结果。若直接再次执行，A变43，B变44。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style>
+ <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+ <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#087759"/></marker>
+ <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#a82731"/></marker>
+ <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+ </defs>
+<rect x="2" y="2" width="716" height="390" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="31" class="title" text-anchor="middle">链路恢复不能消除已产生的事务效果</text>
+<text x="360" y="56" class="note gray" text-anchor="middle">C 请求 M 将 X 加 1；初始 X=42，无其他端点修改</text>
+<rect x="23" y="75" width="329" height="260" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="368" y="75" width="329" height="260" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="187.5" y="102" class="label" text-anchor="middle">情形 A · 原请求未执行</text>
+<text x="187.5" y="127" class="note gray" text-anchor="middle">F1 未接纳，M 缺少完整请求</text>
+<rect x="56" y="139" width="263" height="40" rx="6" fill="#fff0d9" stroke="#dcab66" stroke-width="1.2"/>
+<text x="187.5" y="164.0" class="label orange" text-anchor="middle">X = 42</text>
+<line x1="187.5" y1="179" x2="187.5" y2="197" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="45" y="202" width="285" height="34" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="187.5" y="224.0" class="note blue" text-anchor="middle">C 未收到成功响应 → 再提交加一</text>
+<line x1="187.5" y1="236" x2="187.5" y2="254" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="56" y="259" width="263" height="40" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="187.5" y="284.0" class="label green" text-anchor="middle">X = 43</text>
+<text x="187.5" y="322" class="label green" text-anchor="middle">执行一次</text>
+<text x="532.5" y="102" class="label" text-anchor="middle">情形 B · 原请求已执行</text>
+<text x="532.5" y="127" class="note gray" text-anchor="middle">F1 到达 M，响应未到 C</text>
+<rect x="401" y="139" width="263" height="40" rx="6" fill="#fff0d9" stroke="#dcab66" stroke-width="1.2"/>
+<text x="532.5" y="164.0" class="label orange" text-anchor="middle">X = 43</text>
+<line x1="532.5" y1="179" x2="532.5" y2="197" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="390" y="202" width="285" height="34" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="532.5" y="224.0" class="note blue" text-anchor="middle">C 未收到成功响应 → 再提交加一</text>
+<line x1="532.5" y1="236" x2="532.5" y2="254" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="401" y="259" width="263" height="40" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="532.5" y="284.0" class="label red" text-anchor="middle">X = 44</text>
+<text x="532.5" y="322" class="label red" text-anchor="middle">重复执行</text>
+<rect x="23" y="347" width="674" height="31" rx="6" fill="#fff0d9" stroke="#dcab66" stroke-width="1.2"/>
+<text x="360" y="368" class="note orange" text-anchor="middle">失败前是否已执行未知；恢复后的再次执行不是原链路内的去重重放。</text>
+</svg>

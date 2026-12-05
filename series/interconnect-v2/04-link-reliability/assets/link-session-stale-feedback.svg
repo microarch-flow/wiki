@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="364" viewBox="0 0 720 364" role="img" aria-labelledby="title desc">
+<title id="title">旧反馈误作用于新会话</title><desc id="desc">新通信重新授权2个Credit并首发N0/N1，base0 next2 U0 I2；误收旧ACK2释放新Replay，误收旧Credit产生U1 I2=3，违反2槽约束。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style>
+ <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+ <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#087759"/></marker>
+ <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#a82731"/></marker>
+ <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+ </defs>
+<rect x="2" y="2" width="716" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="31" class="title" text-anchor="middle">序号重新使用时，旧反馈可能仍然合法</text>
+<text x="360" y="56" class="note gray" text-anchor="middle">假设旧反馈可能迟到，且未被复位边界隔离</text>
+<rect x="45" y="72" width="630" height="94" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="360" y="94" class="label blue" text-anchor="middle">新会话 · 两个新帧已经发出、尚未确认</text>
+<rect x="78" y="110" width="102" height="34" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="129.0" y="132.0" class="label blue" text-anchor="middle">N0 · Seq0</text>
+<rect x="189" y="110" width="102" height="34" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="240.0" y="132.0" class="label blue" text-anchor="middle">N1 · Seq1</text>
+<text x="473" y="121" class="note blue" text-anchor="middle">base=0，next=2，Replay=[N0,N1]</text>
+<text x="473" y="145" class="note blue" text-anchor="middle">U=0，I=2，额度总和=2</text>
+<line x1="360" y1="166" x2="360" y2="179" stroke="#627d98" stroke-width="1.8"/>
+<line x1="182" y1="179" x2="538" y2="179" stroke="#627d98" stroke-width="1.8"/>
+<line x1="182" y1="179" x2="182" y2="195" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<line x1="538" y1="179" x2="538" y2="195" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<rect x="21" y="198" width="333" height="129" rx="9" fill="#fff5f3" stroke="#d9918d" stroke-width="1.2"/>
+<text x="187.5" y="223" class="label red" text-anchor="middle">反例一 · 旧 ACK(2)</text>
+<text x="187.5" y="246" class="note" text-anchor="middle">序号范围检查通过</text>
+<line x1="187.5" y1="252" x2="187.5" y2="268" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<text x="187.5" y="288" class="label red" text-anchor="middle">错误释放 N0、N1</text>
+<text x="187.5" y="313" class="note red" text-anchor="middle">未确认副本丢失</text>
+<rect x="366" y="198" width="333" height="129" rx="9" fill="#fff5f3" stroke="#d9918d" stroke-width="1.2"/>
+<text x="532.5" y="223" class="label red" text-anchor="middle">反例二 · 旧 Credit</text>
+<text x="532.5" y="246" class="note" text-anchor="middle">可用额度 U 被错误加 1</text>
+<line x1="532.5" y1="252" x2="532.5" y2="268" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<text x="532.5" y="288" class="label red" text-anchor="middle">U=1，I=2</text>
+<text x="532.5" y="313" class="note red" text-anchor="middle">额度总和=3 &gt; 2</text>
+<text x="360" y="349" class="note gray" text-anchor="middle">两种错误彼此独立：必须让旧状态不能被新会话认领。</text>
+</svg>

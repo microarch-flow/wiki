@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="421" viewBox="0 0 720 421" role="img" aria-labelledby="title desc">
+<title id="title">链路失效时发送端所见状态与实际接收历史</title><desc id="desc">F0确认与信用均返回，F1/F2首发后R1保留F1/F2，U=0；A中二帧都未接纳；B中F1已接纳移出但反馈未抵达，F2未接纳。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style>
+ <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+ <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#087759"/></marker>
+ <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#a82731"/></marker>
+ <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+ </defs>
+<rect x="2" y="2" width="716" height="417" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="31" class="title" text-anchor="middle">同一个发送端快照，可能对应不同接收历史</text>
+<text x="360" y="55" class="note gray" text-anchor="middle">共同起点：F0 已接纳，ACK(1) 与对应 Credit 均已返回</text>
+<rect x="56" y="72" width="608" height="106" rx="9" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="360" y="97" class="label blue" text-anchor="middle">R1 首发 F1、F2 → 链路异常，未取得有效反馈</text>
+<rect x="124" y="112" width="110" height="36" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="179.0" y="135.0" class="label blue" text-anchor="middle">F1 · 0xA5</text>
+<rect x="247" y="112" width="110" height="36" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="302.0" y="135.0" class="label blue" text-anchor="middle">F2 · 0x3C</text>
+<text x="492" y="126" class="note blue" text-anchor="middle">base=1，next=3</text>
+<text x="492" y="148" class="note blue" text-anchor="middle">U=0 · 保留两份副本</text>
+<line x1="360" y1="178" x2="360" y2="195" stroke="#627d98" stroke-width="1.8"/>
+<line x1="182" y1="195" x2="538" y2="195" stroke="#627d98" stroke-width="1.8"/>
+<line x1="182" y1="195" x2="182" y2="210" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<line x1="538" y1="195" x2="538" y2="210" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="21" y="213" width="333" height="173" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="187.5" y="238" class="label" text-anchor="middle">情形 A · 两帧均未接纳</text>
+<rect x="43" y="249" width="289" height="30" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="187.5" y="269.0" class="note red" text-anchor="middle">F1 未接纳</text>
+<rect x="43" y="285" width="289" height="30" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="187.5" y="305.0" class="note red" text-anchor="middle">F2 未接纳</text>
+<text x="187.5" y="337" class="label red" text-anchor="middle">expected=1</text>
+<text x="187.5" y="356" class="note gray" text-anchor="middle">U / I / H / Q / K = 0 / 0 / 2 / 0 / 0</text>
+<text x="187.5" y="375" class="tiny gray" text-anchor="middle">两份原授权等待恢复</text>
+<rect x="366" y="213" width="333" height="173" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="532.5" y="238" class="label" text-anchor="middle">情形 B · 已接纳一帧</text>
+<rect x="388" y="249" width="289" height="30" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="532.5" y="269.0" class="note green" text-anchor="middle">F1 已接纳并移出</text>
+<rect x="388" y="285" width="289" height="30" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="532.5" y="305.0" class="note red" text-anchor="middle">F2 未接纳</text>
+<text x="532.5" y="337" class="label green" text-anchor="middle">expected=2</text>
+<text x="532.5" y="356" class="note gray" text-anchor="middle">U / I / H / Q / K = 0 / 0 / 1 / 0 / 1</text>
+<text x="532.5" y="375" class="tiny gray" text-anchor="middle">F1 的 Credit 尚未取得</text>
+<text x="360" y="406" class="note gray" text-anchor="middle">接收历史是全局分析信息，不是 R1 能从超时直接获知的信息。</text>
+</svg>
