@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="762" viewBox="0 0 1040 762" role="img" aria-labelledby="title desc">
+  <title id="title">链路确认、事务 Completion 和软件任务完成是不同边界</title>
+  <desc id="desc">主机向设备提交 MMIO doorbell 写，设备收到后启动任务，在内部计算并按设备接口约定发布结果与完成记录，软件观察有效完成后才可按约定消费结果。对 PCIe 事务，逐跳 ACK 只说明该链路收下相应传输，Non-Posted 请求的 Completion 才是对应事务的返回；普通 posted 写没有这种事务返回。软件任务完成由设备接口契约定义，可以通过 CQE、状态寄存器等方式观察，不等于任一链路 ACK 或事务 Completion。图为教学示意，不限定具体 DMA、通知机制、时序。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.muted{fill:#627d98}
+      .arrow{fill:none;stroke:#627d98;stroke-width:2.5;marker-end:url(#arr)}.req{fill:none;stroke:#145b9c;stroke-width:3.5;marker-end:url(#req)}.resp{fill:none;stroke:#0b795c;stroke-width:3.5;marker-end:url(#resp)}
+    </style>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+    <marker id="req" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="resp" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="742" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">从软件发出命令，到得到可消费的结果</text>
+  <text x="520" y="73" text-anchor="middle" class="small muted">设备接口契约决定什么叫做「任务完成」，而不是某一个 PCIe 包的名称。</text>
+  <!-- upper: command life cycle -->
+  <rect x="30" y="94" width="980" height="283" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="123" class="heading">一条设备软件命令的示意过程</text>
+  <rect x="50" y="147" width="272" height="84" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="186" y="176" text-anchor="middle" class="label blue">主机提交命令</text>
+  <text x="186" y="205" text-anchor="middle" class="small">posted MMIO Doorbell 写</text>
+  <path d="M322 189H372" class="req"/>
+  <rect x="374" y="147" width="292" height="84" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="520" y="176" text-anchor="middle" class="label blue">目标收下命令</text>
+  <text x="520" y="205" text-anchor="middle" class="small">设备按接口约定启动任务</text>
+  <path d="M666 189H716" class="arrow"/>
+  <rect x="718" y="147" width="272" height="84" rx="9" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="854" y="176" text-anchor="middle" class="label amber">设备内部执行</text>
+  <text x="854" y="205" text-anchor="middle" class="small">任务尚未结束</text>
+  <path d="M854 231V261" class="arrow"/>
+  <rect x="718" y="263" width="272" height="84" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="854" y="292" text-anchor="middle" class="label green">产生并发布结果</text>
+  <text x="854" y="321" text-anchor="middle" class="small">遵守设备接口约定</text>
+  <path d="M718 305H668" class="resp"/>
+  <rect x="374" y="263" width="292" height="84" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="520" y="292" text-anchor="middle" class="label green">发布完成记录</text>
+  <text x="520" y="321" text-anchor="middle" class="small">例如通过 MWr 写入 CQE</text>
+  <path d="M374 305H324" class="resp"/>
+  <rect x="50" y="263" width="272" height="84" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="186" y="292" text-anchor="middle" class="label green">软件观察有效完成</text>
+  <text x="186" y="321" text-anchor="middle" class="small">按约定同步并消费结果</text>
+  <text x="520" y="366" text-anchor="middle" class="small muted">具体设备也可能采用状态寄存器等完成接口；这里只展示一种可能的任务过程。</text>
+  <!-- lower: contract separation -->
+  <text x="50" y="413" class="heading">三个不同层次的观察边界</text>
+  <rect x="30" y="429" width="980" height="81" rx="9" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="51" y="459" class="label amber">链路层 ACK</text>
+  <text x="51" y="486" class="small muted">逐跳传输</text>
+  <path d="M271 444V495" stroke="#e1c78a"/>
+  <text x="294" y="459" class="small">相邻端口确认相应传输。</text>
+  <text x="294" y="486" class="small muted">不能证明最终目标已服务该事务，更不能证明整个任务完成。</text>
+  <rect x="30" y="522" width="980" height="81" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="51" y="552" class="label blue">TLP Completion</text>
+  <text x="51" y="579" class="small muted">事务层返回</text>
+  <path d="M271 537V588" stroke="#8bb7e0"/>
+  <text x="294" y="552" class="small">Non-Posted 请求有对应返回；普通 posted 写没有。</text>
+  <text x="294" y="579" class="small muted">成功且完整的返回表明相应事务成功结束，不代表业务任务结束。</text>
+  <rect x="30" y="615" width="980" height="81" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="51" y="645" class="label green">软件任务完成</text>
+  <text x="51" y="672" class="small muted">设备接口契约</text>
+  <path d="M271 630V681" stroke="#82c4ab"/>
+  <text x="294" y="645" class="small">以任务完成条件、有效 CQE 或状态等约定判断。</text>
+  <text x="294" y="672" class="small muted">软件还须满足结果的可见性与同步条件，才可以消费结果。</text>
+  <text x="520" y="730" text-anchor="middle" class="small muted">CQE 是设备接口中的完成记录；它不等同 PCIe 事务层的 Completion TLP。</text>
+</svg>

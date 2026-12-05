@@ -301,8 +301,45 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "i02-pcie-address-windows-bar", "CPU 访问一个 BAR 地址时，请求怎样找到设备？",
             ("pcie-config-vs-memory-address.svg", "pcie-bar-size-and-base.svg",
              "pcie-bridge-window-routing.svg", "pcie-mmio-read-address-path.svg"),
-            ("i01-pcie-topology-and-enumeration",),
+            ("i01-pcie-topology-and-enumeration", "i03-pcie-tlp-read-write-completion"),
         )
+
+    def test_pcie_read_write_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "09-pcie", "主机与设备 I/O 互连（PCIe）",
+            "i03-pcie-tlp-read-write-completion", "为什么 PCIe 读取需要 Completion，而普通写入通常不需要？",
+            ("pcie-read-write-tlp.svg", "pcie-read-completion-path.svg",
+             "pcie-posted-write-events.svg", "pcie-completion-boundaries.svg"),
+            ("i02-pcie-address-windows-bar",),
+        )
+
+    def test_pcie_read_write_example(self):
+        # PCIe 4.0 Non-Flit, 32-bit PCIe address despite a wider Host PA.
+        host_pa = 0x480000120
+        bus_address = 0x80000000 + (host_pa - 0x480000000)
+        local_address = 0x40000000 + (bus_address - 0x80000000)
+        self.assertEqual(bus_address, 0x80000120)
+        self.assertEqual(local_address, 0x40000120)
+        self.assertLess(bus_address, 1 << 32)
+        self.assertGreater(host_pa, 1 << 32)
+        rid = (0 << 8) | (1 << 3) | 0
+        cid = (3 << 8) | (0 << 3) | 0
+        tag = 0x12
+        self.assertEqual((rid, cid), (0x0008, 0x0300))
+        self.assertLess(tag, 1 << 5)
+        first_be, last_be = 0b1111, 0
+        length_dw = 1
+        self.assertEqual((first_be.bit_count(), last_be), (4, 0))
+        self.assertEqual(bus_address & 0x7f, 0x20)
+        self.assertEqual(length_dw * 4, 4)
+        mrd, mwrd, cpld = 3 * 4, 3 * 4 + length_dw * 4, 3 * 4 + length_dw * 4
+        self.assertEqual((mrd, mwrd, cpld), (12, 16, 16))
+        # Only base TLP bytes, no prefixes, ECRC, DLLP or PHY overhead.
+        hop_count = 2
+        self.assertEqual(hop_count * (mrd + cpld), 56)
+        self.assertEqual(hop_count * mwrd, 32)
+        self.assertEqual((0x2a, 0x2b), (42, 43))
+
 
     def test_pcie_bar_address_example(self):
         # Traditional 32-bit, fixed-size non-prefetchable BAR0.

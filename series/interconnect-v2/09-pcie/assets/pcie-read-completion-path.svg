@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="890" viewBox="0 0 1040 890" role="img" aria-labelledby="title desc">
+  <title id="title">一次 Memory Read 如何变成 Completion with Data</title>
+  <desc id="desc">主机教学 Requester ID 0x0008 以 Tag 0x12 读取 0x8000_0120 的一个 DWORD。RP 与 Switch USP 之间及 DSP A 与 Endpoint A 之间是两条外部 PCIe 链路。请求按地址路由至 A，A 的本地 SRAM 在 0x4000_0120 返回 42，再生成 3DW 头部加 4B 数据的成功 CplD，其中 Completer ID 为 0x0300，Requester ID 为 0x0008，Tag 为 0x12，Byte Count 为 4，Lower Address 为 0x20，Length 为 1。Switch 按 Requester ID 选择回程，主机用请求者身份和 Tag 匹配记录。本图不是实际位布局或内部实现。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}
+      .request{fill:none;stroke:#145b9c;stroke-width:3.5;marker-end:url(#req)}.response{fill:none;stroke:#0b795c;stroke-width:3.5;marker-end:url(#resp)}
+    </style>
+    <marker id="req" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="resp" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="870" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">读请求按地址前进，读完成按 Requester ID 返回</text>
+  <text x="520" y="73" text-anchor="middle" class="small muted">PCIe 4.0 Non-Flit · 本例读取一个 DWORD，成功返回一次 CplD</text>
+  <!-- host -->
+  <rect x="30" y="95" width="980" height="145" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="124" class="heading">主机 / Root Port</text>
+  <rect x="51" y="138" width="459" height="84" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="70" y="164" class="label blue">建立待完成请求记录并发出 MRd32</text>
+  <text x="70" y="191" class="num blue">0x0008 / Tag 0x12 / 4 B</text>
+  <text x="70" y="212" class="small muted">Requester ID / Tag / 期望数据量</text>
+  <rect x="530" y="138" width="459" height="84" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="550" y="164" class="label green">匹配返回身份和 Tag，检查完整性</text>
+  <text x="550" y="191" class="num green">0x0008 / Tag 0x12 → 42</text>
+  <text x="550" y="212" class="small muted">收到完整成功返回，完成读取</text>
+  <!-- outer link one -->
+  <path d="M282 240V331" class="request"/>
+  <path d="M756 331V240" class="response"/>
+  <text x="268" y="273" text-anchor="end" class="small blue">MRd32 →</text>
+  <text x="268" y="299" text-anchor="end" class="num blue">0x8000_0120</text>
+  <text x="770" y="273" class="small green">← CplD</text>
+  <text x="770" y="299" class="num green">0x0008 / 0x12</text>
+  <text x="520" y="286" text-anchor="middle" class="small muted">RP — USP</text>
+  <text x="520" y="310" text-anchor="middle" class="small muted">外部 Link ①</text>
+  <!-- Switch -->
+  <rect x="30" y="332" width="980" height="94" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="520" y="359" text-anchor="middle" class="heading">PCIe Switch</text>
+  <text x="282" y="395" text-anchor="middle" class="label blue">地址命中 A 分支窗口</text>
+  <text x="756" y="395" text-anchor="middle" class="label green">Requester ID 属于上游</text>
+  <path d="M520 369V414" stroke="#a9bed0" stroke-dasharray="5 4"/>
+  <!-- external link two -->
+  <path d="M282 426V517" class="request"/>
+  <path d="M756 517V426" class="response"/>
+  <text x="268" y="460" text-anchor="end" class="small blue">MRd32</text>
+  <text x="268" y="485" text-anchor="end" class="num blue">0x0008 / 0x12</text>
+  <text x="770" y="460" class="small green">CplD</text>
+  <text x="520" y="472" text-anchor="middle" class="small muted">DSP A — EP A</text>
+  <text x="520" y="496" text-anchor="middle" class="small muted">外部 Link ②</text>
+  <!-- endpoint -->
+  <rect x="30" y="518" width="980" height="302" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="547" class="heading">Endpoint A · 03:00.0</text>
+  <rect x="51" y="562" width="459" height="83" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="70" y="588" class="label blue">BAR0 命中 · 偏移 0x120</text>
+  <text x="70" y="617" class="num">0x8000_0120 → 0x4000_0120</text>
+  <path d="M282 645V663" class="request"/>
+  <rect x="51" y="665" width="459" height="112" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="282" y="698" text-anchor="middle" class="label green">服务本地 SRAM 读取</text>
+  <text x="282" y="727" text-anchor="middle" class="num">0x4000_0120</text>
+  <text x="282" y="756" text-anchor="middle" class="num green">数据 42 = 0x0000_002A</text>
+  <path d="M510 721H530" class="response"/>
+  <rect x="531" y="562" width="458" height="228" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="550" y="589" class="label green">构造带数据完成（CplD）</text>
+  <path d="M550 601H970M550 632H970M550 664H970M550 696H970M550 728H970M550 760H970" stroke="#b7dcca"/>
+  <text x="550" y="624" class="small">Completer ID</text>
+  <text x="970" y="624" text-anchor="end" class="num">0x0300</text>
+  <text x="550" y="656" class="small">Requester ID / Tag</text>
+  <text x="970" y="656" text-anchor="end" class="num">0x0008 / 0x12</text>
+  <text x="550" y="688" class="small">Status / Length</text>
+  <text x="970" y="688" text-anchor="end" class="num">SC / 1 DW</text>
+  <text x="550" y="720" class="small">Byte Count / Lower Address</text>
+  <text x="970" y="720" text-anchor="end" class="num">4 B / 0x20</text>
+  <text x="550" y="752" class="small">数据</text>
+  <text x="970" y="752" text-anchor="end" class="num green">0x0000_002A</text>
+  <text x="550" y="778" class="small muted">3 DW 基本头部 + 4 B 载荷</text>
+  <text x="520" y="845" text-anchor="middle" class="small muted">主机 RID 为教学假设；返回路由依赖身份与配置的拓扑，而非交换机记住每笔去程。</text>
+  <text x="520" y="868" text-anchor="middle" class="small muted">省略链路层确认、可选字段以及端点内部实现和具体时序。</text>
+</svg>

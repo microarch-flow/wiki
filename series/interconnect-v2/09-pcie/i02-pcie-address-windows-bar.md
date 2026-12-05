@@ -249,7 +249,7 @@ A 端内部不一定直接使用 PCIe 地址。假设卡内将 BAR0 起点映射
 
 回到开始的问题：设备设计者通过 BAR 声明资源需要的地址范围，主机软件为资源及各级桥安排不冲突的窗口。CPU 通过正确的 I/O 映射发出访问，主机桥转换地址，Switch 按地址选择分支，Endpoint 再通过 BAR 命中和内部译码定位目标。
 
-现在把观察对象固定在 `0x8000_0120` 的 4 B SRAM 访问上。主机可以读取 42，也可以发出对这块资源的写入。下一篇将沿这两种操作回答：为什么 PCIe 读请求需要等待 Completion，而普通 Memory Write 通常没有 Completion？什么才是事务的完成？
+现在把观察对象固定在 `0x8000_0120` 的 4 B SRAM 访问上。主机可以读取 42，也可以发出对这块资源的写入。下一篇[《为什么 PCIe 读取需要 Completion，而普通写入通常不需要？》](i03-pcie-tlp-read-write-completion.md)将沿这两种操作解释事务返回。什么才是事务的完成？
 
 - [上一篇：主机怎样从一棵 PCIe 拓扑树找到设备？](i01-pcie-topology-and-enumeration.md) · [主机与设备 I/O 互连（PCIe）](README.md)。
 - [地址空间与页表](../../storage-v2/05-address-translation/e01-address-spaces-and-page-tables.md)解释 CPU 的虚拟地址翻译；[设备上下文与驱动](../../compiler-runtime/05-device-driver/e01-device-context-and-driver.md#control-path)解释驱动怎样通过受控的 MMIO 接口操作设备。

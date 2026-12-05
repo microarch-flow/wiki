@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="684" viewBox="0 0 1040 684" role="img" aria-labelledby="title desc">
+  <title id="title">同一 PCIe 地址的 Memory Read 和 Memory Write TLP</title>
+  <desc id="desc">PCIe 4.0 Non-Flit 教学例。32 位地址 0x8000_0120，访问一个 DWORD。两种请求都有 3DW 基本头部，Byte Enable 表示完整 4 B 访问。读取请求不带数据载荷，Requester ID 0x0008、Tag 0x12，等待 Completion。普通写入请求携带 4B 数据 0x0000_002B，不等待对应事务 Completion。图不是实际位布局，不计可选前缀、可选校验及链路开销。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:23px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}
+    </style>
+  </defs>
+  <rect x="10" y="10" width="1020" height="664" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">同一地址，读取和写入携带的信息不同</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">PCIe 4.0 Non-Flit · 32 位地址 · 访问 4 B（1 DW）</text>
+  <!-- Memory Read -->
+  <rect x="30" y="97" width="478" height="498" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="49" y="130" class="heading blue">Memory Read（MRd32）</text>
+  <text x="49" y="157" class="small muted">请求读取地址 0x8000_0120 中的 4 B</text>
+  <rect x="49" y="178" width="440" height="284" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="69" y="206" class="label blue">3 DW 基本头部 · 12 B</text>
+  <path d="M69 219H469M69 258H469M69 297H469M69 336H469M69 375H469M69 414H469" stroke="#bdd7ed"/>
+  <text x="69" y="244" class="small">Fmt / Type</text>
+  <text x="469" y="244" text-anchor="end" class="num">000 / 00000</text>
+  <text x="69" y="283" class="small">Length</text>
+  <text x="469" y="283" text-anchor="end" class="num">1 DW</text>
+  <text x="69" y="322" class="small">地址</text>
+  <text x="469" y="322" text-anchor="end" class="num">0x8000_0120</text>
+  <text x="69" y="361" class="small">First BE / Last BE</text>
+  <text x="469" y="361" text-anchor="end" class="num">1111 / 0000</text>
+  <text x="69" y="400" class="small">Requester ID</text>
+  <text x="469" y="400" text-anchor="end" class="num">0x0008</text>
+  <text x="69" y="439" class="small">Tag</text>
+  <text x="469" y="439" text-anchor="end" class="num blue">0x12</text>
+  <rect x="49" y="474" width="440" height="47" rx="8" stroke="#a9bed0" stroke-dasharray="6 4" fill="#f8fafc"/>
+  <text x="269" y="503" text-anchor="middle" class="label muted">无数据载荷（0 B）</text>
+  <rect x="49" y="533" width="440" height="45" rx="8" fill="#dbeafe"/>
+  <text x="269" y="561" text-anchor="middle" class="label blue">Non-Posted：等待对应 Completion</text>
+  <!-- Memory Write -->
+  <rect x="532" y="97" width="478" height="498" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="551" y="130" class="heading blue">Memory Write（MWr32）</text>
+  <text x="551" y="157" class="small muted">请求将 43 写到同一地址</text>
+  <rect x="551" y="178" width="440" height="284" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="571" y="206" class="label blue">3 DW 基本头部 · 12 B</text>
+  <path d="M571 219H971M571 258H971M571 297H971M571 336H971M571 375H971M571 414H971" stroke="#bdd7ed"/>
+  <text x="571" y="244" class="small">Fmt / Type</text>
+  <text x="971" y="244" text-anchor="end" class="num">010 / 00000</text>
+  <text x="571" y="283" class="small">Length</text>
+  <text x="971" y="283" text-anchor="end" class="num">1 DW</text>
+  <text x="571" y="322" class="small">地址</text>
+  <text x="971" y="322" text-anchor="end" class="num">0x8000_0120</text>
+  <text x="571" y="361" class="small">First BE / Last BE</text>
+  <text x="971" y="361" text-anchor="end" class="num">1111 / 0000</text>
+  <text x="571" y="400" class="small">Requester ID</text>
+  <text x="971" y="400" text-anchor="end" class="num">0x0008</text>
+  <text x="571" y="439" class="small">Tag 字段</text>
+  <text x="971" y="439" text-anchor="end" class="small muted">不用于等待完成</text>
+  <rect x="551" y="474" width="440" height="47" rx="8" stroke="#82c4ab" fill="#e7f6ef"/>
+  <text x="571" y="503" class="label green">4 B 数据</text>
+  <text x="971" y="503" text-anchor="end" class="num green">0x0000_002B</text>
+  <rect x="551" y="533" width="440" height="45" rx="8" fill="#e7f6ef"/>
+  <text x="771" y="561" text-anchor="middle" class="label green">Posted：没有对应事务 Completion</text>
+  <text x="520" y="622" text-anchor="middle" class="small muted">按语义分组展示字段，不是实际位布局；省略其他字段及可选前缀、校验与链路开销。</text>
+  <text x="520" y="648" text-anchor="middle" class="small muted">主机 Requester ID 0x0008 仅为教学假设；Tag 0x12 用于这笔读取。</text>
+</svg>
