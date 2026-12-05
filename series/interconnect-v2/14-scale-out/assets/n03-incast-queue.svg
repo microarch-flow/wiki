@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="768" viewBox="0 0 1000 768" role="img" aria-labelledby="title desc">
+<title id="title">两条 Spine 链路同时到达，一条出口怎样形成队列？</title><desc id="desc">集中专家分派中两个Spine合计以50GiB/s持续312.5微秒向Leaf1的B出口提供16MiB有效载荷。NIC B接入链路25GiB/s从开始同时消费；理想流体模型（无反馈且缓冲充分）队列以25GiB/s增长，312.5微秒达到8MiB，之后以25GiB/s排空，到625微秒为0。不是实测。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="984" height="752" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="500.0" y="42" text-anchor="middle" class="title">两条 Spine 链路同时到达，一条出口怎样形成队列？</text>
+<rect x="44" y="100" width="145" height="52" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="116.5" y="133.0" text-anchor="middle" class="label" style="fill:#243b53">Spine S0</text>
+<rect x="44" y="174" width="145" height="52" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="116.5" y="207.0" text-anchor="middle" class="label" style="fill:#243b53">Spine S1</text>
+<rect x="355" y="102" width="314" height="123" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="512.0" y="158.0" text-anchor="middle" class="label" style="fill:#a45f0a">Leaf1 · B 出口</text>
+<text x="512.0" y="183.0" text-anchor="middle" class="small" style="fill:#243b53">共享队列</text>
+<rect x="824" y="130" width="132" height="67" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="890.0" y="158.0" text-anchor="middle" class="label" style="fill:#0b795c">NIC B</text>
+<text x="890.0" y="183.0" text-anchor="middle" class="small" style="fill:#243b53">接收</text>
+<path d="M189 126H262V137H355" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M189 200H262V188H355" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M669 164H824" fill="none" stroke="#145b9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<text x="268" y="116" text-anchor="middle" class="tiny green">25 GiB/s</text>
+<text x="268" y="219" text-anchor="middle" class="tiny green">25 GiB/s</text>
+<text x="746" y="151" text-anchor="middle" class="tiny blue">25 GiB/s</text>
+<text x="512" y="255" text-anchor="middle" class="small">入口合计 50 GiB/s，出口 25 GiB/s → 等待的数据进入队列</text>
+<rect x="25" y="275" width="950" height="196" rx="10" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="47" y="301" text-anchor="start" class="label">流率（GiB/s）</text>
+<path d="M151 440H921" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139" y="446" text-anchor="end" class="tiny muted">0</text>
+<path d="M151 389H921" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139" y="395" text-anchor="end" class="tiny muted">25</text>
+<path d="M151 338H921" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139" y="344" text-anchor="end" class="tiny muted">50</text>
+<path d="M536 317V440" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M151 338H536V440H921" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M151 389H921V440" fill="none" stroke="#145b9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="345" y="329" text-anchor="middle" class="small green">进入 B 出口：50</text>
+<text x="729" y="380" text-anchor="middle" class="small blue">NIC 接入链路：25</text>
+<text x="551" y="429" text-anchor="start" class="tiny green">入口停止</text>
+<text x="151" y="460" text-anchor="middle" class="tiny muted">0</text>
+<text x="536" y="460" text-anchor="middle" class="tiny muted">312.5</text>
+<text x="921" y="460" text-anchor="middle" class="tiny muted">625</text>
+<rect x="25" y="485" width="950" height="210" rx="10" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="47" y="511" text-anchor="start" class="label">队列载荷（MiB）</text>
+<path d="M151 656H921" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139" y="662" text-anchor="end" class="tiny muted">0</text>
+<path d="M151 548H921" fill="none" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139" y="554" text-anchor="end" class="tiny muted">8</text>
+<path d="M536 530V656" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M151 656L536 548L921 656" fill="none" stroke="#a45f0a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="536" cy="548" r="5" fill="#a45f0a"/>
+<text x="549" y="542" text-anchor="start" class="small amber">峰值 8 MiB</text>
+<text x="330" y="576" text-anchor="middle" class="small amber">积压增长</text>
+<text x="741" y="576" text-anchor="middle" class="small amber">积压排空</text>
+<text x="151" y="681" text-anchor="middle" class="tiny muted">0</text>
+<text x="536" y="681" text-anchor="middle" class="tiny muted">312.5</text>
+<text x="921" y="681" text-anchor="middle" class="tiny muted">625</text>
+<text x="949" y="681" text-anchor="middle" class="tiny muted">μs</text>
+<text x="950" y="460" text-anchor="middle" class="tiny muted">μs</text>
+<text x="500" y="721" text-anchor="middle" class="small">312.5 μs 时累计到达 16 MiB、已送出 8 MiB；625 μs 排空。</text>
+<text x="500" y="747" text-anchor="middle" class="tiny muted">理想流体模型：输入同时开始、出口立即服务、足够缓冲且没有反馈，非实际测量。</text>
+</svg>

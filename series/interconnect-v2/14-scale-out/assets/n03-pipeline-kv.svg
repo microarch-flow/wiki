@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780" viewBox="0 0 1040 780" role="img" aria-labelledby="title desc">
+<title id="title">多种推理任务怎样形成不同的物理通信需求？</title><desc id="desc">上半为一微批四阶段PP，每相邻逻辑阶段传4MiB；按A0→A1→B0→B1映射只有中间一边跨架，A0→B0→A1→B1三边都跨架。下半为PD分离示例，缺失KV按80层、8KV头、128维、2份K/V、每元素2B、2000位置，共625MiB。A的两张卡持有分片，经共享NIC A和跨架网络到NIC B，由目标安装KV后Decode，25GiB/s节点出口占线下界24.414ms。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="764" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">多种推理任务怎样形成不同的物理通信需求？</text>
+<rect x="24" y="67" width="992" height="341" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="97" text-anchor="start" class="heading">任务 1：PP（一个微批的依赖链）</text>
+<text x="45" y="123" text-anchor="start" class="small muted">每条阶段间通信的有效载荷 4 MiB；下一阶段依赖相应输入。</text>
+<path d="M197 178H315" fill="none" stroke="#145b9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<text x="256.0" y="166" text-anchor="middle" class="small blue">4 MiB</text>
+<text x="256.0" y="203" text-anchor="middle" class="tiny blue">机内</text>
+<path d="M461 178H579" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="520.0" y="166" text-anchor="middle" class="small amber">4 MiB</text>
+<text x="520.0" y="203" text-anchor="middle" class="tiny amber">跨架</text>
+<path d="M725 178H843" fill="none" stroke="#145b9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<text x="784.0" y="166" text-anchor="middle" class="small blue">4 MiB</text>
+<text x="784.0" y="203" text-anchor="middle" class="tiny blue">机内</text>
+<rect x="51" y="142" width="146" height="72" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="124.0" y="172.5" text-anchor="middle" class="label" style="fill:#145b9c">阶段 0: A0</text>
+<text x="124.0" y="197.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 0 / A</text>
+<rect x="315" y="142" width="146" height="72" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="388.0" y="172.5" text-anchor="middle" class="label" style="fill:#145b9c">阶段 1: A1</text>
+<text x="388.0" y="197.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 0 / A</text>
+<rect x="579" y="142" width="146" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="652.0" y="172.5" text-anchor="middle" class="label" style="fill:#0b795c">阶段 2: B0</text>
+<text x="652.0" y="197.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 1 / B</text>
+<rect x="843" y="142" width="146" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="916.0" y="172.5" text-anchor="middle" class="label" style="fill:#0b795c">阶段 3: B1</text>
+<text x="916.0" y="197.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 1 / B</text>
+<text x="520" y="238" text-anchor="middle" class="small blue">机内 2 段、跨架 1 段（4 MiB）</text>
+<path d="M197 313H315" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="256.0" y="301" text-anchor="middle" class="small amber">4 MiB</text>
+<text x="256.0" y="338" text-anchor="middle" class="tiny amber">跨架</text>
+<path d="M461 313H579" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="520.0" y="301" text-anchor="middle" class="small amber">4 MiB</text>
+<text x="520.0" y="338" text-anchor="middle" class="tiny amber">跨架</text>
+<path d="M725 313H843" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="784.0" y="301" text-anchor="middle" class="small amber">4 MiB</text>
+<text x="784.0" y="338" text-anchor="middle" class="tiny amber">跨架</text>
+<rect x="51" y="277" width="146" height="72" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="124.0" y="307.5" text-anchor="middle" class="label" style="fill:#145b9c">阶段 0: A0</text>
+<text x="124.0" y="332.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 0 / A</text>
+<rect x="315" y="277" width="146" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="388.0" y="307.5" text-anchor="middle" class="label" style="fill:#0b795c">阶段 1: B0</text>
+<text x="388.0" y="332.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 1 / B</text>
+<rect x="579" y="277" width="146" height="72" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="652.0" y="307.5" text-anchor="middle" class="label" style="fill:#145b9c">阶段 2: A1</text>
+<text x="652.0" y="332.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 0 / A</text>
+<rect x="843" y="277" width="146" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="916.0" y="307.5" text-anchor="middle" class="label" style="fill:#0b795c">阶段 3: B1</text>
+<text x="916.0" y="332.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 1 / B</text>
+<text x="520" y="373" text-anchor="middle" class="small amber">机内 0 段、跨架 3 段（12 MiB，两个方向均有）</text>
+<text x="520" y="396" text-anchor="middle" class="tiny muted">箭头表示一个微批的逻辑依赖；不假定跨边可以无条件并行。</text>
+<rect x="24" y="426" width="992" height="310" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="457" text-anchor="start" class="heading">任务 2：Prefill / Decode 分离（缺失 KV 的传输）</text>
+<text x="520" y="491" text-anchor="middle" class="small">80 层 × 8 KV 头 × 128 维 × K/V 两份 × 2 B × 2000 位置 = 625 MiB</text>
+<rect x="42" y="511" width="350" height="161" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="648" y="511" width="350" height="161" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="217" y="537" text-anchor="middle" class="small blue">Rack 0 · Prefill 节点 A</text>
+<text x="823" y="537" text-anchor="middle" class="small green">Rack 1 · Decode 节点 B</text>
+<rect x="55" y="550" width="132" height="42" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="121.0" y="578.0" text-anchor="middle" class="label" style="fill:#0b795c">A0 KV 分片</text>
+<rect x="55" y="618" width="132" height="42" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="121.0" y="646.0" text-anchor="middle" class="label" style="fill:#0b795c">A1 KV 分片</text>
+<rect x="265" y="570" width="112" height="68" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="321.0" y="598.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<text x="321.0" y="623.5" text-anchor="middle" class="small" style="fill:#243b53">两卡共用</text>
+<rect x="463" y="570" width="114" height="68" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="520.0" y="598.5" text-anchor="middle" class="label" style="fill:#243b53">网络</text>
+<text x="520.0" y="623.5" text-anchor="middle" class="small" style="fill:#243b53">Leaf/Spine</text>
+<rect x="663" y="570" width="110" height="68" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="718.0" y="598.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC B</text>
+<text x="718.0" y="623.5" text-anchor="middle" class="small" style="fill:#243b53">接收</text>
+<rect x="816" y="570" width="167" height="68" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="899.5" y="598.5" text-anchor="middle" class="label" style="fill:#0b795c">安装 KV</text>
+<text x="899.5" y="623.5" text-anchor="middle" class="small" style="fill:#243b53">就绪后 Decode</text>
+<path d="M187 571H225V586H265" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M187 639H225V622H265" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M377 604H463" fill="none" stroke="#a45f0a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<path d="M577 604H663" fill="none" stroke="#a45f0a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<path d="M773 604H816" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="420" y="588" text-anchor="middle" class="tiny amber">625 MiB</text>
+<text x="620" y="588" text-anchor="middle" class="tiny amber">625 MiB</text>
+<text x="520" y="700" text-anchor="middle" class="label amber">节点出口下界：625 MiB ÷ 25 GiB/s ≈ 24.414 ms</text>
+<text x="520" y="724" text-anchor="middle" class="tiny muted">仅计缺失 KV 的有效载荷，未计排队、元数据、同步和目标安装。</text>
+<text x="520" y="755" text-anchor="middle" class="tiny muted">两类任务不能仅看逻辑张量规模；必须结合通信方向、物理路径及依赖条件。</text>
+</svg>

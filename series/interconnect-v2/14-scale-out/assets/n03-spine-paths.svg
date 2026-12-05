@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="695" viewBox="0 0 1040 695" role="img" aria-labelledby="title desc">
+<title id="title">多条 Spine 路径分担上行，能解决节点出口争用吗？</title><desc id="desc">交错环的A→B总载荷12MiB。分流时Leaf0→S0→Leaf1和Leaf0→S1→Leaf1各6MiB；两股都经S0则S0两段各12MiB、S1空闲。但NIC A接入和NIC B接入均是12MiB，单向带宽25GiB/s，因此两种映射的节点接入占线下界均468.75微秒。图仅表示A→B方向，反向可独立计账。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="679" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">多条 Spine 路径分担上行，能解决节点出口争用吗？</text>
+<rect x="24" y="64" width="992" height="265" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="95" text-anchor="start" class="heading">情形 1：两个 6 MiB 流分别走 S0 / S1</text>
+<path d="M159 202H252" fill="none" stroke="#a45f0a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<path d="M788 202H881" fill="none" stroke="#a45f0a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="205" y="191" text-anchor="middle" class="small amber">12 MiB</text>
+<text x="835" y="191" text-anchor="middle" class="small amber">12 MiB</text>
+<path d="M365 178H394V150H456" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M584 150H646V178H675" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="418" y="140" text-anchor="middle" class="tiny green">6 MiB</text>
+<text x="620" y="140" text-anchor="middle" class="tiny green">6 MiB</text>
+<rect x="456" y="122" width="128" height="56" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="520.0" y="157.0" text-anchor="middle" class="label" style="fill:#0b795c">Spine S0</text>
+<path d="M365 226H394V254H456" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M584 254H646V226H675" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="418" y="244" text-anchor="middle" class="tiny green">6 MiB</text>
+<text x="620" y="244" text-anchor="middle" class="tiny green">6 MiB</text>
+<rect x="456" y="226" width="128" height="56" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="520.0" y="261.0" text-anchor="middle" class="label" style="fill:#0b795c">Spine S1</text>
+<rect x="252" y="157" width="113" height="90" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="308.5" y="196.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf0</text>
+<text x="308.5" y="221.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 0</text>
+<rect x="675" y="157" width="113" height="90" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="731.5" y="196.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf1</text>
+<text x="731.5" y="221.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 1</text>
+<rect x="40" y="164" width="119" height="76" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="99.5" y="196.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<text x="99.5" y="221.5" text-anchor="middle" class="small" style="fill:#243b53">发送</text>
+<rect x="881" y="164" width="119" height="76" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="940.5" y="196.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC B</text>
+<text x="940.5" y="221.5" text-anchor="middle" class="small" style="fill:#243b53">接收</text>
+<text x="520" y="310" text-anchor="middle" class="small amber">NIC A→Leaf0 与 Leaf1→NIC B：每段 12 MiB</text>
+<rect x="24" y="353" width="992" height="265" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="384" text-anchor="start" class="heading">情形 2：两个 6 MiB 流都走 S0</text>
+<path d="M159 491H252" fill="none" stroke="#a45f0a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<path d="M788 491H881" fill="none" stroke="#a45f0a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="205" y="480" text-anchor="middle" class="small amber">12 MiB</text>
+<text x="835" y="480" text-anchor="middle" class="small amber">12 MiB</text>
+<path d="M365 467H394V439H456" fill="none" stroke="#0b795c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M584 439H646V467H675" fill="none" stroke="#0b795c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="418" y="429" text-anchor="middle" class="tiny green">12 MiB</text>
+<text x="620" y="429" text-anchor="middle" class="tiny green">12 MiB</text>
+<rect x="456" y="411" width="128" height="56" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="520.0" y="446.0" text-anchor="middle" class="label" style="fill:#0b795c">Spine S0</text>
+<path d="M365 515H394V543H456" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M584 543H646V515H675" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<text x="418" y="533" text-anchor="middle" class="tiny muted">0 MiB</text>
+<text x="620" y="533" text-anchor="middle" class="tiny muted">0 MiB</text>
+<rect x="456" y="515" width="128" height="56" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="520.0" y="550.0" text-anchor="middle" class="label" style="fill:#243b53">Spine S1</text>
+<rect x="252" y="446" width="113" height="90" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="308.5" y="485.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf0</text>
+<text x="308.5" y="510.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 0</text>
+<rect x="675" y="446" width="113" height="90" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="731.5" y="485.5" text-anchor="middle" class="label" style="fill:#243b53">Leaf1</text>
+<text x="731.5" y="510.5" text-anchor="middle" class="small" style="fill:#243b53">Rack 1</text>
+<rect x="40" y="453" width="119" height="76" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="99.5" y="485.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<text x="99.5" y="510.5" text-anchor="middle" class="small" style="fill:#243b53">发送</text>
+<rect x="881" y="453" width="119" height="76" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="940.5" y="485.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC B</text>
+<text x="940.5" y="510.5" text-anchor="middle" class="small" style="fill:#243b53">接收</text>
+<text x="520" y="599" text-anchor="middle" class="small amber">NIC A→Leaf0 与 Leaf1→NIC B：每段 12 MiB</text>
+<text x="520" y="645" text-anchor="middle" class="label amber">共同节点接入：12 MiB ÷ 25 GiB/s = 468.75 μs（两种均相同）</text>
+<text x="520" y="670" text-anchor="middle" class="tiny muted">各网络链路单向有效 25 GiB/s，图只统计 A → B，反向独立。</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="681" viewBox="0 0 1040 681" role="img" aria-labelledby="title desc">
+<title id="title">每张卡发送相同的 6 MiB，为什么网口流量不同？</title><desc id="desc">两台服务器A和B分属Rack0/Rack1，各有两卡和一张NIC。相邻环A0→A1→B0→B1→A0每条逻辑边6MiB，机内A0→A1、B0→B1各6MiB，A→B、B→A跨架各6MiB。交错环A0→B0→A1→B1→A0每逻辑边6MiB，两条机内方向均0，每个跨架方向12MiB，物理共享NIC出口。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="665" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">每张卡发送相同的 6 MiB，为什么网口流量不同？</text>
+<rect x="24" y="67" width="482" height="543" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="265" y="98" text-anchor="middle" class="heading">相邻环：同机卡相邻</text>
+<text x="265" y="126" text-anchor="middle" class="tiny muted">每条逻辑箭头 = 6 MiB（6 步 × 1 MiB）</text>
+<rect x="42" y="146" width="151" height="246" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="337" y="146" width="151" height="246" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="117.5" y="171" text-anchor="middle" class="small blue">Rack 0 · A</text>
+<text x="412.5" y="171" text-anchor="middle" class="small blue">Rack 1 · B</text>
+<path d="M118 239V316" fill="none" stroke="#145b9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<path d="M174 345H356" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M413 316V239" fill="none" stroke="#145b9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<path d="M356 210H174" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="265" y="335" text-anchor="middle" class="small green">A → B</text>
+<text x="265" y="200" text-anchor="middle" class="small amber">B → A</text>
+<text x="107" y="280" text-anchor="end" class="tiny blue">机内</text>
+<text x="424" y="280" text-anchor="start" class="tiny blue">机内</text>
+<rect x="62" y="181" width="112" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="118.0" y="204.5" text-anchor="middle" class="label" style="fill:#0b795c">A0</text>
+<text x="118.0" y="229.5" text-anchor="middle" class="small" style="fill:#243b53">GPU 内存</text>
+<rect x="62" y="316" width="112" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="118.0" y="339.5" text-anchor="middle" class="label" style="fill:#0b795c">A1</text>
+<text x="118.0" y="364.5" text-anchor="middle" class="small" style="fill:#243b53">GPU 内存</text>
+<rect x="357" y="316" width="112" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="413.0" y="339.5" text-anchor="middle" class="label" style="fill:#0b795c">B0</text>
+<text x="413.0" y="364.5" text-anchor="middle" class="small" style="fill:#243b53">GPU 内存</text>
+<rect x="357" y="181" width="112" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="413.0" y="204.5" text-anchor="middle" class="label" style="fill:#0b795c">B1</text>
+<text x="413.0" y="229.5" text-anchor="middle" class="small" style="fill:#243b53">GPU 内存</text>
+<text x="265" y="420" text-anchor="middle" class="heading">按实际共享网口统计</text>
+<text x="265" y="451" text-anchor="middle" class="small blue">每个机内方向：6 MiB</text>
+<rect x="55" y="469" width="124" height="77" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="117.0" y="502.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<text x="117.0" y="527.0" text-anchor="middle" class="small" style="fill:#243b53">两卡共用</text>
+<rect x="351" y="469" width="124" height="77" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="413.0" y="502.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC B</text>
+<text x="413.0" y="527.0" text-anchor="middle" class="small" style="fill:#243b53">两卡共用</text>
+<path d="M179 488H351" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M351 527H179" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="265" y="478" text-anchor="middle" class="small green">6 MiB</text>
+<text x="265" y="554" text-anchor="middle" class="small amber">6 MiB</text>
+<text x="265" y="589" text-anchor="middle" class="small">每个节点：发送、接收各 6 MiB</text>
+<rect x="534" y="67" width="482" height="543" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="775" y="98" text-anchor="middle" class="heading">交错环：跨机卡相邻</text>
+<text x="775" y="126" text-anchor="middle" class="tiny muted">每条逻辑箭头 = 6 MiB（6 步 × 1 MiB）</text>
+<rect x="552" y="146" width="151" height="246" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="847" y="146" width="151" height="246" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="627.5" y="171" text-anchor="middle" class="small blue">Rack 0 · A</text>
+<text x="922.5" y="171" text-anchor="middle" class="small blue">Rack 1 · B</text>
+<path d="M684 210L866 345" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M684 345L866 210" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M866 345H684" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<path d="M866 210H684" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="775" y="200" text-anchor="middle" class="small amber">B → A</text>
+<text x="775" y="370" text-anchor="middle" class="small amber">B → A</text>
+<text x="775" y="256" text-anchor="middle" class="small green">A → B</text>
+<rect x="572" y="181" width="112" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="628.0" y="204.5" text-anchor="middle" class="label" style="fill:#0b795c">A0</text>
+<text x="628.0" y="229.5" text-anchor="middle" class="small" style="fill:#243b53">GPU 内存</text>
+<rect x="572" y="316" width="112" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="628.0" y="339.5" text-anchor="middle" class="label" style="fill:#0b795c">A1</text>
+<text x="628.0" y="364.5" text-anchor="middle" class="small" style="fill:#243b53">GPU 内存</text>
+<rect x="867" y="316" width="112" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="923.0" y="339.5" text-anchor="middle" class="label" style="fill:#0b795c">B0</text>
+<text x="923.0" y="364.5" text-anchor="middle" class="small" style="fill:#243b53">GPU 内存</text>
+<rect x="867" y="181" width="112" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="923.0" y="204.5" text-anchor="middle" class="label" style="fill:#0b795c">B1</text>
+<text x="923.0" y="229.5" text-anchor="middle" class="small" style="fill:#243b53">GPU 内存</text>
+<text x="775" y="420" text-anchor="middle" class="heading">按实际共享网口统计</text>
+<text x="775" y="451" text-anchor="middle" class="small blue">两个机内方向：均为 0</text>
+<rect x="565" y="469" width="124" height="77" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="627.0" y="502.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<text x="627.0" y="527.0" text-anchor="middle" class="small" style="fill:#243b53">两卡共用</text>
+<rect x="861" y="469" width="124" height="77" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="923.0" y="502.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC B</text>
+<text x="923.0" y="527.0" text-anchor="middle" class="small" style="fill:#243b53">两卡共用</text>
+<path d="M689 488H861" fill="none" stroke="#0b795c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M861 527H689" fill="none" stroke="#a45f0a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="775" y="478" text-anchor="middle" class="small green">12 MiB</text>
+<text x="775" y="554" text-anchor="middle" class="small amber">12 MiB</text>
+<text x="775" y="589" text-anchor="middle" class="small">每个节点：发送、接收各 12 MiB</text>
+<path d="M53 637H107" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<text x="120" y="644" text-anchor="start" class="small blue">机内方向</text>
+<path d="M330 637H384" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="398" y="644" text-anchor="start" class="small green">跨架 A → B</text>
+<path d="M646 637H700" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<text x="714" y="644" text-anchor="start" class="small amber">跨架 B → A</text>
+<text x="520" y="666" text-anchor="middle" class="tiny muted">上部为逻辑 GPU 邻接（交叉非节点）；下部按网口统计，实际路径经 Leaf / Spine。</text>
+</svg>

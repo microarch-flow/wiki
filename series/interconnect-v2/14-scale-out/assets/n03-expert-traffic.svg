@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="636" viewBox="0 0 1040 636" role="img" aria-labelledby="title desc">
+<title id="title">跨机架总流量相同，为什么 Expert 路由仍有热点？</title><desc id="desc">Rack0的A/C/D/E每台产生512份8KiB远端Expert输入，即各4MiB。平衡分派时每源向Rack1的B/F/G/H各128份1MiB，每目的接收4MiB。集中分派时四源各向B发送4MiB，B共收16MiB，其他目的0。两种跨架均16MiB，50GiB/s截面下界312.5微秒；集中时B单网口25GiB/s下界625微秒。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="620" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">跨机架总流量相同，为什么 Expert 路由仍有热点？</text>
+<rect x="24" y="67" width="482" height="467" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="265" y="99" text-anchor="middle" class="heading">情形 1：均衡分派</text>
+<text x="265" y="126" text-anchor="middle" class="small muted">每源向每个目的各 128 份</text>
+<text x="279" y="157" text-anchor="middle" class="small blue">目的 → Rack 1</text>
+<text x="139" y="189" text-anchor="middle" class="label">B</text>
+<text x="215" y="189" text-anchor="middle" class="label">F</text>
+<text x="291" y="189" text-anchor="middle" class="label">G</text>
+<text x="367" y="189" text-anchor="middle" class="label">H</text>
+<text x="445" y="189" text-anchor="middle" class="label">行和</text>
+<text x="68" y="189" text-anchor="middle" class="tiny blue">Rack 0</text>
+<text x="68" y="243" text-anchor="middle" class="label blue">A</text>
+<rect x="105" y="218" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="139" y="248" text-anchor="middle" class="heading green">1</text>
+<rect x="181" y="218" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="215" y="248" text-anchor="middle" class="heading green">1</text>
+<rect x="257" y="218" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="291" y="248" text-anchor="middle" class="heading green">1</text>
+<rect x="333" y="218" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="367" y="248" text-anchor="middle" class="heading green">1</text>
+<text x="445" y="248" text-anchor="middle" class="label">4</text>
+<text x="68" y="300" text-anchor="middle" class="label blue">C</text>
+<rect x="105" y="275" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="139" y="305" text-anchor="middle" class="heading green">1</text>
+<rect x="181" y="275" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="215" y="305" text-anchor="middle" class="heading green">1</text>
+<rect x="257" y="275" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="291" y="305" text-anchor="middle" class="heading green">1</text>
+<rect x="333" y="275" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="367" y="305" text-anchor="middle" class="heading green">1</text>
+<text x="445" y="305" text-anchor="middle" class="label">4</text>
+<text x="68" y="357" text-anchor="middle" class="label blue">D</text>
+<rect x="105" y="332" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="139" y="362" text-anchor="middle" class="heading green">1</text>
+<rect x="181" y="332" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="215" y="362" text-anchor="middle" class="heading green">1</text>
+<rect x="257" y="332" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="291" y="362" text-anchor="middle" class="heading green">1</text>
+<rect x="333" y="332" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="367" y="362" text-anchor="middle" class="heading green">1</text>
+<text x="445" y="362" text-anchor="middle" class="label">4</text>
+<text x="68" y="414" text-anchor="middle" class="label blue">E</text>
+<rect x="105" y="389" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="139" y="419" text-anchor="middle" class="heading green">1</text>
+<rect x="181" y="389" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="215" y="419" text-anchor="middle" class="heading green">1</text>
+<rect x="257" y="389" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="291" y="419" text-anchor="middle" class="heading green">1</text>
+<rect x="333" y="389" width="68" height="47" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="367" y="419" text-anchor="middle" class="heading green">1</text>
+<text x="445" y="419" text-anchor="middle" class="label">4</text>
+<text x="68" y="465" text-anchor="middle" class="small">列和</text>
+<text x="139" y="465" text-anchor="middle" class="heading green">4</text>
+<text x="215" y="465" text-anchor="middle" class="heading green">4</text>
+<text x="291" y="465" text-anchor="middle" class="heading green">4</text>
+<text x="367" y="465" text-anchor="middle" class="heading green">4</text>
+<text x="445" y="465" text-anchor="middle" class="heading amber">16</text>
+<text x="265" y="507" text-anchor="middle" class="label green">每个目的 NIC：4 MiB</text>
+<rect x="534" y="67" width="482" height="467" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="775" y="99" text-anchor="middle" class="heading">情形 2：都选择 B</text>
+<text x="775" y="126" text-anchor="middle" class="small muted">每源向 B 发送全部 512 份</text>
+<text x="789" y="157" text-anchor="middle" class="small blue">目的 → Rack 1</text>
+<text x="649" y="189" text-anchor="middle" class="label">B</text>
+<text x="725" y="189" text-anchor="middle" class="label">F</text>
+<text x="801" y="189" text-anchor="middle" class="label">G</text>
+<text x="877" y="189" text-anchor="middle" class="label">H</text>
+<text x="955" y="189" text-anchor="middle" class="label">行和</text>
+<text x="578" y="189" text-anchor="middle" class="tiny blue">Rack 0</text>
+<text x="578" y="243" text-anchor="middle" class="label blue">A</text>
+<rect x="615" y="218" width="68" height="47" rx="6" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="649" y="248" text-anchor="middle" class="heading amber">4</text>
+<rect x="691" y="218" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="725" y="248" text-anchor="middle" class="label muted">0</text>
+<rect x="767" y="218" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="801" y="248" text-anchor="middle" class="label muted">0</text>
+<rect x="843" y="218" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="877" y="248" text-anchor="middle" class="label muted">0</text>
+<text x="955" y="248" text-anchor="middle" class="label">4</text>
+<text x="578" y="300" text-anchor="middle" class="label blue">C</text>
+<rect x="615" y="275" width="68" height="47" rx="6" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="649" y="305" text-anchor="middle" class="heading amber">4</text>
+<rect x="691" y="275" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="725" y="305" text-anchor="middle" class="label muted">0</text>
+<rect x="767" y="275" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="801" y="305" text-anchor="middle" class="label muted">0</text>
+<rect x="843" y="275" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="877" y="305" text-anchor="middle" class="label muted">0</text>
+<text x="955" y="305" text-anchor="middle" class="label">4</text>
+<text x="578" y="357" text-anchor="middle" class="label blue">D</text>
+<rect x="615" y="332" width="68" height="47" rx="6" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="649" y="362" text-anchor="middle" class="heading amber">4</text>
+<rect x="691" y="332" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="725" y="362" text-anchor="middle" class="label muted">0</text>
+<rect x="767" y="332" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="801" y="362" text-anchor="middle" class="label muted">0</text>
+<rect x="843" y="332" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="877" y="362" text-anchor="middle" class="label muted">0</text>
+<text x="955" y="362" text-anchor="middle" class="label">4</text>
+<text x="578" y="414" text-anchor="middle" class="label blue">E</text>
+<rect x="615" y="389" width="68" height="47" rx="6" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="649" y="419" text-anchor="middle" class="heading amber">4</text>
+<rect x="691" y="389" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="725" y="419" text-anchor="middle" class="label muted">0</text>
+<rect x="767" y="389" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="801" y="419" text-anchor="middle" class="label muted">0</text>
+<rect x="843" y="389" width="68" height="47" rx="6" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="877" y="419" text-anchor="middle" class="label muted">0</text>
+<text x="955" y="419" text-anchor="middle" class="label">4</text>
+<text x="578" y="465" text-anchor="middle" class="small">列和</text>
+<text x="649" y="465" text-anchor="middle" class="heading amber">16</text>
+<text x="725" y="465" text-anchor="middle" class="label muted">0</text>
+<text x="801" y="465" text-anchor="middle" class="label muted">0</text>
+<text x="877" y="465" text-anchor="middle" class="label muted">0</text>
+<text x="955" y="465" text-anchor="middle" class="heading amber">16</text>
+<text x="775" y="507" text-anchor="middle" class="label amber">B 的共享 NIC：16 MiB</text>
+<text x="520" y="560" text-anchor="middle" class="small muted">每个格为有效载荷（MiB）；每源 512 × 8 KiB = 4 MiB。</text>
+<text x="520" y="588" text-anchor="middle" class="label">两种：跨架截面下界 16 MiB ÷ 50 GiB/s = 312.5 μs</text>
+<text x="520" y="615" text-anchor="middle" class="label amber">集中情形：B 网口下界 16 MiB ÷ 25 GiB/s = 625 μs</text>
+</svg>
