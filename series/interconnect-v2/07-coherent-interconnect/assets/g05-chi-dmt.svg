@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="812" viewBox="0 0 720 812" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">CHI：Direct Memory Transfer 缩短数据路径</title><desc id="desc">独立示例：A 和 B 均无有效副本，L 已保存 x=1，H 无须发探查。B 向 H 发 ReadShared，H 向 SN M 发 ReadNoSnp 并提供返回目标信息。SN 将 x=1 的 64 B 数据直接通过 DAT CompData 返回 B，Resp=UC；B 向 H 发送 RSP CompAck。该示例不要求 SN 单独再向 H 返回完成响应。Home 仍协调事务与完成；仅数据不经 H 转发。若另一种路径由 M 经 H 再到 B，则逻辑数据交付次数为 2，对照 DMT 的 1，此比较不能推断物理链路总字节数。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:26px;font-weight:650}.head{font-size:22px;font-weight:650}.label{font-size:18px;font-weight:600}.sub{font-size:17px}.small{font-size:15px}.state{font-size:19px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="normal-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#243b53"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="796" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">CHI：Direct Memory Transfer 缩短数据路径</text>
+<text x="360" y="72" class="sub muted" text-anchor="middle">独立分支：A、B 均 I，L 中 x=1；H 无需探查</text>
+<rect x="24" y="91" width="206" height="72" rx="6" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="127.0" y="116" class="label purple" text-anchor="middle">B · RN-F · ID=2</text>
+<text x="127.0" y="139" class="sub purple" text-anchor="middle">I</text>
+<rect x="257" y="91" width="206" height="72" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360.0" y="116" class="label muted" text-anchor="middle">H · HN-F · ID=16</text>
+<text x="360.0" y="139" class="sub muted" text-anchor="middle">负责协调事务</text>
+<rect x="490" y="91" width="206" height="72" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="593.0" y="116" class="label blue" text-anchor="middle">M · SN · ID=32</text>
+<text x="593.0" y="139" class="sub blue" text-anchor="middle">L 中 x=1</text>
+<line x1="127" y1="163" x2="127" y2="560" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="360" y1="163" x2="360" y2="560" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="593" y1="163" x2="593" y2="560" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="127" y1="206" x2="355" y2="206" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.5" y="197" class="label blue" text-anchor="middle">① REQ ReadShared</text>
+<text x="243.5" y="226" class="small blue" text-anchor="middle">TxnID=0x21 · ExpCompAck=1</text>
+<line x1="360" y1="277" x2="588" y2="277" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="476.5" y="268" class="label blue" text-anchor="middle">② REQ ReadNoSnp</text>
+<text x="476.5" y="297" class="small blue" text-anchor="middle">TxnID=0x40</text>
+<text x="476.5" y="316" class="small blue" text-anchor="middle">ReturnNID=2</text>
+<text x="476.5" y="335" class="small blue" text-anchor="middle">ReturnTxnID=0x21</text>
+<rect x="255" y="352" width="210" height="43" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360.0" y="377" class="label amber" text-anchor="middle">H 等待完成条件</text>
+<line x1="593" y1="432" x2="132" y2="432" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="360.0" y="423" class="label green" text-anchor="middle">③ DAT CompData · Resp=UC</text>
+<text x="360.0" y="452" class="small green" text-anchor="middle">64 B，x=1 · TxnID=0x21</text>
+<text x="360.0" y="471" class="small green" text-anchor="middle">HomeNID=16 · DBID=0x40</text>
+<rect x="24" y="481" width="206" height="43" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="127.0" y="506" class="label green" text-anchor="middle">B：I → UC</text>
+<line x1="127" y1="551" x2="355" y2="551" stroke="#627d98" stroke-width="2.2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="243.5" y="542" class="label muted" text-anchor="middle">④ RSP CompAck</text>
+<text x="243.5" y="571" class="small muted" text-anchor="middle">TxnID=0x40 · TgtID=16</text>
+<rect x="395" y="495" width="289" height="81" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="539" y="518" class="small muted" text-anchor="middle">该分支不要求 SN 再向 H</text>
+<text x="539" y="538" class="small muted" text-anchor="middle">发送独立完成响应</text>
+<text x="539" y="557" class="small muted" text-anchor="middle">H 仍跟踪事务完成</text>
+<rect x="24" y="603" width="672" height="30" rx="6" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="39" y="624" class="label" text-anchor="start">对比两种逻辑数据交付路径（不统计控制报文）</text>
+<rect x="58" y="650" width="132" height="39" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="124.0" y="675" class="label muted" text-anchor="middle">M</text>
+<rect x="294" y="650" width="132" height="39" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360.0" y="675" class="label muted" text-anchor="middle">H</text>
+<rect x="530" y="650" width="132" height="39" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="596.0" y="675" class="label muted" text-anchor="middle">B</text>
+<line x1="190" y1="669" x2="289" y2="669" stroke="#627d98" stroke-width="2.1" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<line x1="426" y1="669" x2="525" y2="669" stroke="#627d98" stroke-width="2.1" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="360" y="711" class="sub muted" text-anchor="middle">若经 H 中转：两次整行交付</text>
+<line x1="124" y1="740" x2="596" y2="740" stroke="#0b795c" stroke-width="2.6" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="360" y="733" class="label green" text-anchor="middle">DMT：M 直接交付 B，一次</text>
+<text x="360" y="782" class="small muted" text-anchor="middle">绕过 H 的是数据转发，不是 Home 的协调职责；不等同于链路字节数。</text>
+</svg>

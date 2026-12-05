@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="884" viewBox="0 0 720 884" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">ACE：一次 ReadShared 如何经过接口</title><desc id="desc">以 64 B 行 0x1000（x 位于 0x1008）为例。初始 A UniqueDirty 持有 x=1，B 无副本，下层 L 的 x=0。B 经 AR 发 ReadShared，互连 H 经 AC 探查 A。A 经 CR 返回 DataTransfer=1、PassDirty=0、IsShared=1，并在 CD 交付整行 x=1，A 降为 SharedDirty，保留脏数据写回责任。CR/CD 的相对顺序是本图选择，不是协议要求。H 经 R 返回整行到 B，RRESP IsShared=1、PassDirty=0，B 安装 SharedClean，最后一次 R 握手之后发 RACK。最终 A SharedDirty 与 B SharedClean 中 x=1，L 仍为 0；一致性供数不意味着写回 DRAM。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="868" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">ACE：一次 ReadShared 如何经过接口</text>
+<text x="360" y="74" class="sub" text-anchor="middle">同一 64 B 行 0x1000 · x 位于 0x1008</text>
+<rect x="23" y="100" width="206" height="69" rx="7" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="126" y="127" class="actor" text-anchor="middle">缓存主设备 A</text>
+<text x="126" y="153" class="state green" text-anchor="middle">UD · x=1</text>
+<rect x="257" y="100" width="206" height="69" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="127" class="actor" text-anchor="middle">ACE 互连 H</text>
+<text x="360" y="153" class="state muted" text-anchor="middle">后备 L · x=0</text>
+<rect x="491" y="100" width="206" height="69" rx="7" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="594" y="127" class="actor" text-anchor="middle">缓存主设备 B</text>
+<text x="594" y="153" class="state purple" text-anchor="middle">I</text>
+<line x1="126" y1="169" x2="126" y2="708" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="360" y1="169" x2="360" y2="708" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="594" y1="169" x2="594" y2="708" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="594" cy="203" r="3.2" fill="#145b9c"/>
+<line x1="594" y1="203" x2="365" y2="203" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="477.0" y="194" class="msg blue" text-anchor="middle">① AR · ReadShared</text>
+<circle cx="360" cy="264" r="3.2" fill="#145b9c"/>
+<line x1="360" y1="264" x2="131" y2="264" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.0" y="255" class="msg blue" text-anchor="middle">② AC · ReadShared</text>
+<circle cx="126" cy="332" r="3.2" fill="#6b3d9b"/>
+<line x1="126" y1="332" x2="355" y2="332" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="243.0" y="323" class="msg purple" text-anchor="middle">③ CR · 探查响应</text>
+<text x="243.0" y="356" class="small purple" text-anchor="middle">DataTransfer=1</text>
+<text x="243" y="377" class="small purple" text-anchor="middle">PassDirty=0 · IsShared=1</text>
+<circle cx="126" cy="435" r="3.2" fill="#0b795c"/>
+<line x1="126" y1="435" x2="355" y2="435" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.0" y="426" class="msg green" text-anchor="middle">④ CD · 数据</text>
+<text x="243.0" y="459" class="small green" text-anchor="middle">64 B · x=1</text>
+<rect x="25" y="468" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="126" y="492" class="note green" text-anchor="middle">A 降为 SD · x=1</text>
+<text x="126" y="515" class="note green" text-anchor="middle">保留脏数据责任</text>
+<text x="477" y="500" class="small muted" text-anchor="middle">CR 与 CD 可独立推进；</text>
+<text x="477" y="524" class="small muted" text-anchor="middle">本图只选一种相对顺序。</text>
+<circle cx="360" cy="560" r="3.2" fill="#0b795c"/>
+<line x1="360" y1="560" x2="589" y2="560" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="477.0" y="551" class="msg green" text-anchor="middle">⑤ R · 数据 64 B</text>
+<text x="477.0" y="584" class="small green" text-anchor="middle">x=1</text>
+<text x="477" y="606" class="small green" text-anchor="middle">IsShared=1 · PassDirty=0</text>
+<rect x="493" y="620" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="594" y="644" class="note blue" text-anchor="middle">B 安装 SC · x=1</text>
+<text x="594" y="667" class="note blue" text-anchor="middle">没有脏数据责任</text>
+<circle cx="594" cy="708" r="3.2" fill="#627d98"/>
+<line x1="594" y1="708" x2="365" y2="708" stroke="#627d98" stroke-width="2.2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="477.0" y="699" class="msg muted" text-anchor="middle">⑥ RACK</text>
+<text x="360" y="736" class="small muted" text-anchor="middle">最后一笔 R 握手完成之后，B 才返回读确认。</text>
+<line x1="24" y1="748" x2="696" y2="748" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="23" y="764" width="206" height="69" rx="7" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="126" y="791" class="actor" text-anchor="middle">缓存 A</text>
+<text x="126" y="817" class="state green" text-anchor="middle">SD · x=1</text>
+<rect x="257" y="764" width="206" height="69" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="791" class="actor" text-anchor="middle">ACE 互连 H</text>
+<text x="360" y="817" class="state muted" text-anchor="middle">后备 L · x=0</text>
+<rect x="491" y="764" width="206" height="69" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="594" y="791" class="actor" text-anchor="middle">缓存 B</text>
+<text x="594" y="817" class="state blue" text-anchor="middle">SC · x=1</text>
+<text x="360" y="857" class="small muted" text-anchor="middle">供数完成不等于必须写回 DRAM；本例 A 仍负写回责任。</text>
+</svg>

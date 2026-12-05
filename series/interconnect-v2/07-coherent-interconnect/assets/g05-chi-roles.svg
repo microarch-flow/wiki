@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="951" viewBox="0 0 720 951" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">CHI：节点角色与逻辑消息流向</title><desc id="desc">概念图。A/B 是 RN-F，具有可探查的一致性缓存；一个 RN 不一定只对应一个核心。D 是 RN-I，发一致性 I/O 访问但不保留可探查缓存。H 是 HN-F，按照地址协调事务和副本；实现可使用目录、系统缓存。M 是 SN-F，连接共享内存 L。节点通过通用片上互连连接，而非固定拓扑。逻辑示例 REQ 从请求节点向归属节点，后续可由归属节点向从节点发独立请求；SNP 从 HN-F 向 RN-F 而非 RN-I；RSP 和 DAT 的方向及目的取决于具体事务；部分数据可直接发给请求节点。L 不特指 DRAM。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="935" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">CHI：节点角色与逻辑消息流向</text>
+<text x="360" y="74" class="sub" text-anchor="middle">角色定义的是协议职责；网络拓扑由具体实现决定</text>
+<rect x="23" y="104" width="206" height="94" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="126.0" y="131" class="actor" text-anchor="middle">A · RN-F</text>
+<text x="126.0" y="156" class="note blue" text-anchor="middle">请求端 + 一致缓存</text>
+<text x="126.0" y="179" class="small muted" text-anchor="middle">可接收探查</text>
+<rect x="257" y="104" width="206" height="94" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="360.0" y="131" class="actor" text-anchor="middle">B · RN-F</text>
+<text x="360.0" y="156" class="note blue" text-anchor="middle">请求端 + 一致缓存</text>
+<text x="360.0" y="179" class="small muted" text-anchor="middle">可接收探查</text>
+<rect x="491" y="104" width="206" height="94" rx="7" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="594.0" y="131" class="actor" text-anchor="middle">D · RN-I</text>
+<text x="594.0" y="156" class="note green" text-anchor="middle">一致性 I/O 请求端</text>
+<text x="594.0" y="179" class="small muted" text-anchor="middle">无可探查缓存</text>
+<line x1="126" y1="198" x2="126" y2="244" stroke="#9fb0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="360" y1="198" x2="360" y2="244" stroke="#9fb0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="594" y1="198" x2="594" y2="244" stroke="#9fb0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="23" y="244" width="674" height="73" rx="8" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="274" class="actor" text-anchor="middle">通用片上互连</text>
+<text x="360" y="298" class="small muted" text-anchor="middle">通道传输、路由、流控；虚线不代表固定物理链路</text>
+<line x1="188" y1="317" x2="188" y2="366" stroke="#9fb0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="532" y1="317" x2="532" y2="366" stroke="#9fb0c2" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="55" y="366" width="266" height="101" rx="7" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="188.0" y="393" class="actor" text-anchor="middle">H · HN-F</text>
+<text x="188.0" y="418" class="note purple" text-anchor="middle">按地址协调一致性事务</text>
+<text x="188.0" y="441" class="small muted" text-anchor="middle">可包含目录 / 系统缓存</text>
+<rect x="399" y="366" width="266" height="101" rx="7" fill="#fff0d4" stroke="#cbd5e1"/>
+<text x="532.0" y="393" class="actor" text-anchor="middle">M · SN-F</text>
+<text x="532.0" y="418" class="note amber" text-anchor="middle">处理面向内存的请求</text>
+<text x="532.0" y="441" class="small muted" text-anchor="middle">连接共享存储边界 L</text>
+<line x1="532" y1="467" x2="532" y2="488" stroke="#9fb0c2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="399" y="488" width="266" height="43" rx="6" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="532" y="515" class="note" text-anchor="middle">共享内存 L（非特指 DRAM）</text>
+<text x="360" y="559" class="small muted" text-anchor="middle">一个 RN 不一定只服务一个核心；图中 A、B 仅是示例。</text>
+<line x1="24" y1="576" x2="696" y2="576" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="607" class="actor" text-anchor="start">逻辑流向示例</text>
+<text x="31" y="650" class="state blue" text-anchor="start">REQ</text>
+<rect x="135" y="626" width="104" height="36" rx="5" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="187.0" y="649" class="note blue" text-anchor="middle">RN</text>
+<rect x="352" y="626" width="104" height="36" rx="5" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="404.0" y="649" class="note purple" text-anchor="middle">HN-F</text>
+<rect x="574" y="626" width="104" height="36" rx="5" fill="#fff0d4" stroke="#cbd5e1"/>
+<text x="626.0" y="649" class="note amber" text-anchor="middle">SN-F</text>
+<line x1="239" y1="644" x2="347" y2="644" stroke="#145b9c" stroke-width="2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<line x1="456" y1="644" x2="569" y2="644" stroke="#145b9c" stroke-width="2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="293" y="635" class="small blue" text-anchor="middle">请求</text>
+<text x="515" y="635" class="small blue" text-anchor="middle">后续请求</text>
+<text x="31" y="714" class="state purple" text-anchor="start">SNP</text>
+<rect x="135" y="690" width="104" height="36" rx="5" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="187.0" y="713" class="note blue" text-anchor="middle">RN-F</text>
+<rect x="352" y="690" width="104" height="36" rx="5" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="404.0" y="713" class="note purple" text-anchor="middle">HN-F</text>
+<rect x="574" y="690" width="104" height="36" rx="5" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="626.0" y="713" class="note green" text-anchor="middle">RN-I</text>
+<line x1="352" y1="708" x2="244" y2="708" stroke="#6b3d9b" stroke-width="2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="293" y="700" class="small purple" text-anchor="middle">探查</text>
+<line x1="456" y1="708" x2="569" y2="708" stroke="#9fb0c2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="509" y1="702" x2="521" y2="714" stroke="#a05b10" stroke-width="2" stroke-linecap="round"/>
+<line x1="509" y1="714" x2="521" y2="702" stroke="#a05b10" stroke-width="2" stroke-linecap="round"/>
+<text x="515" y="731" class="small amber" text-anchor="middle">不发缓存探查</text>
+<text x="31" y="790" class="state muted" text-anchor="start">RSP</text>
+<rect x="135" y="766" width="104" height="36" rx="5" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="187.0" y="789" class="note blue" text-anchor="middle">RN</text>
+<rect x="352" y="766" width="104" height="36" rx="5" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="404.0" y="789" class="note purple" text-anchor="middle">HN-F</text>
+<rect x="574" y="766" width="104" height="36" rx="5" fill="#fff0d4" stroke="#cbd5e1"/>
+<text x="626.0" y="789" class="note amber" text-anchor="middle">SN-F</text>
+<line x1="239" y1="778" x2="347" y2="778" stroke="#627d98" stroke-width="2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<line x1="352" y1="789" x2="244" y2="789" stroke="#627d98" stroke-width="2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<line x1="574" y1="784" x2="461" y2="784" stroke="#627d98" stroke-width="2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="31" y="849" class="state green" text-anchor="start">DAT</text>
+<rect x="135" y="825" width="104" height="36" rx="5" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="187.0" y="848" class="note blue" text-anchor="middle">RN</text>
+<rect x="352" y="825" width="104" height="36" rx="5" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="404.0" y="848" class="note purple" text-anchor="middle">HN-F</text>
+<rect x="574" y="825" width="104" height="36" rx="5" fill="#fff0d4" stroke="#cbd5e1"/>
+<text x="626.0" y="848" class="note amber" text-anchor="middle">SN-F</text>
+<line x1="239" y1="837" x2="347" y2="837" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<line x1="352" y1="848" x2="244" y2="848" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<line x1="456" y1="837" x2="569" y2="837" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<line x1="574" y1="848" x2="461" y2="848" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="360" y="885" class="small muted" text-anchor="middle">RSP / DAT 的端点取决于事务；部分数据可直接交给请求端。</text>
+<text x="360" y="919" class="note" text-anchor="middle">以上箭头列举可能方向，不等于每笔事务都走全部路径。</text>
+</svg>
