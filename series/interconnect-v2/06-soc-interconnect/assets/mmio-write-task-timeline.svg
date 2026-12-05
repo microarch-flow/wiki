@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="830" viewBox="0 0 930 830" role="img" aria-labelledby="title desc">
+  <title id="title">写 CMD 完成不代表计算任务完成</title>
+  <desc id="desc">初始 STATUS 为 0。E0 H 提出向 0x6000_0000 写入 1 的请求，E1 互连接纳，E3 C 接纳，E4 C 识别启动命令并使 STATUS 为 1，E5 C 产生成功响应，E6 H 接纳响应，写事务完成；C 的任务还在执行。E12 C 完成 42 加 1，RESULT 为 43，STATUS 为 2。CPU H 随后读到 STATUS 为 2，按示例设备契约可以使用返回的 RESULT。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}.heading{font-size:24px;font-weight:650}.label{font-size:19px;font-weight:620}.small{font-size:17px}.edge{font-size:21px;font-weight:700}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.muted{fill:#627d98}.amber{fill:#a05b10}
+    </style>
+    <marker id="axis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#829ab1"/></marker>
+    <marker id="follow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+  </defs>
+  <rect x="10" y="10" width="910" height="810" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="465" y="45" text-anchor="middle" class="heading">写 CMD=1：写事务与设备任务有不同结束条件</text>
+  <text x="465" y="75" text-anchor="middle" class="small">教学设定：响应来自 C 的控制接口，初始 STATUS = 0</text>
+  <text x="340" y="110" text-anchor="middle" class="label">H 与互连 · 一笔写事务</text>
+  <text x="713" y="110" text-anchor="middle" class="label">C · 设备状态 / 任务</text>
+  <rect x="112" y="124" width="454" height="498" rx="8" fill="#f5f8fb" stroke="#d5e0ea"/>
+  <rect x="577" y="124" width="322" height="498" rx="8" fill="#f5f8fb" stroke="#d5e0ea"/>
+  <path d="M84 138V610" stroke="#829ab1" stroke-width="3" fill="none" marker-end="url(#axis)"/>
+  <!-- E0..E12 at equal 38 px intervals; no separate fixed latency claims. -->
+  <g stroke="#d5e0ea"><path d="M101 145H899M101 183H899M101 221H899M101 259H899M101 297H899M101 335H899M101 373H899M101 411H899M101 449H899M101 487H899M101 525H899M101 563H899M101 601H899"/></g>
+  <g text-anchor="middle" class="edge"><text x="45" y="152">E0</text><text x="45" y="190">E1</text><text x="45" y="228" class="small muted">E2</text><text x="45" y="266">E3</text><text x="45" y="304">E4</text><text x="45" y="342">E5</text><text x="45" y="380">E6</text><text x="45" y="418" class="small muted">E7</text><text x="45" y="456" class="small muted">E8</text><text x="45" y="494" class="small muted">E9</text><text x="45" y="532" class="small muted">E10</text><text x="45" y="570" class="small muted">E11</text><text x="45" y="608">E12</text></g>
+  <g stroke="#f8fafc" stroke-width="2"><circle cx="84" cy="145" r="7" fill="#145b9c"/><circle cx="84" cy="183" r="7" fill="#145b9c"/><circle cx="84" cy="259" r="7" fill="#145b9c"/><circle cx="84" cy="297" r="7" fill="#6b3d9b"/><circle cx="84" cy="335" r="7" fill="#0b795c"/><circle cx="84" cy="373" r="7" fill="#0b795c"/><circle cx="84" cy="601" r="7" fill="#6b3d9b"/></g>
+  <rect x="122" y="129" width="434" height="32" rx="5" fill="#e7f1fc"/><text x="132" y="152" class="label blue">H 提出 Write：0x6000_0000，1</text>
+  <rect x="122" y="167" width="434" height="32" rx="5" fill="#e7f1fc"/><text x="132" y="190" class="label blue">互连接纳写请求</text>
+  <rect x="122" y="243" width="434" height="32" rx="5" fill="#e7f1fc"/><text x="132" y="266" class="label blue">C 的控制接口接纳请求</text>
+  <rect x="587" y="129" width="302" height="145" rx="7" fill="#edf2f7" stroke="#cbd5e1"/>
+  <text x="738" y="199" text-anchor="middle" class="label muted">STATUS = 0（idle）</text>
+  <rect x="587" y="281" width="302" height="298" rx="7" fill="#fff1da" stroke="#e9c58c"/>
+  <text x="738" y="304" text-anchor="middle" class="label amber">启动 · STATUS = 1（busy）</text>
+  <text x="738" y="435" text-anchor="middle" class="label amber">仍在执行任务</text>
+  <text x="738" y="463" text-anchor="middle" class="small">例如读取 M SRAM 的 42</text>
+  <text x="738" y="490" text-anchor="middle" class="small">并计算 42 + 1</text>
+  <rect x="122" y="319" width="434" height="32" rx="5" fill="#e7f6ef"/><text x="132" y="342" class="label green">C 产生成功写响应</text>
+  <rect x="122" y="357" width="434" height="32" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="2"/><text x="132" y="380" class="label green">H 收下成功响应：写事务完成</text>
+  <path d="M556 373H587" stroke="#829ab1" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="339" y="466" class="label muted" text-anchor="middle">写事务已结束</text>
+  <text x="339" y="494" class="small muted" text-anchor="middle">但不能据此使用 RESULT</text>
+  <rect x="587" y="585" width="302" height="32" rx="5" fill="#f1eafa" stroke="#bea9d3"/><text x="738" y="608" text-anchor="middle" class="label purple">STATUS = 2 · RESULT = 43</text>
+  <rect x="112" y="646" width="787" height="108" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="505" y="672" text-anchor="middle" class="label green">后来，H 再发起读取（时间未指定）</text>
+  <rect x="128" y="688" width="342" height="47" rx="7" fill="#f5fbf8" stroke="#82c4ab"/>
+  <text x="299" y="718" text-anchor="middle" class="label green">读 STATUS，成功得到 2</text>
+  <path d="M470 711H521" stroke="#0b795c" stroke-width="3" fill="none" marker-end="url(#follow)"/>
+  <rect x="523" y="688" width="360" height="47" rx="7" fill="#f5fbf8" stroke="#82c4ab"/>
+  <text x="703" y="718" text-anchor="middle" class="label green">读 RESULT，按契约使用 43</text>
+  <text x="465" y="784" text-anchor="middle" class="small">各 E 为教学设定的采样沿，不表示实际设备、总线协议的固定延迟。</text>
+  <text x="465" y="806" text-anchor="middle" class="small muted">写响应由 C 产生是本例条件；不能据此推论所有中间组件均等待目标响应。</text>
+</svg>
