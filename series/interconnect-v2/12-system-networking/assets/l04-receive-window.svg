@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="662" viewBox="0 0 680 662" role="img" aria-labelledby="title desc">
+<title id="title">接收窗口会随接收与消费状态改变</title><desc id="desc">简化接收缓冲容量 4096 B，起始为空，ACK1000、接收窗口4096。连续收到3072 B而应用未读后，ACK4072，广告接收窗口1024。应用消费2048 B 后剩余1024 B，若接收端发送窗口更新，ACK仍为4072，窗口可增至3072。接收窗口表示允许发送的序列空间范围，实际实现不必等于瞬时空闲缓冲。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#243b53}.red{fill:#b14949}</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="white-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+<marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b14949"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="642" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">接收窗口会随接收与消费状态改变</text>
+<text x="340" y="77" class="small muted" text-anchor="middle">本例缓冲容量固定为 4096 B，按 1024 B 为格。</text>
+<rect x="30" y="94" width="620" height="157" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="125" class="label" text-anchor="start">① 起始：尚未收到数据</text>
+<rect x="48" y="140" width="145" height="49" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="120.5" y="171.5" class="label muted" text-anchor="middle">空闲</text>
+<rect x="194" y="140" width="145" height="49" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="266.5" y="171.5" class="label muted" text-anchor="middle">空闲</text>
+<rect x="340" y="140" width="145" height="49" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="412.5" y="171.5" class="label muted" text-anchor="middle">空闲</text>
+<rect x="486" y="140" width="145" height="49" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="558.5" y="171.5" class="label muted" text-anchor="middle">空闲</text>
+<text x="52" y="214" class="small green" text-anchor="start">ACK 1000</text>
+<text x="628" y="214" class="label amber" text-anchor="end">rwnd = 4096 B</text>
+<text x="340" y="239" class="tiny muted" text-anchor="middle">有 4096 B 可用于尚未收到的字节。</text>
+<path d="M340 252 L340 273" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+<rect x="30" y="278" width="620" height="157" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="309" class="label" text-anchor="start">② 连续收到 3072 B；应用尚未读取</text>
+<rect x="48" y="324" width="145" height="49" rx="6" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="120.5" y="355.5" class="label blue" text-anchor="middle">已占用</text>
+<rect x="194" y="324" width="145" height="49" rx="6" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="266.5" y="355.5" class="label blue" text-anchor="middle">已占用</text>
+<rect x="340" y="324" width="145" height="49" rx="6" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="412.5" y="355.5" class="label blue" text-anchor="middle">已占用</text>
+<rect x="486" y="324" width="145" height="49" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="558.5" y="355.5" class="label muted" text-anchor="middle">空闲</text>
+<text x="52" y="398" class="small green" text-anchor="start">ACK 4072</text>
+<text x="628" y="398" class="label amber" text-anchor="end">rwnd = 1024 B</text>
+<text x="340" y="423" class="tiny muted" text-anchor="middle">累计确认已前进，但接收缓冲仍被占用。</text>
+<path d="M340 436 L340 457" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+<rect x="30" y="462" width="620" height="157" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="493" class="label" text-anchor="start">③ 应用读取 2048 B；若发送窗口更新</text>
+<rect x="48" y="508" width="145" height="49" rx="6" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="120.5" y="539.5" class="label blue" text-anchor="middle">已占用</text>
+<rect x="194" y="508" width="145" height="49" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="266.5" y="539.5" class="label muted" text-anchor="middle">空闲</text>
+<rect x="340" y="508" width="145" height="49" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="412.5" y="539.5" class="label muted" text-anchor="middle">空闲</text>
+<rect x="486" y="508" width="145" height="49" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="558.5" y="539.5" class="label muted" text-anchor="middle">空闲</text>
+<text x="52" y="582" class="small green" text-anchor="start">ACK 4072</text>
+<text x="628" y="582" class="label amber" text-anchor="end">rwnd = 3072 B</text>
+<text x="340" y="607" class="tiny muted" text-anchor="middle">确认号不变；新增接收空间可以通告。</text>
+<text x="340" y="644" class="tiny muted" text-anchor="middle">简化模型：实际广告窗口、更新时机与缓冲管理实现相关。</text>
+</svg>

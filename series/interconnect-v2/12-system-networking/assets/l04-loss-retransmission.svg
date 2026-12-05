@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="910" viewBox="0 0 680 910" role="img" aria-labelledby="title desc">
+<title id="title">缺失的字节到齐后，累计确认才前进</title><desc id="desc">按接收、反馈和重传的因果关系展示，而非首发时间轴：A 可在首个 ACK 到达前连续发送三个段。本例已建连接，A 向 B 发送 3 个 1024 B TCP 段，D0 成功到达，B 返回 ACK2024；D1 丢失，D2 先到且被缓存，B 重复 ACK2024。假设没有 ACK 丢失且使用超时重传，A 重发 D1 的相同序号范围，B 现在收到连续的 3072 个字节并确认 ACK4072。仅表示接收 TCP 状态，不表示应用已读取。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#243b53}.red{fill:#b14949}</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="white-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+<marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b14949"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="890" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">缺失的字节到齐后，累计确认才前进</text>
+<text x="340" y="77" class="small muted" text-anchor="middle">按事件因果展示：首发数据不必等待 ACK。</text>
+<rect x="42" y="92" width="160" height="62" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<rect x="478" y="92" width="160" height="62" rx="9" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="122" y="118" class="label blue" text-anchor="middle">A：发送 TCP</text>
+<text x="122" y="142" class="tiny blue" text-anchor="middle">下一字节 1000</text>
+<text x="558" y="118" class="label green" text-anchor="middle">B：接收 TCP</text>
+<text x="558" y="142" class="tiny green" text-anchor="middle">期望字节 1000</text>
+<path d="M122 155 L122 808" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M558 155 L558 808" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M126 180 L554 210" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="216" y="161" width="248" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0"/>
+<text x="340" y="186" class="small blue" text-anchor="middle">D0：SEQ 1000</text>
+<text x="340" y="235" class="tiny muted" text-anchor="middle">[1000, 2024) 到达</text>
+<path d="M554 270 L126 300" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="216" y="251" width="248" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0"/>
+<text x="340" y="276" class="small green" text-anchor="middle">ACK 2024</text>
+<path d="M126 348 L345 367" fill="none" stroke="#b14949" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="340" y="333" class="small red" text-anchor="middle">D1：SEQ 2024</text>
+<path d="M337 359 L357 379" fill="none" stroke="#b14949" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M357 359 L337 379" fill="none" stroke="#b14949" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="402" y="370" class="small red" text-anchor="middle">丢失</text>
+<path d="M126 416 L554 446" fill="none" stroke="#6b3d9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<rect x="216" y="397" width="248" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0"/>
+<text x="340" y="422" class="small purple" text-anchor="middle">D2：SEQ 3048</text>
+<text x="340" y="471" class="tiny muted" text-anchor="middle">[3048, 4072) 先到，B 缓存</text>
+<path d="M554 505 L126 535" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="216" y="486" width="248" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0"/>
+<text x="340" y="511" class="small green" text-anchor="middle">重复 ACK 2024</text>
+<text x="340" y="560" class="tiny muted" text-anchor="middle">仍缺 [2024, 3048)</text>
+<rect x="38" y="591" width="171" height="62" rx="9" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="123" y="619" class="label amber" text-anchor="middle">RTO 到期</text>
+<text x="123" y="640" class="tiny amber" text-anchor="middle">最早未确认字节</text>
+<path d="M126 682 L554 712" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<rect x="216" y="663" width="248" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0"/>
+<text x="340" y="688" class="small amber" text-anchor="middle">重发 D1：SEQ 2024</text>
+<text x="340" y="737" class="tiny muted" text-anchor="middle">补齐缺口，B 连续收到至 4071</text>
+<path d="M554 773 L126 803" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="216" y="754" width="248" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0"/>
+<text x="340" y="779" class="small green" text-anchor="middle">ACK 4072</text>
+<text x="340" y="857" class="label green" text-anchor="middle">ACK 值 = 下一个期望字节序号。</text>
+<text x="340" y="884" class="small muted" text-anchor="middle">接收 TCP 已连续接收 3072 B，未必已交付给应用。</text>
+</svg>

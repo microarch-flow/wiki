@@ -114,7 +114,7 @@ class SystemNetworkingTests(unittest.TestCase):
         guides.InterconnectV2GuideTests.check_article(
             self, route, "Ethernet 与通用系统网络", slug,
             "两个不同子网中的节点怎样通信？",
-            figures, ("l01-host-nic-data-path", "l02-ethernet-switching"),
+            figures, ("l01-host-nic-data-path", "l02-ethernet-switching", "l04-tcp-udp-transport"),
         )
         for name in figures:
             root = ET.parse(guides.SOURCE / route / "assets" / name).getroot()
@@ -157,6 +157,66 @@ class SystemNetworkingTests(unittest.TestCase):
         self.assertEqual(lookup(b.ip, overlap), "R3")
         self.assertEqual(lookup(ipaddress.IPv4Address("198.51.100.200"), overlap), "R2")
         self.assertEqual(lookup(ipaddress.IPv4Address("203.0.113.9"), overlap), "R4")
+
+
+    def test_tcp_udp_transport_article(self):
+        route = "12-system-networking"
+        slug = "l04-tcp-udp-transport"
+        figures = (
+            "l04-byte-stream.svg",
+            "l04-loss-retransmission.svg",
+            "l04-receive-window.svg",
+            "l04-two-windows.svg",
+            "l04-congestion-feedback.svg",
+        )
+        guides.InterconnectV2GuideTests.check_article(
+            self, route, "Ethernet 与通用系统网络", slug,
+            "网络可能丢包，TCP 为什么还能交付连续字节流？",
+            figures, ("l01-host-nic-data-path", "l03-ip-routing"),
+        )
+        for name in figures:
+            root = ET.parse(guides.SOURCE / route / "assets" / name).getroot()
+            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+
+    def test_tcp_sequence_and_recovery_example(self):
+        # Idealized receive/ACK trace with unique sequence bytes; no wraparound.
+        start, length = 1000, 1024
+        segments = [(start + i * length, start + (i + 1) * length) for i in range(3)]
+        self.assertEqual(segments, [(1000, 2024), (2024, 3048), (3048, 4072)])
+        seen, expected = set(), start
+
+        def receive(index):
+            nonlocal expected
+            seen.update(range(*segments[index]))
+            while expected in seen:
+                expected += 1
+            return expected
+
+        self.assertEqual(receive(0), 2024)
+        # D1 is missing; D2 occupies buffer but cannot advance the cumulative ACK.
+        self.assertEqual(receive(2), 2024)
+        self.assertEqual(len(seen), 2048)
+        self.assertEqual(receive(1), 4072)
+        self.assertEqual(len(seen), 3072)
+        self.assertEqual(receive(1), 4072)
+        self.assertEqual(len(seen), 3072)
+        self.assertEqual(length + 20 + 20 + 18, 1082)
+        self.assertEqual(1500 - 20 - 20, 1460)
+        self.assertEqual(14 + max(46, 20 + 20) + 4, 64)
+        self.assertEqual(1536 * 2, length * 3)
+
+    def test_tcp_window_example(self):
+        # Idealized advertised window with no out-of-order bytes at snapshots.
+        capacity = 4096
+        snapshots = [(1000, 0), (4072, 3072), (4072, 1024)]
+        windows = [(ack, capacity - queued, ack + capacity - queued)
+                   for ack, queued in snapshots]
+        self.assertEqual(windows,
+                         [(1000, 4096, 5096), (4072, 1024, 5096), (4072, 3072, 7144)])
+        credit = lambda rwnd, cwnd, flight: max(0, min(rwnd, cwnd) - flight)
+        self.assertEqual(credit(4096, 2048, 1024), 1024)
+        self.assertEqual(credit(1024, 4096, 1024), 0)
+        self.assertAlmostEqual(2048 / 100e-6 / 1e6, 20.48)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="670" viewBox="0 0 680 670" role="img" aria-labelledby="title desc">
+<title id="title">应用字节流、TCP 段与读取边界不同</title><desc id="desc">已经建立 TCP 连接。A 一次提交 3072 B，教学模型分为三个 1024 B TCP 数据段，序列号范围为首末字节序号。B 读出两次 1536 B，读取边界跨越 TCP 段。TCP 与 IPv4 均无选项的每个 1024 B 段对应 1082 B 无标签以太网帧。字节内容按序恢复，不保留发送调用或分段边界。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#243b53}.red{fill:#b14949}</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="white-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+<marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b14949"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="650" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">应用字节流、TCP 段与读取边界不同</text>
+<text x="340" y="77" class="small muted" text-anchor="middle">A 192.0.2.10:40000 → B 198.51.100.20:9000</text>
+<rect x="30" y="92" width="620" height="95" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="123" class="label" text-anchor="start">① A 应用：一次提交 3072 B</text>
+<rect x="48" y="139" width="584" height="35" rx="6" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340.0" y="163.5" class="label blue" text-anchor="middle">3072 B 连续字节</text>
+<path d="M340 188 L340 212" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+<rect x="30" y="217" width="620" height="175" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="247" class="label" text-anchor="start">② TCP：本例分成三个数据段</text>
+<rect x="48.0" y="265" width="193.66666666666666" height="83" rx="6" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="144.83333333333331" y="302.5" class="label blue" text-anchor="middle">D0  1024 B</text>
+<text x="144.83333333333331" y="327.5" class="tiny blue" text-anchor="middle">1000–2023</text>
+<rect x="242.66666666666666" y="265" width="193.66666666666666" height="83" rx="6" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="339.5" y="302.5" class="label purple" text-anchor="middle">D1  1024 B</text>
+<text x="339.5" y="327.5" class="tiny purple" text-anchor="middle">2024–3047</text>
+<rect x="437.3333333333333" y="265" width="193.66666666666666" height="83" rx="6" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="534.1666666666666" y="302.5" class="label green" text-anchor="middle">D2  1024 B</text>
+<text x="534.1666666666666" y="327.5" class="tiny green" text-anchor="middle">3048–4071</text>
+<text x="340" y="377" class="tiny muted" text-anchor="middle">每段：TCP 20 B + IPv4 20 B + Ethernet 18 B</text>
+<path d="M340 393 L340 417" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+<rect x="30" y="422" width="620" height="161" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="452" class="label" text-anchor="start">③ B 应用：一种可能的读取结果</text>
+<rect x="48" y="469" width="291" height="65" rx="6" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="193.5" y="497.5" class="label amber" text-anchor="middle">recv 1</text>
+<text x="193.5" y="522.5" class="tiny amber" text-anchor="middle">1536 B</text>
+<rect x="340" y="469" width="291" height="65" rx="6" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="485.5" y="497.5" class="label amber" text-anchor="middle">recv 2</text>
+<text x="485.5" y="522.5" class="tiny amber" text-anchor="middle">1536 B</text>
+<path d="M242.66666666666666 466 L242.66666666666666 534" fill="none" stroke="#627d98" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M437.3333333333333 466 L437.3333333333333 534" fill="none" stroke="#627d98" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="340" y="565" class="small muted" text-anchor="middle">虚线为原 TCP 段边界；此时读取边界已不同。</text>
+<text x="340" y="614" class="small muted" text-anchor="middle">每个 1024 B 段：无标签 MAC 帧 1082 B。</text>
+<text x="340" y="642" class="small muted" text-anchor="middle">TCP 不保留应用消息边界；实际分段和读取大小可变。</text>
+</svg>

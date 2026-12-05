@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="703" viewBox="0 0 680 703" role="img" aria-labelledby="title desc">
+<title id="title">网络侧拥塞反馈与端点流控不同</title><desc id="desc">网络出口可能积累报文，引发排队、丢包，或在 ECN 已启用且包具备标记条件时产生拥塞明确信号。接收端通过 ACK 携带相应反馈；缺失确认也可能导致发送端超时。A 的拥塞控制算法更新 cwnd。B 的广告接收窗口 rwnd 来自接收端可用序列空间，与拥塞窗口属于不同约束。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#243b53}.red{fill:#b14949}</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="white-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+<marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b14949"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="683" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">网络侧拥塞反馈与端点流控不同</text>
+<text x="340" y="77" class="small muted" text-anchor="middle">A 与 B 的 TCP 端点仍沿 S1 → R → S2 通信。</text>
+<rect x="30" y="95" width="620" height="154" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="43" y="112" width="139" height="55" rx="6" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="112.5" y="135.5" class="label blue" text-anchor="middle">A</text>
+<text x="112.5" y="160.5" class="tiny blue" text-anchor="middle">发送端</text>
+<rect x="498" y="112" width="139" height="55" rx="6" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="567.5" y="135.5" class="label green" text-anchor="middle">B</text>
+<text x="567.5" y="160.5" class="tiny green" text-anchor="middle">接收端</text>
+<path d="M183 140 L236 140" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M444 140 L497 140" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="240" y="105" width="201" height="120" rx="9" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="340" y="132" class="small amber" text-anchor="middle">网络出口队列</text>
+<rect x="254" y="144" width="30" height="23" rx="3" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.2"/>
+<rect x="288" y="144" width="30" height="23" rx="3" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.2"/>
+<rect x="322" y="144" width="30" height="23" rx="3" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.2"/>
+<rect x="356" y="144" width="30" height="23" rx="3" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.2"/>
+<rect x="390" y="144" width="30" height="23" rx="3" fill="#fff3df" stroke="#d9bb80" stroke-width="1.2"/>
+<text x="340" y="201" class="small amber" text-anchor="middle">报文等待 / 排队</text>
+<text x="340" y="238" class="tiny muted" text-anchor="middle">排队可能触发 ECN 标记；队列无空间时可能丢包。</text>
+<path d="M340 250 L340 275" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<rect x="30" y="280" width="620" height="102" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="310" class="label" text-anchor="middle">发送端可观察的反馈</text>
+<text x="340" y="339" class="small amber" text-anchor="middle">ACK 进展异常 / 超时，或 ECN 反馈</text>
+<text x="340" y="366" class="tiny muted" text-anchor="middle">ECN 需双方与网络支持、并适用于可标记的报文。</text>
+<path d="M340 383 L340 408" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<rect x="30" y="413" width="620" height="106" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="340" y="444" class="label purple" text-anchor="middle">A 的拥塞控制算法</text>
+<text x="340" y="475" class="small purple" text-anchor="middle">根据反馈调节 cwnd，影响可注入网络的数据量。</text>
+<text x="340" y="502" class="tiny purple" text-anchor="middle">不是直接读取某个交换机的队列深度。</text>
+<rect x="30" y="540" width="620" height="99" rx="9" fill="#e7f5ed" stroke="#9acab3" stroke-width="1.5"/>
+<text x="340" y="570" class="label green" text-anchor="middle">B 的接收端流控</text>
+<text x="340" y="602" class="small green" text-anchor="middle">通过通告 rwnd，限制允许接收的数据范围。</text>
+<text x="340" y="627" class="tiny green" text-anchor="middle">取决于接收端状态，而非网络路径上哪条队列拥塞。</text>
+<text x="340" y="674" class="small muted" text-anchor="middle">两者解决不同问题，发送端同时受 rwnd 和 cwnd 约束。</text>
+</svg>
