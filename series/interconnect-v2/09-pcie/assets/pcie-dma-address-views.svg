@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="564" viewBox="0 0 1040 564" role="img" aria-labelledby="title desc">
+  <title id="title">CPU 虚拟地址、设备 DMA 地址与 MMIO 门铃是三条不同的寻址路径</title>
+  <desc id="desc">CPU 通过 MMU 将虚拟地址 0x00403000 映射到主机物理地址 0x1000；Endpoint A 的 DMA 请求携带 Requester ID 0x0300 与 DMA 地址 0x30000000，经适用的主机 IOMMU 映射到同一物理地址，两者对应同一 512 B 缓冲。独立的门铃 MMIO 访问经过根侧地址窗口，将主机物理地址 0x4_8000_0108 转成 PCIe 地址 0x8000_0108，命中 EP A 的 BAR0 并访问本地控制寄存器 0x4000_0108，而不是主机内存数据。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:19px;font-weight:600}
+    </style>
+    <marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="544" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" class="title" text-anchor="middle">同一主机缓冲的数据，与设备门铃是两类访问目标</text>
+  <text x="520" y="74" class="small muted" text-anchor="middle">教学地址映射 · 这里只画地址关系，不表示已经完成数据传输</text>
+  <rect x="30" y="92" width="980" height="245" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="122" class="heading">两套映射找到主机内存的同一份 512 B 数据</text>
+  <rect x="50" y="139" width="270" height="74" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="185" y="167" text-anchor="middle" class="label blue">CPU 虚拟地址（VA）</text>
+  <text x="185" y="195" text-anchor="middle" class="num blue">0x0040_3000</text>
+  <path d="M320 176H360" stroke="#145b9c" stroke-width="3" marker-end="url(#b)"/>
+  <rect x="360" y="139" width="210" height="74" rx="9" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="465" y="168" text-anchor="middle" class="label">CPU MMU</text>
+  <text x="465" y="195" text-anchor="middle" class="small muted">CPU 页表映射</text>
+  <path d="M570 176H720" stroke="#145b9c" stroke-width="3" marker-end="url(#b)"/>
+  <rect x="50" y="230" width="270" height="90" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="185" y="256" text-anchor="middle" class="label green">EP A 的 DMA 地址</text>
+  <text x="185" y="282" text-anchor="middle" class="num green">0x3000_0000</text>
+  <text x="185" y="306" text-anchor="middle" class="small green">IOVA · RID 0x0300（经 PCIe）</text>
+  <path d="M320 275H360" stroke="#0b795c" stroke-width="3" marker-end="url(#g)"/>
+  <rect x="360" y="230" width="210" height="90" rx="9" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="465" y="259" text-anchor="middle" class="label">主机 IOMMU</text>
+  <text x="465" y="285" text-anchor="middle" class="small muted">选择设备上下文</text>
+  <text x="465" y="307" text-anchor="middle" class="small muted">翻译及权限检查</text>
+  <path d="M570 275H720" stroke="#0b795c" stroke-width="3" marker-end="url(#g)"/>
+  <text x="645" y="255" text-anchor="middle" class="small green">主机内存访问</text>
+  <rect x="720" y="139" width="270" height="181" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="855" y="181" text-anchor="middle" class="label green">主机物理内存（PA）</text>
+  <text x="855" y="212" text-anchor="middle" class="num green">0x0000_1000</text>
+  <rect x="748" y="232" width="214" height="55" rx="7" fill="#ffffff" stroke="#82c4ab"/>
+  <text x="855" y="254" text-anchor="middle" class="label green">512 B 源数据</text>
+  <text x="855" y="276" text-anchor="middle" class="small">0x1000～0x11FF</text>
+  <rect x="30" y="356" width="980" height="153" rx="12" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="50" y="386" class="heading amber">CPU 写设备门铃（4 B MMIO）：不是把 512 B 数据写过去</text>
+  <rect x="50" y="403" width="270" height="88" rx="9" fill="#ffffff" stroke="#d6aa5d"/>
+  <text x="185" y="429" text-anchor="middle" class="label">CPU MMIO（主机 PA）</text>
+  <text x="185" y="457" text-anchor="middle" class="num amber">0x4_8000_0108</text>
+  <text x="185" y="479" text-anchor="middle" class="small muted">驱动已映射的窗口</text>
+  <path d="M320 448H377" stroke="#a45f0a" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="377" y="403" width="276" height="88" rx="9" fill="#ffffff" stroke="#d6aa5d"/>
+  <text x="515" y="429" text-anchor="middle" class="label">根侧映射、PCIe 地址</text>
+  <text x="515" y="457" text-anchor="middle" class="num amber">0x8000_0108</text>
+  <text x="515" y="479" text-anchor="middle" class="small muted">经 Switch 转发</text>
+  <path d="M653 448H710" stroke="#a45f0a" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="710" y="403" width="280" height="88" rx="9" fill="#ffffff" stroke="#d6aa5d"/>
+  <text x="850" y="429" text-anchor="middle" class="label">EP A · BAR0 + 0x108</text>
+  <text x="850" y="457" text-anchor="middle" class="num amber">0x4000_0108</text>
+  <text x="850" y="479" text-anchor="middle" class="small muted">片内门铃寄存器（假设）</text>
+  <text x="520" y="538" text-anchor="middle" class="small muted">地址和映射是本例配置，不可直接照搬到其他硬件或设备上下文。</text>
+</svg>
