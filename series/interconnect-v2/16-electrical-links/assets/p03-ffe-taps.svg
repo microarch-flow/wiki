@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="527" viewBox="0 0 920 527" role="img" aria-labelledby="title desc">
+  <title id="title">发送均衡：把当前符号与前一符号按不同权重相加</title>
+  <desc id="desc">教学两抽头发送端FFE。当前a[k]取±1，主抽头为+1；延迟一个UI后得到上一符号a[k−1]，后抽头权重−0.25；相加得到x[k]=a[k]−0.25a[k−1]。00、01、10、11对应当前与前符号同号或反号，目标值绝对幅度0.75或1.25。图为线性抽头功能概念，不对应实际电流DAC结构。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="507" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">发送均衡：把当前符号与前一符号按不同权重相加</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">两抽头 FFE；a[k] = ±1；相隔一个 UI = 100 ps 的符号参与计算</text>
+  <rect x="33" y="139" width="126" height="68" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="96" y="166" class="small" text-anchor="middle" style="fill:#145b9c;">当前符号</text>
+  <text x="96" y="191" class="heading" text-anchor="middle" style="fill:#145b9c;">a[k]</text>
+  <path d="M159 173L179 173" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <circle cx="179" cy="173" r="4.2" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M179 173V108H335" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="335" y="86" width="141" height="46" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="405.5" y="115" class="heading" text-anchor="middle" style="fill:#0b795c;">× 1</text>
+  <path d="M179 173V235H209" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="209" y="211" width="121" height="48" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="269.5" y="241" class="label" text-anchor="middle" style="fill:#145b9c;">延迟 1 UI</text>
+  <path d="M330 235L383 235" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="357" y="220" class="tiny" text-anchor="middle" style="">a[k−1]</text>
+  <rect x="383" y="211" width="141" height="48" rx="10" fill="#fbf0e0" stroke="#cbd5e1"/>
+  <text x="453.5" y="241" class="heading" text-anchor="middle" style="fill:#a05b10;">× (−0.25)</text>
+  <path d="M476 109H573V151H599" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="526" y="98" class="small" text-anchor="middle" style="fill:#0b795c;">主抽头</text>
+  <path d="M524 235H573V195H599" stroke="#a05b10" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="548" y="255" class="tiny" text-anchor="middle" style="fill:#a05b10;">后抽头</text>
+  <rect x="599" y="134" width="92" height="77" rx="28" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="645" y="183" class="heading" text-anchor="middle" style="">Σ</text>
+  <path d="M691 173L879 173" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="789" y="153" class="heading" text-anchor="middle" style="fill:#145b9c;">x[k]</text>
+  <text x="789" y="193" class="small" text-anchor="middle" style="fill:#145b9c;">目标输出幅度</text>
+  <path d="M32 278L885 278" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="309" class="heading" text-anchor="start" style="">x[k] = a[k] − 0.25a[k−1]</text>
+  <text x="136" y="342" class="small" text-anchor="middle" style="">上一符号</text>
+  <text x="292" y="342" class="small" text-anchor="middle" style="">当前符号</text>
+  <text x="462" y="342" class="small" text-anchor="middle" style="">−0.25a[k−1]</text>
+  <text x="657" y="342" class="small" text-anchor="middle" style="">x[k]</text>
+  <text x="811" y="342" class="small" text-anchor="middle" style="">变化</text>
+  <rect x="40" y="351" width="840" height="30" rx="3" fill="#f0f4f8" stroke="none"/>
+  <text x="136" y="372" class="small" text-anchor="middle" style="fill:#0b795c;">-1</text>
+  <text x="292" y="372" class="small" text-anchor="middle" style="fill:#0b795c;">-1</text>
+  <text x="462" y="372" class="small" text-anchor="middle" style="fill:#0b795c;">+0.25</text>
+  <text x="657" y="372" class="small" text-anchor="middle" style="fill:#0b795c;">-0.75</text>
+  <text x="811" y="372" class="small" text-anchor="middle" style="fill:#0b795c;">保持</text>
+  <rect x="40" y="385" width="840" height="30" rx="3" fill="#f8fafc" stroke="none"/>
+  <text x="136" y="406" class="small" text-anchor="middle" style="fill:#a05b10;">-1</text>
+  <text x="292" y="406" class="small" text-anchor="middle" style="fill:#a05b10;">+1</text>
+  <text x="462" y="406" class="small" text-anchor="middle" style="fill:#a05b10;">+0.25</text>
+  <text x="657" y="406" class="small" text-anchor="middle" style="fill:#a05b10;">+1.25</text>
+  <text x="811" y="406" class="small" text-anchor="middle" style="fill:#a05b10;">跳变</text>
+  <rect x="40" y="419" width="840" height="30" rx="3" fill="#f0f4f8" stroke="none"/>
+  <text x="136" y="440" class="small" text-anchor="middle" style="fill:#a05b10;">+1</text>
+  <text x="292" y="440" class="small" text-anchor="middle" style="fill:#a05b10;">-1</text>
+  <text x="462" y="440" class="small" text-anchor="middle" style="fill:#a05b10;">-0.25</text>
+  <text x="657" y="440" class="small" text-anchor="middle" style="fill:#a05b10;">-1.25</text>
+  <text x="811" y="440" class="small" text-anchor="middle" style="fill:#a05b10;">跳变</text>
+  <rect x="40" y="453" width="840" height="30" rx="3" fill="#f8fafc" stroke="none"/>
+  <text x="136" y="474" class="small" text-anchor="middle" style="fill:#0b795c;">+1</text>
+  <text x="292" y="474" class="small" text-anchor="middle" style="fill:#0b795c;">+1</text>
+  <text x="462" y="474" class="small" text-anchor="middle" style="fill:#0b795c;">-0.25</text>
+  <text x="657" y="474" class="small" text-anchor="middle" style="fill:#0b795c;">+0.75</text>
+  <text x="811" y="474" class="small" text-anchor="middle" style="fill:#0b795c;">保持</text>
+  <text x="460" y="506" class="small" text-anchor="middle" style="">同号时 |x| = 0.75；反号时 |x| = 1.25；幅度可由带权驱动电流等实际电路产生</text>
+  </svg>

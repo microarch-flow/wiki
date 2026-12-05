@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="541" viewBox="0 0 920 541" role="img" aria-labelledby="title desc">
+  <title id="title">较慢的参考时钟，怎样生成串行输出需要的节拍？</title>
+  <desc id="desc">示意整数N PLL锁定关系：参考100MHz，相位频率比较器与环路滤波器控制VCO；VCO输出5GHz，经反馈分频器除50得到100MHz，与参考频率比较。独立输出分频除16得到312.5MHz并行时钟。5GHz周期200ps，其上升沿和下降沿交替间隔100ps。只是理想锁定频率及双边沿节拍关系，不给相位对齐、环路动态或某一PLL实现。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="521" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">较慢的参考时钟，怎样生成串行输出需要的节拍？</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">教学整数分频例，锁定时 fVCO = 50 × 100 MHz = 5 GHz</text>
+  <rect x="35" y="125" width="145" height="85" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="107.5" y="152" class="label" text-anchor="middle" style="fill:#145b9c;">参考时钟</text>
+  <text x="107.5" y="182" class="label" text-anchor="middle" style="fill:#145b9c;">100 MHz</text>
+  <rect x="240" y="125" width="181" height="85" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="330.5" y="154" class="label" text-anchor="middle" style="">相位 / 频率</text>
+  <text x="330.5" y="181" class="label" text-anchor="middle" style="">比较与控制</text>
+  <rect x="470" y="125" width="124" height="85" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="532" y="158" class="label" text-anchor="middle" style="">环路滤波</text>
+  <text x="532" y="184" class="small" text-anchor="middle" style="">控制量</text>
+  <rect x="644" y="125" width="114" height="85" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="701" y="154" class="heading" text-anchor="middle" style="fill:#0b795c;">VCO</text>
+  <text x="701" y="182" class="label" text-anchor="middle" style="fill:#0b795c;">5 GHz</text>
+  <path d="M180 167L240 167" stroke="#627d98" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M421 167L470 167" stroke="#627d98" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M594 167L644 167" stroke="#627d98" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M758 167L875 167" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="865" y="156" class="small" text-anchor="end" style="fill:#0b795c;">5 GHz</text>
+  <circle cx="790" cy="167" r="4.4" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <rect x="441" y="267" width="181" height="52" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="531.5" y="288" class="label" text-anchor="middle" style="">反馈分频 ÷50</text>
+  <text x="531.5" y="309" class="small" text-anchor="middle" style="fill:#145b9c;">100 MHz</text>
+  <path d="M790 167V293H622" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M441 293H330V210" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="655" y="215" width="111" height="48" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="710.5" y="235" class="small" text-anchor="middle" style="fill:#145b9c;">输出 ÷16</text>
+  <text x="710.5" y="254" class="small" text-anchor="middle" style="fill:#145b9c;">312.5 MHz</text>
+  <circle cx="790" cy="238" r="4.4" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M790 238L766 238" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <path d="M655 238L579 238" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="580" y="230" class="small" text-anchor="end" style="fill:#145b9c;">并行时钟</text>
+  <path d="M32 329L886 329" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="360" class="heading" text-anchor="start" style="">5 GHz 周期为 200 ps；若利用两个边沿，间隔为 100 ps</text>
+  <path d="M212 382L212 478" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="212" y="498" class="small" text-anchor="middle" style="">0</text>
+  <path d="M368 382L368 478" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="368" y="498" class="small" text-anchor="middle" style="">100</text>
+  <path d="M524 382L524 478" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="524" y="498" class="small" text-anchor="middle" style="">200</text>
+  <path d="M680 382L680 478" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="680" y="498" class="small" text-anchor="middle" style="">300</text>
+  <path d="M836 382L836 478" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="836" y="498" class="small" text-anchor="middle" style="">400 ps</text>
+  <text x="40" y="437" class="label" text-anchor="start" style="fill:#0b795c;">5 GHz 时钟</text>
+  <path d="M212 457V407H368V457H524V407H680V457H836V407" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="212" cy="407" r="5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="290.0" y="395" class="tiny" text-anchor="middle" style="fill:#145b9c;">100 ps</text>
+  <circle cx="368" cy="457" r="5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="446.0" y="395" class="tiny" text-anchor="middle" style="fill:#145b9c;">100 ps</text>
+  <circle cx="524" cy="407" r="5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="602.0" y="395" class="tiny" text-anchor="middle" style="fill:#145b9c;">100 ps</text>
+  <circle cx="680" cy="457" r="5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="758.0" y="395" class="tiny" text-anchor="middle" style="fill:#145b9c;">100 ps</text>
+  <circle cx="836" cy="407" r="5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="460" y="527" class="small" text-anchor="middle" style="">频率关系示意，不保证分频输出的任意相位关系，也不描述真实 PLL 环路细节</text>
+  </svg>

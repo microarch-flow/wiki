@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="632" viewBox="0 0 920 632" role="img" aria-labelledby="title desc">
+  <title id="title">同一段 1011：预先改变发送电平，再观察接收采样值</title>
+  <desc id="desc">沿用W0前四位1011，前两个历史位0，a[k]取±1。FFE x[k]=a[k]−0.25a[k−1]，目标电平为+1.25、−1.25、+1.25、+0.75；旁路通道模型r[k]=0.7a[k]+0.2a[k−1]，样本+0.5、−0.5、+0.5、+0.9；FFE开启时传入通道x[k]，r[k]=0.7x[k]+0.2x[k−1]，样本+0.725、−0.625、+0.625、+0.775。FFE峰值限制归一即所有x[k]乘0.8，样本+0.58、−0.50、+0.50、+0.62。表内目标电平与接收离散样本是不同观察点，没有绘制插值或眼图。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="612" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">同一段 1011：预先改变发送电平，再观察接收采样值</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">前两个历史位 = 0；通道只描述理想采样点：r[k] = 0.7x[k] + 0.2x[k−1]</text>
+  <text x="356" y="114" class="small" text-anchor="middle" style="">k = 0</text>
+  <rect x="306" y="122" width="100" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="356" y="145" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="507" y="114" class="small" text-anchor="middle" style="">k = 1</text>
+  <rect x="457" y="122" width="100" height="33" rx="4" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="507" y="145" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="658" y="114" class="small" text-anchor="middle" style="">k = 2</text>
+  <rect x="608" y="122" width="100" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="658" y="145" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="809" y="114" class="small" text-anchor="middle" style="">k = 3</text>
+  <rect x="759" y="122" width="100" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="809" y="145" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="40" y="145" class="label" text-anchor="start" style="">发送位</text>
+  <rect x="33" y="174" width="854" height="145" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="49" y="200" class="label" text-anchor="start" style="fill:#145b9c;">发送端：每个符号区间的目标电平（归一化）</text>
+  <text x="50" y="231" class="small" text-anchor="start" style="fill:#627d98;">旁路（原符号）</text>
+  <text x="356" y="231" class="label" text-anchor="middle" style="fill:#627d98;">+1</text>
+  <text x="507" y="231" class="label" text-anchor="middle" style="fill:#627d98;">-1</text>
+  <text x="658" y="231" class="label" text-anchor="middle" style="fill:#627d98;">+1</text>
+  <text x="809" y="231" class="label" text-anchor="middle" style="fill:#627d98;">+1</text>
+  <path d="M48 241L867 241" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="50" y="265" class="small" text-anchor="start" style="fill:#0b795c;">FFE 开启</text>
+  <text x="356" y="265" class="label" text-anchor="middle" style="fill:#0b795c;">+1.25</text>
+  <text x="507" y="265" class="label" text-anchor="middle" style="fill:#0b795c;">-1.25</text>
+  <text x="658" y="265" class="label" text-anchor="middle" style="fill:#0b795c;">+1.25</text>
+  <text x="809" y="265" class="label" text-anchor="middle" style="fill:#0b795c;">+0.75</text>
+  <path d="M48 275L867 275" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="50" y="299" class="small" text-anchor="start" style="fill:#6b3d9b;">FFE 等峰（×0.8）</text>
+  <text x="356" y="299" class="label" text-anchor="middle" style="fill:#6b3d9b;">+1</text>
+  <text x="507" y="299" class="label" text-anchor="middle" style="fill:#6b3d9b;">-1</text>
+  <text x="658" y="299" class="label" text-anchor="middle" style="fill:#6b3d9b;">+1</text>
+  <text x="809" y="299" class="label" text-anchor="middle" style="fill:#6b3d9b;">+0.6</text>
+  <text x="49" y="344" class="label" text-anchor="start" style="fill:#145b9c;">接收端：通道计算得到的离散采样（归一化）</text>
+  <rect x="35" y="367" width="849" height="74" rx="5" fill="#eef3f8" stroke="none"/>
+  <text x="49" y="400" class="label" text-anchor="start" style="fill:#627d98;">旁路</text>
+  <path d="M271 396L869 396" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <path d="M356 396L356 385.0" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="356" cy="385.0" r="4.6" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="369" y="390.0" class="small" text-anchor="start" style="fill:#627d98;">+0.5</text>
+  <path d="M507 396L507 407.0" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="507" cy="407.0" r="4.6" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="520" y="412.0" class="small" text-anchor="start" style="fill:#627d98;">-0.5</text>
+  <path d="M658 396L658 385.0" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="658" cy="385.0" r="4.6" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="671" y="390.0" class="small" text-anchor="start" style="fill:#627d98;">+0.5</text>
+  <path d="M809 396L809 376.2" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="809" cy="376.2" r="4.6" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="822" y="381.2" class="small" text-anchor="start" style="fill:#627d98;">+0.9</text>
+  <text x="49" y="476" class="label" text-anchor="start" style="fill:#0b795c;">FFE 开启</text>
+  <path d="M271 472L869 472" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <path d="M356 472L356 456.05" stroke="#0b795c" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="356" cy="456.05" r="4.6" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="369" y="461.05" class="small" text-anchor="start" style="fill:#0b795c;">+0.725</text>
+  <path d="M507 472L507 485.75" stroke="#0b795c" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="507" cy="485.75" r="4.6" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="520" y="490.75" class="small" text-anchor="start" style="fill:#0b795c;">-0.625</text>
+  <path d="M658 472L658 458.25" stroke="#0b795c" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="658" cy="458.25" r="4.6" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="671" y="463.25" class="small" text-anchor="start" style="fill:#0b795c;">+0.625</text>
+  <path d="M809 472L809 454.95" stroke="#0b795c" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="809" cy="454.95" r="4.6" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="822" y="459.95" class="small" text-anchor="start" style="fill:#0b795c;">+0.775</text>
+  <rect x="35" y="519" width="849" height="74" rx="5" fill="#eef3f8" stroke="none"/>
+  <text x="49" y="552" class="label" text-anchor="start" style="fill:#6b3d9b;">等峰 FFE</text>
+  <path d="M271 548L869 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <path d="M356 548L356 535.24" stroke="#6b3d9b" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="356" cy="535.24" r="4.6" fill="#6b3d9b" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="369" y="540.24" class="small" text-anchor="start" style="fill:#6b3d9b;">+0.58</text>
+  <path d="M507 548L507 559.0" stroke="#6b3d9b" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="507" cy="559.0" r="4.6" fill="#6b3d9b" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="520" y="564.0" class="small" text-anchor="start" style="fill:#6b3d9b;">-0.5</text>
+  <path d="M658 548L658 537.0" stroke="#6b3d9b" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="658" cy="537.0" r="4.6" fill="#6b3d9b" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="671" y="542.0" class="small" text-anchor="start" style="fill:#6b3d9b;">+0.5</text>
+  <path d="M809 548L809 534.36" stroke="#6b3d9b" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+  <circle cx="809" cy="534.36" r="4.6" fill="#6b3d9b" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="822" y="539.36" class="small" text-anchor="start" style="fill:#6b3d9b;">+0.62</text>
+  <text x="460" y="608" class="small" text-anchor="middle" style="">只在规定采样时刻计算 r；虚线为零参考；不把离散点连成连续接收电压波形</text>
+  </svg>

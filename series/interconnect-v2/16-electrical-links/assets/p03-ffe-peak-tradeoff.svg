@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="527" viewBox="0 0 920 527" role="img" aria-labelledby="title desc">
+  <title id="title">均衡可能缩小采样差异，却可能增加发送峰值</title>
+  <desc id="desc">相同两抽头FFE及两项采样通道教学模型。遍历所有当前位与两个历史位的组合，旁路的接收样本绝对值范围0.5至0.9、发送峰值1；未限峰FFE范围0.625至0.775、发送峰值1.25；等峰FFE将生成的目标电平整体乘0.8，样本范围0.5至0.62、发送峰值1。横轴为归一化绝对幅度，所有数据共用刻度；范围不是眼图，也不含噪声、抖动及接收相位变化。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="507" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">均衡可能缩小采样差异，却可能增加发送峰值</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">同一离散信道模型；遍历所有当前位与两个历史位，使用相同归一化尺度</text>
+  <path d="M244 105L244 430" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="244" y="451" class="small" text-anchor="middle" style="">0</text>
+  <path d="M362.5 105L362.5 430" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="362.5" y="451" class="small" text-anchor="middle" style="">0.25</text>
+  <path d="M481.0 105L481.0 430" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="481.0" y="451" class="small" text-anchor="middle" style="">0.5</text>
+  <path d="M599.5 105L599.5 430" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="599.5" y="451" class="small" text-anchor="middle" style="">0.75</text>
+  <path d="M718 105L718 430" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="718" y="451" class="small" text-anchor="middle" style="">1</text>
+  <path d="M836.5 105L836.5 430" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="836.5" y="451" class="small" text-anchor="middle" style="">1.25</text>
+  <text x="545" y="473" class="small" text-anchor="middle" style="">归一化绝对幅度</text>
+  <rect x="36" y="105" width="850" height="100" rx="5" fill="#f0f4f8" stroke="none"/>
+  <text x="51" y="134" class="label" text-anchor="start" style="fill:#627d98;">旁路</text>
+  <text x="51" y="157" class="small" text-anchor="start" style="fill:#627d98;">不使用 FFE</text>
+  <path d="M481.0 152L670.6 152" stroke="#627d98" stroke-width="12" stroke-linejoin="round" fill="none"/>
+  <circle cx="481.0" cy="152" r="5.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="670.6" cy="152" r="5.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="473.0" y="136" class="small" text-anchor="end" style="fill:#627d98;">0.5</text>
+  <text x="678.6" y="136" class="small" text-anchor="start" style="fill:#627d98;">0.9</text>
+  <path d="M718 168L718 193" stroke="#a05b10" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="718" cy="180" r="5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="708" y="186" class="small" text-anchor="end" style="fill:#a05b10;">峰值 1</text>
+  <rect x="36" y="214" width="850" height="100" rx="5" fill="none" stroke="none"/>
+  <text x="51" y="243" class="label" text-anchor="start" style="fill:#0b795c;">FFE</text>
+  <text x="51" y="266" class="small" text-anchor="start" style="fill:#0b795c;">未限峰</text>
+  <path d="M540.25 261L611.35 261" stroke="#0b795c" stroke-width="12" stroke-linejoin="round" fill="none"/>
+  <circle cx="540.25" cy="261" r="5.5" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="611.35" cy="261" r="5.5" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="532.25" y="245" class="small" text-anchor="end" style="fill:#0b795c;">0.625</text>
+  <text x="619.35" y="245" class="small" text-anchor="start" style="fill:#0b795c;">0.775</text>
+  <path d="M836.5 277L836.5 302" stroke="#a05b10" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="836.5" cy="289" r="5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="826.5" y="295" class="small" text-anchor="end" style="fill:#a05b10;">峰值 1.25</text>
+  <rect x="36" y="323" width="850" height="100" rx="5" fill="#f0f4f8" stroke="none"/>
+  <text x="51" y="352" class="label" text-anchor="start" style="fill:#6b3d9b;">等峰 FFE</text>
+  <text x="51" y="375" class="small" text-anchor="start" style="fill:#6b3d9b;">整体乘 0.8</text>
+  <path d="M481.0 370L537.88 370" stroke="#6b3d9b" stroke-width="12" stroke-linejoin="round" fill="none"/>
+  <circle cx="481.0" cy="370" r="5.5" fill="#6b3d9b" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="537.88" cy="370" r="5.5" fill="#6b3d9b" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="473.0" y="354" class="small" text-anchor="end" style="fill:#6b3d9b;">0.5</text>
+  <text x="545.88" y="354" class="small" text-anchor="start" style="fill:#6b3d9b;">0.62</text>
+  <path d="M718 386L718 411" stroke="#a05b10" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="718" cy="398" r="5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="708" y="404" class="small" text-anchor="end" style="fill:#a05b10;">峰值 1</text>
+  <text x="40" y="500" class="small" text-anchor="start" style="fill:#627d98;">粗线：接收样本的绝对值范围</text>
+  <text x="480" y="500" class="small" text-anchor="start" style="fill:#a05b10;">橙点：发送目标幅度的绝对峰值；不是眼图</text>
+  </svg>
