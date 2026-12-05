@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1163" viewBox="0 0 680 1163" role="img" aria-labelledby="title desc">
+<title id="title">两端 GPU 之间的直接搬运路径</title><desc id="desc">独立扩展例：A 的源数据也改在 GPU，GPU producer 完成并按平台契约发布数据，A RNIC 才可读取。A RNIC 向本地 GPU peer 映射发起 PCIe Memory Read，返回 Completion with Data 的 4 KiB 载荷从 A GPU 经本地交换机进入 RNIC；RNIC 按网络协议发往 B，B RNIC 发起 PCIe Memory Write 通过 B 的本地交换机写 B GPU。A 成功本地完成且其他依赖结束时可复用 GPU 源，B 按先前目标通知与可见性同步契约消费。假定两主机均是支持同交换机 P2P 路由的拓扑；两端直达载荷 4 跳×4KiB=16KiB·hop，两端均用 host tmp 时各 4 跳、合计 8 跳×4KiB=32KiB·hop。只计两台主机内的 PCIe 载荷，不含网络、请求头及其他开销。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1143" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">如果源和目的都在 GPU 内存中呢？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">独立扩展示例：A 的 src 也进入 GPU · B 仍为 GPU slot</text>
+<rect x="28" y="94" width="624" height="361" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">主机 A：GPU 源的数据生产和读取</text>
+<rect x="48" y="144" width="584" height="64" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="171.0" text-anchor="middle" class="small purple">GPU producer 完成写入</text>
+<text x="340.0" y="195.0" text-anchor="middle" class="small purple">按支持的发布、可见性等契约交接给 RNIC</text>
+<path d="M185 208V234" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="48" y="237" width="274" height="57" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="185.0" y="272.5" text-anchor="middle" class="small green">GPU A · src 4 KiB</text>
+<rect x="358" y="237" width="274" height="57" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="495.0" y="272.5" text-anchor="middle" class="small blue">RNIC A</text>
+<rect x="208" y="362" width="264" height="49" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="393.5" text-anchor="middle" class="small blue">本地 PCIe Switch</text>
+<path d="M185 294V337H275V359" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M405 362V337H495V296" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M516 294V318H428V360" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M252 362V318H164V296" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="111" y="331" text-anchor="start" class="tiny green">CplD</text>
+<text x="565" y="331" text-anchor="end" class="tiny purple">MRd</text>
+<text x="340" y="438" text-anchor="middle" class="small muted">A RNIC 发 MRd；4 KiB 载荷随 CplD 返回。</text>
+<path d="M340 455V482" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="485" width="584" height="54" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="519.0" text-anchor="middle" class="small blue">A RNIC → S1 → S2 → B RNIC：网络数据</text>
+<path d="M340 539V566" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="28" y="569" width="624" height="281" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="600" text-anchor="start" class="label">主机 B：将载荷写到目标 GPU</text>
+<rect x="48" y="617" width="274" height="58" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="653.0" text-anchor="middle" class="small blue">RNIC B · 发起 MWr</text>
+<rect x="358" y="617" width="274" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="495.0" y="653.0" text-anchor="middle" class="small green">GPU B · slot 4 KiB</text>
+<rect x="208" y="742" width="264" height="49" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="773.5" text-anchor="middle" class="small blue">本地 PCIe Switch</text>
+<path d="M185 675V714H275V740" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M405 742V714H495V677" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="340" y="702" text-anchor="middle" class="tiny green">MWr 载荷</text>
+<text x="340" y="824" text-anchor="middle" class="small muted">B 的消费仍需通知及 GPU 可见性／同步保证。</text>
+<rect x="28" y="871" width="624" height="97" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340" y="900" text-anchor="middle" class="small muted">A：本地成功 CQE + 其他依赖结束，源才可复用。</text>
+<text x="340" y="929" text-anchor="middle" class="small muted">B：消费者完成后，按应用协议归还 slot。</text>
+<rect x="28" y="986" width="624" height="108" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="48" y="1016" text-anchor="start" class="label green">两端本地 PCIe 载荷跳数（不含网络）</text>
+<text x="48" y="1044" text-anchor="start" class="small green">均直达： (2 + 2) × 4 KiB = 16 KiB·hop</text>
+<text x="48" y="1071" text-anchor="start" class="small green">均主机中转： (4 + 4) × 4 KiB = 32 KiB·hop</text>
+<text x="340" y="1123" text-anchor="middle" class="tiny muted">假定两侧均支持同交换机 P2P；只统计载荷，不含请求和包头。</text>
+<text x="340" y="1146" text-anchor="middle" class="tiny muted">绿色：载荷；紫虚线：控制/请求，不表示相同字节数。</text>
+</svg>

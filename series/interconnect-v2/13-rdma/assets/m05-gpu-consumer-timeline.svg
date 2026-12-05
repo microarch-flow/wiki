@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1087" viewBox="0 0 680 1087" role="img" aria-labelledby="title desc">
+<title id="title">GPU 接收缓冲从 Write with Immediate 到消费和归还</title><desc id="desc">A 的 W0 是带立即数的 Write，写 B GPU 的 4 KiB slot，值 17。B 预提交 R0 接收通知资源。A 的成功本地 CQE 与 B 对 R0 的匹配成功接收 CQE 的软件观察没有固定先后顺序，前者按契约使 A 源缓冲复用，后者是本例 GPU 消费控制链的必要输入但单独不等于 GPU 已可见。B 需按支持的平台与 CUDA 同步契约确保外部写入对 GPU 消费者可见，例如适用的 host flush/作用域保证。满足条件后才能使 CUDA 工作消费 slot，完成后按应用协议归还 slot。并发、非同步的 GPU 读取不具备可靠的数据视图。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1067" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">RNIC 已报告完成，GPU 就能立即读取吗？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">W0 · Write with Immediate · 4 KiB · 立即数值 17</text>
+<rect x="48" y="95" width="584" height="82" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="131.0" text-anchor="middle" class="small purple">A：发起 W0，将数据写入 B 的 GPU slot</text>
+<text x="340.0" y="155.0" text-anchor="middle" class="small purple">B 事先准备接收通知资源 R0</text>
+<path d="M340 177V199H180V222" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M340 199H500V222" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="28" y="225" width="304" height="647" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="348" y="225" width="304" height="647" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="180" y="257" text-anchor="middle" class="label purple">A · 本地工作完成</text>
+<text x="500" y="257" text-anchor="middle" class="label green">B · GPU 消费控制</text>
+<rect x="44" y="274" width="272" height="74" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="180.0" y="305.5" text-anchor="middle" class="small purple">成功本地 CQE</text>
+<text x="180.0" y="330.5" text-anchor="middle" class="small purple">W0 的完成状态</text>
+<rect x="364" y="274" width="272" height="74" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="500.0" y="305.5" text-anchor="middle" class="small purple">匹配 R0 的成功接收 CQE</text>
+<text x="500.0" y="330.5" text-anchor="middle" class="small purple">立即数 17</text>
+<path d="M180 348V377" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="44" y="380" width="272" height="76" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="180.0" y="402.0" text-anchor="middle" class="small green">适用契约下，W0 对</text>
+<text x="180.0" y="425.0" text-anchor="middle" class="small green">A 源缓冲的访问结束</text>
+<text x="180.0" y="448.0" text-anchor="middle" class="small green">可按依赖条件复用</text>
+<path d="M500 348V377" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="364" y="380" width="272" height="115" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="500.0" y="410.0" text-anchor="middle" class="small amber">满足平台 GPU 可见性</text>
+<text x="500.0" y="433.0" text-anchor="middle" class="small amber">与同步契约</text>
+<text x="500.0" y="456.0" text-anchor="middle" class="small amber">如受支持的 host flush</text>
+<text x="500.0" y="479.0" text-anchor="middle" class="small amber">及适用的作用域保证</text>
+<path d="M500 495V523" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="364" y="526" width="272" height="66" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="500.0" y="554.5" text-anchor="middle" class="small green">CUDA 工作开始消费</text>
+<text x="500.0" y="577.5" text-anchor="middle" class="small green">B GPU 的 slot</text>
+<path d="M500 592V621" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="364" y="624" width="272" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="500.0" y="652.0" text-anchor="middle" class="small green">消费者执行结束</text>
+<text x="500.0" y="675.0" text-anchor="middle" class="small green">数据不再被依赖</text>
+<path d="M500 689V719" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="364" y="722" width="272" height="65" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="500.0" y="750.0" text-anchor="middle" class="small purple">按应用协议归还 slot</text>
+<text x="500.0" y="773.0" text-anchor="middle" class="small purple">允许后续写入者复用</text>
+<text x="180" y="501" text-anchor="middle" class="small muted">A 的本地 CQE</text>
+<text x="180" y="525" text-anchor="middle" class="small muted">不归还 B 的目的缓冲。</text>
+<text x="180" y="654" text-anchor="middle" class="small muted">两列不是固定时刻的</text>
+<text x="180" y="679" text-anchor="middle" class="small muted">同步时间线：</text>
+<text x="180" y="704" text-anchor="middle" class="small muted">CQE 的观测先后不定。</text>
+<text x="500" y="823" text-anchor="middle" class="tiny muted">R0 是通知资源；</text>
+<text x="500" y="846" text-anchor="middle" class="tiny muted">不是决定 GPU slot 的缓冲。</text>
+<rect x="28" y="895" width="624" height="115" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="48" y="925" text-anchor="start" class="label amber">不能用 CQE 替代 GPU 的同步契约</text>
+<text x="48" y="952" text-anchor="start" class="small amber">正在并发执行且未经同步的 GPU 读，不能假定看到完整新数据。</text>
+<text x="48" y="978" text-anchor="start" class="small amber">先满足适用可见性/消费条件，再开始相关 CUDA 工作。</text>
+<text x="340" y="1043" text-anchor="middle" class="tiny muted">此图是逻辑依赖，不规定特定平台的同步 API 或固定时序。</text>
+</svg>

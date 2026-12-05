@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1175" viewBox="0 0 680 1175" role="img" aria-labelledby="title desc">
+<title id="title">接收方 GPU 的主机中转与同交换机 P2P 数据路径</title><desc id="desc">延续 A 的 4 KiB 主机源经过 S1/S2 到 B RNIC N_B。N_B、GPU G_B 分别在同一 PCIe Switch P_B 下（两条 x8 下行，x16 上行，纯教学拓扑）。主机中转时 N_B 的 Memory Write 载荷沿 N_B→P_B→RP 写 host tmp；G_B 为搬运发起 Memory Read，返回 Completion with Data 的载荷沿 RP→P_B→G_B。4 KiB 先后过 4 个 PCIe 载荷跳，总计 16 KiB·hop，host tmp 逻辑写读量 8 KiB。支持同交换机 P2P 路由及访问授权时，N_B 的 Memory Write 可由 P_B 转发到 G_B，2 个载荷跳共 8 KiB·hop，不经过 host tmp 和上联。图仅统计载荷，不含读请求、协议头和其他开销。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1155" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">同一块数据，是否需要经主机内存中转？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">A.src（4 KiB）→ 网络 S1/S2 → B 的 RNIC N_B</text>
+<rect x="28" y="94" width="624" height="443" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="126" text-anchor="start" class="label">路径一：先放到 B 的主机内存</text>
+<rect x="204" y="143" width="272" height="50" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340.0" y="175.0" text-anchor="middle" class="small green">host tmp · 4 KiB</text>
+<path d="M340 193V215" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="244" y="217" width="192" height="45" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="246.5" text-anchor="middle" class="small blue">Root Port / RC</text>
+<path d="M340 262V302" fill="none" stroke="#627d98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="350" y="285" text-anchor="start" class="tiny muted">x16</text>
+<rect x="233" y="305" width="214" height="49" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="336.5" text-anchor="middle" class="small blue">PCIe Switch P_B</text>
+<path d="M287 354V388H185V411" fill="none" stroke="#627d98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M393 354V388H495V411" fill="none" stroke="#627d98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195" y="382" text-anchor="start" class="tiny muted">x8</text>
+<text x="485" y="382" text-anchor="end" class="tiny muted">x8</text>
+<rect x="48" y="414" width="274" height="58" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="438.5" text-anchor="middle" class="small blue">RNIC N_B</text>
+<text x="185.0" y="461.5" text-anchor="middle" class="small blue">接收网络载荷</text>
+<rect x="358" y="414" width="274" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="495.0" y="438.5" text-anchor="middle" class="small green">GPU G_B</text>
+<text x="495.0" y="461.5" text-anchor="middle" class="small green">搬运到 slot</text>
+<path d="M164 414V368H264V306" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M284 305V281H305V263" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M305 217V195" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="103" y="289" text-anchor="start" class="tiny green">① MWr</text>
+<text x="103" y="311" text-anchor="start" class="tiny green">N_B → host tmp</text>
+<path d="M375 193V217" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<path d="M375 262V281H418V305" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<path d="M418 354V368H516V411" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<text x="567" y="289" text-anchor="end" class="tiny purple">② CplD</text>
+<text x="567" y="311" text-anchor="end" class="tiny purple">host tmp → G_B</text>
+<text x="340" y="503" text-anchor="middle" class="small muted">GPU 发 MRd 读取 host tmp；紫线仅画返回载荷。</text>
+<text x="340" y="526" text-anchor="middle" class="tiny green">载荷链路：4 跳 × 4 KiB = 16 KiB·hop</text>
+<rect x="28" y="555" width="624" height="443" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="587" text-anchor="start" class="label">路径二：支持同交换机路由时，直接到 GPU</text>
+<rect x="204" y="604" width="272" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="636.0" text-anchor="middle" class="small neutral">主机内存：本次不经 tmp</text>
+<path d="M340 654V676" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="244" y="678" width="192" height="45" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="707.5" text-anchor="middle" class="small blue">Root Port / RC</text>
+<path d="M340 723V763" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="351" y="746" text-anchor="start" class="tiny muted">x16</text>
+<rect x="233" y="766" width="214" height="49" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="797.5" text-anchor="middle" class="small blue">PCIe Switch P_B</text>
+<path d="M287 815V849H185V872" fill="none" stroke="#627d98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M393 815V849H495V872" fill="none" stroke="#627d98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195" y="843" text-anchor="start" class="tiny muted">x8</text>
+<text x="485" y="843" text-anchor="end" class="tiny muted">x8</text>
+<rect x="48" y="875" width="274" height="58" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="899.5" text-anchor="middle" class="small blue">RNIC N_B</text>
+<text x="185.0" y="922.5" text-anchor="middle" class="small blue">接收网络载荷</text>
+<rect x="358" y="875" width="274" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="495.0" y="899.5" text-anchor="middle" class="small green">GPU G_B</text>
+<text x="495.0" y="922.5" text-anchor="middle" class="small green">写入 slot</text>
+<path d="M164 875V830H264V811" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M264 811H418V830H516V873" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="340" y="849" text-anchor="middle" class="tiny green">MWr 载荷</text>
+<text x="340" y="964" text-anchor="middle" class="small muted">上联无这块载荷；N_B → P_B → G_B。</text>
+<text x="340" y="987" text-anchor="middle" class="tiny green">载荷链路：2 跳 × 4 KiB = 8 KiB·hop</text>
+<rect x="28" y="1015" width="624" height="100" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="48" y="1045" text-anchor="start" class="label">只核算接收侧的 PCIe 载荷与 tmp 访问</text>
+<text x="48" y="1071" text-anchor="start" class="small muted">主机中转：tmp 逻辑写 4 KiB + 读 4 KiB = 8 KiB。</text>
+<text x="48" y="1095" text-anchor="start" class="small muted">直达 GPU：无该 tmp；不等于所有系统内存流量为零。</text>
+<text x="340" y="1147" text-anchor="middle" class="tiny muted">x8/x16 为教学链路宽度，流量不计读请求、包头或其他开销。</text>
+</svg>

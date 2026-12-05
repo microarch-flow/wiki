@@ -379,4 +379,6 @@ RoCE 让 RNIC 保留 RDMA 端点的操作与完成语义，同时利用 Ethernet
 
 上一篇：[InfiniBand 怎样通过专用 Fabric 传输 RDMA 操作？](m03-infiniband-fabric.md)
 
+下一篇：[网卡怎样直接访问加速器中的内存？](m05-gpu-direct-rdma.md)
+
 返回 [RDMA 与高性能网络传输](README.md)。

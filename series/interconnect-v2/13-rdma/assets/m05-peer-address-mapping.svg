@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1061" viewBox="0 0 680 1061" role="img" aria-labelledby="title desc">
+<title id="title">远端 MR 地址怎样对应到 GPU 后备内存</title><desc id="desc">A 的远端 MR 地址和 rkey 属于 RDMA 操作语义。B 的 RNIC 按相应 QP、PD、MR 范围、密钥与权限验证目标，再取得该已注册 GPU 内存的设备可访问地址映射。典型支持的离散 GPU PCIe P2P 实现中，RNIC 使用本地 PCIe DMA 地址寻址 GPU 的 BAR1 可访问窗口，GPU 提供地址映射到后备 GPU 内存。GPU 应用使用 GPU VA 访问分配的区域；GPU VA、RDMA 逻辑 MR 地址和 PCIe DMA 地址不是同一个地址层次。示例 MR 范围 8 KiB，slot 偏移 2 KiB 长 4 KiB，不假定 GPU 页大小。GPU peer memory 的注册与映射由支持的驱动途径提供，例如 nvidia-peermem 或 DMA-BUF，实际因平台而异；不表示整个 GPU HBM 被映射。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1041" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">远端地址不是 GPU 的物理地址</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">B 的 GPU region 8 KiB；目标 slot 为偏移 2–6 KiB</text>
+<rect x="28" y="94" width="624" height="296" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">网络端：A 提交的 RDMA 写入信息</text>
+<rect x="48" y="143" width="584" height="61" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="180.5" text-anchor="middle" class="small purple">B 的远端 MR 地址 + rkey + len=4 KiB</text>
+<path d="M340 204V231" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="48" y="234" width="584" height="77" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="267.0" text-anchor="middle" class="small blue">RNIC N_B：按 QP / PD、MR、范围、密钥和权限检查</text>
+<text x="340.0" y="292.0" text-anchor="middle" class="small blue">查到已注册的 GPU 内存映射</text>
+<path d="M340 311V338" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="341" width="584" height="36" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340.0" y="366.0" text-anchor="middle" class="small green">取得用于 GPU P2P 访问的本地 DMA 地址</text>
+<path d="M340 390V413" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="28" y="416" width="624" height="271" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="48" y="447" text-anchor="start" class="label">B 的 PCIe 地址域与 GPU 地址域</text>
+<rect x="48" y="465" width="584" height="54" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="499.0" text-anchor="middle" class="small blue">N_B 的 PCIe MWr：以本地 DMA 地址寻址</text>
+<path d="M340 519V544" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="547" width="584" height="57" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340.0" y="582.5" text-anchor="middle" class="small amber">G_B：BAR1 可访问窗口（示意）</text>
+<path d="M340 604V627" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="630" width="584" height="42" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340.0" y="658.0" text-anchor="middle" class="small green">GPU 内部映射到后备 GPU 内存</text>
+<rect x="28" y="708" width="624" height="240" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="739" text-anchor="start" class="label">后备 region：只画本例分配的 8 KiB</text>
+<text x="52" y="771" text-anchor="start" class="tiny muted">0</text>
+<text x="196" y="771" text-anchor="middle" class="tiny muted">2 KiB</text>
+<text x="484" y="771" text-anchor="middle" class="tiny muted">6 KiB</text>
+<text x="628" y="771" text-anchor="end" class="tiny muted">8 KiB</text>
+<rect x="52" y="781" width="576" height="50" rx="0" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="196" y="781" width="288" height="50" rx="0" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340" y="812" text-anchor="middle" class="label blue">slot · 4 KiB</text>
+<path d="M340 687V705" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M340 750V778" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="858" width="584" height="50" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="890.0" text-anchor="middle" class="small purple">GPU 应用 / Runtime：通过自己的 GPU VA 访问</text>
+<path d="M340 858V834" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="340" y="933" text-anchor="middle" class="tiny muted">映射的是支持、已授权的区域；不代表整个 HBM。</text>
+<text x="340" y="984" text-anchor="middle" class="tiny muted">注册/映射需受支持的驱动途径（如 nvidia-peermem 或 DMA-BUF）。</text>
+<text x="340" y="1007" text-anchor="middle" class="tiny muted">地址数值不必相同；region 区间不表示 GPU 页面粒度。</text>
+<text x="340" y="1030" text-anchor="middle" class="tiny muted">BAR1 及映射机制依 GPU、平台及驱动而定。</text>
+</svg>

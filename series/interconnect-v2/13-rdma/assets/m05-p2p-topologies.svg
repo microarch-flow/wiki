@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1165" viewBox="0 0 680 1165" role="img" aria-labelledby="title desc">
+<title id="title">三种 GPU P2P 拓扑的支持条件</title><desc id="desc">第一种，RNIC 和 GPU 在同一 PCIe Switch 下，若平台、驱动、资源配置和访问条件允许，两个设备可通过该交换机直接传输载荷。第二种，不同 PCIe Switch 在同一个可支持转发的 Root Complex 下，某些平台可将 peer 流量经 Root Complex 转发，不必先由 CPU 将数据复制到主机内存。第三种，两个设备位于不同 Root 或 Socket，跨域 peer 支持不保证，需验证特定平台与配置，不能仅从物理画线推断。影响条件包括路由拓扑、访问授权、驱动支撑、IOMMU 和 ACS 实际行为。图没有配置建议。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1145" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">“两设备都连 PCIe”不等于它们能 P2P</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">拓扑与平台能力共同决定是否存在可用 Peer 路径</text>
+<rect x="28" y="94" width="624" height="296" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">情形一：同一 PCIe Switch 下</text>
+<text x="48" y="151" text-anchor="start" class="tiny muted">支持该路由及访问时，可在交换机内转发</text>
+<rect x="235" y="166" width="210" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="195.0" text-anchor="middle" class="small neutral">Root / RC</text>
+<path d="M340 210V237" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="235" y="240" width="210" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="269.0" text-anchor="middle" class="small blue">P_B · Switch</text>
+<path d="M285 284V301H185V317" fill="none" stroke="#627d98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M395 284V301H495V317" fill="none" stroke="#627d98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="320" width="274" height="43" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="348.5" text-anchor="middle" class="small blue">RNIC N_B</text>
+<rect x="358" y="320" width="274" height="43" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="495.0" y="348.5" text-anchor="middle" class="small green">GPU G_B</text>
+<path d="M166 320V294H262V283" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M262 283H418V294H516V318" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="28" y="408" width="624" height="296" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="439" text-anchor="start" class="label">情形二：相同 Root，下游不同分支</text>
+<text x="48" y="465" text-anchor="start" class="tiny muted">若 RC 支持此类 peer 转发，也不必经 host tmp</text>
+<rect x="226" y="480" width="228" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="509.0" text-anchor="middle" class="small blue">同一 Root / RC</text>
+<rect x="48" y="550" width="274" height="42" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="578.0" text-anchor="middle" class="small blue">PCIe Switch P1</text>
+<rect x="358" y="550" width="274" height="42" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="495.0" y="578.0" text-anchor="middle" class="small blue">PCIe Switch P2</text>
+<path d="M286 524V539H185V548" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M394 524V539H495V548" fill="none" stroke="#627d98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="628" width="274" height="42" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="656.0" text-anchor="middle" class="small blue">RNIC N_B</text>
+<rect x="358" y="628" width="274" height="42" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="495.0" y="656.0" text-anchor="middle" class="small green">GPU G_B</text>
+<path d="M185 592V626" fill="none" stroke="#627d98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M495 592V626" fill="none" stroke="#627d98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 628V594" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M164 550V532H267V524" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M413 524V532H516V548" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M516 592V626" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="28" y="722" width="624" height="296" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="753" text-anchor="start" class="label">情形三：不同 Root 或 Socket</text>
+<text x="48" y="779" text-anchor="start" class="tiny muted">跨 Root 路由及 Peer 访问能力不能从拓扑直接推断</text>
+<rect x="48" y="794" width="274" height="52" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="827.0" text-anchor="middle" class="small blue">Root / RC 1</text>
+<rect x="358" y="794" width="274" height="52" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="495.0" y="827.0" text-anchor="middle" class="small blue">Root / RC 2</text>
+<path d="M322 820H356" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="340" y="811" text-anchor="middle" class="label amber">?</text>
+<rect x="48" y="910" width="274" height="50" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="942.0" text-anchor="middle" class="small blue">RNIC N_B</text>
+<rect x="358" y="910" width="274" height="50" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="495.0" y="942.0" text-anchor="middle" class="small green">GPU G_B</text>
+<path d="M185 846V908" fill="none" stroke="#627d98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M495 846V908" fill="none" stroke="#627d98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="986" text-anchor="middle" class="tiny muted">可能需要另一条受支持的路径或中转；非无条件可达。</text>
+<rect x="28" y="1036" width="624" height="80" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340" y="1065" text-anchor="middle" class="small amber">实际条件：拓扑路由 · 设备/驱动支持 · 地址授权</text>
+<text x="340" y="1092" text-anchor="middle" class="small amber">IOMMU、ACS 等的实际行为依平台与配置核查。</text>
+<text x="340" y="1144" text-anchor="middle" class="tiny muted">绿色：在各示例的支持条件成立时，可能走的载荷路径。</text>
+</svg>
