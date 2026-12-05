@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="595" viewBox="0 0 920 595" role="img" aria-labelledby="title desc">
+  <title id="title">同样 8 比特：NRZ 发 8 个符号，PAM4 发 4 个</title>
+  <desc id="desc">假定线比特率相同10 Gb/s，无编码开销；比特序列10110010。NRZ的1/0分别为+3/-3，100ps一符号。示例PAM4映射00→−3、01→−1、11→+1、10→+3；原序列顺序分为10、11、00、10，PAM4符号电平+3、+1、−3、+3，每个200ps。归一化外摆幅相同，图中不代表实际电压、通道或标准规定。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="575" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">同样 8 比特：NRZ 发 8 个符号，PAM4 发 4 个</text>
+  <text x="460" y="73" class="detail" text-anchor="middle" style="">同线比特率 10 Gb/s；等外摆幅、理想归一化电平，无编码开销</text>
+  <rect x="33" y="92" width="854" height="222" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="54" y="122" class="heading" text-anchor="start" style="">NRZ</text>
+  <text x="54" y="146" class="small" text-anchor="start" style="">10 GBd / 100 ps</text>
+  <path d="M216 136L216 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="216" y="302" class="small" text-anchor="middle" style="">0</text>
+  <path d="M296 136L296 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="296" y="302" class="small" text-anchor="middle" style="">100</text>
+  <path d="M376 136L376 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="376" y="302" class="small" text-anchor="middle" style="">200</text>
+  <path d="M456 136L456 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="456" y="302" class="small" text-anchor="middle" style="">300</text>
+  <path d="M536 136L536 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="536" y="302" class="small" text-anchor="middle" style="">400</text>
+  <path d="M616 136L616 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="616" y="302" class="small" text-anchor="middle" style="">500</text>
+  <path d="M696 136L696 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="696" y="302" class="small" text-anchor="middle" style="">600</text>
+  <path d="M776 136L776 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="776" y="302" class="small" text-anchor="middle" style="">700</text>
+  <path d="M856 136L856 285" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="856" y="302" class="small" text-anchor="middle" style="">800 ps</text>
+  <text x="256.0" y="151" class="detail mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="336.0" y="151" class="detail mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="416.0" y="151" class="detail mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="496.0" y="151" class="detail mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="576.0" y="151" class="detail mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="656.0" y="151" class="detail mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="736.0" y="151" class="detail mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="816.0" y="151" class="detail mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="186" y="182" class="small" text-anchor="end" style="">+3</text>
+  <path d="M216 176L856 176" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="186" y="224" class="small" text-anchor="end" style="">0</text>
+  <path d="M216 218L856 218" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="186" y="266" class="small" text-anchor="end" style="">−3</text>
+  <path d="M216 260L856 260" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <path d="M216 176H296V260H376V176H456H536V260H616H696V176H776V260H856" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <rect x="33" y="327" width="854" height="222" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="54" y="357" class="heading" text-anchor="start" style="">PAM4</text>
+  <text x="54" y="381" class="small" text-anchor="start" style="">5 GBd / 200 ps</text>
+  <path d="M216 371L216 521" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="216" y="537" class="small" text-anchor="middle" style="">0</text>
+  <path d="M376 371L376 521" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="376" y="537" class="small" text-anchor="middle" style="">200</text>
+  <path d="M536 371L536 521" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="536" y="537" class="small" text-anchor="middle" style="">400</text>
+  <path d="M696 371L696 521" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="696" y="537" class="small" text-anchor="middle" style="">600</text>
+  <path d="M856 371L856 521" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="856" y="537" class="small" text-anchor="middle" style="">800 ps</text>
+  <text x="296.0" y="386" class="detail mono" text-anchor="middle" style="fill:#6b3d9b;">10</text>
+  <text x="456.0" y="386" class="detail mono" text-anchor="middle" style="fill:#6b3d9b;">11</text>
+  <text x="616.0" y="386" class="detail mono" text-anchor="middle" style="fill:#6b3d9b;">00</text>
+  <text x="776.0" y="386" class="detail mono" text-anchor="middle" style="fill:#6b3d9b;">10</text>
+  <text x="186" y="414" class="small" text-anchor="end" style="">+3</text>
+  <path d="M216 408L856 408" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="186" y="442" class="small" text-anchor="end" style="">+1</text>
+  <path d="M216 436L856 436" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="186" y="470" class="small" text-anchor="end" style="">−1</text>
+  <path d="M216 464L856 464" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="186" y="498" class="small" text-anchor="end" style="">−3</text>
+  <path d="M216 492L856 492" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <path d="M216 408H376V436H536V492H696V408H856" stroke="#6b3d9b" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="460" y="577" class="detail" text-anchor="middle" style="">两种方式均占 800 ps；PAM4 的相邻理想电平间距缩至三分之一</text>
+  </svg>

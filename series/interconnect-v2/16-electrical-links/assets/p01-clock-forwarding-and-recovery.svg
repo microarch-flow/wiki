@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="625" viewBox="0 0 920 625" role="img" aria-labelledby="title desc">
+  <title id="title">接收端怎样知道何时采样？</title>
+  <desc id="desc">前八位10110010的理想NRZ波形。上组示例独立随路时钟经过调整，在每个UI中点的上升沿采样；下组示例没有转发独立采样时钟，恢复电路在存在数据跳变时获得时序信息，使用已跟踪时序在每个UI中点进行采样，连续相同位即使无新跳变也能依靠保持的节奏采样。时间已扣除理想传播延迟，图不表示具体CDR环路。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="605" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">接收端怎样知道何时采样？</text>
+  <text x="460" y="73" class="detail" text-anchor="middle" style="">接收侧理想时序：相同数据，默认已获得正确采样相位</text>
+  <rect x="32" y="91" width="856" height="232" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="50" y="121" class="heading" text-anchor="start" style="">源同步（示意串行接口）</text>
+  <text x="50" y="148" class="detail" text-anchor="start" style="">发送端另发随路时钟；接收侧可调整相位或校准</text>
+  <path d="M248 159L248 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="248" y="313" class="small" text-anchor="middle" style="">0</text>
+  <path d="M324 159L324 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="324" y="313" class="small" text-anchor="middle" style="">100</text>
+  <path d="M400 159L400 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="400" y="313" class="small" text-anchor="middle" style="">200</text>
+  <path d="M476 159L476 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="476" y="313" class="small" text-anchor="middle" style="">300</text>
+  <path d="M552 159L552 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="552" y="313" class="small" text-anchor="middle" style="">400</text>
+  <path d="M628 159L628 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="628" y="313" class="small" text-anchor="middle" style="">500</text>
+  <path d="M704 159L704 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="704" y="313" class="small" text-anchor="middle" style="">600</text>
+  <path d="M780 159L780 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="780" y="313" class="small" text-anchor="middle" style="">700</text>
+  <path d="M856 159L856 299" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="856" y="313" class="small" text-anchor="middle" style="">800 ps</text>
+  <text x="51" y="201" class="label" text-anchor="start" style="">接收波形</text>
+  <text x="51" y="223" class="small" text-anchor="start" style="">NRZ  1 / 0</text>
+  <text x="286.0" y="176" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="362.0" y="176" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="438.0" y="176" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="514.0" y="176" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="590.0" y="176" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="666.0" y="176" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="742.0" y="176" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="818.0" y="176" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <path d="M248 190H324V225H400V190H476H552V225H628H704V190H780V225H856" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="51" y="272" class="label" text-anchor="start" style="fill:#145b9c;">随路时钟</text>
+  <text x="51" y="295" class="small" text-anchor="start" style="fill:#145b9c;">（独立传递）</text>
+  <path d="M286.0 256L286.0 198" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="286.0" cy="190" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M362.0 256L362.0 233" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="362.0" cy="225" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M438.0 256L438.0 198" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="438.0" cy="190" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M514.0 256L514.0 198" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="514.0" cy="190" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M590.0 256L590.0 233" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="590.0" cy="225" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M666.0 256L666.0 233" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="666.0" cy="225" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M742.0 256L742.0 198" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="742.0" cy="190" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M818.0 256L818.0 233" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="818.0" cy="225" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M248,292H286.0V256H324V292H362.0V256H400V292H438.0V256H476V292H514.0V256H552V292H590.0V256H628V292H666.0V256H704V292H742.0V256H780V292H818.0V256H856V292" stroke="#145b9c" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+  <rect x="32" y="340" width="856" height="232" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="50" y="370" class="heading" text-anchor="start" style="">嵌入时钟（示意串行接口）</text>
+  <text x="50" y="397" class="detail" text-anchor="start" style="">不转发独立采样时钟；接收侧由数据跳变跟踪时序</text>
+  <path d="M248 408L248 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="248" y="562" class="small" text-anchor="middle" style="">0</text>
+  <path d="M324 408L324 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="324" y="562" class="small" text-anchor="middle" style="">100</text>
+  <path d="M400 408L400 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="400" y="562" class="small" text-anchor="middle" style="">200</text>
+  <path d="M476 408L476 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="476" y="562" class="small" text-anchor="middle" style="">300</text>
+  <path d="M552 408L552 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="552" y="562" class="small" text-anchor="middle" style="">400</text>
+  <path d="M628 408L628 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="628" y="562" class="small" text-anchor="middle" style="">500</text>
+  <path d="M704 408L704 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="704" y="562" class="small" text-anchor="middle" style="">600</text>
+  <path d="M780 408L780 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="780" y="562" class="small" text-anchor="middle" style="">700</text>
+  <path d="M856 408L856 548" stroke="#a9bed0" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="856" y="562" class="small" text-anchor="middle" style="">800 ps</text>
+  <text x="51" y="450" class="label" text-anchor="start" style="">接收波形</text>
+  <text x="51" y="472" class="small" text-anchor="start" style="">NRZ  1 / 0</text>
+  <text x="286.0" y="425" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="362.0" y="425" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="438.0" y="425" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="514.0" y="425" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="590.0" y="425" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="666.0" y="425" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="742.0" y="425" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="818.0" y="425" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <path d="M248 439H324V474H400V439H476H552V474H628H704V439H780V474H856" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="51" y="521" class="label" text-anchor="start" style="fill:#145b9c;">恢复时钟</text>
+  <text x="51" y="544" class="small" text-anchor="start" style="fill:#145b9c;">（本地生成）</text>
+  <path d="M286.0 505L286.0 447" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="286.0" cy="439" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M362.0 505L362.0 482" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="362.0" cy="474" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M438.0 505L438.0 447" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="438.0" cy="439" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M514.0 505L514.0 447" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="514.0" cy="439" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M590.0 505L590.0 482" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="590.0" cy="474" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M666.0 505L666.0 482" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="666.0" cy="474" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M742.0 505L742.0 447" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="742.0" cy="439" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M818.0 505L818.0 482" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none" stroke-dasharray="3 3" marker-end="url(#blue)"/>
+  <circle cx="818.0" cy="474" r="4.0" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M248,541H286.0V505H324V541H362.0V505H400V541H438.0V505H476V541H514.0V505H552V541H590.0V505H628V541H666.0V505H704V541H742.0V505H780V541H818.0V505H856V541" stroke="#145b9c" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+  <path d="M476 435L476 484" stroke="#a05b10" stroke-width="2.3" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <path d="M628 435L628 484" stroke="#a05b10" stroke-width="2.3" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <text x="460" y="605" class="small" text-anchor="middle" style="">蓝点：采样判决时刻；橙色虚线：虽无数据跳变，仍需按原节奏采样</text>
+  </svg>
