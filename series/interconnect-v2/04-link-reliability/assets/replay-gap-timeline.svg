@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="604" viewBox="0 0 780 604" role="img" aria-labelledby="title desc">
+<title id="title">F1损坏后，回退重传F1及F2</title><desc id="desc">R1先发F0和F1；R2接纳F0发ACK1，丢弃坏F1发NAK1。R1先处理ACK1和F2发送，R2丢弃乱序F2。NAK1返回后R1重放F1和F2；R2接纳两帧，返回ACK2和ACK3。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style>
+ <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+ <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#087759"/></marker>
+ <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#a82731"/></marker>
+ <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+ </defs>
+<rect x="2" y="2" width="776" height="600" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="390.0" y="32" class="title" text-anchor="middle">只有 F1 损坏，为什么需要重放两帧？</text>
+<text x="390.0" y="56" class="note gray" text-anchor="middle">W = 2；首发和重放共享同一链路，状态按事件顺序绘制</text>
+<rect x="25" y="75" width="205" height="35" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="127.5" y="97.5" class="label blue" text-anchor="middle">R1 · 发送端</text>
+<rect x="550" y="75" width="205" height="35" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="652.5" y="97.5" class="label green" text-anchor="middle">R2 · 接收端</text>
+<line x1="244" y1="117" x2="244" y2="557" stroke="#627d98" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="536" y1="117" x2="536" y2="557" stroke="#627d98" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="128" y="135" class="note blue" text-anchor="middle">Replay Buffer</text>
+<text x="653" y="135" class="note green" text-anchor="middle">expected</text>
+<text x="128" y="180" class="note blue" text-anchor="middle">首发 F0、F1</text>
+<text x="653" y="180" class="note green" text-anchor="middle">接纳 F0 → 1</text>
+<line x1="244" y1="173" x2="536" y2="173" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<rect x="301" y="152" width="178" height="22" rx="1" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="390" y="168" class="note green" text-anchor="middle">F0 · 0xB2</text>
+<text x="128" y="228" class="note blue" text-anchor="middle">保留 F0、F1</text>
+<text x="653" y="228" class="note red" text-anchor="middle">CRC 失败 · 仍为 1</text>
+<line x1="244" y1="221" x2="536" y2="221" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<rect x="301" y="200" width="178" height="22" rx="1" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="390" y="216" class="note red" text-anchor="middle">F1 · 0xB5（坏）</text>
+<text x="128" y="276" class="note blue" text-anchor="middle">释放 F0</text>
+<text x="653" y="276" class="note green" text-anchor="middle">F0 已接纳</text>
+<line x1="536" y1="269" x2="244" y2="269" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<rect x="301" y="248" width="178" height="22" rx="1" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="390" y="264" class="note green" text-anchor="middle">ACK(1)</text>
+<text x="128" y="324" class="note blue" text-anchor="middle">保留 F1、F2</text>
+<text x="653" y="324" class="note red" text-anchor="middle">CRC 通过但乱序 · 丢弃</text>
+<line x1="244" y1="317" x2="536" y2="317" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<rect x="301" y="296" width="178" height="22" rx="1" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="390" y="312" class="note red" text-anchor="middle">首发 F2 · 0x3C</text>
+<text x="128" y="372" class="note blue" text-anchor="middle">准备重放 F1、F2</text>
+<text x="653" y="372" class="note red" text-anchor="middle">仍期待 F1</text>
+<line x1="536" y1="365" x2="244" y2="365" stroke="#a82731" stroke-width="1.8" marker-end="url(#red)"/>
+<rect x="301" y="344" width="178" height="22" rx="1" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="390" y="360" class="note red" text-anchor="middle">NAK(1)</text>
+<text x="128" y="420" class="note blue" text-anchor="middle">保留 F1、F2</text>
+<text x="653" y="420" class="note green" text-anchor="middle">接纳 F1 → 2</text>
+<line x1="244" y1="413" x2="536" y2="413" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<rect x="301" y="392" width="178" height="22" rx="1" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="390" y="408" class="note green" text-anchor="middle">重放 F1 · 0xA5</text>
+<text x="128" y="468" class="note blue" text-anchor="middle">保留 F1、F2</text>
+<text x="653" y="468" class="note green" text-anchor="middle">接纳 F2 → 3</text>
+<line x1="244" y1="461" x2="536" y2="461" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<rect x="301" y="440" width="178" height="22" rx="1" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="390" y="456" class="note green" text-anchor="middle">重放 F2 · 0x3C</text>
+<text x="128" y="516" class="note blue" text-anchor="middle">依次释放 F1、F2</text>
+<text x="653" y="516" class="note green" text-anchor="middle">全部接纳</text>
+<line x1="536" y1="509" x2="244" y2="509" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<rect x="301" y="488" width="178" height="22" rx="1" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="390" y="504" class="note green" text-anchor="middle">ACK(2)、ACK(3)</text>
+<rect x="25" y="550" width="730" height="36" rx="6" fill="#eef7f2" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="390" y="573" class="label green" text-anchor="middle">共发射 5 次 · R2 只接纳 F0、F1、F2 三个新帧</text>
+</svg>

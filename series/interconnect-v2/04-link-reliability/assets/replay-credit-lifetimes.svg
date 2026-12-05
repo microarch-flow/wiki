@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="337" viewBox="0 0 700 337" role="img" aria-labelledby="title desc">
+<title id="title">ACK与Credit释放不同资源</title><desc id="desc">发送F0后保留重放副本；R2接纳后发ACK，ACK返回使R1释放重放副本，而F0仍占接收队列。下游移出F0后归还Credit，Credit到达才恢复发送授权。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style>
+ <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+ <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#087759"/></marker>
+ <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#a82731"/></marker>
+ <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+ </defs>
+<rect x="2" y="2" width="696" height="333" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="350" y="32" class="title" text-anchor="middle">接纳成功与释放容量不是同一个事件</text>
+<text x="350" y="58" class="note gray" text-anchor="middle">教学示例：F0 一次成功接纳，两个反馈事件按此顺序发生</text>
+<text x="125" y="83" class="note gray" text-anchor="middle">首发 F0</text>
+<text x="306" y="83" class="note gray" text-anchor="middle">R2 接纳</text>
+<text x="465" y="83" class="note gray" text-anchor="middle">ACK 到达</text>
+<text x="610" y="83" class="note gray" text-anchor="middle">Credit 到达</text>
+<line x1="125" y1="90" x2="125" y2="283" stroke="#627d98" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="306" y1="90" x2="306" y2="283" stroke="#627d98" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="465" y1="90" x2="465" y2="283" stroke="#627d98" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="610" y1="90" x2="610" y2="283" stroke="#627d98" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="22" y="117" class="label blue" text-anchor="start">R1 · Replay 副本</text>
+<rect x="125" y="130" width="340" height="40" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="295" y="155" class="note blue" text-anchor="middle">保留 F0，等待可靠性确认</text>
+<rect x="465" y="130" width="145" height="40" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="537.5" y="155" class="note green" text-anchor="middle">副本已释放</text>
+<text x="22" y="199" class="label orange" text-anchor="start">R2 · 接收容量</text>
+<rect x="125" y="211" width="181" height="40" rx="4" fill="#f1f5f9" stroke="#b7c4cf" stroke-width="1.2"/>
+<text x="215" y="236" class="note gray" text-anchor="middle">已为 F0 预留</text>
+<rect x="306" y="211" width="226" height="40" rx="4" fill="#fff0d9" stroke="#dcab66" stroke-width="1.2"/>
+<text x="419" y="236" class="note orange" text-anchor="middle">F0 仍占队列</text>
+<rect x="532" y="211" width="78" height="40" rx="4" fill="#f1f5f9" stroke="#b7c4cf" stroke-width="1.2"/>
+<text x="571" y="236" class="tiny gray" text-anchor="middle">返还中</text>
+<text x="532" y="277" class="tiny orange" text-anchor="middle">下游移出 F0</text>
+<line x1="532" y1="256" x2="532" y2="267" stroke="#985510" stroke-width="1.8"/>
+<line x1="610" y1="256" x2="610" y2="267" stroke="#087759" stroke-width="1.8"/>
+<rect x="403" y="290" width="270" height="31" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="538" y="311" class="note green" text-anchor="middle">R1 此时才重新取得该容量额度</text>
+<line x1="610" y1="277" x2="610" y2="290" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+</svg>

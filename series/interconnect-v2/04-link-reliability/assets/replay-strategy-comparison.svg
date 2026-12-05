@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img" aria-labelledby="title desc">
+<title id="title">回退重传与选择重传</title><desc id="desc">相同初始数据F0正常、F1损坏、F2正确乱序。GBN丢F2、需重放F1和F2；SR保存F2只需重放F1。两组都按序交付。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style>
+ <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+ <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#087759"/></marker>
+ <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#a82731"/></marker>
+ <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+ </defs>
+<rect x="2" y="2" width="716" height="418" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="32" class="title" text-anchor="middle">重传的范围取决于接收端有没有保存 F2</text>
+<text x="360" y="58" class="note gray" text-anchor="middle">两个独立实验：F0 已接纳，F1 首次损坏，F2 正常到达</text>
+<rect x="22" y="78" width="332" height="302" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="188" y="107" class="label" text-anchor="middle">回退重传 · GBN</text>
+<rect x="48" y="132" width="86" height="36" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="91.0" y="155.0" class="label green" text-anchor="middle">F0</text>
+<rect x="144" y="132" width="86" height="36" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="187.0" y="155.0" class="label red" text-anchor="middle">F1</text>
+<rect x="240" y="132" width="86" height="36" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="283.0" y="155.0" class="label red" text-anchor="middle">F2</text>
+<text x="91" y="188" class="tiny green" text-anchor="middle">已接纳</text>
+<text x="187" y="188" class="tiny red" text-anchor="middle">缺失</text>
+<text x="283" y="188" class="tiny red" text-anchor="middle">乱序丢弃</text>
+<line x1="188" y1="199" x2="188" y2="222" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<text x="188" y="240" class="note gray" text-anchor="middle">重放的帧</text>
+<rect x="95" y="250" width="86" height="36" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="138.0" y="273.0" class="label blue" text-anchor="middle">F1</text>
+<rect x="191" y="250" width="86" height="36" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="234.0" y="273.0" class="label blue" text-anchor="middle">F2</text>
+<line x1="188" y1="289" x2="188" y2="309" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="45" y="313" width="286" height="35" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="188.0" y="335.5" class="note green" text-anchor="middle">按序交付 F0、F1、F2</text>
+<text x="188" y="370" class="label orange" text-anchor="middle">总发射次数：5</text>
+<rect x="366" y="78" width="332" height="302" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="532" y="107" class="label" text-anchor="middle">选择重传 · SR</text>
+<rect x="392" y="132" width="86" height="36" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="435.0" y="155.0" class="label green" text-anchor="middle">F0</text>
+<rect x="488" y="132" width="86" height="36" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="531.0" y="155.0" class="label red" text-anchor="middle">F1</text>
+<rect x="584" y="132" width="86" height="36" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="627.0" y="155.0" class="label green" text-anchor="middle">F2</text>
+<text x="435" y="188" class="tiny green" text-anchor="middle">已接纳</text>
+<text x="531" y="188" class="tiny red" text-anchor="middle">缺失</text>
+<text x="627" y="188" class="tiny green" text-anchor="middle">保存待交付</text>
+<line x1="532" y1="199" x2="532" y2="222" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<text x="532" y="240" class="note gray" text-anchor="middle">重放的帧</text>
+<rect x="489" y="250" width="86" height="36" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="532.0" y="273.0" class="label blue" text-anchor="middle">F1</text>
+<line x1="532" y1="289" x2="532" y2="309" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="389" y="313" width="286" height="35" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="532.0" y="335.5" class="note green" text-anchor="middle">按序交付 F0、F1、F2</text>
+<text x="532" y="370" class="label green" text-anchor="middle">总发射次数：4</text>
+<text x="360" y="406" class="note gray" text-anchor="middle">不计反馈流量与等待；SR 假定能够保存 F2，且反馈最终到达。</text>
+</svg>

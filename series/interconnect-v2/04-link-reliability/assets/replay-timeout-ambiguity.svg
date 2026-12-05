@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="411" viewBox="0 0 720 411" role="img" aria-labelledby="title desc">
+<title id="title">F2丢失与ACK丢失</title><desc id="desc">两次独立实验发送端都等待ACK3并保留F2，超时重发。接收端若期待2，则接纳新帧；若已期待3，则拒绝重复并再发确认。</desc>
+<defs><style>
+ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:16px}
+ .title{font-size:21px;font-weight:700}.label{font-size:16px;font-weight:650}.note{font-size:14px}.tiny{font-size:13px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.red{fill:#a82731}.gray{fill:#627d98}
+ </style>
+ <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+ <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#087759"/></marker>
+ <marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#a82731"/></marker>
+ <marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+ </defs>
+<rect x="2" y="2" width="716" height="407" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="32" class="title" text-anchor="middle">同一个超时，不代表同一种错误</text>
+<text x="360" y="57" class="note gray" text-anchor="middle">共同起点：R1 已收到 ACK(2)，Replay Buffer 仅剩 F2</text>
+<rect x="24" y="78" width="328" height="302" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="188" y="105" class="label" text-anchor="middle">实验一 · 数据丢失</text>
+<line x1="48" y1="115" x2="328" y2="115" stroke="#627d98" stroke-width="1.8"/>
+<rect x="46" y="132" width="284" height="34" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="188.0" y="154.0" class="note red" text-anchor="middle">F2 丢失</text>
+<text x="188" y="188" class="note red" text-anchor="middle">R2 expected=2</text>
+<rect x="46" y="204" width="284" height="38" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="188.0" y="228.0" class="label blue" text-anchor="middle">R1 超时 → 重放 F2</text>
+<line x1="188" y1="243" x2="188" y2="261" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="46" y="266" width="284" height="37" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="188.0" y="289.5" class="note green" text-anchor="middle">首次接纳 F2</text>
+<text x="188" y="325" class="note green" text-anchor="middle">expected → 3</text>
+<line x1="188" y1="332" x2="188" y2="346" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<text x="188" y="366" class="label green" text-anchor="middle">返回有效 ACK(3)</text>
+<rect x="368" y="78" width="328" height="302" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="532" y="105" class="label" text-anchor="middle">实验二 · 确认丢失</text>
+<line x1="392" y1="115" x2="672" y2="115" stroke="#627d98" stroke-width="1.8"/>
+<rect x="390" y="132" width="284" height="34" rx="6" fill="#fde8e7" stroke="#d9918d" stroke-width="1.2"/>
+<text x="532.0" y="154.0" class="note red" text-anchor="middle">F2 已接纳，ACK(3) 丢失</text>
+<text x="532" y="188" class="note red" text-anchor="middle">R2 expected=3</text>
+<rect x="390" y="204" width="284" height="38" rx="6" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.2"/>
+<text x="532.0" y="228.0" class="label blue" text-anchor="middle">R1 超时 → 重放 F2</text>
+<line x1="532" y1="243" x2="532" y2="261" stroke="#627d98" stroke-width="1.8" marker-end="url(#gray)"/>
+<rect x="390" y="266" width="284" height="37" rx="6" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="532.0" y="289.5" class="note green" text-anchor="middle">识别重复 F2，不再入队</text>
+<text x="532" y="325" class="note green" text-anchor="middle">expected 仍为 3</text>
+<line x1="532" y1="332" x2="532" y2="346" stroke="#087759" stroke-width="1.8" marker-end="url(#green)"/>
+<text x="532" y="366" class="label green" text-anchor="middle">再次返回有效 ACK(3)</text>
+<text x="360" y="398" class="note gray" text-anchor="middle">两次实验均只允许 F2 成功接纳一次；ACK 到达后 R1 才释放副本。</text>
+</svg>
