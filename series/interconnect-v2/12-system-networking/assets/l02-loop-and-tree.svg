@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="600" viewBox="0 0 680 600" role="img" aria-labelledby="title desc">
+<title id="title">物理冗余链路与无环转发</title><desc id="desc">两个交换机之间有两条物理链路，形成环路。正常情况下由生成树等防护机制保留逻辑无环的转发路径；一条链路虽然仍物理连接，但对该生成树的普通数据帧不进行转发。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:21px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="580" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">物理冗余链路与无环转发</text>
+<text x="340" y="76" class="small muted" text-anchor="middle">相同二层域中，两台交换机存在冗余连接。</text>
+<rect x="30" y="90" width="620" height="225" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="121" class="label" text-anchor="start">物理环路：两条路径均可能转发</text>
+<rect x="60" y="142" width="128" height="100" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="124" y="186" class="small num blue" text-anchor="middle">交换机 S1</text>
+<rect x="492" y="142" width="128" height="100" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="556" y="186" class="small num blue" text-anchor="middle">交换机 S2</text>
+<path d="M188 165 H492" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 222 H492" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="157" class="small blue" text-anchor="middle">连接一</text>
+<text x="340" y="213" class="small blue" text-anchor="middle">连接二</text>
+<text x="340" y="277" class="small" text-anchor="middle">若两条路径同时参与转发，便可能成环。</text>
+<text x="340" y="302" class="tiny amber" text-anchor="middle">广播、未知单播等泛洪帧可能在环内重复出现。</text>
+<rect x="30" y="327" width="620" height="225" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="358" class="label" text-anchor="start">逻辑无环：仍保留物理冗余</text>
+<rect x="60" y="379" width="128" height="100" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="124" y="423" class="small num blue" text-anchor="middle">交换机 S1</text>
+<rect x="492" y="379" width="128" height="100" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="556" y="423" class="small num blue" text-anchor="middle">交换机 S2</text>
+<path d="M188 402 H492" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 459 H492" fill="none" stroke="#627d98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M478 447 L490 471" fill="none" stroke="#a05b10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490 447 L478 471" fill="none" stroke="#a05b10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="394" class="small blue" text-anchor="middle">仍可转发</text>
+<text x="340" y="450" class="tiny amber" text-anchor="middle">此路径不参与普通数据转发</text>
+<text x="340" y="514" class="small" text-anchor="middle">物理连接依然存在，转发拓扑无环。</text>
+<text x="340" y="539" class="tiny muted" text-anchor="middle">例如生成树让一个冗余端口处于丢弃状态。</text>
+<text x="340" y="580" class="small muted" text-anchor="middle">示意相同 VLAN 的一棵生成树，不限定实际选路。</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="682" viewBox="0 0 680 682" role="img" aria-labelledby="title desc">
+<title id="title">VLAN 决定同一二层转发域的范围</title><desc id="desc">同一交换机的 p1 和 p2 属于 VLAN 10，p3 属于 VLAN 20。A 给 B 的未知单播仍只在 VLAN 10 内泛洪，C 不接收该帧。若跨需要 802.1Q 标签的链路，标签增加 4 B；本例未加标签帧长 1070 B，加一个标签后为 1074 B。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:21px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="662" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">VLAN 决定同一二层转发域的范围</text>
+<text x="340" y="76" class="small muted" text-anchor="middle">在一台交换机内划分两个逻辑二层域。</text>
+<rect x="30" y="92" width="620" height="335" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="45" y="109" width="420" height="290" rx="13" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<rect x="479" y="109" width="156" height="290" rx="13" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="255" y="139" class="label blue" text-anchor="middle">VLAN 10</text>
+<text x="557" y="139" class="label purple" text-anchor="middle">VLAN 20</text>
+<rect x="70" y="160" width="148" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="144" y="190" class="label green" text-anchor="middle">主机 A</text>
+<text x="144" y="215" class="small green" text-anchor="middle">…:0a</text>
+<rect x="291" y="160" width="148" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="365" y="190" class="label green" text-anchor="middle">主机 B</text>
+<text x="365" y="215" class="small green" text-anchor="middle">…:0b</text>
+<rect x="493" y="160" width="128" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="557" y="190" class="label green" text-anchor="middle">主机 C</text>
+<text x="557" y="215" class="small green" text-anchor="middle">…:0c</text>
+<rect x="68" y="298" width="552" height="59" rx="9" fill="#f8fafc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="144" y="335" class="small num blue" text-anchor="middle">p1</text>
+<text x="365" y="335" class="small num blue" text-anchor="middle">p2</text>
+<text x="557" y="335" class="small num purple" text-anchor="middle">p3</text>
+<path d="M144 230 V295" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M365 295 V233" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M557 230 V295" fill="none" stroke="#627d98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<text x="255" y="265" class="small blue" text-anchor="middle">A → B 首帧</text>
+<text x="557" y="264" class="tiny purple" text-anchor="middle">无交付</text>
+<text x="340" y="387" class="small num" text-anchor="middle">S1：同一硬件内按 VLAN 划分转发范围</text>
+<text x="340" y="416" class="small" text-anchor="middle">B 未知时的允许出口集合为 {p2} 而非 {p2, p3}。</text>
+<text x="32" y="459" class="label" text-anchor="start">如果该帧还要跨一条带标签链路：</text>
+<rect x="32" y="472" width="616" height="74" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="42" y="481" width="108" height="56" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="96.0" y="505" class="tiny num blue" text-anchor="middle">目的 MAC</text>
+<rect x="150" y="481" width="108" height="56" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="204.0" y="505" class="tiny num blue" text-anchor="middle">源 MAC</text>
+<rect x="258" y="481" width="110" height="56" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="313.0" y="505" class="tiny num purple" text-anchor="middle">802.1Q 标签</text>
+<text x="313.0" y="526" class="tiny purple" text-anchor="middle">4 B</text>
+<rect x="368" y="481" width="102" height="56" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="419.0" y="505" class="tiny num blue" text-anchor="middle">类型</text>
+<rect x="470" y="481" width="102" height="56" rx="4" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="521.0" y="505" class="tiny num amber" text-anchor="middle">数据</text>
+<rect x="572" y="481" width="66" height="56" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="605.0" y="505" class="tiny num blue" text-anchor="middle">FCS</text>
+<text x="340" y="574" class="small purple" text-anchor="middle">跨一个带标签链路时，1070 + 4 = 1074 B。</text>
+<text x="340" y="610" class="small muted" text-anchor="middle">出端口是否保留标签取决于该链路的配置；</text>
+<text x="340" y="637" class="small muted" text-anchor="middle">插入或移除标签时，出口按修改后的帧重新计算 FCS。</text>
+<text x="340" y="662" class="tiny muted" text-anchor="middle">上图字段宽度为示意。图中没有三层路由。</text>
+</svg>

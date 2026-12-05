@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1072" viewBox="0 0 680 1072" role="img" aria-labelledby="title desc">
+<title id="title">三帧让交换机学会选择出口</title><desc id="desc">A、B、C 的 MAC 分别为 02:00:00:00:00:0a、02:00:00:00:00:0b、02:00:00:00:00:0c。三个端口处在同一 VLAN 且允许转发。初始 FDB 为空。A 发给 B，学习 A 到 p1，B 未知则向 p2、p3 泛洪。B 应用回复 A，学习 B 到 p2，并只向 p1 转发。A 再发给 B 时只向 p2 转发。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:21px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1052" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="44" class="heading" text-anchor="middle">三帧让交换机学会选择出口</text>
+<text x="340" y="76" class="small muted" text-anchor="middle">三个端口在同一 VLAN，且均允许转发。</text>
+<rect x="32" y="91" width="616" height="76" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="118" class="small" text-anchor="middle">MAC 简写（末字节分别为 0a、0b、0c）</text>
+<text x="340" y="149" class="small" text-anchor="middle">A：02:00:00:00:00:0a   B：…:0b   C：…:0c</text>
+<rect x="30" y="180" width="620" height="273" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="210" class="label" text-anchor="start">① A → B：交换机初始无 FDB 项</text>
+<text x="48" y="239" class="small muted" text-anchor="start">收到 p1 的单播帧，学习源 MAC，按目的 MAC 查表。</text>
+<rect x="48" y="271" width="106" height="72" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="101" y="300" class="small num green" text-anchor="middle">主机 A</text>
+<text x="101" y="325" class="small green" text-anchor="middle">…:0a</text>
+<rect x="248" y="269" width="167" height="118" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="331.5" y="299" class="label blue" text-anchor="middle">S1</text>
+<text x="331.5" y="328" class="tiny blue" text-anchor="middle">FDB（处理后）</text>
+<text x="331.5" y="353" class="small blue" text-anchor="middle">A → p1</text>
+<rect x="518" y="262" width="114" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="575" y="290" class="small num green" text-anchor="middle">主机 B</text>
+<text x="575" y="315" class="small green" text-anchor="middle">…:0b</text>
+<rect x="518" y="346" width="114" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="575" y="374" class="small num green" text-anchor="middle">主机 C</text>
+<text x="575" y="399" class="small green" text-anchor="middle">…:0c</text>
+<text x="200" y="297" class="small" text-anchor="middle">p1</text>
+<text x="466" y="286" class="small" text-anchor="middle">p2</text>
+<text x="466" y="373" class="small" text-anchor="middle">p3</text>
+<path d="M154 312 H245" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M415 303 H515" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M415 381 H515" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<text x="575" y="436" class="tiny amber" text-anchor="middle">C 正常过滤</text>
+<text x="48" y="436" class="small" text-anchor="start">B 未命中：向 p2、p3 泛洪</text>
+<rect x="30" y="463" width="620" height="273" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="493" class="label" text-anchor="start">② B → A：应用程序回复</text>
+<text x="48" y="522" class="small muted" text-anchor="start">B 发出新的 UDP 数据报，不是传输协议确认。</text>
+<rect x="48" y="554" width="106" height="72" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="101" y="583" class="small num green" text-anchor="middle">主机 A</text>
+<text x="101" y="608" class="small green" text-anchor="middle">…:0a</text>
+<rect x="248" y="552" width="167" height="118" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="331.5" y="582" class="label blue" text-anchor="middle">S1</text>
+<text x="331.5" y="611" class="tiny blue" text-anchor="middle">FDB（处理后）</text>
+<text x="331.5" y="636" class="small blue" text-anchor="middle">A → p1</text>
+<text x="331.5" y="661" class="small blue" text-anchor="middle">B → p2</text>
+<rect x="518" y="545" width="114" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="575" y="573" class="small num green" text-anchor="middle">主机 B</text>
+<text x="575" y="598" class="small green" text-anchor="middle">…:0b</text>
+<rect x="518" y="629" width="114" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="575" y="657" class="small num green" text-anchor="middle">主机 C</text>
+<text x="575" y="682" class="small green" text-anchor="middle">…:0c</text>
+<text x="200" y="580" class="small" text-anchor="middle">p1</text>
+<text x="466" y="569" class="small" text-anchor="middle">p2</text>
+<text x="466" y="656" class="small" text-anchor="middle">p3</text>
+<path d="M248 595 H157" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M518 586 H418" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M415 664 H518" fill="none" stroke="#627d98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<text x="48" y="719" class="small" text-anchor="start">A 命中：仅向 p1 转发</text>
+<rect x="30" y="746" width="620" height="273" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="776" class="label" text-anchor="start">③ A → B：发送下一帧</text>
+<text x="48" y="805" class="small muted" text-anchor="start">A、B 的 FDB 项尚未老化，也无端口状态变化。</text>
+<rect x="48" y="837" width="106" height="72" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="101" y="866" class="small num green" text-anchor="middle">主机 A</text>
+<text x="101" y="891" class="small green" text-anchor="middle">…:0a</text>
+<rect x="248" y="835" width="167" height="118" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="331.5" y="865" class="label blue" text-anchor="middle">S1</text>
+<text x="331.5" y="894" class="tiny blue" text-anchor="middle">FDB（处理后）</text>
+<text x="331.5" y="919" class="small blue" text-anchor="middle">A → p1</text>
+<text x="331.5" y="944" class="small blue" text-anchor="middle">B → p2</text>
+<rect x="518" y="828" width="114" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="575" y="856" class="small num green" text-anchor="middle">主机 B</text>
+<text x="575" y="881" class="small green" text-anchor="middle">…:0b</text>
+<rect x="518" y="912" width="114" height="70" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="575" y="940" class="small num green" text-anchor="middle">主机 C</text>
+<text x="575" y="965" class="small green" text-anchor="middle">…:0c</text>
+<text x="200" y="863" class="small" text-anchor="middle">p1</text>
+<text x="466" y="852" class="small" text-anchor="middle">p2</text>
+<text x="466" y="939" class="small" text-anchor="middle">p3</text>
+<path d="M154 878 H245" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M415 869 H515" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M415 947 H518" fill="none" stroke="#627d98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<text x="48" y="1002" class="small" text-anchor="start">B 命中：仅向 p2 转发</text>
+<text x="340" y="1049" class="small muted" text-anchor="middle">实线箭头：帧传输方向；灰虚线：此时无帧交付。</text>
+</svg>
