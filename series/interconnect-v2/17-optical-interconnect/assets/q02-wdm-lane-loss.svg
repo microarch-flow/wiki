@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img" aria-labelledby="title desc">
+<title id="title">L2 增加 1 dB 损耗，其他波长不必一起变化</title><desc id="desc">四个通道基线都是2dB，L2额外损耗1dB后总3dB，接收P0约0.0501mW、P1约0.501mW，OMA约0.451 mW。其它三路总2dB。</desc><defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#526d82"/></marker><radialGradient id="mode"><stop offset="0" stop-color="#047857" stop-opacity=".85"/><stop offset=".55" stop-color="#34d399" stop-opacity=".48"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient></defs>
+<rect x="10" y="10" width="900" height="450" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="460" y="43" text-anchor="middle" class="title">L2 增加 1 dB 损耗，其他波长不必一起变化</text>
+<text x="460" y="71" text-anchor="middle" class="detail">每个波长采用与 1311 nm 教学案例相同的发射功率；各自计算功率比例</text>
+<rect x="32" y="94" width="856" height="334" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="85" y="124" text-anchor="middle" class="heading">通道</text>
+<text x="252" y="124" text-anchor="middle" class="heading">外部损耗</text>
+<text x="473" y="124" text-anchor="middle" class="heading">P₀ / P₁ (mW)</text>
+<text x="769" y="124" text-anchor="middle" class="heading">OMA (mW)</text>
+<rect x="47" y="144" width="826" height="47" rx="6" fill="#ecf6f0" stroke="#99c9b6" />
+<text x="85" y="174" text-anchor="middle" class="heading" style="fill:#087a5d;">L0</text>
+<text x="242" y="174" text-anchor="middle" class="detail" style="fill:#087a5d;">2 dB</text>
+<text x="473" y="174" text-anchor="middle" class="detail" style="fill:#087a5d;">0.0631 / 0.631</text>
+<rect x="653" y="158" width="150" height="22" rx="4" fill="#a7dab9" stroke="none" />
+<text x="853" y="174" text-anchor="end" class="small" style="fill:#087a5d;">0.568</text>
+<rect x="47" y="200" width="826" height="47" rx="6" fill="#ecf6f0" stroke="#99c9b6" />
+<text x="85" y="230" text-anchor="middle" class="heading" style="fill:#087a5d;">L1</text>
+<text x="242" y="230" text-anchor="middle" class="detail" style="fill:#087a5d;">2 dB</text>
+<text x="473" y="230" text-anchor="middle" class="detail" style="fill:#087a5d;">0.0631 / 0.631</text>
+<rect x="653" y="214" width="150" height="22" rx="4" fill="#a7dab9" stroke="none" />
+<text x="853" y="230" text-anchor="end" class="small" style="fill:#087a5d;">0.568</text>
+<rect x="47" y="256" width="826" height="47" rx="6" fill="#fff3e8" stroke="#f3d2b5" />
+<text x="85" y="286" text-anchor="middle" class="heading" style="fill:#a64915;">L2</text>
+<text x="242" y="286" text-anchor="middle" class="detail" style="fill:#a64915;">2 + 1 = 3 dB</text>
+<text x="473" y="286" text-anchor="middle" class="detail" style="fill:#a64915;">0.0501 / 0.501</text>
+<rect x="653" y="270" width="119" height="22" rx="4" fill="#edbf97" stroke="none" />
+<text x="853" y="286" text-anchor="end" class="small" style="fill:#a64915;">0.451</text>
+<rect x="47" y="312" width="826" height="47" rx="6" fill="#ecf6f0" stroke="#99c9b6" />
+<text x="85" y="342" text-anchor="middle" class="heading" style="fill:#087a5d;">L3</text>
+<text x="242" y="342" text-anchor="middle" class="detail" style="fill:#087a5d;">2 dB</text>
+<text x="473" y="342" text-anchor="middle" class="detail" style="fill:#087a5d;">0.0631 / 0.631</text>
+<rect x="653" y="326" width="150" height="22" rx="4" fill="#a7dab9" stroke="none" />
+<text x="853" y="342" text-anchor="end" class="small" style="fill:#087a5d;">0.568</text>
+<text x="52" y="402" text-anchor="start" class="detail" style="fill:#a64915;">L2：额外的 1 dB 使功率乘以 10^(−1/10) ≈ 0.794。</text>
+<text x="460" y="452" text-anchor="middle" class="detail">光纤是共享的物理资源，但损耗、接收功率、判决及余量仍按波长核算。</text>
+</svg>

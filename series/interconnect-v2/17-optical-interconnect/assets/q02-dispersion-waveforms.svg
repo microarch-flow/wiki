@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="548" viewBox="0 0 920 548" role="img" aria-labelledby="title desc">
+<title id="title">功率降低与符号形状变差不是同一回事</title><desc id="desc">相同输入波形，只有平坦损耗时形状不变但功率下降，频率相关延迟造成展宽与码间干扰；波形为教学示意，并非2 km光纤的定量结果。</desc><defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#526d82"/></marker><radialGradient id="mode"><stop offset="0" stop-color="#047857" stop-opacity=".85"/><stop offset=".55" stop-color="#34d399" stop-opacity=".48"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient></defs>
+<rect x="10" y="10" width="900" height="528" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="460" y="43" text-anchor="middle" class="title">功率降低与符号形状变差不是同一回事</text>
+<text x="460" y="71" text-anchor="middle" class="detail">连续 0、1、0，每个符号 100 ps；接收时间轴已扣除共同传播延迟</text>
+<rect x="32" y="96" width="856" height="406" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+<path d="M254 128L254 465" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="254" y="487" text-anchor="middle" class="tiny" style="fill:#526d82;">0</text>
+<path d="M451 128L451 465" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="451" y="487" text-anchor="middle" class="tiny" style="fill:#526d82;">100</text>
+<path d="M648 128L648 465" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="648" y="487" text-anchor="middle" class="tiny" style="fill:#526d82;">200</text>
+<path d="M845 128L845 465" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="845" y="487" text-anchor="middle" class="tiny" style="fill:#526d82;">300 ps</text>
+<text x="352.5" y="117" text-anchor="middle" class="heading">0</text>
+<text x="549.5" y="117" text-anchor="middle" class="heading">1</text>
+<text x="746.5" y="117" text-anchor="middle" class="heading">0</text>
+<text x="52" y="167" text-anchor="start" class="heading" style="fill:#087a5d;">发送光功率</text>
+<text x="52" y="191" text-anchor="start" class="small" style="fill:#526d82;">理想 0、1、0</text>
+<path d="M254 215L845 215" fill="none" stroke="#526d82" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="243" y="219" text-anchor="end" class="tiny" style="fill:#526d82;">0</text>
+<text x="52" y="285" text-anchor="start" class="heading" style="fill:#087a5d;">只有平坦损耗</text>
+<text x="52" y="309" text-anchor="start" class="small" style="fill:#526d82;">形状保持、幅度降低</text>
+<path d="M254 333L845 333" fill="none" stroke="#526d82" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="243" y="337" text-anchor="end" class="tiny" style="fill:#526d82;">0</text>
+<text x="52" y="404" text-anchor="start" class="heading" style="fill:#6846a0;">含色散的接收</text>
+<text x="52" y="428" text-anchor="start" class="small" style="fill:#526d82;">脉冲展宽、邻近符号受影响</text>
+<path d="M254 452L845 452" fill="none" stroke="#526d82" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="243" y="456" text-anchor="end" class="tiny" style="fill:#526d82;">0</text>
+<path d="M254 207 H451 V135 H648 V207 H845" fill="none" stroke="#087a5d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 328 H451 V282.5 H648 V328 H845" fill="none" stroke="#087a5d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 447 C344 447 391 446 426 433 C461 418 486 400 531 397 C561 395 613 399 645 422 C679 442 725 447 845 447" fill="none" stroke="#6846a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425 434L376 402" fill="none" stroke="#6846a0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="374" y="398" text-anchor="end" class="tiny" style="fill:#6846a0;">尾部延伸</text>
+<path d="M678 440L711 407" fill="none" stroke="#6846a0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="713" y="403" text-anchor="start" class="tiny" style="fill:#6846a0;">相邻窗口干扰</text>
+<text x="460" y="529" text-anchor="middle" class="detail">波形仅为机理示意，不表示本文 2 km 损耗算例的实际色散。</text>
+</svg>

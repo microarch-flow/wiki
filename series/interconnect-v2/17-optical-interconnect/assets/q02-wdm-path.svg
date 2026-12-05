@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="541" viewBox="0 0 920 541" role="img" aria-labelledby="title desc">
+<title id="title">四个波长怎样共用一根单向光纤？</title><desc id="desc">四条独立光信号L0-L3分别使用1271、1291、1311、1331 nm，经MUX合波入同一光纤，接收端DEMUX分波到四只探测器；反方向若使用另一根纤则独立。</desc><defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#526d82"/></marker><radialGradient id="mode"><stop offset="0" stop-color="#047857" stop-opacity=".85"/><stop offset=".55" stop-color="#34d399" stop-opacity=".48"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient></defs>
+<rect x="10" y="10" width="900" height="521" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="460" y="43" text-anchor="middle" class="title">四个波长怎样共用一根单向光纤？</text>
+<text x="460" y="71" text-anchor="middle" class="detail">一个方向独立传输四路数据；波长决定复用器和解复用器实际分配的光路</text>
+<rect x="32" y="95" width="856" height="346" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="118" y="123" text-anchor="middle" class="heading">发射通道</text>
+<text x="802" y="123" text-anchor="middle" class="heading">探测器</text>
+<rect x="50" y="149" width="147" height="39" rx="7" fill="#ffffff" stroke="#24699b" />
+<text x="123" y="174" text-anchor="middle" class="small" style="fill:#24699b;">L0 · 1271 nm</text>
+<rect x="735" y="149" width="135" height="39" rx="7" fill="#ffffff" stroke="#24699b" />
+<text x="802" y="174" text-anchor="middle" class="small" style="fill:#24699b;">探测器 L0</text>
+<path d="M197 168L287 168" fill="none" stroke="#24699b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633 168L735 168" fill="none" stroke="#24699b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="50" y="215" width="147" height="39" rx="7" fill="#ffffff" stroke="#a64915" />
+<text x="123" y="240" text-anchor="middle" class="small" style="fill:#a64915;">L1 · 1291 nm</text>
+<rect x="735" y="215" width="135" height="39" rx="7" fill="#ffffff" stroke="#a64915" />
+<text x="802" y="240" text-anchor="middle" class="small" style="fill:#a64915;">探测器 L1</text>
+<path d="M197 234L287 234" fill="none" stroke="#a64915" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633 234L735 234" fill="none" stroke="#a64915" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="50" y="281" width="147" height="39" rx="7" fill="#ffffff" stroke="#087a5d" />
+<text x="123" y="306" text-anchor="middle" class="small" style="fill:#087a5d;">L2 · 1311 nm</text>
+<rect x="735" y="281" width="135" height="39" rx="7" fill="#ffffff" stroke="#087a5d" />
+<text x="802" y="306" text-anchor="middle" class="small" style="fill:#087a5d;">探测器 L2</text>
+<path d="M197 300L287 300" fill="none" stroke="#087a5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633 300L735 300" fill="none" stroke="#087a5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="50" y="347" width="147" height="39" rx="7" fill="#ffffff" stroke="#6846a0" />
+<text x="123" y="372" text-anchor="middle" class="small" style="fill:#6846a0;">L3 · 1331 nm</text>
+<rect x="735" y="347" width="135" height="39" rx="7" fill="#ffffff" stroke="#6846a0" />
+<text x="802" y="372" text-anchor="middle" class="small" style="fill:#6846a0;">探测器 L3</text>
+<path d="M197 366L287 366" fill="none" stroke="#6846a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633 366L735 366" fill="none" stroke="#6846a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="287" y="149" width="82" height="236" rx="9" fill="#e5f4ec" stroke="#99c9b6" />
+<text x="328" y="143" text-anchor="middle" class="heading" style="fill:#087a5d;">MUX</text>
+<rect x="551" y="149" width="82" height="236" rx="9" fill="#e5f4ec" stroke="#99c9b6" />
+<text x="592" y="143" text-anchor="middle" class="heading" style="fill:#087a5d;">DEMUX</text>
+<path d="M287 168L369 254" fill="none" stroke="#24699b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M551 254L633 168" fill="none" stroke="#24699b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287 234L369 262" fill="none" stroke="#a64915" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M551 262L633 234" fill="none" stroke="#a64915" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287 300L369 270" fill="none" stroke="#087a5d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M551 270L633 300" fill="none" stroke="#087a5d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287 366L369 278" fill="none" stroke="#6846a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M551 278L633 366" fill="none" stroke="#6846a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="369" y="241" width="182" height="47" rx="23" fill="#e2e8f0" stroke="#bccbd7" />
+<path d="M369 254L551 254" fill="none" stroke="#24699b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 262L551 262" fill="none" stroke="#a64915" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 270L551 270" fill="none" stroke="#087a5d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 278L551 278" fill="none" stroke="#6846a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460" y="221" text-anchor="middle" class="heading" style="fill:#087a5d;">共用光纤</text>
+<text x="460" y="324" text-anchor="middle" class="small">4 个独立波长</text>
+<path d="M50 414L870 414" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460" y="433" text-anchor="middle" class="tiny" style="fill:#526d82;">各颜色只表示不同波长，不是可见光的真实颜色。</text>
+<path d="M70 469L850 469" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="460" y="461" text-anchor="middle" class="small" style="fill:#087a5d;">A → B：四路单向光信号</text>
+<path d="M850 510L70 510" fill="none" stroke="#526d82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="460" y="503" text-anchor="middle" class="small">B → A：本例用另一根光纤，反向容量单独计算</text>
+</svg>

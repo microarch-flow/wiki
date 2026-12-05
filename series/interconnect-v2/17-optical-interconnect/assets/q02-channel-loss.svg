@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="518" viewBox="0 0 920 518" role="img" aria-labelledby="title desc">
+<title id="title">沿同一条外部光通道逐段核算损耗</title><desc id="desc">Tx光口到Rx光口：两只连接器各损耗0.6 dB，2公里光纤0.4 dB/km损耗0.8dB，总2dB，接收功率约0.0631与0.631毫瓦。</desc><defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}</style><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#526d82"/></marker><radialGradient id="mode"><stop offset="0" stop-color="#047857" stop-opacity=".85"/><stop offset=".55" stop-color="#34d399" stop-opacity=".48"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient></defs>
+<rect x="10" y="10" width="900" height="498" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="460" y="43" text-anchor="middle" class="title">沿同一条外部光通道逐段核算损耗</text>
+<text x="460" y="71" text-anchor="middle" class="detail">单方向、单波长 1311 nm；各段和功率均为教学假设</text>
+<rect x="32" y="95" width="856" height="232" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+<path d="M116 144L116 274" fill="none" stroke="#a64915" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="116" y="135" text-anchor="middle" class="heading" style="fill:#a64915;">Tx 光口</text>
+<circle cx="116" cy="187" r="6" fill="#a64915" stroke="none" stroke-width="1"/>
+<path d="M804 144L804 274" fill="none" stroke="#6846a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="804" y="135" text-anchor="middle" class="heading" style="fill:#6846a0;">Rx 光口</text>
+<circle cx="804" cy="187" r="6" fill="#6846a0" stroke="none" stroke-width="1"/>
+<rect x="178" y="151" width="132" height="72" rx="10" fill="#e5f4ec" stroke="#99c9b6" />
+<text x="244.0" y="182.0" text-anchor="middle" class="heading" style="fill:#087a5d;">连接器</text>
+<text x="244.0" y="206.0" text-anchor="middle" class="small">0.6 dB</text>
+<rect x="372" y="151" width="176" height="72" rx="10" fill="#e5f4ec" stroke="#99c9b6" />
+<text x="460.0" y="182.0" text-anchor="middle" class="heading" style="fill:#087a5d;">2 km 光纤</text>
+<text x="460.0" y="206.0" text-anchor="middle" class="small">0.4 dB/km</text>
+<rect x="610" y="151" width="132" height="72" rx="10" fill="#e5f4ec" stroke="#99c9b6" />
+<text x="676.0" y="182.0" text-anchor="middle" class="heading" style="fill:#087a5d;">连接器</text>
+<text x="676.0" y="206.0" text-anchor="middle" class="small">0.6 dB</text>
+<path d="M116 187L174 187" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M310 187L368 187" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M548 187L606 187" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M742 187L800 187" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="460" y="247" text-anchor="middle" class="detail" style="fill:#087a5d;">2 km × 0.4 dB/km = 0.8 dB</text>
+<text x="460" y="284" text-anchor="middle" class="heading">0.6 + 0.8 + 0.6 = 2.0 dB</text>
+<text x="460" y="307" text-anchor="middle" class="detail">线性功率传输比例 = 10^(−2/10) ≈ 0.631</text>
+<rect x="32" y="344" width="856" height="142" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="52" y="372" text-anchor="start" class="heading" style="fill:#a64915;">发射光口（Tx）</text>
+<text x="868" y="372" text-anchor="end" class="heading" style="fill:#6846a0;">接收光口（Rx）</text>
+<text x="52" y="402" text-anchor="start" class="detail" style="fill:#a64915;">P₀ = 0.100 mW</text>
+<text x="52" y="431" text-anchor="start" class="detail" style="fill:#a64915;">P₁ = 1.000 mW</text>
+<path d="M282 410L638 410" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="460" y="398" text-anchor="middle" class="small" style="fill:#087a5d;">两种功率都乘以 0.631</text>
+<text x="868" y="402" text-anchor="end" class="detail" style="fill:#6846a0;">P₀ ≈ 0.0631 mW</text>
+<text x="868" y="431" text-anchor="end" class="detail" style="fill:#6846a0;">P₁ ≈ 0.631 mW</text>
+<text x="460" y="465" text-anchor="middle" class="small">已经包含在 Tx 参考面内的器件损耗，不在外部区间再次扣减。</text>
+</svg>
