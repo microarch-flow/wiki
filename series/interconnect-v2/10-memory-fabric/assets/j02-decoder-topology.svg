@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="903" viewBox="0 0 800 903" role="img" aria-labelledby="title desc">
+  <title id="title">HDM 译码中的路由与端点地址转换</title>
+  <desc id="desc">示例是主机 H 直连内存设备 M。CPU 缓存未命中，从地址 0x20_0000_1000 发起内存访问。固件 CEDT/CFMWS 描述系统窗口 0x20_0000_0000 到 0x2F_FFFF_FFFF 及主机桥目标 HB0，Linux root decoder 是该窗口的软件表示，不是每次 Load 调用的对象。运行时系统地址译码到 HB0；HB0 的 routing decoder 决定目标 RP0，路由阶段保留 HPA；RP0 通过 CXL.mem 链路发送请求。设备 M 的 endpoint decoder 将 HPA 译成 DPA 0x1000，内存控制器再访问指定的 DRAM。控制寄存器窗口走独立的 CXL.io 地址译码与 BAR 资源路径，虽共享相同物理链路，但不是内存窗口。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="883" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">HDM Decoder：先找目标，再换成设备地址</text>
+  <rect x="28" y="73" width="744" height="100" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="400.0" y="101.0" text-anchor="middle" class="label muted">配置阶段 · CEDT／CFMWS → Linux root decoder</text>
+  <text x="400.0" y="130.0" text-anchor="middle" class="mono">窗口 0x20_0000_0000～0x2F_FFFF_FFFF；目标 HB0</text>
+  <text x="400.0" y="159.0" text-anchor="middle" class="small muted">描述系统地址窗口，不逐笔处理 Load</text>
+  <path d="M181 173V206" fill="none" stroke="#526d82" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted)" stroke-dasharray="7 5"/>
+  <text x="202" y="195" text-anchor="start" class="small muted">窗口配置关系</text>
+  <rect x="28" y="206" width="744" height="404" rx="12" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="44" y="239" text-anchor="start" class="heading blue">运行时：主机 H 的内存路径</text>
+  <rect x="44" y="254" width="468" height="80" rx="9" fill="#fff" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="278.0" y="286.5" text-anchor="middle" class="label blue">主机地址译码 → HB0</text>
+  <text x="278.0" y="315.5" text-anchor="middle" class="num blue">行 HPA 0x20_0000_1000</text>
+  <path d="M278 334V366" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <rect x="44" y="366" width="468" height="81" rx="9" fill="#fff" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="278.0" y="399.0" text-anchor="middle" class="label blue">HB0 · Routing Decoder</text>
+  <text x="278.0" y="428.0" text-anchor="middle" class="small blue">命中窗口，选择 RP0；HPA 保持不变</text>
+  <path d="M278 447V478" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <rect x="44" y="478" width="468" height="76" rx="9" fill="#fff" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="278.0" y="508.5" text-anchor="middle" class="label blue">RP0 · CXL.mem</text>
+  <text x="278.0" y="537.5" text-anchor="middle" class="small blue">请求地址仍是 HPA 0x20_0000_1000</text>
+  <rect x="530" y="254" width="226" height="104" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="643.0" y="284.0" text-anchor="middle" class="label amber">控制窗口</text>
+  <text x="643.0" y="313.0" text-anchor="middle" class="small amber">CXL.io／MMIO</text>
+  <text x="643.0" y="342.0" text-anchor="middle" class="small">主机 I/O 译码</text>
+  <path d="M643 358V478" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+  <rect x="530" y="478" width="226" height="76" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="643.0" y="508.5" text-anchor="middle" class="label amber">RP0 · CXL.io</text>
+  <text x="643.0" y="537.5" text-anchor="middle" class="small amber">I/O 事务</text>
+  <text x="460" y="592" text-anchor="middle" class="small muted">同一物理链路（两类逻辑请求）</text>
+  <rect x="28" y="628" width="744" height="224" rx="12" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="44" y="660" text-anchor="start" class="heading green">设备 M · Type 3</text>
+  <rect x="44" y="674" width="468" height="84" rx="9" fill="#fff" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="278.0" y="708.5" text-anchor="middle" class="label green">Endpoint Decoder · HPA → DPA</text>
+  <text x="278.0" y="737.5" text-anchor="middle" class="num green">0x20_0000_1000 → 0x1000</text>
+  <rect x="530" y="674" width="226" height="84" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="643.0" y="708.5" text-anchor="middle" class="label amber">BAR 资源</text>
+  <text x="643.0" y="737.5" text-anchor="middle" class="small amber">控制寄存器</text>
+  <path d="M278 554V674" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M643 554V674" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+  <path d="M278 758V783" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <rect x="44" y="783" width="468" height="53" rx="9" fill="#fff" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="278.0" y="816.5" text-anchor="middle" class="label green">内存控制器 → DRAM 行数据</text>
+  <text x="400" y="882" text-anchor="middle" class="small muted">单路映射且不采用地址规范化；虚线是配置关系，实线是访问路径。</text>
+</svg>
