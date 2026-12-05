@@ -242,7 +242,16 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "c07-forward-progress", "每个节点都在等待，为什么网络可能永远无法继续？",
             ("deadlock-four-packet-cycle.svg", "deadlock-routing-dependencies.svg",
              "deadlock-protocol-endpoint.svg", "deadlock-escape-vc.svg"),
-            ("c06-congestion-and-qos",),
+            ("c06-congestion-and-qos", "c08-deterministic-service"),
+        )
+
+    def test_deterministic_service_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "03-routing-and-flow-control", "路由、仲裁与流控",
+            "c08-deterministic-service", "固定路由为什么仍然不能保证固定传输时间？",
+            ("c08-fixed-route-contention.svg", "c08-tdm-slot-phases.svg",
+             "c08-admission-and-timing.svg"),
+            ("c07-forward-progress",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):

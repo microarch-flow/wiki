@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="654" viewBox="0 0 1280 654" role="img" aria-labelledby="title desc">
+<title id="title">准入间隔和积压影响时延上界</title><desc id="desc">时隙对齐，C 每4周期一次。无积压示例的最小就绪间隔为4周期，且三个包分别于E0、E4、E8沿后就绪，分别在E3、E7、E11到达。若在E0同时就绪两个包，源端两个槽，分别E3与E7到达，第二个包延迟7周期，超过无积压上界6周期。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1260" height="634" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="640" y="44" class="title" text-anchor="middle">有确定的预留时隙，为什么仍需限制请求进入速度？</text>
+<text x="640" y="75" class="note" text-anchor="middle">沿用相位对齐的周期 4 预留；一个请求为 1 Flit；就绪后最早下一沿发出</text>
+<text x="219" y="113" class="small gray" text-anchor="middle">E0</text>
+<text x="307" y="113" class="small gray" text-anchor="middle">E1</text>
+<text x="395" y="113" class="small gray" text-anchor="middle">E2</text>
+<text x="483" y="113" class="small gray" text-anchor="middle">E3</text>
+<text x="571" y="113" class="small gray" text-anchor="middle">E4</text>
+<text x="659" y="113" class="small gray" text-anchor="middle">E5</text>
+<text x="747" y="113" class="small gray" text-anchor="middle">E6</text>
+<text x="835" y="113" class="small gray" text-anchor="middle">E7</text>
+<text x="923" y="113" class="small gray" text-anchor="middle">E8</text>
+<text x="1011" y="113" class="small gray" text-anchor="middle">E9</text>
+<text x="1099" y="113" class="small gray" text-anchor="middle">E10</text>
+<text x="1187" y="113" class="small gray" text-anchor="middle">E11</text>
+<text x="30" y="151" class="small" text-anchor="start">预留链路</text>
+<rect x="180" y="127" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="219.0" y="151.5" class="small gray" text-anchor="middle">—</text>
+<rect x="268" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="307.0" y="151.5" class="small blue" text-anchor="middle">0→1</text>
+<rect x="356" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="395.0" y="151.5" class="small blue" text-anchor="middle">1→2</text>
+<rect x="444" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="483.0" y="151.5" class="small blue" text-anchor="middle">2→6</text>
+<rect x="532" y="127" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="571.0" y="151.5" class="small gray" text-anchor="middle">—</text>
+<rect x="620" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="659.0" y="151.5" class="small blue" text-anchor="middle">0→1</text>
+<rect x="708" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="747.0" y="151.5" class="small blue" text-anchor="middle">1→2</text>
+<rect x="796" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="835.0" y="151.5" class="small blue" text-anchor="middle">2→6</text>
+<rect x="884" y="127" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="923.0" y="151.5" class="small gray" text-anchor="middle">—</text>
+<rect x="972" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1011.0" y="151.5" class="small blue" text-anchor="middle">0→1</text>
+<rect x="1060" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1099.0" y="151.5" class="small blue" text-anchor="middle">1→2</text>
+<rect x="1148" y="127" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1187.0" y="151.5" class="small blue" text-anchor="middle">2→6</text>
+<rect x="29" y="181" width="1222" height="199" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="46" y="210" class="label" text-anchor="start">① 无积压：每隔 4 周期，在 E₀、E₄、E₈ 沿后就绪</text>
+<text x="1233" y="210" class="small green" text-anchor="end">每份请求延迟 3 周期</text>
+<text x="60" y="254" class="label" text-anchor="start">C1</text>
+<rect x="180" y="226" width="78" height="37" rx="8" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="219.0" y="250.5" class="small purple" text-anchor="middle">就绪</text>
+<rect x="268" y="226" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="307.0" y="250.5" class="small blue" text-anchor="middle">R1</text>
+<rect x="356" y="226" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="395.0" y="250.5" class="small blue" text-anchor="middle">R2</text>
+<rect x="444" y="226" width="78" height="37" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="483.0" y="250.5" class="small green" text-anchor="middle">R6</text>
+<rect x="441" y="224" width="84" height="41" rx="8" fill="none" stroke="#b66a18" stroke-width="2.1"/>
+<rect x="532" y="226" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="571.0" y="250.5" class="small gray" text-anchor="middle">—</text>
+<rect x="620" y="226" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="659.0" y="250.5" class="small gray" text-anchor="middle">—</text>
+<rect x="708" y="226" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="747.0" y="250.5" class="small gray" text-anchor="middle">—</text>
+<rect x="796" y="226" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="835.0" y="250.5" class="small gray" text-anchor="middle">—</text>
+<rect x="884" y="226" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="923.0" y="250.5" class="small gray" text-anchor="middle">—</text>
+<rect x="972" y="226" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1011.0" y="250.5" class="small gray" text-anchor="middle">—</text>
+<rect x="1060" y="226" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1099.0" y="250.5" class="small gray" text-anchor="middle">—</text>
+<rect x="1148" y="226" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1187.0" y="250.5" class="small gray" text-anchor="middle">—</text>
+<text x="115" y="252" class="tiny gray" text-anchor="middle">3 周期</text>
+<text x="60" y="301" class="label" text-anchor="start">C2</text>
+<rect x="180" y="273" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="219.0" y="297.5" class="small gray" text-anchor="middle">—</text>
+<rect x="268" y="273" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="307.0" y="297.5" class="small gray" text-anchor="middle">—</text>
+<rect x="356" y="273" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="395.0" y="297.5" class="small gray" text-anchor="middle">—</text>
+<rect x="444" y="273" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="483.0" y="297.5" class="small gray" text-anchor="middle">—</text>
+<rect x="532" y="273" width="78" height="37" rx="8" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="571.0" y="297.5" class="small purple" text-anchor="middle">就绪</text>
+<rect x="620" y="273" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="659.0" y="297.5" class="small blue" text-anchor="middle">R1</text>
+<rect x="708" y="273" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="747.0" y="297.5" class="small blue" text-anchor="middle">R2</text>
+<rect x="796" y="273" width="78" height="37" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="835.0" y="297.5" class="small green" text-anchor="middle">R6</text>
+<rect x="793" y="271" width="84" height="41" rx="8" fill="none" stroke="#b66a18" stroke-width="2.1"/>
+<rect x="884" y="273" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="923.0" y="297.5" class="small gray" text-anchor="middle">—</text>
+<rect x="972" y="273" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1011.0" y="297.5" class="small gray" text-anchor="middle">—</text>
+<rect x="1060" y="273" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1099.0" y="297.5" class="small gray" text-anchor="middle">—</text>
+<rect x="1148" y="273" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1187.0" y="297.5" class="small gray" text-anchor="middle">—</text>
+<text x="115" y="299" class="tiny gray" text-anchor="middle">3 周期</text>
+<text x="60" y="348" class="label" text-anchor="start">C3</text>
+<rect x="180" y="320" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="219.0" y="344.5" class="small gray" text-anchor="middle">—</text>
+<rect x="268" y="320" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="307.0" y="344.5" class="small gray" text-anchor="middle">—</text>
+<rect x="356" y="320" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="395.0" y="344.5" class="small gray" text-anchor="middle">—</text>
+<rect x="444" y="320" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="483.0" y="344.5" class="small gray" text-anchor="middle">—</text>
+<rect x="532" y="320" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="571.0" y="344.5" class="small gray" text-anchor="middle">—</text>
+<rect x="620" y="320" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="659.0" y="344.5" class="small gray" text-anchor="middle">—</text>
+<rect x="708" y="320" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="747.0" y="344.5" class="small gray" text-anchor="middle">—</text>
+<rect x="796" y="320" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="835.0" y="344.5" class="small gray" text-anchor="middle">—</text>
+<rect x="884" y="320" width="78" height="37" rx="8" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="923.0" y="344.5" class="small purple" text-anchor="middle">就绪</text>
+<rect x="972" y="320" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1011.0" y="344.5" class="small blue" text-anchor="middle">R1</text>
+<rect x="1060" y="320" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1099.0" y="344.5" class="small blue" text-anchor="middle">R2</text>
+<rect x="1148" y="320" width="78" height="37" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="1187.0" y="344.5" class="small green" text-anchor="middle">R6</text>
+<rect x="1145" y="318" width="84" height="41" rx="8" fill="none" stroke="#b66a18" stroke-width="2.1"/>
+<text x="115" y="346" class="tiny gray" text-anchor="middle">3 周期</text>
+<rect x="29" y="397" width="1222" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="46" y="426" class="label" text-anchor="start">② 一次来了两份：两个源槽在 E₀ 同时就绪</text>
+<text x="1233" y="426" class="small orange" text-anchor="end">第二份请求延迟 7 周期</text>
+<text x="60" y="470" class="label" text-anchor="start">C1</text>
+<rect x="180" y="442" width="78" height="37" rx="8" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="219.0" y="466.5" class="small purple" text-anchor="middle">就绪</text>
+<rect x="268" y="442" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="307.0" y="466.5" class="small blue" text-anchor="middle">R1</text>
+<rect x="356" y="442" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="395.0" y="466.5" class="small blue" text-anchor="middle">R2</text>
+<rect x="444" y="442" width="78" height="37" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="483.0" y="466.5" class="small green" text-anchor="middle">R6</text>
+<rect x="441" y="440" width="84" height="41" rx="8" fill="none" stroke="#b66a18" stroke-width="2.1"/>
+<rect x="532" y="442" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="571.0" y="466.5" class="small gray" text-anchor="middle">—</text>
+<rect x="620" y="442" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="659.0" y="466.5" class="small gray" text-anchor="middle">—</text>
+<rect x="708" y="442" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="747.0" y="466.5" class="small gray" text-anchor="middle">—</text>
+<rect x="796" y="442" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="835.0" y="466.5" class="small gray" text-anchor="middle">—</text>
+<rect x="884" y="442" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="923.0" y="466.5" class="small gray" text-anchor="middle">—</text>
+<rect x="972" y="442" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1011.0" y="466.5" class="small gray" text-anchor="middle">—</text>
+<rect x="1060" y="442" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1099.0" y="466.5" class="small gray" text-anchor="middle">—</text>
+<rect x="1148" y="442" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1187.0" y="466.5" class="small gray" text-anchor="middle">—</text>
+<text x="115" y="468" class="tiny gray" text-anchor="middle">3 周期</text>
+<text x="60" y="517" class="label" text-anchor="start">C2</text>
+<rect x="180" y="489" width="78" height="37" rx="8" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="219.0" y="513.5" class="small purple" text-anchor="middle">就绪</text>
+<rect x="268" y="489" width="78" height="37" rx="8" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="307.0" y="513.5" class="small orange" text-anchor="middle">等</text>
+<rect x="356" y="489" width="78" height="37" rx="8" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="395.0" y="513.5" class="small orange" text-anchor="middle">等</text>
+<rect x="444" y="489" width="78" height="37" rx="8" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="483.0" y="513.5" class="small orange" text-anchor="middle">等</text>
+<rect x="532" y="489" width="78" height="37" rx="8" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="571.0" y="513.5" class="small orange" text-anchor="middle">等</text>
+<rect x="620" y="489" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="659.0" y="513.5" class="small blue" text-anchor="middle">R1</text>
+<rect x="708" y="489" width="78" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="747.0" y="513.5" class="small blue" text-anchor="middle">R2</text>
+<rect x="796" y="489" width="78" height="37" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="835.0" y="513.5" class="small green" text-anchor="middle">R6</text>
+<rect x="793" y="487" width="84" height="41" rx="8" fill="none" stroke="#b66a18" stroke-width="2.1"/>
+<rect x="884" y="489" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="923.0" y="513.5" class="small gray" text-anchor="middle">—</text>
+<rect x="972" y="489" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1011.0" y="513.5" class="small gray" text-anchor="middle">—</text>
+<rect x="1060" y="489" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1099.0" y="513.5" class="small gray" text-anchor="middle">—</text>
+<rect x="1148" y="489" width="78" height="37" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1187.0" y="513.5" class="small gray" text-anchor="middle">—</text>
+<text x="115" y="515" class="tiny orange" text-anchor="middle">7 周期</text>
+<text x="640" y="580" class="small gray" text-anchor="middle">0→1、1→2、2→6 分别代表 R0→R1、R1→R2、R2→R6 的预留时隙；格内为就绪、等待或实际收到的位置。</text>
+<text x="640" y="609" class="note" text-anchor="middle">无积压时任意相位就绪，首跳最多等 4 周期，再用 2 周期到达，界为 6 周期。</text>
+<text x="640" y="635" class="note orange" text-anchor="middle">两份同时就绪时，C2 还要等待 C1 使用源端时隙，E₇ − E₀ = 7 &gt; 6；已超出无积压前提。</text>
+</svg>
