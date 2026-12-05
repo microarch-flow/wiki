@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="604" viewBox="0 0 820 604" role="img" aria-labelledby="title desc">
+<title id="title">从生产者写入到消费者执行</title><desc id="desc">B 写入 4 KiB 后按实际系统的同步规则发布，使 A 获得本轮就绪、正确的顺序与可见性条件。A 发起读，等待完整成功响应和本地结果可用后，解除计算依赖并执行计算。写接纳、数据到达不等于跨设备消费可用。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="804" height="588" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="410" y="44" text-anchor="middle" class="title">从 B 写入数据，到 A 可以开始计算</text>
+<rect x="25" y="68" width="770" height="230" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="96" text-anchor="start" class="heading">生产与发布：先建立跨卡依赖</text>
+<rect x="55" y="122" width="205" height="110" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="157.5" y="147" text-anchor="middle" class="label green">B 写缓冲区</text>
+<text x="157.5" y="172" text-anchor="middle" class="small">生产者写入 4 KiB</text>
+<text x="157.5" y="196" text-anchor="middle" class="small">尚未发布本轮就绪</text>
+<rect x="307" y="122" width="205" height="110" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="409.5" y="147" text-anchor="middle" class="label amber">发布 / 同步</text>
+<text x="409.5" y="172" text-anchor="middle" class="small">满足规定的顺序</text>
+<text x="409.5" y="196" text-anchor="middle" class="small">和可见性条件</text>
+<rect x="560" y="122" width="205" height="110" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="662.5" y="147" text-anchor="middle" class="label blue">A 获得就绪</text>
+<text x="662.5" y="172" text-anchor="middle" class="small">按约定同步</text>
+<text x="662.5" y="196" text-anchor="middle" class="small">可以发起远端读</text>
+<path d="M260 177H307" stroke="#a45f0a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M512 177H560" stroke="#a45f0a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="410" y="269" text-anchor="middle" class="small muted">仅到达 B 的某个缓冲区、或接口接纳写请求，并不足以证明 A 可读到新值。</text>
+<rect x="25" y="318" width="770" height="233" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="347" text-anchor="start" class="heading">读取与消费：再解除本地计算依赖</text>
+<rect x="55" y="375" width="205" height="110" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="157.5" y="400" text-anchor="middle" class="label blue">A 远端读取</text>
+<text x="157.5" y="425" text-anchor="middle" class="small">请求发往 B</text>
+<text x="157.5" y="449" text-anchor="middle" class="small">响应逐步返回</text>
+<rect x="307" y="375" width="205" height="110" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="409.5" y="400" text-anchor="middle" class="label blue">完整响应 / 落地</text>
+<text x="409.5" y="425" text-anchor="middle" class="small">匹配事务、成功</text>
+<text x="409.5" y="449" text-anchor="middle" class="small">结果在本地可用</text>
+<rect x="560" y="375" width="205" height="110" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="662.5" y="400" text-anchor="middle" class="label green">A 执行计算</text>
+<text x="662.5" y="425" text-anchor="middle" class="small">依赖状态满足</text>
+<text x="662.5" y="449" text-anchor="middle" class="small">消费完整结果</text>
+<path d="M260 430H307" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M512 430H560" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M765 177H782V307H42V430H55" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<text x="410" y="531" text-anchor="middle" class="small muted">读的事务响应完成，不代表所有后续计算已执行，也不能跳过本地结果可用条件。</text>
+<text x="410" y="581" text-anchor="middle" class="tiny muted">箭头仅表示所示教学模型中的必要先后关系，不表示固定耗时。</text>
+
+</svg>

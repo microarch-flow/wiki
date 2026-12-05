@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+<title id="title">远端读请求与返回路径</title><desc id="desc">A 发起 256 B 读取。A 到 B 的读请求假设为 16 B，B 将请求验权后读取存储器，B 到 A 的响应共 272 B（16 B 假想头部与有效的 256 B 数据）。A 匹配事务并收齐。不同方向可分别计量，不表示实际协议包格式。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="884" height="424" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="44" text-anchor="middle" class="title">一次 256 B 远端读取：请求和响应各走哪个方向？</text>
+<rect x="30" y="76" width="225" height="292" rx="10" fill="#fff" stroke="#9ebcda"/>
+<rect x="645" y="76" width="225" height="292" rx="10" fill="#fff" stroke="#82c4ab"/>
+<text x="142" y="106" text-anchor="middle" class="heading blue">加速器 A</text>
+<text x="758" y="106" text-anchor="middle" class="heading green">加速器 B</text>
+<rect x="47" y="130" width="190" height="77" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="142.0" y="155" text-anchor="middle" class="label blue">访存发起端</text>
+<text x="142.0" y="180" text-anchor="middle" class="small">读 256 B</text>
+<rect x="663" y="130" width="190" height="77" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="758.0" y="155" text-anchor="middle" class="label green">远端访问端</text>
+<text x="758.0" y="180" text-anchor="middle" class="small">验权、访问存储</text>
+<path d="M237 167H663" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="450" y="151" text-anchor="middle" class="label blue">A → B：16 B 读请求（假设）</text>
+<text x="450" y="188" text-anchor="middle" class="small muted">地址、大小、事务标识等语义</text>
+<path d="M757 207V237" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="663" y="237" width="190" height="103" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="758.0" y="262" text-anchor="middle" class="label green">B 的返回端</text>
+<text x="758.0" y="287" text-anchor="middle" class="small">读出首段 256 B</text>
+<text x="758.0" y="311" text-anchor="middle" class="small">构造响应</text>
+<rect x="47" y="237" width="190" height="103" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="142.0" y="262" text-anchor="middle" class="label blue">A 的接收端</text>
+<text x="142.0" y="287" text-anchor="middle" class="small">匹配未完成的读取</text>
+<text x="142.0" y="311" text-anchor="middle" class="small">收齐响应数据</text>
+<path d="M663 280H237" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="450" y="263" text-anchor="middle" class="label green">B → A：16 B 响应头 + 256 B 数据</text>
+<text x="450" y="302" text-anchor="middle" class="small muted">返回数据与成功状态（假设）</text>
+<text x="450" y="394" text-anchor="middle" class="small muted">蓝、绿箭头是逻辑方向；两向可用带宽需分别统计。</text>
+<text x="450" y="419" text-anchor="middle" class="tiny muted">字段与字节数仅为教学模型，不含编码、链路管理及重传等额外开销。</text>
+
+</svg>

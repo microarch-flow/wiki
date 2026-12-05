@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+<title id="title">主机中转与加速器直接读对照</title><desc id="desc">两颗加速器 A 和 B。左侧先将 B 的 4 KiB 搬入主机中转缓冲，再搬入 A。右侧 A 经直接链路请求 B，B 经相反方向返回 4 KiB 有效载荷，主机仍可参与管理和任务提交。图中省略控制流、包头、可能的其他物理跳数等。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="884" height="424" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="44" text-anchor="middle" class="title">同一份 4 KiB 数据怎样由 B 到达 A？</text>
+<rect x="28" y="66" width="412" height="326" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="460" y="66" width="412" height="326" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="46" y="96" text-anchor="start" class="heading amber">经主机内存中转</text>
+<text x="478" y="96" text-anchor="start" class="heading green">直接互连</text>
+<rect x="46" y="259" width="134" height="71" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="113.0" y="284" text-anchor="middle" class="label green">加速器 A</text>
+<text x="113.0" y="309" text-anchor="middle" class="small">目标内存</text>
+<rect x="288" y="259" width="134" height="71" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="355.0" y="284" text-anchor="middle" class="label green">加速器 B</text>
+<text x="355.0" y="309" text-anchor="middle" class="small">源缓冲区</text>
+<rect x="478" y="259" width="134" height="71" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="545.0" y="284" text-anchor="middle" class="label green">加速器 A</text>
+<text x="545.0" y="309" text-anchor="middle" class="small">目标内存</text>
+<rect x="720" y="259" width="134" height="71" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="787.0" y="284" text-anchor="middle" class="label green">加速器 B</text>
+<text x="787.0" y="309" text-anchor="middle" class="small">源缓冲区</text>
+<rect x="160" y="127" width="150" height="82" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="235.0" y="152" text-anchor="middle" class="label amber">主机 H</text>
+<text x="235.0" y="177" text-anchor="middle" class="small">中转缓冲区</text>
+<path d="M355 259V168H310" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="388" y="220" text-anchor="middle" class="label green">4 KiB</text>
+<path d="M160 168H113V259" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="80" y="218" text-anchor="middle" class="label green">4 KiB</text>
+<text x="234" y="357" text-anchor="middle" class="small">有效载荷经过两次接口传输</text>
+<text x="666" y="357" text-anchor="middle" class="small">有效载荷经过一次直接链路</text>
+<rect x="591" y="127" width="150" height="82" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="666.0" y="152" text-anchor="middle" class="label muted">主机 H</text>
+<text x="666.0" y="177" text-anchor="middle" class="small">管理与任务提交</text>
+<path d="M639 209V225H545V259" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M694 209V225H805V259" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M612 282H718" stroke="#145b9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M720 305H612" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="666" y="268" text-anchor="middle" class="tiny blue">请求</text>
+<text x="666" y="326" text-anchor="middle" class="tiny green">4 KiB</text>
+<text x="450" y="418" text-anchor="middle" class="small muted">绿色：有效载荷方向；蓝色：读请求方向；灰色虚线：主机接口（非本次数据路径）。</text>
+
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="528" viewBox="0 0 900 528" role="img" aria-labelledby="title desc">
+<title id="title">对端地址映射与访问权限</title><desc id="desc">A 访问虚拟地址 0x8000000c，通过 A 侧远端映射定位到 B 的地址 0x200c，区内偏移 12 B。请求携带必要访问上下文。B 检查来源、权限和范围后访问本地缓冲区。示意不规定真实协议的报文编码或翻译责任。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="884" height="512" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="43" text-anchor="middle" class="title">同一个远端缓冲区，经过两侧不同的地址解释</text>
+<rect x="30" y="72" width="355" height="400" rx="10" fill="#fff" stroke="#9ebcda"/>
+<rect x="515" y="72" width="355" height="400" rx="10" fill="#fff" stroke="#82c4ab"/>
+<text x="50" y="104" text-anchor="start" class="heading blue">加速器 A · 请求端</text>
+<text x="535" y="104" text-anchor="start" class="heading green">加速器 B · 服务端</text>
+<rect x="51" y="125" width="312" height="79" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="207.0" y="150" text-anchor="middle" class="label blue">A 发起访问</text>
+<text x="207.0" y="175" text-anchor="middle" class="small">VA 0x8000_000c</text>
+<path d="M207 204V238" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="51" y="238" width="312" height="105" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="207.0" y="263" text-anchor="middle" class="label blue">A 侧远端映射</text>
+<text x="207.0" y="288" text-anchor="middle" class="small">目标 B，地址 0x200c</text>
+<text x="207.0" y="312" text-anchor="middle" class="small">偏移 12 B，范围 4 KiB</text>
+<path d="M363 291H537" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="450" y="271" text-anchor="middle" class="label blue">跨卡请求</text>
+<text x="450" y="319" text-anchor="middle" class="tiny muted">携带访问上下文</text>
+<rect x="537" y="238" width="312" height="105" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="693.0" y="263" text-anchor="middle" class="label amber">B 侧访问检查</text>
+<text x="693.0" y="288" text-anchor="middle" class="small">请求来源 A、读权限</text>
+<text x="693.0" y="312" text-anchor="middle" class="small">范围及目标地址合法性</text>
+<path d="M693 343V376" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="537" y="376" width="312" height="73" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="693.0" y="401" text-anchor="middle" class="label green">B 的本地存储</text>
+<text x="693.0" y="426" text-anchor="middle" class="small">0x200c · 读取 4 B</text>
+<text x="207" y="385" text-anchor="middle" class="num">0x8000_0000 – 0x8000_0FFF</text>
+<text x="207" y="410" text-anchor="middle" class="small muted">A 可访问的虚拟地址范围</text>
+<text x="450" y="506" text-anchor="middle" class="small muted">教学映射：A、B 各自可有地址空间；目的地址怎样编码与翻译由具体实现决定。</text>
+
+</svg>
