@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="907" viewBox="0 0 800 907" role="img" aria-labelledby="title desc">
+  <title id="title">动态容量窗口大小不变，实际授予的区段容量增加</title>
+  <desc id="desc">一个独立DCD配置提前建立64GiB地址译码窗口。最初只有前32GiB extent已分配并接受、可用，余下32未授予。FM或设备按照动态容量协议提出增加16GiB的extent；设备发容量事件，主机接受并完成必要映射或内存上线后，这48GiB才能用于应用。最后16GiB仍未授予，不可因地址译码窗口已存在就当作合法分配内存。回收需要另外的退出和释放过程。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="887" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">地址窗口不变，授予的实际容量可以变化</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">独立的动态容量设备（DCD）配置 · 预配置 64 GiB 窗口</text>
+  <rect x="28" y="102" width="744" height="177" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="134" text-anchor="start" class="heading muted">开始：32 GiB 已授予，32 GiB 尚未授予</text>
+  <rect x="44" y="156" width="356.0" height="78" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="222.0" y="202.0" text-anchor="middle" class="label blue">已授予 32 GiB</text>
+  <rect x="400.0" y="156" width="356.0" height="78" rx="4" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="578.0" y="202.0" text-anchor="middle" class="label muted">未授予 32 GiB</text>
+  <text x="44" y="263" text-anchor="start" class="mono muted">0</text>
+  <text x="400" y="263" text-anchor="middle" class="mono muted">32 GiB</text>
+  <text x="756" y="263" text-anchor="end" class="mono muted">64 GiB</text>
+  <rect x="28" y="297" width="744" height="327" rx="12" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="44" y="329" text-anchor="start" class="heading green">增加 16 GiB：管理事件与主机接入</text>
+  <rect x="44" y="351" width="220" height="72" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="154.0" y="379.5" text-anchor="middle" class="label muted">Fabric Manager</text>
+  <text x="154.0" y="408.5" text-anchor="middle" class="small muted">决定增加容量</text>
+  <rect x="290" y="351" width="220" height="72" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="400.0" y="379.5" text-anchor="middle" class="label green">DCD</text>
+  <text x="400.0" y="408.5" text-anchor="middle" class="small">选定 16 GiB extent</text>
+  <rect x="536" y="351" width="220" height="72" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="646.0" y="379.5" text-anchor="middle" class="label blue">主机 H0</text>
+  <text x="646.0" y="408.5" text-anchor="middle" class="small">接收容量事件</text>
+  <path d="M264 388H290" fill="none" stroke="#526d82" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted)" stroke-dasharray="7 5"/>
+  <path d="M510 388H536" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="400" y="455" text-anchor="middle" class="small muted">按设备和协议支持的容量粒度授予区段</text>
+  <rect x="44" y="481" width="346" height="92" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="519.5" text-anchor="middle" class="label blue">主机确认／接受区段</text>
+  <text x="217.0" y="548.5" text-anchor="middle" class="small muted">完成必要映射与接入</text>
+  <rect x="410" y="481" width="346" height="92" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="583.0" y="519.5" text-anchor="middle" class="label green">操作系统完成上线</text>
+  <text x="583.0" y="548.5" text-anchor="middle" class="small muted">该容量才能由应用使用</text>
+  <path d="M646 423V469H217V481" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M390 527H410" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="400" y="604" text-anchor="middle" class="small muted">事件到达不等于物理页已经上线；各阶段有各自的成功条件。</text>
+  <rect x="28" y="644" width="744" height="200" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="676" text-anchor="start" class="heading muted">结束：总授予 48 GiB，窗口仍是 64 GiB</text>
+  <rect x="44" y="702" width="356.0" height="84" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="222.0" y="751.0" text-anchor="middle" class="label blue">原 32 GiB</text>
+  <rect x="400.0" y="702" width="178.0" height="84" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="489.0" y="751.0" text-anchor="middle" class="label green">新增 16</text>
+  <rect x="578.0" y="702" width="178.0" height="84" rx="4" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="667.0" y="751.0" text-anchor="middle" class="label muted">未授予 16</text>
+  <text x="44" y="818" text-anchor="start" class="mono muted">0</text>
+  <text x="400" y="818" text-anchor="middle" class="mono muted">32</text>
+  <text x="578" y="818" text-anchor="middle" class="mono muted">48</text>
+  <text x="756" y="818" text-anchor="end" class="mono muted">64 GiB</text>
+  <text x="400" y="875" text-anchor="middle" class="small muted">未授予的 16 GiB 不是可用主存；回收需另外保证安全退出。</text>
+</svg>

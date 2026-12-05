@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="784" viewBox="0 0 800 784" role="img" aria-labelledby="title desc">
+  <title id="title">HPA 与 DPA 数值相同并不说明两个主机访问同一物理位置</title>
+  <desc id="desc">H0与H1分别具有独立HPA空间。H0 HPA 0x20_0000_1008经VCS0到M0 SLD的DPA0x1008，值x=42。H1相同HPA经VCS1和LD-ID1到不同物理设备M1的LD1 DPA空间，同样数值0x1008，值z=77。H0另有M1.LD0的独立32GiB HPA窗口0x30_0000_0000到0x37_FFFF_FFFF，DPA从0开始；H1 M1.LD1窗口0x20_0000_0000到0x27_FFFF_FFFF，其DPA也从0开始，各逻辑设备DPA的同值地址属于不同资源。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="764" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">两台主机使用相同 HPA，数据仍可完全不同</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">这里仍是 CXL 2.0 的独占容量分配，并非共享数据。</text>
+  <rect x="28" y="104" width="356" height="296" rx="12" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="44" y="136" text-anchor="start" class="heading blue">主机 H0 的地址域</text>
+  <rect x="416" y="104" width="356" height="296" rx="12" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="432" y="136" text-anchor="start" class="heading purple">主机 H1 的地址域</text>
+  <rect x="44" y="151" width="324" height="89" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="206.0" y="188.0" text-anchor="middle" class="num blue">HPA 0x20_0000_1008</text>
+  <text x="206.0" y="217.0" text-anchor="middle" class="label blue">VCS0 → M0</text>
+  <rect x="432" y="151" width="324" height="89" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="594.0" y="188.0" text-anchor="middle" class="num purple">HPA 0x20_0000_1008</text>
+  <text x="594.0" y="217.0" text-anchor="middle" class="label purple">VCS1 → M1 · LD-ID 1</text>
+  <path d="M206 240V272" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M594 240V272" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <rect x="44" y="272" width="324" height="111" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="206.0" y="305.5" text-anchor="middle" class="label blue">M0（SLD）内的 DPA</text>
+  <text x="206.0" y="334.5" text-anchor="middle" class="num">0x1008</text>
+  <text x="206.0" y="363.5" text-anchor="middle" class="label green">x = 42</text>
+  <rect x="432" y="272" width="324" height="111" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="594.0" y="305.5" text-anchor="middle" class="label purple">M1.LD1 的 DPA 空间</text>
+  <text x="594.0" y="334.5" text-anchor="middle" class="num">0x1008</text>
+  <text x="594.0" y="363.5" text-anchor="middle" class="label green">z = 77</text>
+  <rect x="28" y="419" width="744" height="285" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="451" text-anchor="start" class="heading muted">M1 各 LD 有独立地址与独占容量</text>
+  <rect x="44" y="470" width="712" height="62" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="400.0" y="508.0" text-anchor="middle" class="mono blue">H0 · LD0 HPA 0x30_0000_0000～0x37_FFFF_FFFF</text>
+  <rect x="44" y="548" width="712" height="62" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="400.0" y="586.0" text-anchor="middle" class="mono purple">H1 · LD1 HPA 0x20_0000_0000～0x27_FFFF_FFFF</text>
+  <rect x="44" y="626" width="346" height="55" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="660.5" text-anchor="middle" class="label blue">LD0 · DPA 从 0 开始</text>
+  <rect x="410" y="626" width="346" height="55" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="583.0" y="660.5" text-anchor="middle" class="label purple">LD1 · DPA 从 0 开始</text>
+  <text x="400" y="739" text-anchor="middle" class="small muted">地址必须结合主机域、目标设备和 LD 才能确定数据。</text>
+  <text x="400" y="765" text-anchor="middle" class="small muted">DPA 同值只是设备各自的编号，不能推断是同一物理字节。</text>
+</svg>

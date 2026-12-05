@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="874" viewBox="0 0 800 874" role="img" aria-labelledby="title desc">
+  <title id="title">池容量不变，分配粒度改变可以让各主机拿到需要的容量</title>
+  <desc id="desc">H0与H1各有64GiB本地DRAM，现需额外96GiB、32GiB。扩展池M0、M1各64GiB，共128GiB。传统SLD各整块给一个主机，H0只分64GiB缺32GiB，H1分64GiB实际只需要32GiB，另32GiB未使用但已归H1。第二种独立配置M0为SLD64GiB给H0，M1是MLD64GiB，LD0和LD1各32GiB，LD0给H0，LD1给H1，于是H0扩展96GiB，H1扩展32GiB，物理池仍128GiB。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="854" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">相同的128 GiB，容量分配粒度不同</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">H0、H1 各自有 64 GiB 本地 DRAM；这里只比较额外需求。</text>
+  <rect x="28" y="102" width="356" height="78" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="206.0" y="133.5" text-anchor="middle" class="label blue">主机 H0</text>
+  <text x="206.0" y="162.5" text-anchor="middle" class="num blue">需要额外 96 GiB</text>
+  <rect x="416" y="102" width="356" height="78" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="594.0" y="133.5" text-anchor="middle" class="label purple">主机 H1</text>
+  <text x="594.0" y="162.5" text-anchor="middle" class="num purple">需要额外 32 GiB</text>
+  <rect x="28" y="200" width="744" height="280" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="232" text-anchor="start" class="heading muted">配置一：SLD，每块设备整体归一个主机</text>
+  <text x="44" y="265" text-anchor="start" class="label blue">M0（64 GiB）→ H0</text>
+  <text x="416" y="265" text-anchor="start" class="label purple">M1（64 GiB）→ H1</text>
+  <rect x="44" y="282" width="346" height="67" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="322.5" text-anchor="middle" class="label blue">使用 64 GiB</text>
+  <rect x="410" y="282" width="173.0" height="67" rx="4" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="496.5" y="322.5" text-anchor="middle" class="label purple">32 GiB</text>
+  <rect x="583.0" y="282" width="173.0" height="67" rx="4" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="669.5" y="322.5" text-anchor="middle" class="label amber">闲 32 GiB</text>
+  <rect x="44" y="368" width="346" height="80" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="217.0" y="400.5" text-anchor="middle" class="label amber">H0 缺少 32 GiB</text>
+  <text x="217.0" y="429.5" text-anchor="middle" class="small muted">另一主机的闲容量不归 H0</text>
+  <rect x="410" y="368" width="346" height="80" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="583.0" y="400.5" text-anchor="middle" class="label purple">H1 已分配 64 GiB</text>
+  <text x="583.0" y="429.5" text-anchor="middle" class="small muted">实际只需要 32 GiB</text>
+  <rect x="28" y="500" width="744" height="301" rx="12" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="44" y="532" text-anchor="start" class="heading green">配置二：一块 SLD + 一块 MLD</text>
+  <text x="44" y="565" text-anchor="start" class="label">M0（SLD · 64 GiB）</text>
+  <text x="416" y="565" text-anchor="start" class="label">M1（MLD · 64 GiB）</text>
+  <rect x="44" y="582" width="346" height="76" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="627.0" text-anchor="middle" class="label blue">H0 · 64 GiB</text>
+  <rect x="410" y="582" width="173.0" height="76" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="496.5" y="627.0" text-anchor="middle" class="label blue">LD0 · 32</text>
+  <rect x="583.0" y="582" width="173.0" height="76" rx="4" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="669.5" y="627.0" text-anchor="middle" class="label purple">LD1 · 32</text>
+  <text x="493" y="685" text-anchor="middle" class="small blue">给 H0（GiB）</text>
+  <text x="672" y="685" text-anchor="middle" class="small purple">给 H1（GiB）</text>
+  <rect x="44" y="709" width="346" height="72" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="752.0" text-anchor="middle" class="label blue">H0 获得 64 + 32 = 96 GiB</text>
+  <rect x="410" y="709" width="346" height="72" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="583.0" y="752.0" text-anchor="middle" class="label purple">H1 获得 32 GiB</text>
+  <text x="400" y="834" text-anchor="middle" class="small muted">两种配置的物理扩展池均为 128 GiB，不会因分配而增加容量。</text>
+</svg>

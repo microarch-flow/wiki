@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">CXL 2.0交换机的两个独立虚拟层次、物理端口与MLD Logical Device绑定</title>
+  <desc id="desc">两个主机各通过独立物理上游端口连接CXL 2.0交换机。VCS0对应H0，VCS1对应H1，各有自己的虚拟PCIe层次。VCS0中一个vPPB绑定SLD M0，另一vPPB绑定MLD M1的LD0；VCS1中vPPB绑定MLD M1的LD1。实际只有一个M1物理下游端口DSP1和物理链路，Switch为来自不同主机虚拟层次的事务设置LD-ID，将事务路由到目标LD。FM负责配置内存容量和逻辑绑定，不处理每次Load。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="980" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">共享同一物理 Switch，不等于共用一棵枚举树</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">CXL 2.0 · H0/H1 各自拥有独立逻辑设备视图</text>
+  <rect x="44" y="104" width="346" height="80" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="136.5" text-anchor="middle" class="label blue">主机 H0 · Root Port</text>
+  <text x="217.0" y="165.5" text-anchor="middle" class="small muted">枚举自己的 VCS0</text>
+  <rect x="410" y="104" width="346" height="80" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="583.0" y="136.5" text-anchor="middle" class="label purple">主机 H1 · Root Port</text>
+  <text x="583.0" y="165.5" text-anchor="middle" class="small muted">枚举自己的 VCS1</text>
+  <rect x="28" y="212" width="744" height="402" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="44" y="244" text-anchor="start" class="heading muted">物理 Switch</text>
+  <path d="M217 184V255" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M583 184V255" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <rect x="44" y="255" width="346" height="53" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="288.5" text-anchor="middle" class="label blue">物理上游端口 USP0</text>
+  <rect x="410" y="255" width="346" height="53" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="583.0" y="288.5" text-anchor="middle" class="label purple">物理上游端口 USP1</text>
+  <rect x="44" y="324" width="346" height="154" rx="10" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <rect x="410" y="324" width="346" height="154" rx="10" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="217" y="355" text-anchor="middle" class="label blue">VCS0 · H0 虚拟 PCI 树</text>
+  <text x="583" y="355" text-anchor="middle" class="label purple">VCS1 · H1 虚拟 PCI 树</text>
+  <rect x="57" y="373" width="153" height="83" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="133.5" y="407.0" text-anchor="middle" class="label blue">vPPB a</text>
+  <text x="133.5" y="436.0" text-anchor="middle" class="small">M0 · SLD</text>
+  <rect x="224" y="373" width="153" height="83" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="300.5" y="407.0" text-anchor="middle" class="label blue">vPPB b</text>
+  <text x="300.5" y="436.0" text-anchor="middle" class="small">M1 · LD0</text>
+  <rect x="423" y="373" width="320" height="83" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="583.0" y="407.0" text-anchor="middle" class="label purple">vPPB c</text>
+  <text x="583.0" y="436.0" text-anchor="middle" class="small">M1 · LD1</text>
+  <path d="M217 308V324" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M583 308V324" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <path d="M134 456V541" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M301 456V510H472V541" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M583 456V541" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <text x="404" y="498" text-anchor="middle" class="mono blue">LD-ID 0</text>
+  <text x="611" y="520" text-anchor="start" class="mono purple">LD-ID 1</text>
+  <rect x="57" y="541" width="153" height="54" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="133.5" y="575.0" text-anchor="middle" class="label blue">DSP0</text>
+  <rect x="420" y="541" width="323" height="54" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="581.5" y="575.0" text-anchor="middle" class="label">DSP1 · MLD 端口</text>
+  <path d="M134 595V652" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M582 595V652" fill="none" stroke="#526d82" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted)"/>
+  <rect x="44" y="652" width="222" height="137" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="155.0" y="698.5" text-anchor="middle" class="label blue">M0 · Type 3</text>
+  <text x="155.0" y="727.5" text-anchor="middle" class="label blue">SLD · 64 GiB</text>
+  <text x="155.0" y="756.5" text-anchor="middle" class="small">H0 独占</text>
+  <rect x="328" y="652" width="428" height="137" rx="10" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="542" y="681" text-anchor="middle" class="label">M1 · Type 3 · MLD · 64 GiB</text>
+  <rect x="342" y="694" width="193" height="81" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="438.5" y="727.0" text-anchor="middle" class="label blue">LD0 · 32 GiB</text>
+  <text x="438.5" y="756.0" text-anchor="middle" class="small">分给 H0</text>
+  <rect x="549" y="694" width="193" height="81" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="645.5" y="727.0" text-anchor="middle" class="label purple">LD1 · 32 GiB</text>
+  <text x="645.5" y="756.0" text-anchor="middle" class="small">分给 H1</text>
+  <rect x="44" y="854" width="712" height="94" rx="9" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="400.0" y="893.5" text-anchor="middle" class="heading muted">Fabric Manager（FM）</text>
+  <text x="400.0" y="922.5" text-anchor="middle" class="small muted">配置容量／Bind 与 Unbind；不逐笔转发 CPU Load</text>
+  <path d="M301 854V614" fill="none" stroke="#526d82" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted)" stroke-dasharray="7 5"/>
+  <path d="M542 854V789" fill="none" stroke="#526d82" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted)" stroke-dasharray="7 5"/>
+  <text x="312" y="825" text-anchor="start" class="small muted">配置绑定</text>
+  <text x="555" y="825" text-anchor="start" class="small muted">划分 LD 容量</text>
+  <text x="400" y="982" text-anchor="middle" class="small muted">蓝／紫：不同主机逻辑路径；灰虚线：管理控制关系。</text>
+</svg>

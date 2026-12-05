@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1131" viewBox="0 0 800 1131" role="img" aria-labelledby="title desc">
+  <title id="title">多级PBR交换将独立主机的请求路由到同一G-FAM设备，设备将不同HPA映射到同一DPA</title>
+  <desc id="desc">两台主机分别以HPA 0x30_0000_1008、0x20_0000_1008访问支持共享32GiB的G-FAM设备，示例源PID分别0x10、0x11，目标PID0x30。入口Edge按请求者上下文及地址配置确定目标DPID；中间PBR交换机按DPID转发，源SPID标识请求者。GFD根据请求者对应的配置，将两台主机不同HPA映射到统一DPA空间中的同一位置0x1008。两主机共用同一份32GiB物理容量，而不是两份。跨请求者缓存一致性可采用软件管理，或在满足支持和配置条件时由HDM-DB机制协调，不代表任意跨主机同步已建立。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.purple{fill:#7655a0}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:20px}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+    <marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7655a0"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="1111" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">多个主机怎样访问同一份 Fabric 内存？</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">独立 CXL 3.x G-FAM 示例 · 共享 32 GiB</text>
+  <rect x="44" y="104" width="346" height="90" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="141.5" text-anchor="middle" class="label blue">主机 H0</text>
+  <text x="217.0" y="170.5" text-anchor="middle" class="num blue">HPA 0x30_0000_1008</text>
+  <rect x="410" y="104" width="346" height="90" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="583.0" y="141.5" text-anchor="middle" class="label purple">主机 H1</text>
+  <text x="583.0" y="170.5" text-anchor="middle" class="num purple">HPA 0x20_0000_1008</text>
+  <path d="M217 194V222" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M583 194V222" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <rect x="44" y="222" width="346" height="116" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="258.0" text-anchor="middle" class="label blue">Edge0 · 根据配置查目标</text>
+  <text x="217.0" y="287.0" text-anchor="middle" class="num blue">SPID 0x10</text>
+  <text x="217.0" y="316.0" text-anchor="middle" class="num">DPID 0x30</text>
+  <rect x="410" y="222" width="346" height="116" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="583.0" y="258.0" text-anchor="middle" class="label purple">Edge1 · 根据配置查目标</text>
+  <text x="583.0" y="287.0" text-anchor="middle" class="num purple">SPID 0x11</text>
+  <text x="583.0" y="316.0" text-anchor="middle" class="num">DPID 0x30</text>
+  <rect x="28" y="370" width="744" height="257" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400" y="402" text-anchor="middle" class="heading muted">多级 PBR Fabric（数据路径）</text>
+  <path d="M217 338V415H299V431" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M583 338V415H501V431" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <rect x="210" y="431" width="380" height="62" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400.0" y="469.0" text-anchor="middle" class="label">Fabric Switch S0 · 按 DPID 路由</text>
+  <path d="M380 493V524" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M420 493V524" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <rect x="210" y="524" width="380" height="62" rx="9" fill="#fff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400.0" y="562.0" text-anchor="middle" class="label">Fabric Switch S1 · 按 DPID 路由</text>
+  <text x="44" y="613" text-anchor="start" class="small muted">SPID／DPID 保留</text>
+  <text x="756" y="613" text-anchor="end" class="small muted">中间级只路由，不做 DPA 译码</text>
+  <rect x="28" y="649" width="744" height="330" rx="12" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="44" y="681" text-anchor="start" class="heading green">GFD · 目标 PID 0x30 · 统一 DPA 地址空间</text>
+  <path d="M380 586V649" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M420 586V649" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <rect x="44" y="704" width="346" height="101" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="217.0" y="732.5" text-anchor="middle" class="label blue">来自 SPID 0x10</text>
+  <text x="217.0" y="761.5" text-anchor="middle" class="mono blue">H0 HPA 0x30_0000_1008</text>
+  <text x="217.0" y="790.5" text-anchor="middle" class="small">按 H0 的译码配置</text>
+  <rect x="410" y="704" width="346" height="101" rx="9" fill="#f1ecf9" stroke="#a48dc6" stroke-width="1.5"/>
+  <text x="583.0" y="732.5" text-anchor="middle" class="label purple">来自 SPID 0x11</text>
+  <text x="583.0" y="761.5" text-anchor="middle" class="mono purple">H1 HPA 0x20_0000_1008</text>
+  <text x="583.0" y="790.5" text-anchor="middle" class="small">按 H1 的译码配置</text>
+  <path d="M217 805V829H359V851" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <path d="M583 805V829H441V851" fill="none" stroke="#7655a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+  <rect x="80" y="851" width="640" height="90" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="400.0" y="888.5" text-anchor="middle" class="label green">共同的 32 GiB 物理区段 P</text>
+  <text x="400.0" y="917.5" text-anchor="middle" class="num green">同一位置 DPA 0x1008 · 物理容量只计一次</text>
+  <text x="400" y="966" text-anchor="middle" class="small muted">请求者地址不同，且必须各自得到合法映射与访问权限。</text>
+  <rect x="28" y="995" width="744" height="107" rx="12" fill="#edf2f7" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="400" y="1024" text-anchor="middle" class="heading">共享数据不等于自动具备全局一致性或同步原语</text>
+  <text x="400" y="1057" text-anchor="middle" class="small muted">可采用软件协调，或选择支持 HDM-DB 等硬件一致模式。</text>
+  <text x="400" y="1086" text-anchor="middle" class="small muted">SPID/DPID 为教学标识；所需功能仍取决于设备及系统配置。</text>
+</svg>
