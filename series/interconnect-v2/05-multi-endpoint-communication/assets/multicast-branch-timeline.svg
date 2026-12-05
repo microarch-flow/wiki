@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="733" viewBox="0 0 980 733" role="img" aria-labelledby="title desc">
+<title id="title">三种多播分支推进方式与逐 Flit 的真实交付时刻</title><desc id="desc">在相同的 R6 停收 E₁ 至 E₁₂、E₁₃ 恢复条件下，S 一个槽且整拍同步扇出时，L/E 分别在 E2、E15、E17、E19、E21 交付 H、B1、B2、B3、T，S 在 E13、E15、E17、E19、E21 交付；S 一个槽且按分支交付时，L/E 时刻变为 E2、E4、E17、E19、E21，S 不变。S 五个槽时同步扇出仍可做到 L/E 于 E2、E4、E6、E8、E10 交付，S 于 E13、E14、E15、E16、E17 交付。五槽队列占用在 E1、3、5、7、9 分别增长至一到五；E12 仍为五；E13 至 E17 逐步减为四到零。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.title{font-size:27px;font-weight:700}.label{font-size:22px;font-weight:650}.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}.medium{font-size:20px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.red{fill:#a33b33}</style>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#985510"/></marker>
+<marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="713" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="44" class="title" text-anchor="middle" >输出容量不同，五个 Flit 何时真正离开 R2？</text>
+<text x="490" y="73" class="note" text-anchor="middle" >比较相同输入与下游条件：E₁ 至 E₁₂，R6 不接纳；E₁₃ 起可接纳</text>
+<text x="54" y="113" class="label" text-anchor="start" >实现与交付方向</text>
+<text x="450.5" y="113" class="label" text-anchor="middle" >H</text>
+<text x="557.5" y="113" class="label" text-anchor="middle" >B1</text>
+<text x="664.5" y="113" class="label" text-anchor="middle" >B2</text>
+<text x="771.5" y="113" class="label" text-anchor="middle" >B3</text>
+<text x="878.5" y="113" class="label" text-anchor="middle" >T</text>
+<rect x="34" y="123" width="912" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="49" y="150" class="medium" text-anchor="start" >S：1 槽 · 整拍同步扇出</text>
+<text x="50" y="181" class="small blue" text-anchor="start" >L→T2、E→R3</text>
+<text x="50" y="210" class="small orange" text-anchor="start" >S→R6</text>
+<rect x="403" y="158" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="450.5" y="178" class="small blue" text-anchor="middle" >E2</text>
+<rect x="510" y="158" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="557.5" y="178" class="small blue" text-anchor="middle" >E15</text>
+<rect x="617" y="158" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="664.5" y="178" class="small blue" text-anchor="middle" >E17</text>
+<rect x="724" y="158" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="771.5" y="178" class="small blue" text-anchor="middle" >E19</text>
+<rect x="831" y="158" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="878.5" y="178" class="small blue" text-anchor="middle" >E21</text>
+<rect x="403" y="188" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="450.5" y="208" class="small orange" text-anchor="middle" >E13</text>
+<rect x="510" y="188" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="557.5" y="208" class="small orange" text-anchor="middle" >E15</text>
+<rect x="617" y="188" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="664.5" y="208" class="small orange" text-anchor="middle" >E17</text>
+<rect x="724" y="188" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="771.5" y="208" class="small orange" text-anchor="middle" >E19</text>
+<rect x="831" y="188" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="878.5" y="208" class="small orange" text-anchor="middle" >E21</text>
+<rect x="34" y="232" width="912" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="49" y="259" class="medium" text-anchor="start" >S：1 槽 · 按分支交付</text>
+<text x="50" y="290" class="small blue" text-anchor="start" >L→T2、E→R3</text>
+<text x="50" y="319" class="small orange" text-anchor="start" >S→R6</text>
+<rect x="403" y="267" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="450.5" y="287" class="small blue" text-anchor="middle" >E2</text>
+<rect x="510" y="267" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="557.5" y="287" class="small blue" text-anchor="middle" >E4</text>
+<rect x="617" y="267" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="664.5" y="287" class="small blue" text-anchor="middle" >E17</text>
+<rect x="724" y="267" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="771.5" y="287" class="small blue" text-anchor="middle" >E19</text>
+<rect x="831" y="267" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="878.5" y="287" class="small blue" text-anchor="middle" >E21</text>
+<rect x="403" y="297" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="450.5" y="317" class="small orange" text-anchor="middle" >E13</text>
+<rect x="510" y="297" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="557.5" y="317" class="small orange" text-anchor="middle" >E15</text>
+<rect x="617" y="297" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="664.5" y="317" class="small orange" text-anchor="middle" >E17</text>
+<rect x="724" y="297" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="771.5" y="317" class="small orange" text-anchor="middle" >E19</text>
+<rect x="831" y="297" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="878.5" y="317" class="small orange" text-anchor="middle" >E21</text>
+<rect x="34" y="341" width="912" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="49" y="368" class="medium" text-anchor="start" >S：5 槽 · 整拍同步扇出</text>
+<text x="50" y="399" class="small blue" text-anchor="start" >L→T2、E→R3</text>
+<text x="50" y="428" class="small orange" text-anchor="start" >S→R6</text>
+<rect x="403" y="376" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="450.5" y="396" class="small blue" text-anchor="middle" >E2</text>
+<rect x="510" y="376" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="557.5" y="396" class="small blue" text-anchor="middle" >E4</text>
+<rect x="617" y="376" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="664.5" y="396" class="small blue" text-anchor="middle" >E6</text>
+<rect x="724" y="376" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="771.5" y="396" class="small blue" text-anchor="middle" >E8</text>
+<rect x="831" y="376" width="95" height="27" rx="4" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.1"/>
+<text x="878.5" y="396" class="small blue" text-anchor="middle" >E10</text>
+<rect x="403" y="406" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="450.5" y="426" class="small orange" text-anchor="middle" >E13</text>
+<rect x="510" y="406" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="557.5" y="426" class="small orange" text-anchor="middle" >E14</text>
+<rect x="617" y="406" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="664.5" y="426" class="small orange" text-anchor="middle" >E15</text>
+<rect x="724" y="406" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="771.5" y="426" class="small orange" text-anchor="middle" >E16</text>
+<rect x="831" y="406" width="95" height="27" rx="4" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.1"/>
+<text x="878.5" y="426" class="small orange" text-anchor="middle" >E17</text>
+<rect x="508" y="265" width="99" height="31" rx="5" fill="none" stroke="#087759" stroke-width="2.5"/>
+<rect x="829" y="374" width="99" height="31" rx="5" fill="none" stroke="#087759" stroke-width="2.5"/>
+<text x="490" y="472" class="note" text-anchor="middle" >数值表示成功交付到下一级接口的采样沿，不是写入 R2 输出槽的沿。</text>
+<rect x="34" y="492" width="912" height="218" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="490" y="522" class="label" text-anchor="middle" >S 为 5 槽时：队列占用随时钟沿变化</text>
+<text x="490" y="547" class="small" text-anchor="middle" >拒绝接纳阶段先积累 Flit，E₁₃ 起逐个释放。</text>
+<rect x="51" y="565" width="458" height="135" rx="7" fill="#faf3e6" stroke="#dfcba7" stroke-width="1"/>
+<rect x="66" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="66" y="630" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="66" y="616" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="66" y="602" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="66" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="90.5" y="577" class="tiny orange" text-anchor="middle" >1</text>
+<text x="90.5" y="678" class="small" text-anchor="middle" >E1</text>
+<rect x="143" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="143" y="630" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="143" y="616" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="143" y="602" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="143" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="167.5" y="577" class="tiny orange" text-anchor="middle" >2</text>
+<text x="167.5" y="678" class="small" text-anchor="middle" >E3</text>
+<rect x="220" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="220" y="630" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="220" y="616" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="220" y="602" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="220" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="244.5" y="577" class="tiny orange" text-anchor="middle" >3</text>
+<text x="244.5" y="678" class="small" text-anchor="middle" >E5</text>
+<rect x="297" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="297" y="630" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="297" y="616" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="297" y="602" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="297" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="321.5" y="577" class="tiny orange" text-anchor="middle" >4</text>
+<text x="321.5" y="678" class="small" text-anchor="middle" >E7</text>
+<rect x="374" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="374" y="630" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="374" y="616" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="374" y="602" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="374" y="588" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<text x="398.5" y="577" class="tiny orange" text-anchor="middle" >5</text>
+<text x="398.5" y="678" class="small" text-anchor="middle" >E9</text>
+<rect x="451" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="451" y="630" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="451" y="616" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="451" y="602" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="451" y="588" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<text x="475.5" y="577" class="tiny orange" text-anchor="middle" >5</text>
+<text x="475.5" y="678" class="small" text-anchor="middle" >E12</text>
+<rect x="528" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="528" y="630" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="528" y="616" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="528" y="602" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="528" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="552.5" y="577" class="tiny orange" text-anchor="middle" >4</text>
+<text x="552.5" y="678" class="small" text-anchor="middle" >E13</text>
+<rect x="605" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="605" y="630" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="605" y="616" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="605" y="602" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="605" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="629.5" y="577" class="tiny orange" text-anchor="middle" >3</text>
+<text x="629.5" y="678" class="small" text-anchor="middle" >E14</text>
+<rect x="682" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="682" y="630" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="682" y="616" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="682" y="602" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="682" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="706.5" y="577" class="tiny orange" text-anchor="middle" >2</text>
+<text x="706.5" y="678" class="small" text-anchor="middle" >E15</text>
+<rect x="759" y="644" width="49" height="12" rx="2" fill="#f3eddf" stroke="#c4ad83" stroke-width="1"/>
+<rect x="759" y="630" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="759" y="616" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="759" y="602" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="759" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="783.5" y="577" class="tiny orange" text-anchor="middle" >1</text>
+<text x="783.5" y="678" class="small" text-anchor="middle" >E16</text>
+<rect x="836" y="644" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="836" y="630" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="836" y="616" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="836" y="602" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="836" y="588" width="49" height="12" rx="2" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1"/>
+<text x="860.5" y="577" class="tiny orange" text-anchor="middle" >0</text>
+<text x="860.5" y="678" class="small" text-anchor="middle" >E17</text>
+<text x="280" y="701" class="tiny orange" text-anchor="middle" >R6 停收：E₁–E₁₂</text>
+<text x="715" y="701" class="tiny green" text-anchor="middle" >R6 恢复接纳：E₁₃ 起</text>
+</svg>

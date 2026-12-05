@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="687" viewBox="0 0 980 687" role="img" aria-labelledby="title desc">
+<title id="title">南向阻塞时 R2 的两种分支推进状态</title><desc id="desc">四个快照呈现 E₃、E₄ 沿后的状态。所有分支同沿写入模型下 W 保留 B1，待交付 L、S、E，L/E 输出保持空，S 保存 H；按分支交付模型 E₃ 已将 B1 复制到 L/E，待交付 S，E₄ L/E 已将 B1 交给 T2、R3。两个模型 W 均仍保存 B1，R1 的 B2 不能进入；南向 R6 一直拒绝，S 保持 H。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.title{font-size:27px;font-weight:700}.label{font-size:22px;font-weight:650}.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}.medium{font-size:20px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.red{fill:#a33b33}</style>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#985510"/></marker>
+<marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="667" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="45" class="title" text-anchor="middle" >同样是南向阻塞，能否先把 B1 交给其他分支？</text>
+<text x="490" y="74" class="note" text-anchor="middle" >R2：W、L、S、E 各一个 Flit 槽；图为时钟沿之后的状态</text>
+<text x="265" y="111" class="label" text-anchor="middle" >E₃ 沿后：是否复制 B1</text>
+<text x="715" y="111" class="label" text-anchor="middle" >E₄ 沿后：是否交付 B1</text>
+<text x="54" y="144" class="label" text-anchor="start" >所有分支同沿写入（整拍同步扇出）</text>
+<g transform="translate(46 154)">
+<rect x="0" y="0" width="438" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="18" y="25" class="small" text-anchor="start" >R1</text>
+<text x="95" y="25" class="small" text-anchor="middle" >W 输入槽</text>
+<text x="227" y="25" class="small" text-anchor="middle" >R2 输出槽</text>
+<text x="384" y="25" class="small" text-anchor="middle" >下游</text>
+<text x="26" y="98" class="tiny gray" text-anchor="middle" >B2</text>
+<path d="M13 109 H55" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M50 103 l10 12 M60 103 l-10 12" stroke="#a33b33" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="74" y="61" width="86" height="85" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="117" y="87" class="label blue" text-anchor="middle" >B1</text>
+<text x="117" y="108" class="tiny" text-anchor="middle" >待交付</text>
+<text x="117" y="132" class="small orange" text-anchor="middle" >{L,S,E}</text>
+<path d="M160 103 H174 V60 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="66" class="small" text-anchor="middle" >L</text>
+<rect x="230" y="45" width="65" height="30" rx="5" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.4"/>
+<text x="262.5" y="66" class="small gray" text-anchor="middle" >空</text>
+<path d="M295 60 H352" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="353" y="45" width="72" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="389" y="66" class="small green" text-anchor="middle" >T2</text>
+<path d="M160 103 H174 V110 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="116" class="small" text-anchor="middle" >S</text>
+<rect x="230" y="95" width="65" height="30" rx="5" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.4"/>
+<text x="262.5" y="116" class="small orange" text-anchor="middle" >H</text>
+<path d="M295 110 H342" stroke="#985510" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M325 104 l12 12 M337 104 l-12 12" stroke="#a33b33" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="353" y="95" width="72" height="30" rx="5" fill="#fbeee9" stroke="#c98980" stroke-width="1.4"/>
+<text x="389" y="116" class="small red" text-anchor="middle" >R6</text>
+<path d="M160 103 H174 V160 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="166" class="small" text-anchor="middle" >E</text>
+<rect x="230" y="145" width="65" height="30" rx="5" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.4"/>
+<text x="262.5" y="166" class="small gray" text-anchor="middle" >空</text>
+<path d="M295 160 H352" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="353" y="145" width="72" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="389" y="166" class="small green" text-anchor="middle" >R3</text>
+<text x="219" y="190" class="tiny orange" text-anchor="middle" >W 仍占用：R1 的 B2 无法进入</text>
+</g>
+<g transform="translate(496 154)">
+<rect x="0" y="0" width="438" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="18" y="25" class="small" text-anchor="start" >R1</text>
+<text x="95" y="25" class="small" text-anchor="middle" >W 输入槽</text>
+<text x="227" y="25" class="small" text-anchor="middle" >R2 输出槽</text>
+<text x="384" y="25" class="small" text-anchor="middle" >下游</text>
+<text x="26" y="98" class="tiny gray" text-anchor="middle" >B2</text>
+<path d="M13 109 H55" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M50 103 l10 12 M60 103 l-10 12" stroke="#a33b33" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="74" y="61" width="86" height="85" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="117" y="87" class="label blue" text-anchor="middle" >B1</text>
+<text x="117" y="108" class="tiny" text-anchor="middle" >待交付</text>
+<text x="117" y="132" class="small orange" text-anchor="middle" >{L,S,E}</text>
+<path d="M160 103 H174 V60 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="66" class="small" text-anchor="middle" >L</text>
+<rect x="230" y="45" width="65" height="30" rx="5" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.4"/>
+<text x="262.5" y="66" class="small gray" text-anchor="middle" >空</text>
+<path d="M295 60 H352" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="353" y="45" width="72" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="389" y="66" class="small green" text-anchor="middle" >T2</text>
+<path d="M160 103 H174 V110 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="116" class="small" text-anchor="middle" >S</text>
+<rect x="230" y="95" width="65" height="30" rx="5" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.4"/>
+<text x="262.5" y="116" class="small orange" text-anchor="middle" >H</text>
+<path d="M295 110 H342" stroke="#985510" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M325 104 l12 12 M337 104 l-12 12" stroke="#a33b33" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="353" y="95" width="72" height="30" rx="5" fill="#fbeee9" stroke="#c98980" stroke-width="1.4"/>
+<text x="389" y="116" class="small red" text-anchor="middle" >R6</text>
+<path d="M160 103 H174 V160 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="166" class="small" text-anchor="middle" >E</text>
+<rect x="230" y="145" width="65" height="30" rx="5" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.4"/>
+<text x="262.5" y="166" class="small gray" text-anchor="middle" >空</text>
+<path d="M295 160 H352" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="353" y="145" width="72" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="389" y="166" class="small green" text-anchor="middle" >R3</text>
+<text x="219" y="190" class="tiny orange" text-anchor="middle" >W 仍占用：R1 的 B2 无法进入</text>
+</g>
+<text x="54" y="388" class="label" text-anchor="start" >允许部分分支先写入（按分支交付）</text>
+<g transform="translate(46 400)">
+<rect x="0" y="0" width="438" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="18" y="25" class="small" text-anchor="start" >R1</text>
+<text x="95" y="25" class="small" text-anchor="middle" >W 输入槽</text>
+<text x="227" y="25" class="small" text-anchor="middle" >R2 输出槽</text>
+<text x="384" y="25" class="small" text-anchor="middle" >下游</text>
+<text x="26" y="98" class="tiny gray" text-anchor="middle" >B2</text>
+<path d="M13 109 H55" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M50 103 l10 12 M60 103 l-10 12" stroke="#a33b33" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="74" y="61" width="86" height="85" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="117" y="87" class="label blue" text-anchor="middle" >B1</text>
+<text x="117" y="108" class="tiny" text-anchor="middle" >待交付</text>
+<text x="117" y="132" class="small orange" text-anchor="middle" >{S}</text>
+<path d="M160 103 H174 V60 H198" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="210" y="66" class="small" text-anchor="middle" >L</text>
+<rect x="230" y="45" width="65" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="262.5" y="66" class="small green" text-anchor="middle" >B1</text>
+<path d="M295 60 H352" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="353" y="45" width="72" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="389" y="66" class="small green" text-anchor="middle" >T2</text>
+<path d="M160 103 H174 V110 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="116" class="small" text-anchor="middle" >S</text>
+<rect x="230" y="95" width="65" height="30" rx="5" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.4"/>
+<text x="262.5" y="116" class="small orange" text-anchor="middle" >H</text>
+<path d="M295 110 H342" stroke="#985510" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M325 104 l12 12 M337 104 l-12 12" stroke="#a33b33" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="353" y="95" width="72" height="30" rx="5" fill="#fbeee9" stroke="#c98980" stroke-width="1.4"/>
+<text x="389" y="116" class="small red" text-anchor="middle" >R6</text>
+<path d="M160 103 H174 V160 H198" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="210" y="166" class="small" text-anchor="middle" >E</text>
+<rect x="230" y="145" width="65" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="262.5" y="166" class="small green" text-anchor="middle" >B1</text>
+<path d="M295 160 H352" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="353" y="145" width="72" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="389" y="166" class="small green" text-anchor="middle" >R3</text>
+<text x="219" y="190" class="tiny orange" text-anchor="middle" >W 仍占用：R1 的 B2 无法进入</text>
+</g>
+<g transform="translate(496 400)">
+<rect x="0" y="0" width="438" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="18" y="25" class="small" text-anchor="start" >R1</text>
+<text x="95" y="25" class="small" text-anchor="middle" >W 输入槽</text>
+<text x="227" y="25" class="small" text-anchor="middle" >R2 输出槽</text>
+<text x="384" y="25" class="small" text-anchor="middle" >下游</text>
+<text x="26" y="98" class="tiny gray" text-anchor="middle" >B2</text>
+<path d="M13 109 H55" stroke="#627d98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M50 103 l10 12 M60 103 l-10 12" stroke="#a33b33" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="74" y="61" width="86" height="85" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="117" y="87" class="label blue" text-anchor="middle" >B1</text>
+<text x="117" y="108" class="tiny" text-anchor="middle" >待交付</text>
+<text x="117" y="132" class="small orange" text-anchor="middle" >{S}</text>
+<path d="M160 103 H174 V60 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="66" class="small" text-anchor="middle" >L</text>
+<rect x="230" y="45" width="65" height="30" rx="5" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.4"/>
+<text x="262.5" y="66" class="small gray" text-anchor="middle" >空</text>
+<path d="M295 60 H352" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="324" y="54" class="tiny green" text-anchor="middle" >B1</text>
+<rect x="353" y="45" width="72" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="389" y="66" class="small green" text-anchor="middle" >T2</text>
+<path d="M160 103 H174 V110 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="116" class="small" text-anchor="middle" >S</text>
+<rect x="230" y="95" width="65" height="30" rx="5" fill="#f3eddf" stroke="#c4ad83" stroke-width="1.4"/>
+<text x="262.5" y="116" class="small orange" text-anchor="middle" >H</text>
+<path d="M295 110 H342" stroke="#985510" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M325 104 l12 12 M337 104 l-12 12" stroke="#a33b33" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="353" y="95" width="72" height="30" rx="5" fill="#fbeee9" stroke="#c98980" stroke-width="1.4"/>
+<text x="389" y="116" class="small red" text-anchor="middle" >R6</text>
+<path d="M160 103 H174 V160 H198" stroke="#627d98" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="210" y="166" class="small" text-anchor="middle" >E</text>
+<rect x="230" y="145" width="65" height="30" rx="5" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.4"/>
+<text x="262.5" y="166" class="small gray" text-anchor="middle" >空</text>
+<path d="M295 160 H352" stroke="#087759" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="324" y="154" class="tiny green" text-anchor="middle" >B1</text>
+<rect x="353" y="145" width="72" height="30" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="389" y="166" class="small green" text-anchor="middle" >R3</text>
+<text x="219" y="190" class="tiny orange" text-anchor="middle" >W 仍占用：R1 的 B2 无法进入</text>
+</g>
+<text x="490" y="633" class="note" text-anchor="middle" >绿实线：该沿实际交接；虚线：候选通路；×：无法接纳</text>
+<text x="490" y="662" class="note" text-anchor="middle" >R6 拒绝接纳时 S 仍保存 H；两种方式都没有释放 W 输入槽。</text>
+</svg>
