@@ -287,6 +287,32 @@ class InterconnectV2GuideTests(unittest.TestCase):
         self.assertEqual(remainder("0110110101011"), "001")
         self.assertEqual(remainder("0110100100000"), "000")
 
+    def test_pcie_enumeration_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "09-pcie", "主机与设备 I/O 互连（PCIe）",
+            "i01-pcie-topology-and-enumeration", "主机怎样从一棵 PCIe 拓扑树找到设备？",
+            ("pcie-physical-logical-topology.svg", "pcie-enumeration-bus-numbers.svg",
+             "pcie-config-read-path.svg"), (),
+        )
+
+    def test_pcie_enumeration_example(self):
+        # Four logical bridges in a single segment, one shared parent and two
+        # disjoint downstream subtrees; Bus 02 is internal to the switch.
+        bridges = {"RP": (0, 1, 4), "USP": (1, 2, 4),
+                   "DSP A": (2, 3, 3), "DSP B": (2, 4, 4)}
+        def covers(bridge, bus):
+            _, secondary, subordinate = bridges[bridge]
+            return secondary <= bus <= subordinate
+
+        for bus, branch in ((3, "DSP A"), (4, "DSP B")):
+            self.assertTrue(covers("RP", bus) and covers("USP", bus))
+            self.assertEqual([name for name in ("DSP A", "DSP B") if covers(name, bus)], [branch])
+            self.assertEqual(bridges[branch][1], bus)
+        # Traditional ECAM: a 4 KiB function slot, 32 KiB device slot,
+        # 1 MiB bus slot, and an aperture beginning at Bus 00.
+        bus, device, function, offset = 4, 0, 0, 0
+        self.assertEqual((bus << 20) | (device << 15) | (function << 12) | offset, 0x00400000)
+
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
         relative = PREFIX + f"{route}/{slug}/"
         url = "https://site.invalid/" + relative

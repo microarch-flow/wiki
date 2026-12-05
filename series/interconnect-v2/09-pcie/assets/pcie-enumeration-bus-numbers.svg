@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="628" viewBox="0 0 1040 628" role="img" aria-labelledby="title desc">
+  <title id="title">桥的 Bus Number 从临时范围收窄到最终范围</title>
+  <desc id="desc">深度优先枚举示例：先给 RP 分配次级总线 01，给 USP 分配次级总线 02，临时 Subordinate 均为 ff。再为 DSP A 分配 Bus 03，探测后收窄到 03；为 DSP B 分配 Bus 04，探测后收窄到 04。最终 USP、RP 的 Subordinate 为 04。表中列出四个桥的最终 Primary、Secondary 和 Subordinate。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:21px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}
+    </style>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="608" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="47" class="title" text-anchor="middle">先打开下游的可探查范围，再收窄已发现的分支</text>
+  <text x="520" y="78" class="small muted" text-anchor="middle">教学示例：单一根总线，从 00 开始；以下编号为十六进制</text>
+  <!-- Sequence -->
+  <rect x="30" y="100" width="238" height="214" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="149" y="128" text-anchor="middle" class="label blue">① 向下进入 Switch</text>
+  <text x="46" y="163" class="small">RP 临时范围</text>
+  <text x="46" y="187" class="num blue">01 – ff</text>
+  <text x="46" y="218" class="small">USP 临时范围</text>
+  <text x="46" y="242" class="num blue">02 – ff</text>
+  <text x="46" y="282" class="small">由此访问内部 Bus 02</text>
+  <rect x="280" y="100" width="228" height="214" rx="10" fill="#f5f8fb" stroke="#a9bed0"/>
+  <text x="394" y="128" text-anchor="middle" class="label">② 探查分支 A</text>
+  <text x="296" y="164" class="small">DSP A 临时范围</text>
+  <text x="296" y="188" class="num blue">03 – ff</text>
+  <text x="296" y="220" class="small">找到 EP A，收窄为</text>
+  <text x="296" y="244" class="num green">03 – 03</text>
+  <text x="296" y="282" class="small">下一可用总线为 04</text>
+  <rect x="520" y="100" width="228" height="214" rx="10" fill="#f5f8fb" stroke="#a9bed0"/>
+  <text x="634" y="128" text-anchor="middle" class="label">③ 探查分支 B</text>
+  <text x="536" y="164" class="small">DSP B 临时范围</text>
+  <text x="536" y="188" class="num blue">04 – ff</text>
+  <text x="536" y="220" class="small">找到 EP B，收窄为</text>
+  <text x="536" y="244" class="num green">04 – 04</text>
+  <text x="536" y="282" class="small">两个分支均已探查</text>
+  <rect x="760" y="100" width="250" height="214" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="885" y="128" text-anchor="middle" class="label green">④ 返回上层桥</text>
+  <text x="776" y="163" class="small">USP 最终范围</text>
+  <text x="776" y="187" class="num green">02 – 04</text>
+  <text x="776" y="218" class="small">RP 最终范围</text>
+  <text x="776" y="242" class="num green">01 – 04</text>
+  <text x="776" y="282" class="small">本例不额外预留总线号</text>
+  <!-- Final bridge table -->
+  <text x="30" y="349" class="heading">四座逻辑桥最终记录的 Bus Number</text>
+  <rect x="30" y="365" width="980" height="205" rx="10" fill="#f5f8fb" stroke="#a9bed0"/>
+  <path d="M30 407H1010 M30 448H1010 M30 489H1010 M30 530H1010 M235 365V570 M400 365V570 M565 365V570 M730 365V570" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="46" y="392" class="label">桥 Function</text>
+  <text x="317" y="393" text-anchor="middle" class="small">Primary</text>
+  <text x="482" y="393" text-anchor="middle" class="small">Secondary</text>
+  <text x="647" y="393" text-anchor="middle" class="small">Subordinate</text>
+  <text x="870" y="393" text-anchor="middle" class="label">下游范围（含首尾）</text>
+  <text x="46" y="434" class="small">RP · 00:01.0</text>
+  <text x="317" y="435" text-anchor="middle" class="num">00</text><text x="482" y="435" text-anchor="middle" class="num">01</text><text x="647" y="435" text-anchor="middle" class="num">04</text><text x="870" y="435" text-anchor="middle" class="num green">01 – 04</text>
+  <text x="46" y="475" class="small">USP · 01:00.0</text>
+  <text x="317" y="476" text-anchor="middle" class="num">01</text><text x="482" y="476" text-anchor="middle" class="num">02</text><text x="647" y="476" text-anchor="middle" class="num">04</text><text x="870" y="476" text-anchor="middle" class="num green">02 – 04</text>
+  <text x="46" y="516" class="small">DSP A · 02:01.0</text>
+  <text x="317" y="517" text-anchor="middle" class="num">02</text><text x="482" y="517" text-anchor="middle" class="num">03</text><text x="647" y="517" text-anchor="middle" class="num">03</text><text x="870" y="517" text-anchor="middle" class="num green">03 – 03</text>
+  <text x="46" y="557" class="small">DSP B · 02:02.0</text>
+  <text x="317" y="558" text-anchor="middle" class="num">02</text><text x="482" y="558" text-anchor="middle" class="num">04</text><text x="647" y="558" text-anchor="middle" class="num">04</text><text x="870" y="558" text-anchor="middle" class="num green">04 – 04</text>
+  <text x="520" y="598" class="small muted" text-anchor="middle">临时 ff 是本例的探索上界；实际平台可能限制或预留总线号，也可能已经完成编号。</text>
+</svg>

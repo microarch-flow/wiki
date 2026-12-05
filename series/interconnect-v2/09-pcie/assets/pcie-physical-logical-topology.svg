@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="756" viewBox="0 0 1060 756" role="img" aria-labelledby="title desc">
+  <title id="title">同一 PCIe 系统的物理连接与软件枚举拓扑</title>
+  <desc id="desc">左侧主机的 Root Port 通过一条 PCIe Gen4 x16 链路连接 Switch 上行端口。Switch 两个下行端口各通过一条 x8 链路连接一张加速卡。右侧逻辑拓扑中 Root Bus 00 上的 RP 为 00:01.0；Bus 01 上的 USP 为 01:00.0；Switch 内部逻辑 Bus 02 上的 DSP 为 02:01.0 及 02:02.0；Bus 03 和 Bus 04 分别连接 Endpoint 03:00.0 和 04:00.0。虚线表示逻辑层次而非物理连接。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:21px}
+      .title{font-size:26px;font-weight:700}.heading{font-size:23px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.bdf{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.muted{fill:#627d98}.link{stroke:#486581;stroke-width:5;fill:none}.tree{stroke:#627d98;stroke-width:2.5;fill:none;stroke-dasharray:5 5}
+    </style>
+  </defs>
+  <rect x="10" y="10" width="1040" height="736" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="530" y="46" text-anchor="middle" class="title">同一套硬件，两种观察方式</text>
+  <rect x="28" y="65" width="490" height="623" rx="12" fill="#f5f8fb" stroke="#cbd5e1"/>
+  <rect x="534" y="65" width="498" height="623" rx="12" fill="#f5f8fb" stroke="#cbd5e1"/>
+  <text x="273" y="96" text-anchor="middle" class="heading">物理连接</text>
+  <text x="783" y="96" text-anchor="middle" class="heading">逻辑枚举树</text>
+  <!-- Physical topology -->
+  <rect x="144" y="115" width="258" height="128" rx="11" fill="#edf2f7" stroke="#627d98" stroke-width="1.5"/>
+  <text x="273" y="143" class="label" text-anchor="middle">主机 · CPU / RC</text>
+  <rect x="188" y="184" width="170" height="47" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="273" y="214" text-anchor="middle" class="label blue">Root Port</text>
+  <path d="M273 243V301" class="link"/>
+  <text x="288" y="266" class="small">Gen4 x16</text>
+  <text x="288" y="287" class="small muted">一条 Link</text>
+  <rect x="58" y="301" width="430" height="218" rx="12" fill="#edf2f7" stroke="#627d98" stroke-width="1.5"/>
+  <rect x="188" y="311" width="170" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="273" y="339" text-anchor="middle" class="label blue">USP</text>
+  <rect x="168" y="371" width="210" height="55" rx="8" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="273" y="393" text-anchor="middle" class="label">PCIe Switch</text>
+  <text x="273" y="413" text-anchor="middle" class="small muted">内部交换路径（示意）</text>
+  <path d="M273 355V371 M273 426V444H159V465 M273 444H387V465" fill="none" stroke="#a9bed0" stroke-width="2"/>
+  <rect x="84" y="465" width="150" height="43" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <rect x="312" y="465" width="150" height="43" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="159" y="492" text-anchor="middle" class="label blue">DSP A</text>
+  <text x="387" y="492" text-anchor="middle" class="label blue">DSP B</text>
+  <path d="M159 519V584 M387 519V584" class="link"/>
+  <text x="148" y="545" text-anchor="end" class="small">Gen4 x8</text>
+  <text x="375" y="545" text-anchor="end" class="small">Gen4 x8</text>
+  <rect x="53" y="584" width="212" height="75" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <rect x="281" y="584" width="212" height="75" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="159" y="615" text-anchor="middle" class="label">Endpoint A</text><text x="159" y="641" text-anchor="middle" class="small">加速卡 A</text>
+  <text x="387" y="615" text-anchor="middle" class="label">Endpoint B</text><text x="387" y="641" text-anchor="middle" class="small">加速卡 B</text>
+  <!-- Logical tree: bus labels alternate with function boxes -->
+  <rect x="683" y="115" width="200" height="33" rx="6" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="783" y="137" text-anchor="middle" class="label">Root Bus 00</text>
+  <path d="M783 148V171" class="tree"/>
+  <rect x="658" y="171" width="250" height="60" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="783" y="193" text-anchor="middle" class="label">RP · Root Port</text>
+  <text x="783" y="217" text-anchor="middle" class="bdf blue">00:01.0</text>
+  <path d="M783 231V247" class="tree"/>
+  <rect x="715" y="247" width="136" height="32" rx="6" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="783" y="268" text-anchor="middle" class="label">Bus 01</text>
+  <path d="M783 279V297" class="tree"/>
+  <rect x="551" y="297" width="464" height="229" rx="10" fill="#edf2f7" stroke="#a9bed0" stroke-dasharray="6 5"/>
+  <rect x="658" y="306" width="250" height="60" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="783" y="328" text-anchor="middle" class="label">USP</text><text x="783" y="351" text-anchor="middle" class="bdf blue">01:00.0</text>
+  <path d="M783 366V384" class="tree"/>
+  <rect x="665" y="384" width="236" height="34" rx="6" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="783" y="406" text-anchor="middle" class="small">内部逻辑 Bus 02</text>
+  <path d="M783 418V436H668V454 M783 436H898V454" class="tree"/>
+  <rect x="562" y="454" width="212" height="61" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <rect x="792" y="454" width="212" height="61" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="668" y="477" text-anchor="middle" class="label">DSP A</text><text x="668" y="501" text-anchor="middle" class="bdf blue">02:01.0</text>
+  <text x="898" y="477" text-anchor="middle" class="label">DSP B</text><text x="898" y="501" text-anchor="middle" class="bdf blue">02:02.0</text>
+  <path d="M668 515V542 M898 515V542" class="tree"/>
+  <rect x="602" y="542" width="132" height="32" rx="6" fill="#f8fafc" stroke="#a9bed0"/><rect x="832" y="542" width="132" height="32" rx="6" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="668" y="563" text-anchor="middle" class="label">Bus 03</text><text x="898" y="563" text-anchor="middle" class="label">Bus 04</text>
+  <path d="M668 574V592 M898 574V592" class="tree"/>
+  <rect x="562" y="592" width="212" height="68" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <rect x="792" y="592" width="212" height="68" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="668" y="618" text-anchor="middle" class="label">Endpoint A</text><text x="668" y="643" text-anchor="middle" class="bdf">03:00.0</text>
+  <text x="898" y="618" text-anchor="middle" class="label">Endpoint B</text><text x="898" y="643" text-anchor="middle" class="bdf">04:00.0</text>
+  <path d="M50 714H100" class="link"/><text x="115" y="721" class="small">三条独立的外部点对点链路</text>
+  <path d="M572 714H622" class="tree"/><text x="637" y="721" class="small">Bus 表示逻辑层次，不等于物理链路</text>
+</svg>
