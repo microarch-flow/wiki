@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="590" viewBox="0 0 960 590" role="img" aria-labelledby="title desc">
+<title id="title">同机架的两个节点需要经过上层交换机吗？</title><desc id="desc">Rack 0 中 A、C、D、E 各自以一条每向 25 GiB/s 全双工的教学有效载荷链接入同一 ToR/Leaf0。A1 内存经本机 PCIe Switch 到 NIC A，再经 Leaf0 转发给 NIC C；该路径不占用 Leaf0 的上行连接。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="944" height="574" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="480.0" y="42" text-anchor="middle" class="title">同机架的两个节点需要经过上层交换机吗？</text>
+<rect x="22" y="70" width="916" height="438" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="480.0" y="101" text-anchor="middle" class="heading">Rack 0</text>
+<path d="M380 176V122" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" marker-end="url(#gray)"/>
+<path d="M580 176V122" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" marker-end="url(#gray)"/>
+<text x="480" y="119" text-anchor="middle" class="tiny muted">其他机架 / 上层网络</text>
+<text x="480" y="151" text-anchor="middle" class="small muted">此次未使用的上行</text>
+<rect x="62" y="176" width="836" height="64" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="480.0" y="202.5" text-anchor="middle" class="label" style="fill:#243b53">ToR / Leaf0</text>
+<text x="480.0" y="227.5" text-anchor="middle" class="small" style="fill:#243b53">按目的端点选择下行端口</text>
+<path d="M155 240V335" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M371 240V335" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M589 240V335" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M805 240V335" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M155 335V240" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M371 240V335" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M155 240V232H371V240" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="263" y="222" text-anchor="middle" class="tiny green">转发</text>
+<text x="168" y="278" text-anchor="start" class="tiny muted">25 GiB/s</text>
+<text x="384" y="278" text-anchor="start" class="tiny muted">25 GiB/s</text>
+<text x="602" y="278" text-anchor="start" class="tiny muted">25 GiB/s</text>
+<text x="818" y="278" text-anchor="start" class="tiny muted">25 GiB/s</text>
+<rect x="58" y="307" width="194" height="188" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="66" y="328" text-anchor="start" class="tiny blue">服务器 A</text>
+<rect x="109" y="345" width="92" height="39" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="155.0" y="371.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<rect x="274" y="307" width="194" height="188" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="282" y="328" text-anchor="start" class="tiny blue">服务器 C</text>
+<rect x="325" y="345" width="92" height="39" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="371.0" y="371.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC C</text>
+<rect x="492" y="307" width="194" height="188" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="500" y="328" text-anchor="start" class="tiny blue">服务器 D</text>
+<rect x="543" y="345" width="92" height="39" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="589.0" y="371.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC D</text>
+<rect x="708" y="307" width="194" height="188" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="716" y="328" text-anchor="start" class="tiny blue">服务器 E</text>
+<rect x="759" y="345" width="92" height="39" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="805.0" y="371.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC E</text>
+<path d="M155 307V345" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M371 307V345" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M589 307V345" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M805 307V345" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="79" y="403" width="152" height="36" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="155.0" y="428.0" text-anchor="middle" class="label" style="fill:#243b53">PCIe Switch</text>
+<rect x="79" y="451" width="152" height="33" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="155.0" y="474.5" text-anchor="middle" class="label" style="fill:#0b795c">加速器 A1</text>
+<path d="M155 451V439" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M155 403V384" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<rect x="295" y="415" width="152" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="371.0" y="441.5" text-anchor="middle" class="label" style="fill:#0b795c">节点内</text>
+<text x="371.0" y="466.5" text-anchor="middle" class="small" style="fill:#243b53">加速器与主存</text>
+<rect x="513" y="415" width="152" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="589.0" y="441.5" text-anchor="middle" class="label" style="fill:#0b795c">节点内</text>
+<text x="589.0" y="466.5" text-anchor="middle" class="small" style="fill:#243b53">加速器与主存</text>
+<rect x="729" y="415" width="152" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="805.0" y="441.5" text-anchor="middle" class="label" style="fill:#0b795c">节点内</text>
+<text x="805.0" y="466.5" text-anchor="middle" class="small" style="fill:#243b53">加速器与主存</text>
+<path d="M45 538H99" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="112" y="545" text-anchor="start" class="small green">A1 → NIC A → Leaf0 → NIC C（本例载荷）</text>
+<text x="480" y="573" text-anchor="middle" class="tiny muted">每条链路每方向有效载荷 25 GiB/s（教学假设）；省略交换机内部流水及节点接收处理。</text>
+</svg>

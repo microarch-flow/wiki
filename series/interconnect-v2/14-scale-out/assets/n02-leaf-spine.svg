@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="648" viewBox="0 0 1040 648" role="img" aria-labelledby="title desc">
+<title id="title">两条叶脊路径，为什么上行仍可能成为瓶颈？</title><desc id="desc">Rack0 的 A/C/D/E 和 Rack1 的 B/F/G/H 各4台服务器以25 GiB/s的全双工链路接一台 Leaf。Leaf0 和 Leaf1 分别各用一条25 GiB/s链路接 Spine S0 和 Spine S1。A 经 Leaf0、S0、Leaf1 到 B，另有经 S1 的路径。每机架单向下行合计100 GiB/s，上行合计50 GiB/s，方向超订阅/收敛率2:1。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="632" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">两条叶脊路径，为什么上行仍可能成为瓶颈？</text>
+<path d="M200 362L460 145" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M580 145L840 362" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M315 362L460 260" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M580 260L725 362" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<text x="301" y="213" text-anchor="middle" class="small green">25</text>
+<text x="739" y="213" text-anchor="middle" class="small green">25</text>
+<text x="378" y="291" text-anchor="middle" class="small blue">25</text>
+<text x="662" y="291" text-anchor="middle" class="small blue">25</text>
+<rect x="460" y="87" width="120" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="520.0" y="114.0" text-anchor="middle" class="label" style="fill:#0b795c">Spine S0</text>
+<text x="520.0" y="139.0" text-anchor="middle" class="small" style="fill:#243b53">当前路径</text>
+<rect x="460" y="203" width="120" height="65" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="520.0" y="230.0" text-anchor="middle" class="label" style="fill:#145b9c">Spine S1</text>
+<text x="520.0" y="255.0" text-anchor="middle" class="small" style="fill:#243b53">备选路径</text>
+<rect x="23" y="333" width="487" height="213" rx="12" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="530" y="333" width="487" height="213" rx="12" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<path d="M235 333L200 362" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M805 333L840 362" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M356 333L315 362" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<path d="M684 333L725 362" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<text x="42" y="357" text-anchor="start" class="heading blue">Rack 0</text>
+<text x="998" y="357" text-anchor="end" class="heading blue">Rack 1</text>
+<rect x="54" y="362" width="425" height="54" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="266.5" y="396.0" text-anchor="middle" class="label" style="fill:#243b53">Leaf0</text>
+<rect x="561" y="362" width="425" height="54" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="773.5" y="396.0" text-anchor="middle" class="label" style="fill:#243b53">Leaf1</text>
+<path d="M105 476V416" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="113" y="452" text-anchor="start" class="tiny muted">25</text>
+<rect x="59" y="476" width="92" height="45" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="105.0" y="505.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<path d="M212 416V476" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="452" text-anchor="start" class="tiny muted">25</text>
+<rect x="166" y="476" width="92" height="45" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="212.0" y="505.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC C</text>
+<path d="M319 416V476" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="327" y="452" text-anchor="start" class="tiny muted">25</text>
+<rect x="273" y="476" width="92" height="45" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="319.0" y="505.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC D</text>
+<path d="M426 416V476" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="434" y="452" text-anchor="start" class="tiny muted">25</text>
+<rect x="380" y="476" width="92" height="45" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="426.0" y="505.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC E</text>
+<path d="M612 416V476" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="620" y="452" text-anchor="start" class="tiny muted">25</text>
+<rect x="566" y="476" width="92" height="45" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="612.0" y="505.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC B</text>
+<path d="M719 416V476" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="727" y="452" text-anchor="start" class="tiny muted">25</text>
+<rect x="673" y="476" width="92" height="45" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="719.0" y="505.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC F</text>
+<path d="M826 416V476" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="834" y="452" text-anchor="start" class="tiny muted">25</text>
+<rect x="780" y="476" width="92" height="45" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="826.0" y="505.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC G</text>
+<path d="M933 416V476" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="941" y="452" text-anchor="start" class="tiny muted">25</text>
+<rect x="887" y="476" width="92" height="45" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="933.0" y="505.5" text-anchor="middle" class="label" style="fill:#a45f0a">NIC H</text>
+<text x="266.5" y="537" text-anchor="middle" class="tiny amber">下行 4×25=100  / 上行 2×25=50</text>
+<text x="773.5" y="537" text-anchor="middle" class="tiny amber">下行 4×25=100  / 上行 2×25=50</text>
+<path d="M40 570H99" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="110" y="577" text-anchor="start" class="small green">A → Leaf0 → S0 → Leaf1 → B</text>
+<path d="M576 570H635" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6"/>
+<text x="648" y="577" text-anchor="start" class="small blue">经 S1 的另一条路径</text>
+<text x="520" y="607" text-anchor="middle" class="label amber">每机架方向收敛率 = 下行容量 / 上行容量 = 100 / 50 = 2:1</text>
+<text x="520" y="625" text-anchor="middle" class="tiny muted">所有链路均全双工，数值单位 GiB/s，为假定单向有效载荷容量。</text>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="820" viewBox="0 0 1060 820" role="img" aria-labelledby="title desc">
+<title id="title">两条 Rail 的接线，不一定是两个独立网络</title><desc id="desc">上半部分两个计算节点 A/B 各有 GPU0、GPU1、NIC0、NIC1，NIC0 同编号接互相独立的计算网络 Plane0，NIC1 同编号接 Plane1，各自有 Leaf 和 Spine。下半部分两个 Rail 同编号接匹配的叶交换机，但上层 Spine 由两条 Rail 共享；接线优化不代表严格隔离。每 NIC 名义教学有效载荷 25 GiB/s，两个网口单向合计上界 50 GiB/s，实际吞吐可能受共享资源、路由和工作负载限制。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1044" height="804" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="530.0" y="42" text-anchor="middle" class="title">两条 Rail 的接线，不一定是两个独立网络</text>
+<rect x="20" y="66" width="1020" height="294" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="42" y="95" text-anchor="start" class="heading green">组织 1：独立计算网络（Plane 0 / Plane 1）</text>
+<rect x="34" y="108" width="198" height="210" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="133" y="135" text-anchor="middle" class="label blue">计算节点 A</text>
+<rect x="828" y="108" width="198" height="210" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="927" y="135" text-anchor="middle" class="label blue">计算节点 B</text>
+<rect x="46" y="159" width="75" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="83.5" y="188.0" text-anchor="middle" class="label" style="fill:#0b795c">GPU0</text>
+<rect x="143" y="159" width="76" height="44" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="181.0" y="188.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC0</text>
+<rect x="841" y="159" width="76" height="44" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="879.0" y="188.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC0</text>
+<rect x="939" y="159" width="75" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="976.5" y="188.0" text-anchor="middle" class="label" style="fill:#0b795c">GPU0</text>
+<path d="M121 181H143" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M917 181H939" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="46" y="249" width="75" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="83.5" y="278.0" text-anchor="middle" class="label" style="fill:#0b795c">GPU1</text>
+<rect x="143" y="249" width="76" height="44" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="181.0" y="278.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC1</text>
+<rect x="841" y="249" width="76" height="44" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="879.0" y="278.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC1</text>
+<rect x="939" y="249" width="75" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="976.5" y="278.0" text-anchor="middle" class="label" style="fill:#0b795c">GPU1</text>
+<path d="M121 271H143" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M917 271H939" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="258" y="133" width="544" height="86" rx="9" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="530" y="158" text-anchor="middle" class="small blue">Plane 0 · 独立交换设备</text>
+<rect x="271" y="169" width="138" height="39" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="340.0" y="195.5" text-anchor="middle" class="label" style="fill:#145b9c">Leaf</text>
+<rect x="461" y="169" width="138" height="39" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="530.0" y="195.5" text-anchor="middle" class="label" style="fill:#145b9c">Spine</text>
+<rect x="651" y="169" width="138" height="39" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="720.0" y="195.5" text-anchor="middle" class="label" style="fill:#145b9c">Leaf</text>
+<path d="M219 181H258V188H271" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M409 188H461" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M599 188H651" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M789 188H802V181H841" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="258" y="223" width="544" height="86" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="530" y="248" text-anchor="middle" class="small green">Plane 1 · 独立交换设备</text>
+<rect x="271" y="259" width="138" height="39" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="340.0" y="285.5" text-anchor="middle" class="label" style="fill:#0b795c">Leaf</text>
+<rect x="461" y="259" width="138" height="39" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="530.0" y="285.5" text-anchor="middle" class="label" style="fill:#0b795c">Spine</text>
+<rect x="651" y="259" width="138" height="39" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="720.0" y="285.5" text-anchor="middle" class="label" style="fill:#0b795c">Leaf</text>
+<path d="M219 271H258V278H271" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M409 278H461" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M599 278H651" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M789 278H802V271H841" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="244" y="171" text-anchor="middle" class="tiny amber">25</text>
+<text x="816" y="171" text-anchor="middle" class="tiny amber">25</text>
+<text x="244" y="261" text-anchor="middle" class="tiny amber">25</text>
+<text x="816" y="261" text-anchor="middle" class="tiny amber">25</text>
+<text x="530" y="345" text-anchor="middle" class="tiny muted">每个 NIC 的物理联网资源分别属于各自 Plane；节点内部资源仍可能共享。</text>
+<rect x="20" y="383" width="1020" height="294" rx="11" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="42" y="412" text-anchor="start" class="heading amber">组织 2：按 Rail 接线，但上层交换资源共享</text>
+<rect x="34" y="425" width="198" height="210" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="133" y="452" text-anchor="middle" class="label blue">计算节点 A</text>
+<rect x="828" y="425" width="198" height="210" rx="9" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="927" y="452" text-anchor="middle" class="label blue">计算节点 B</text>
+<rect x="46" y="476" width="75" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="83.5" y="505.0" text-anchor="middle" class="label" style="fill:#0b795c">GPU0</text>
+<rect x="143" y="476" width="76" height="44" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="181.0" y="505.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC0</text>
+<rect x="841" y="476" width="76" height="44" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="879.0" y="505.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC0</text>
+<rect x="939" y="476" width="75" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="976.5" y="505.0" text-anchor="middle" class="label" style="fill:#0b795c">GPU0</text>
+<path d="M121 498H143" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M917 498H939" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="46" y="566" width="75" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="83.5" y="595.0" text-anchor="middle" class="label" style="fill:#0b795c">GPU1</text>
+<rect x="143" y="566" width="76" height="44" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="181.0" y="595.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC1</text>
+<rect x="841" y="566" width="76" height="44" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="879.0" y="595.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC1</text>
+<rect x="939" y="566" width="75" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="976.5" y="595.0" text-anchor="middle" class="label" style="fill:#0b795c">GPU1</text>
+<path d="M121 588H143" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M917 588H939" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="271" y="476" width="138" height="44" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="340.0" y="505.0" text-anchor="middle" class="label" style="fill:#145b9c">Rail 0 Leaf</text>
+<rect x="651" y="476" width="138" height="44" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="720.0" y="505.0" text-anchor="middle" class="label" style="fill:#145b9c">Rail 0 Leaf</text>
+<path d="M219 498H271" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M409 498H459" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M601 498H651" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M789 498H841" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="271" y="566" width="138" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="340.0" y="595.0" text-anchor="middle" class="label" style="fill:#0b795c">Rail 1 Leaf</text>
+<rect x="651" y="566" width="138" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="720.0" y="595.0" text-anchor="middle" class="label" style="fill:#0b795c">Rail 1 Leaf</text>
+<path d="M219 588H271" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M409 588H459" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M601 588H651" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M789 588H841" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="244" y="488" text-anchor="middle" class="tiny amber">25</text>
+<text x="816" y="488" text-anchor="middle" class="tiny amber">25</text>
+<text x="244" y="578" text-anchor="middle" class="tiny amber">25</text>
+<text x="816" y="578" text-anchor="middle" class="tiny amber">25</text>
+<rect x="459" y="464" width="142" height="154" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="530.0" y="535.5" text-anchor="middle" class="label" style="fill:#a45f0a">共用 Spine</text>
+<text x="530.0" y="560.5" text-anchor="middle" class="small" style="fill:#243b53">交换资源</text>
+<text x="530" y="662" text-anchor="middle" class="tiny muted">两条 Rail 可保持端点亲和性，但共享 Spine 的容量或故障域不一定隔离。</text>
+<path d="M65 714H119" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130" y="721" text-anchor="start" class="small blue">NIC0 路径</text>
+<path d="M355 714H409" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="420" y="721" text-anchor="start" class="small green">NIC1 路径</text>
+<text x="530" y="754" text-anchor="middle" class="label amber">每个节点的网口单方向容量上界 = 2 × 25 = 50 GiB/s</text>
+<text x="530" y="781" text-anchor="middle" class="tiny muted">链路各为全双工，图仅示意组织和路径，不表示内存、PCIe 或交换容量均达到上界。</text>
+<text x="530" y="803" text-anchor="middle" class="tiny muted">GPU 与 NIC 之间的线代表选定的本地路径，不表示设备直连或硬件独占。</text>
+</svg>
