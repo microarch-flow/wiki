@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="763" viewBox="0 0 1040 763" role="img" aria-labelledby="title desc">
+<title id="title">64 位读数据经过 32 位目标：拆成四拍再重组</title><desc id="desc">普通内存的对齐可修改 INCR 读。64 位 C 发出 ARADDR=0x4000_0120、ARSIZE=3、ARLEN=1。32 位 M 侧 ARSIZE=2、ARLEN=3，四拍返回 42、43、44、45。桥按字节位置拼成两拍 0x0000002B_0000002A 与 0x0000002D_0000002C；末拍标记随上游原事务重新生成。写方向的 8 位 WSTRB 分别映射低、高 4 位。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="743" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">64 位读数据经过 32 位目标：拆成四拍再重组</text>
+<text x="520" y="75" class="sub" text-anchor="middle">教学例：同一地址范围的 AXI4 INCR 读取，普通内存，小端展示</text>
+<rect x="34" y="99" width="392" height="117" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="50" y="129" class="label blue" text-anchor="start">C：64 bit 上游接口</text>
+<text x="50" y="157" class="signal blue" text-anchor="start">ARADDR = 0x4000_0120</text>
+<text x="50" y="185" class="signal blue" text-anchor="start">ARSIZE=3，ARLEN=1</text>
+<text x="50" y="207" class="small blue" text-anchor="start">2 拍 × 8 B = 16 B</text>
+<rect x="450" y="99" width="140" height="117" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="520" y="137" class="label purple" text-anchor="middle">位宽</text>
+<text x="520" y="164" class="label purple" text-anchor="middle">转换器</text>
+<text x="520" y="194" class="small purple" text-anchor="middle">保留字节位置</text>
+<rect x="614" y="99" width="392" height="117" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="630" y="129" class="label blue" text-anchor="start">M：32 bit 下游接口</text>
+<text x="630" y="157" class="signal blue" text-anchor="start">ARADDR = 0x4000_0120</text>
+<text x="630" y="185" class="signal blue" text-anchor="start">ARSIZE=2，ARLEN=3</text>
+<text x="630" y="207" class="small blue" text-anchor="start">4 拍 × 4 B = 16 B</text>
+<path d="M428 155L445 155" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<path d="M592 155L609 155" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<text x="34" y="257" class="label" text-anchor="start">M 侧返回：四个独立 32 位数据拍（图中按地址递增排列）</text>
+<rect x="34" y="274" width="238" height="122" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="153" y="301" class="signal green" text-anchor="middle">0x4000_0120</text>
+<text x="153" y="336" class="signal green" text-anchor="middle">42 / 0x0000002A</text>
+<text x="153" y="373" class="signal green" text-anchor="middle">RLAST=0</text>
+<rect x="278" y="274" width="238" height="122" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="397" y="301" class="signal green" text-anchor="middle">0x4000_0124</text>
+<text x="397" y="336" class="signal green" text-anchor="middle">43 / 0x0000002B</text>
+<text x="397" y="373" class="signal green" text-anchor="middle">RLAST=0</text>
+<rect x="522" y="274" width="238" height="122" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="641" y="301" class="signal green" text-anchor="middle">0x4000_0128</text>
+<text x="641" y="336" class="signal green" text-anchor="middle">44 / 0x0000002C</text>
+<text x="641" y="373" class="signal green" text-anchor="middle">RLAST=0</text>
+<rect x="766" y="274" width="238" height="122" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="885" y="301" class="signal green" text-anchor="middle">0x4000_012C</text>
+<text x="885" y="336" class="signal green" text-anchor="middle">45 / 0x0000002D</text>
+<text x="885" y="373" class="signal green" text-anchor="middle">RLAST=1</text>
+<path d="M38 418V410H512V418" fill="none" stroke="#0b795c" stroke-width="1.8"/>
+<path d="M526 418V410H1002V418" fill="none" stroke="#0b795c" stroke-width="1.8"/>
+<text x="275" y="433" class="small purple" text-anchor="middle">低地址入低位，高地址入高位</text>
+<text x="765" y="433" class="small purple" text-anchor="middle">低地址入低位，高地址入高位</text>
+<path d="M275 444L275 459" fill="none" stroke="#0b795c" stroke-width="2" marker-end="url(#green-arrow)"/>
+<path d="M765 444L765 459" fill="none" stroke="#0b795c" stroke-width="2" marker-end="url(#green-arrow)"/>
+<text x="34" y="485" class="label" text-anchor="start">C 侧返回：两拍，按原始请求重新确定 RLAST</text>
+<rect x="34" y="502" width="482" height="90" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="275" y="535" class="signal green" text-anchor="middle">0x0000002B_0000002A</text>
+<text x="275" y="573" class="label green" text-anchor="middle">第 1 拍，RLAST=0</text>
+<rect x="524" y="502" width="482" height="90" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="765" y="535" class="signal green" text-anchor="middle">0x0000002D_0000002C</text>
+<text x="765" y="573" class="label green" text-anchor="middle">第 2 拍，RLAST=1</text>
+<text x="34" y="628" class="label" text-anchor="start">写方向：8 个 byte lane 分为两个 4-byte 组，分别传递其选通</text>
+<rect x="34" y="640" width="328" height="70" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="198" y="664" class="signal blue" text-anchor="middle">64 bit WSTRB[7:0]</text>
+<text x="198" y="693" class="signal blue" text-anchor="middle">0000 0100</text>
+<path d="M366 674L413 674" fill="none" stroke="#6b3d9b" stroke-width="2" marker-end="url(#purple-arrow)"/>
+<rect x="424" y="640" width="280" height="70" rx="9" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="564" y="664" class="small amber" text-anchor="middle">低地址组 [3:0]</text>
+<text x="564" y="693" class="signal amber" text-anchor="middle">WSTRB = 0100</text>
+<rect x="716" y="640" width="290" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="861" y="664" class="small muted" text-anchor="middle">高地址组 [7:4]</text>
+<text x="861" y="693" class="signal muted" text-anchor="middle">WSTRB = 0000</text>
+<text x="520" y="739" class="small muted" text-anchor="middle">位宽不是传输大小；这里只展示对齐、满宽、可修改访问及 byte lane 映射。</text>
+</svg>

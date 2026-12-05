@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="799" viewBox="0 0 1040 799" role="img" aria-labelledby="title desc">
+<title id="title">桥接器把独立 AXI 写通道转换为 APB 两阶段访问</title><desc id="desc">32 位同钟教学例。H 在 E1 交付 AW，E2 交付 W 数据1、WSTRB=1111、WLAST=1；桥缓存完整写要求。E3 APB Setup，E4 Access 等待，E5 Access 完成且 PSLVERR=0，C 进入忙状态；E5 沿后桥准备成功 B 响应，E6 H 握手。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="779" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">桥接器把独立 AXI 写通道转换为 APB 两阶段访问</text>
+<text x="520" y="75" class="sub" text-anchor="middle">同一时钟 · 32 bit · 单拍写 CMD=1 · 不代表桥的固定实现时延</text>
+<rect x="34" y="100" width="228" height="100" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="148" y="128" class="label blue" text-anchor="middle">H：AXI4 发起端</text>
+<text x="148" y="157" class="signal blue" text-anchor="middle">AW 与 W</text>
+<text x="148" y="182" class="small blue" text-anchor="middle">分别交付</text>
+<rect x="360" y="100" width="320" height="100" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="520" y="128" class="label purple" text-anchor="middle">协议桥</text>
+<text x="520" y="157" class="small purple" text-anchor="middle">暂存地址、数据及 ID</text>
+<text x="520" y="182" class="signal purple" text-anchor="middle">控制 SETUP / ACCESS</text>
+<rect x="778" y="100" width="228" height="100" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="892" y="128" class="label green" text-anchor="middle">C：APB4 目标端</text>
+<text x="892" y="157" class="signal green" text-anchor="middle">CMD = 1</text>
+<text x="892" y="182" class="small green" text-anchor="middle">目标完成一次写访问</text>
+<path d="M270 138L352 138" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<path d="M352 174L270 174" fill="none" stroke="#0b795c" stroke-width="2" marker-end="url(#green-arrow)"/>
+<path d="M688 138L770 138" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<path d="M770 174L688 174" fill="none" stroke="#0b795c" stroke-width="2" marker-end="url(#green-arrow)"/>
+<rect x="34" y="214" width="972" height="88" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="50" y="239" class="signal blue" text-anchor="start">AXI4 输入：AWADDR=0x6000_0000，AWID=0，AWLEN=0，AWSIZE=2</text>
+<text x="50" y="266" class="signal blue" text-anchor="start">W：WDATA=1，WSTRB=1111，WLAST=1；APB：PADDR=0x6000_0000</text>
+<text x="50" y="290" class="small muted" text-anchor="start">Setup 到 Access 结束：PWRITE=1，PWDATA=1，PSTRB=1111，地址与控制稳定</text>
+<text x="34" y="335" class="label" text-anchor="start">逐沿采样：AXI 握手和 APB 传输完成是两个不同边界</text>
+<rect x="34" y="349" width="56" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62.0" y="375" class="small muted" text-anchor="middle">沿</text>
+<rect x="94" y="349" width="164" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="176.0" y="375" class="small muted" text-anchor="middle">AXI4 交付</text>
+<rect x="262" y="349" width="106" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="315.0" y="375" class="small muted" text-anchor="middle">APB 阶段</text>
+<rect x="372" y="349" width="102" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="423.0" y="375" class="small muted" text-anchor="middle">PSEL</text>
+<rect x="478" y="349" width="97" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="526.5" y="375" class="small muted" text-anchor="middle">PENABLE</text>
+<rect x="579" y="349" width="93" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="625.5" y="375" class="small muted" text-anchor="middle">PREADY</text>
+<rect x="676" y="349" width="114" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="733.0" y="375" class="small muted" text-anchor="middle">PSLVERR</text>
+<rect x="794" y="349" width="208" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="898.0" y="375" class="small muted" text-anchor="middle">状态 / 沿后动作</text>
+<rect x="34" y="394" width="56" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62.0" y="423.0" class="signal muted" text-anchor="middle">E1</text>
+<rect x="94" y="394" width="164" height="44" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="176.0" y="423.0" class="small blue" text-anchor="middle">AW，ID=0</text>
+<rect x="262" y="394" width="106" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="315.0" y="423.0" class="small muted" text-anchor="middle">Idle</text>
+<rect x="372" y="394" width="102" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="423.0" y="423.0" class="signal muted" text-anchor="middle">0</text>
+<rect x="478" y="394" width="97" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="526.5" y="423.0" class="signal muted" text-anchor="middle">0</text>
+<rect x="579" y="394" width="93" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="625.5" y="423.0" class="signal muted" text-anchor="middle">—</text>
+<rect x="676" y="394" width="114" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="733.0" y="423.0" class="signal muted" text-anchor="middle">—</text>
+<rect x="794" y="394" width="208" height="44" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="898.0" y="423.0" class="small blue" text-anchor="middle">地址已保存</text>
+<rect x="34" y="442" width="56" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62.0" y="471.0" class="signal muted" text-anchor="middle">E2</text>
+<rect x="94" y="442" width="164" height="44" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="176.0" y="471.0" class="small blue" text-anchor="middle">W，1</text>
+<rect x="262" y="442" width="106" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="315.0" y="471.0" class="small muted" text-anchor="middle">Idle</text>
+<rect x="372" y="442" width="102" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="423.0" y="471.0" class="signal muted" text-anchor="middle">0</text>
+<rect x="478" y="442" width="97" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="526.5" y="471.0" class="signal muted" text-anchor="middle">0</text>
+<rect x="579" y="442" width="93" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="625.5" y="471.0" class="signal muted" text-anchor="middle">—</text>
+<rect x="676" y="442" width="114" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="733.0" y="471.0" class="signal muted" text-anchor="middle">—</text>
+<rect x="794" y="442" width="208" height="44" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="898.0" y="471.0" class="small purple" text-anchor="middle">沿后开始 Setup</text>
+<rect x="34" y="490" width="56" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62.0" y="519.0" class="signal muted" text-anchor="middle">E3</text>
+<rect x="94" y="490" width="164" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="176.0" y="519.0" class="small muted" text-anchor="middle">—</text>
+<rect x="262" y="490" width="106" height="44" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="315.0" y="519.0" class="small purple" text-anchor="middle">Setup</text>
+<rect x="372" y="490" width="102" height="44" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="423.0" y="519.0" class="signal purple" text-anchor="middle">1</text>
+<rect x="478" y="490" width="97" height="44" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="526.5" y="519.0" class="signal purple" text-anchor="middle">0</text>
+<rect x="579" y="490" width="93" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="625.5" y="519.0" class="signal muted" text-anchor="middle">1</text>
+<rect x="676" y="490" width="114" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="733.0" y="519.0" class="signal muted" text-anchor="middle">—</text>
+<rect x="794" y="490" width="208" height="44" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="898.0" y="519.0" class="small purple" text-anchor="middle">沿后进入 Access</text>
+<rect x="34" y="538" width="56" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62.0" y="567.0" class="signal muted" text-anchor="middle">E4</text>
+<rect x="94" y="538" width="164" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="176.0" y="567.0" class="small muted" text-anchor="middle">—</text>
+<rect x="262" y="538" width="106" height="44" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="315.0" y="567.0" class="small amber" text-anchor="middle">Access</text>
+<rect x="372" y="538" width="102" height="44" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="423.0" y="567.0" class="signal amber" text-anchor="middle">1</text>
+<rect x="478" y="538" width="97" height="44" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="526.5" y="567.0" class="signal amber" text-anchor="middle">1</text>
+<rect x="579" y="538" width="93" height="44" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="625.5" y="567.0" class="signal amber" text-anchor="middle">0</text>
+<rect x="676" y="538" width="114" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="733.0" y="567.0" class="signal muted" text-anchor="middle">—</text>
+<rect x="794" y="538" width="208" height="44" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="898.0" y="567.0" class="small amber" text-anchor="middle">等待，保持信息</text>
+<rect x="34" y="586" width="56" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62.0" y="615.0" class="signal muted" text-anchor="middle">E5</text>
+<rect x="94" y="586" width="164" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="176.0" y="615.0" class="small muted" text-anchor="middle">—</text>
+<rect x="262" y="586" width="106" height="44" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="315.0" y="615.0" class="small green" text-anchor="middle">Access</text>
+<rect x="372" y="586" width="102" height="44" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="423.0" y="615.0" class="signal green" text-anchor="middle">1</text>
+<rect x="478" y="586" width="97" height="44" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="526.5" y="615.0" class="signal green" text-anchor="middle">1</text>
+<rect x="579" y="586" width="93" height="44" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="625.5" y="615.0" class="signal green" text-anchor="middle">1</text>
+<rect x="676" y="586" width="114" height="44" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="733.0" y="615.0" class="signal green" text-anchor="middle">0</text>
+<rect x="794" y="586" width="208" height="44" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="898.0" y="615.0" class="small green" text-anchor="middle">写完成，准备 B</text>
+<rect x="34" y="634" width="56" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62.0" y="663.0" class="signal muted" text-anchor="middle">E6</text>
+<rect x="94" y="634" width="164" height="44" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="176.0" y="663.0" class="small green" text-anchor="middle">B，ID=0 OKAY</text>
+<rect x="262" y="634" width="106" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="315.0" y="663.0" class="small muted" text-anchor="middle">Idle</text>
+<rect x="372" y="634" width="102" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="423.0" y="663.0" class="signal muted" text-anchor="middle">0</text>
+<rect x="478" y="634" width="97" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="526.5" y="663.0" class="signal muted" text-anchor="middle">0</text>
+<rect x="579" y="634" width="93" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="625.5" y="663.0" class="signal muted" text-anchor="middle">—</text>
+<rect x="676" y="634" width="114" height="44" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="733.0" y="663.0" class="signal muted" text-anchor="middle">—</text>
+<rect x="794" y="634" width="208" height="44" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="898.0" y="663.0" class="small green" text-anchor="middle">AXI 写响应交付</text>
+<text x="520" y="707" class="small amber" text-anchor="middle">E3 即使 PREADY=1，PENABLE=0，仍没有 APB 写完成。</text>
+<rect x="34" y="726" width="972" height="44" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="520" y="754" class="label purple" text-anchor="middle">E5 沿后 C 的 STATUS=1；E6 H 收到写响应，不代表 C 的计算任务已结束。</text>
+</svg>

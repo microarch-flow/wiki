@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="654" viewBox="0 0 1040 654" role="img" aria-labelledby="title desc">
+<title id="title">AXI-Stream 交付的是带边界的数据流</title><desc id="desc">C 从 M 读到四个 32 位整数 42、43、44、45，将它们交付给数据流端 S。TKEEP=1111，每拍保持稳定，E1 接纳 42，E2 43 有效等待，E3 接纳 43，E4 接纳 44，E5 接纳 45 且 TLAST=1。最后一拍握手仅表示流帧交付，不等于存储写入或计算任务完成。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="634" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">AXI-Stream 交付的是带边界的数据流</text>
+<text x="520" y="75" class="sub" text-anchor="middle">32 bit 流接口 · 4 个数据拍 · 此教学流约定 TLAST 标记帧末</text>
+<rect x="34" y="103" width="215" height="101" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="141.5" y="137" class="label blue" text-anchor="middle">C：发送端</text>
+<text x="141.5" y="172" class="signal blue" text-anchor="middle">42 → 43 → 44 → 45</text>
+<rect x="791" y="103" width="215" height="101" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="898.5" y="137" class="label green" text-anchor="middle">S：接收端</text>
+<text x="898.5" y="172" class="small green" text-anchor="middle">下游数据流处理</text>
+<path d="M259 135L781 135" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<text x="520" y="124" class="signal blue" text-anchor="middle">TDATA、TKEEP、TLAST、TVALID</text>
+<path d="M781 182L259 182" fill="none" stroke="#0b795c" stroke-width="2" marker-end="url(#green-arrow)"/>
+<text x="520" y="173" class="signal green" text-anchor="middle">TREADY</text>
+<text x="34" y="243" class="label" text-anchor="start">逐沿采样：仅 TVALID 和 TREADY 同为 1 才计入接收的数据拍</text>
+<rect x="34" y="256" width="72" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="70.0" y="282" class="small muted" text-anchor="middle">采样沿</text>
+<rect x="110" y="256" width="114" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="167.0" y="282" class="small muted" text-anchor="middle">TVALID</text>
+<rect x="228" y="256" width="114" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="285.0" y="282" class="small muted" text-anchor="middle">TREADY</text>
+<rect x="346" y="256" width="128" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="282" class="small muted" text-anchor="middle">TDATA</text>
+<rect x="478" y="256" width="114" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="535.0" y="282" class="small muted" text-anchor="middle">TKEEP</text>
+<rect x="596" y="256" width="114" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="653.0" y="282" class="small muted" text-anchor="middle">TLAST</text>
+<rect x="714" y="256" width="288" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="858.0" y="282" class="small muted" text-anchor="middle">接收事件</text>
+<rect x="34" y="301" width="72" height="43" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="70.0" y="329.5" class="signal muted" text-anchor="middle">E1</text>
+<rect x="110" y="301" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="167.0" y="329.5" class="signal green" text-anchor="middle">1</text>
+<rect x="228" y="301" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="285.0" y="329.5" class="signal green" text-anchor="middle">1</text>
+<rect x="346" y="301" width="128" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="410.0" y="329.5" class="signal green" text-anchor="middle">42</text>
+<rect x="478" y="301" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="535.0" y="329.5" class="signal green" text-anchor="middle">1111</text>
+<rect x="596" y="301" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="653.0" y="329.5" class="signal green" text-anchor="middle">0</text>
+<rect x="714" y="301" width="288" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="858.0" y="329.5" class="small green" text-anchor="middle">接收第 1 拍</text>
+<rect x="34" y="348" width="72" height="43" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="70.0" y="376.5" class="signal muted" text-anchor="middle">E2</text>
+<rect x="110" y="348" width="114" height="43" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="167.0" y="376.5" class="signal amber" text-anchor="middle">1</text>
+<rect x="228" y="348" width="114" height="43" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="285.0" y="376.5" class="signal amber" text-anchor="middle">0</text>
+<rect x="346" y="348" width="128" height="43" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="410.0" y="376.5" class="signal amber" text-anchor="middle">43</text>
+<rect x="478" y="348" width="114" height="43" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="535.0" y="376.5" class="signal amber" text-anchor="middle">1111</text>
+<rect x="596" y="348" width="114" height="43" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="653.0" y="376.5" class="signal amber" text-anchor="middle">0</text>
+<rect x="714" y="348" width="288" height="43" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="858.0" y="376.5" class="small amber" text-anchor="middle">等待，保持全部信息</text>
+<rect x="34" y="395" width="72" height="43" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="70.0" y="423.5" class="signal muted" text-anchor="middle">E3</text>
+<rect x="110" y="395" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="167.0" y="423.5" class="signal green" text-anchor="middle">1</text>
+<rect x="228" y="395" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="285.0" y="423.5" class="signal green" text-anchor="middle">1</text>
+<rect x="346" y="395" width="128" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="410.0" y="423.5" class="signal green" text-anchor="middle">43</text>
+<rect x="478" y="395" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="535.0" y="423.5" class="signal green" text-anchor="middle">1111</text>
+<rect x="596" y="395" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="653.0" y="423.5" class="signal green" text-anchor="middle">0</text>
+<rect x="714" y="395" width="288" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="858.0" y="423.5" class="small green" text-anchor="middle">接收第 2 拍</text>
+<rect x="34" y="442" width="72" height="43" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="70.0" y="470.5" class="signal muted" text-anchor="middle">E4</text>
+<rect x="110" y="442" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="167.0" y="470.5" class="signal green" text-anchor="middle">1</text>
+<rect x="228" y="442" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="285.0" y="470.5" class="signal green" text-anchor="middle">1</text>
+<rect x="346" y="442" width="128" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="410.0" y="470.5" class="signal green" text-anchor="middle">44</text>
+<rect x="478" y="442" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="535.0" y="470.5" class="signal green" text-anchor="middle">1111</text>
+<rect x="596" y="442" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="653.0" y="470.5" class="signal green" text-anchor="middle">0</text>
+<rect x="714" y="442" width="288" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="858.0" y="470.5" class="small green" text-anchor="middle">接收第 3 拍</text>
+<rect x="34" y="489" width="72" height="43" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="70.0" y="517.5" class="signal muted" text-anchor="middle">E5</text>
+<rect x="110" y="489" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="167.0" y="517.5" class="signal green" text-anchor="middle">1</text>
+<rect x="228" y="489" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="285.0" y="517.5" class="signal green" text-anchor="middle">1</text>
+<rect x="346" y="489" width="128" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="410.0" y="517.5" class="signal green" text-anchor="middle">45</text>
+<rect x="478" y="489" width="114" height="43" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="535.0" y="517.5" class="signal green" text-anchor="middle">1111</text>
+<rect x="596" y="489" width="114" height="43" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="653.0" y="517.5" class="signal purple" text-anchor="middle">1</text>
+<rect x="714" y="489" width="288" height="43" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="858.0" y="517.5" class="small purple" text-anchor="middle">接收第 4 拍 / 帧末</text>
+<rect x="34" y="552" width="972" height="72" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="520" y="579" class="label purple" text-anchor="middle">流接口没有访存地址，也没有原生 AXI B/R 响应。</text>
+<text x="520" y="607" class="small purple" text-anchor="middle">若 S 是 DMA 写内存端，还需目标地址、AXI 写入及任务完成契约。</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780" viewBox="0 0 1040 780" role="img" aria-labelledby="title desc">
+<title id="title">跨时钟域：两侧各自在本地时钟沿握手</title><desc id="desc">C 与 M 时钟域异步。写域上升沿 0、6、12…ns；读域 1、11、21、31…ns。初始 FIFO 为空，t=6 ns C侧 AR 入队，t=11 ns 读域同步器一级观察到写指针进度，t=21 ns 二级可见，沿后本地非空且头数据稳定（教学假设），t=31 ns M侧 AR 握手出队。R 返回方向另有反向跨域通道。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="760" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">跨时钟域：两侧各自在本地时钟沿握手</text>
+<text x="520" y="75" class="sub" text-anchor="middle">独立时钟、初始空的教学例；不是实际 FIFO 的固定传播时延</text>
+<rect x="34" y="99" width="228" height="181" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="148" y="128" class="label blue" text-anchor="middle">C：写域 wclk</text>
+<text x="148" y="158" class="label blue" text-anchor="middle">本地 AR 握手</text>
+<text x="148" y="187" class="signal blue" text-anchor="middle">ARVALID</text>
+<text x="148" y="215" class="signal blue" text-anchor="middle">ARREADY</text>
+<text x="148" y="255" class="small blue" text-anchor="middle">满？本地判断</text>
+<rect x="350" y="99" width="340" height="181" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="520" y="128" class="label purple" text-anchor="middle">异步 FIFO · 保存完整信息</text>
+<text x="520" y="153" class="signal purple" text-anchor="middle">R0：addr=0x4000_0120</text>
+<text x="520" y="179" class="signal purple" text-anchor="middle">size=2，len=3，id=0</text>
+<rect x="376" y="201" width="288" height="58" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="383" y="208" width="64" height="44" rx="4" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="415" y="236" class="small purple" text-anchor="middle">R0</text>
+<rect x="452" y="208" width="64" height="44" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="484" y="236" class="small muted" text-anchor="middle">空</text>
+<rect x="521" y="208" width="64" height="44" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="553" y="236" class="small muted" text-anchor="middle">空</text>
+<rect x="590" y="208" width="64" height="44" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="622" y="236" class="small muted" text-anchor="middle">空</text>
+<rect x="778" y="99" width="228" height="181" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="892" y="128" class="label green" text-anchor="middle">M：读域 rclk</text>
+<text x="892" y="158" class="label green" text-anchor="middle">本地 AR 握手</text>
+<text x="892" y="187" class="signal green" text-anchor="middle">ARVALID</text>
+<text x="892" y="215" class="signal green" text-anchor="middle">ARREADY</text>
+<text x="892" y="255" class="small green" text-anchor="middle">空？本地判断</text>
+<path d="M270 157L342 157" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<text x="306" y="145" class="small blue" text-anchor="middle">push</text>
+<path d="M698 157L770 157" fill="none" stroke="#0b795c" stroke-width="2" marker-end="url(#green-arrow)"/>
+<text x="734" y="145" class="small green" text-anchor="middle">pop</text>
+<path d="M690 255L770 255" fill="none" stroke="#6b3d9b" stroke-width="2" marker-end="url(#purple-arrow)" stroke-dasharray="7 5"/>
+<path d="M342 255L270 255" fill="none" stroke="#6b3d9b" stroke-width="2" marker-end="url(#purple-arrow)" stroke-dasharray="7 5"/>
+<text x="520" y="302" class="small purple" text-anchor="middle">本地满、空判断依据同步后的对端读写进度；跨域 payload 由存储保持</text>
+<path d="M778 328L262 328" fill="none" stroke="#0b795c" stroke-width="2" marker-end="url(#green-arrow)" stroke-dasharray="7 5"/>
+<text x="520" y="351" class="small green" text-anchor="middle">R 数据与状态返回：另有反向跨域通道</text>
+<text x="34" y="389" class="label" text-anchor="start">观察各域上升沿，示例只追踪一份 AR payload 的交接</text>
+<rect x="34" y="402" width="478" height="49" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="273" y="432" class="signal blue" text-anchor="middle">wclk：0, 6, 12, 18, 24, 30 ... ns</text>
+<rect x="524" y="402" width="482" height="49" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="765" y="432" class="signal green" text-anchor="middle">rclk：1, 11, 21, 31 ... ns</text>
+<rect x="34" y="469" width="101" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="84.5" y="495" class="small muted" text-anchor="middle">时刻</text>
+<rect x="139" y="469" width="136" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="207.0" y="495" class="small muted" text-anchor="middle">时钟域</text>
+<rect x="279" y="469" width="341" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="449.5" y="495" class="small muted" text-anchor="middle">动作</text>
+<rect x="624" y="469" width="378" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="813.0" y="495" class="small muted" text-anchor="middle">沿后状态</text>
+<rect x="34" y="514" width="101" height="45" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="84.5" y="543.5" class="signal blue" text-anchor="middle">6 ns</text>
+<rect x="139" y="514" width="136" height="45" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="207.0" y="543.5" class="signal blue" text-anchor="middle">wclk</text>
+<rect x="279" y="514" width="341" height="45" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="449.5" y="543.5" class="small blue" text-anchor="middle">AR 握手，push R0</text>
+<rect x="624" y="514" width="378" height="45" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="813.0" y="543.5" class="small purple" text-anchor="middle">写指针更新，读域仍看见空</text>
+<rect x="34" y="563" width="101" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="84.5" y="592.5" class="signal green" text-anchor="middle">11 ns</text>
+<rect x="139" y="563" width="136" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="207.0" y="592.5" class="signal green" text-anchor="middle">rclk</text>
+<rect x="279" y="563" width="341" height="45" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="449.5" y="592.5" class="small purple" text-anchor="middle">同步器一级观察新写进度</text>
+<rect x="624" y="563" width="378" height="45" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="813.0" y="592.5" class="small purple" text-anchor="middle">二级仍是旧值，仍判断空</text>
+<rect x="34" y="612" width="101" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="84.5" y="641.5" class="signal green" text-anchor="middle">21 ns</text>
+<rect x="139" y="612" width="136" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="207.0" y="641.5" class="signal green" text-anchor="middle">rclk</text>
+<rect x="279" y="612" width="341" height="45" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="449.5" y="641.5" class="small purple" text-anchor="middle">同步器二级观察新进度</text>
+<rect x="624" y="612" width="378" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="813.0" y="641.5" class="small green" text-anchor="middle">非空，输出有效（假设）</text>
+<rect x="34" y="661" width="101" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="84.5" y="690.5" class="signal green" text-anchor="middle">31 ns</text>
+<rect x="139" y="661" width="136" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="207.0" y="690.5" class="signal green" text-anchor="middle">rclk</text>
+<rect x="279" y="661" width="341" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="449.5" y="690.5" class="small green" text-anchor="middle">M 侧 AR 握手，pop R0</text>
+<rect x="624" y="661" width="378" height="45" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="813.0" y="690.5" class="small green" text-anchor="middle">读指针更新，AR 请求已交付</text>
+<text x="520" y="734" class="small amber" text-anchor="middle">在 21 ns 沿后才看见非空，本例到 31 ns 才发生目标侧 AR 握手。</text>
+<text x="520" y="757" class="small muted" text-anchor="middle">本地交付不等于事务响应完成；实际同步与输出模式可不同。</text>
+</svg>
