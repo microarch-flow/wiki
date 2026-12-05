@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="803" viewBox="0 0 680 803" role="img" aria-labelledby="title desc">
+<title id="title">RDMA Atomic Fetch and Add 的逻辑操作</title><desc id="desc">B 的独立 8 B 对齐计数器 C 初始值为 10。A 发起受支持的 Fetch and Add，加数为 1。B RNIC 对已授权的原子对象执行原子的读改写，计数器从 10 变为 11，旧值 10 作为响应返回，A RNIC 将结果放入本地 8 B 对齐缓冲区后报告成功完成。原子性范围由所用设备和传输服务支持条件决定，不意味着所有 CPU 或加速器访问都受到同一原子性保证。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="783" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">Atomic：一次操作既读旧值，也更新远端值</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">Fetch and Add（FAA）· 本例为 8 B 对齐对象</text>
+<rect x="48" y="95" width="584" height="68" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="124.0" text-anchor="middle" class="small purple">A：发起 FAA +1</text>
+<text x="340.0" y="148.0" text-anchor="middle" class="small purple">指定 B 的计数器 C 和本地 8 B 结果位置</text>
+<path d="M340 163V187" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="190" width="584" height="48" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="221.0" text-anchor="middle" class="small blue">网络：A → B 的原子操作请求</text>
+<path d="M340 238V262" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="28" y="265" width="624" height="258" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="297" text-anchor="start" class="label">主机 B · RNIC 原子操作处理</text>
+<text x="48" y="328" text-anchor="start" class="small muted">确认远端原子权限及所需支持条件</text>
+<rect x="55" y="348" width="160" height="86" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="135.0" y="384.5" text-anchor="middle" class="label green">原值 C</text>
+<text x="135.0" y="411.5" text-anchor="middle" class="label green">10</text>
+<rect x="260" y="348" width="160" height="86" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="384.5" text-anchor="middle" class="label blue">加 1</text>
+<text x="340.0" y="411.5" text-anchor="middle" class="label blue">原子 RMW</text>
+<rect x="465" y="348" width="160" height="86" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="545.0" y="384.5" text-anchor="middle" class="label green">新值 C</text>
+<text x="545.0" y="411.5" text-anchor="middle" class="label green">11</text>
+<path d="M215 391H257" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M420 391H462" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="456" width="584" height="45" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340" y="485" text-anchor="middle" class="small amber">硬件支持的原子作用域内：作为一个整体执行</text>
+<path d="M340 523V545" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="548" width="584" height="51" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="580.5" text-anchor="middle" class="label blue">网络：B → A 返回旧值 10</text>
+<path d="M340 599V620" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="28" y="623" width="624" height="124" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="651" text-anchor="start" class="label">主机 A · 结果放置及完成</text>
+<rect x="48" y="666" width="274" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="185.0" y="691.0" text-anchor="middle" class="small green">8 B 对齐缓冲区</text>
+<text x="185.0" y="713.0" text-anchor="middle" class="small green">保存旧值 10</text>
+<rect x="358" y="666" width="274" height="58" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="495.0" y="702.0" text-anchor="middle" class="small purple">本地 CQE：成功</text>
+<path d="M322 695H355" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="340" y="779" text-anchor="middle" class="tiny muted">不是对任意 CPU / 设备的所有访问都无条件原子。</text>
+</svg>

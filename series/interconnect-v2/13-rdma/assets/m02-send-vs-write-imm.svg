@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1057" viewBox="0 0 680 1057" role="img" aria-labelledby="title desc">
+<title id="title">Send 与 Write with Immediate 的接收资源</title><desc id="desc">两次互相独立的 RC 教学实验中，B 均预提交一个 R0 接收工作。Send 由 R0 指定的接收缓冲区 slot 放置 4 KiB 消息，R0 被消费，生成 B 的接收 CQE。Write with Immediate 由发起方指定已经授权的远端 slot，数据放置与 R0 的缓冲区无关；仍需要一个 R0 接收工作用于接收通知，其 CQE 携带立即数 17。两次实验 B 的 RQ 可用工作均由一项降至零项。没有接收工作时，RC Send 和 Write with Immediate 可能得到 RNR，普通 RDMA Write 不消费 RQ。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1037" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">Send 和带立即数的 Write：谁选择目标？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">两个独立实验 · B 的 RQ 初始各有 1 个 R0</text>
+<rect x="28" y="94" width="304" height="775" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="348" y="94" width="304" height="775" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="180" y="125" text-anchor="middle" class="label blue">Send / Recv</text>
+<text x="500" y="125" text-anchor="middle" class="label blue">Write with Immediate</text>
+<rect x="44" y="143" width="272" height="80" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="180.0" y="168.0" text-anchor="middle" class="small blue">A 的发送工作</text>
+<text x="180.0" y="190.0" text-anchor="middle" class="small blue">Send · 4 KiB</text>
+<text x="180.0" y="212.0" text-anchor="middle" class="small blue">无远端目标地址</text>
+<rect x="364" y="143" width="272" height="80" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="500.0" y="168.0" text-anchor="middle" class="small blue">A 的发送工作</text>
+<text x="500.0" y="190.0" text-anchor="middle" class="small blue">WriteImm · 4 KiB</text>
+<text x="500.0" y="212.0" text-anchor="middle" class="small blue">指定远端 slot · 值 17</text>
+<path d="M180 223V250" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M500 223V250" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="44" y="253" width="272" height="46" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="180.0" y="283.0" text-anchor="middle" class="label blue">B 的 RNIC</text>
+<rect x="364" y="253" width="272" height="46" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="500.0" y="283.0" text-anchor="middle" class="label blue">B 的 RNIC</text>
+<rect x="44" y="324" width="272" height="260" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="364" y="324" width="272" height="260" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="180" y="352" text-anchor="middle" class="small purple">B 的接收工作队列 RQ</text>
+<text x="500" y="352" text-anchor="middle" class="small purple">B 的接收工作队列 RQ</text>
+<rect x="58" y="371" width="244" height="74" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="180.0" y="403.5" text-anchor="middle" class="small purple">R0 · 可接收 4 KiB</text>
+<text x="180.0" y="426.5" text-anchor="middle" class="small purple">描述了 slot 缓冲区</text>
+<rect x="378" y="371" width="244" height="74" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="500.0" y="403.5" text-anchor="middle" class="small purple">R0 · 接收通知所需</text>
+<text x="500.0" y="426.5" text-anchor="middle" class="small purple">不定义目标 slot</text>
+<path d="M180 299V369" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M500 299V369" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="180" y="480" text-anchor="middle" class="small purple">R0 指定写入位置</text>
+<text x="500" y="480" text-anchor="middle" class="small purple">R0 被消费</text>
+<rect x="58" y="495" width="244" height="55" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="180.0" y="529.5" text-anchor="middle" class="small purple">RQ 可用工作：1 → 0</text>
+<rect x="378" y="495" width="244" height="55" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="500.0" y="529.5" text-anchor="middle" class="small purple">RQ 可用工作：1 → 0</text>
+<path d="M48 299H36V628H54" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M368 299H356V628H374" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="54" y="596" width="252" height="68" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="180.0" y="626.0" text-anchor="middle" class="small green">数据写入 slot</text>
+<text x="180.0" y="648.0" text-anchor="middle" class="small green">由 R0 选择 · 4 KiB</text>
+<rect x="374" y="596" width="252" height="68" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="500.0" y="626.0" text-anchor="middle" class="small green">数据写入 slot</text>
+<text x="500.0" y="648.0" text-anchor="middle" class="small green">由 A 选定且授权 · 4 KiB</text>
+<path d="M180 550V594" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="510" y="575" text-anchor="middle" class="tiny green">不写 R0 的缓冲区</text>
+<path d="M180 664V693" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M500 664V693" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="54" y="696" width="252" height="85" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="180.0" y="721.5" text-anchor="middle" class="small purple">B 的接收 CQE</text>
+<text x="180.0" y="745.5" text-anchor="middle" class="small purple">R0 完成</text>
+<text x="180.0" y="769.5" text-anchor="middle" class="small purple">报告接收到消息</text>
+<rect x="374" y="696" width="252" height="85" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="500.0" y="721.5" text-anchor="middle" class="small purple">B 的接收 CQE</text>
+<text x="500.0" y="745.5" text-anchor="middle" class="small purple">R0 完成</text>
+<text x="500.0" y="769.5" text-anchor="middle" class="small purple">携带立即数 17</text>
+<path d="M622 523H644V738H629" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="180" y="818" text-anchor="middle" class="small muted">接收方通过 R0</text>
+<text x="180" y="841" text-anchor="middle" class="small muted">决定载荷置于何处</text>
+<text x="500" y="818" text-anchor="middle" class="small muted">发送方指定写入地址；</text>
+<text x="500" y="841" text-anchor="middle" class="small muted">R0 仅供接收通知</text>
+<rect x="28" y="888" width="624" height="93" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340" y="918" text-anchor="middle" class="label amber">RC：没有可用接收工作时</text>
+<text x="340" y="946" text-anchor="middle" class="small amber">Send / WriteImm 可能遭遇 RNR（接收方未就绪）；</text>
+<text x="340" y="970" text-anchor="middle" class="small amber">普通 Write 不消费 RQ。</text>
+<text x="340" y="1015" text-anchor="middle" class="tiny muted">绿色：载荷路径 · 紫色：接收工作与完成通知</text>
+<text x="340" y="1040" text-anchor="middle" class="tiny muted">两组是独立示例；图示逻辑资源，不代表固定内部队列结构。</text>
+</svg>

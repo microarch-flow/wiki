@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1017" viewBox="0 0 680 1017" role="img" aria-labelledby="title desc">
+<title id="title">RDMA Read 的请求、响应与完成</title><desc id="desc">B 发起读取 A 的已授权且保持稳定的 4 KiB src。A RNIC 检查远端读权限并从 A 内存读出数据，将响应载荷分成四个 1 KiB 教学单元发送给 B。RNIC B 将响应数据放入本地可写的 4 KiB 结果缓冲 slot。在成功的读取操作满足完成条件、响应数据已放置后 B 获取本地 CQE；A 不为每次普通 Read 产生应用接收 CQE。RNIC B 的本地目标权限与 RNIC A 的远端读权限分别检查。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="997" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">Read：先发送读请求，再返回数据</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">RC · A 的 src 已授权读取且保持稳定 · 4 KiB</text>
+<rect x="28" y="94" width="624" height="196" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">主机 B · 请求方</text>
+<rect x="48" y="145" width="584" height="62" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="171.5" text-anchor="middle" class="small purple">SQ 中的 Read 工作</text>
+<text x="340.0" y="194.5" text-anchor="middle" class="small purple">指定 A 的 src 及 B 的可写 slot</text>
+<path d="M340 207V230" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="48" y="233" width="584" height="42" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="261.0" text-anchor="middle" class="small blue">RNIC B：形成远端读请求</text>
+<path d="M340 290V312" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="315" width="584" height="49" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="346.5" text-anchor="middle" class="small blue">网络：B → A 的读请求（不是 4 KiB 载荷）</text>
+<path d="M340 364V386" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="28" y="389" width="624" height="281" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="420" text-anchor="start" class="label">主机 A · 响应方</text>
+<rect x="48" y="437" width="584" height="45" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="466.5" text-anchor="middle" class="small blue">RNIC A：检查远端读权限与映射</text>
+<path d="M340 516V485" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="519" width="584" height="55" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340.0" y="553.5" text-anchor="middle" class="small green">A 的 src：4 KiB 稳定数据</text>
+<text x="355" y="506" text-anchor="start" class="tiny green">DMA 读</text>
+<path d="M630 460H641V612H630" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="594" width="584" height="59" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="619.0" text-anchor="middle" class="small blue">RNIC A：形成响应</text>
+<text x="340.0" y="642.0" text-anchor="middle" class="small blue">A 不产生本次 Read 的接收 CQE</text>
+<path d="M340 670V691" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="694" width="584" height="45" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="723.5" text-anchor="middle" class="small blue">网络：A → B 的 4 KiB 响应载荷</text>
+<rect x="48" y="751" width="140" height="38" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="118.0" y="777.0" text-anchor="middle" class="tiny blue">1 · 1 KiB</text>
+<rect x="196" y="751" width="140" height="38" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="266.0" y="777.0" text-anchor="middle" class="tiny blue">2 · 1 KiB</text>
+<rect x="344" y="751" width="140" height="38" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="414.0" y="777.0" text-anchor="middle" class="tiny blue">3 · 1 KiB</text>
+<rect x="492" y="751" width="140" height="38" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="562.0" y="777.0" text-anchor="middle" class="tiny blue">4 · 1 KiB</text>
+<path d="M340 790V811" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="28" y="814" width="624" height="147" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="844" text-anchor="start" class="label">主机 B · 结果放置和本地完成</text>
+<rect x="48" y="861" width="274" height="74" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="185.0" y="884.0" text-anchor="middle" class="small green">RNIC B：DMA 写</text>
+<text x="185.0" y="905.0" text-anchor="middle" class="small green">本地可写 slot</text>
+<text x="185.0" y="926.0" text-anchor="middle" class="small green">4 KiB 全部放置</text>
+<rect x="358" y="861" width="274" height="74" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="495.0" y="884.0" text-anchor="middle" class="small purple">B 的本地 CQE</text>
+<text x="495.0" y="905.0" text-anchor="middle" class="small purple">成功完成 Read</text>
+<text x="495.0" y="926.0" text-anchor="middle" class="small purple">按平台契约使用结果</text>
+<path d="M322 898H355" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="340" y="989" text-anchor="middle" class="tiny muted">四个载荷单元为教学拆分；不限定网络包大小。</text>
+</svg>

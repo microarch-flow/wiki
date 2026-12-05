@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1077" viewBox="0 0 680 1077" role="img" aria-labelledby="title desc">
+<title id="title">RC 普通 Write 的完成边界</title><desc id="desc">A 的非 inline、signaled 工作 W0 读取 4 KiB 源，按四个 1 KiB 载荷单元示意传输。B 的 RNIC 接纳数据并承担交付责任；传输确认和本地内存放置不必是同一事件，确认可在实际完成目标放置之前安排。A 接收到适用的有效 ACK 并满足工作完成条件后生成本地 CQE。B 目标内存放置及应用消费遵循其他条件，普通 Write 不产生 B 的接收 CQE。图不规定两个路径的固定时序。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1057" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">普通 Write：传输确认和内存放置是不同事件</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">RC · W0 要求完成报告 · 非 inline · 4 KiB</text>
+<rect x="28" y="94" width="624" height="192" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">主机 A</text>
+<rect x="48" y="140" width="584" height="56" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340.0" y="175.0" text-anchor="middle" class="small green">RNIC A：读取源缓冲区 src（4 KiB）</text>
+<rect x="48" y="220" width="140" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="118.0" y="249.0" text-anchor="middle" class="small blue">1 · 1 KiB</text>
+<rect x="196" y="220" width="140" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="266.0" y="249.0" text-anchor="middle" class="small blue">2 · 1 KiB</text>
+<rect x="344" y="220" width="140" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="414.0" y="249.0" text-anchor="middle" class="small blue">3 · 1 KiB</text>
+<rect x="492" y="220" width="140" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="562.0" y="249.0" text-anchor="middle" class="small blue">4 · 1 KiB</text>
+<path d="M340 196V214" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="340" y="308" text-anchor="middle" class="tiny muted">四个载荷单元，仅用于追踪数据量</text>
+<path d="M340 319V339" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="342" width="584" height="50" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="374.0" text-anchor="middle" class="label blue">网络传输：共 4 KiB 载荷</text>
+<path d="M340 392V418" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="28" y="421" width="624" height="147" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="453" text-anchor="start" class="label">主机 B：RNIC B</text>
+<rect x="48" y="468" width="584" height="79" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="502.0" text-anchor="middle" class="small blue">核对传输状态与访问条件</text>
+<text x="340.0" y="527.0" text-anchor="middle" class="small blue">接纳到接收端的交付责任范围</text>
+<path d="M340 547V583H180V614" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M340 583H500V614" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="28" y="617" width="304" height="357" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="348" y="617" width="304" height="357" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="180" y="647" text-anchor="middle" class="label blue">传输确认路径</text>
+<text x="500" y="647" text-anchor="middle" class="label green">目标放置路径</text>
+<rect x="44" y="660" width="272" height="61" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="180.0" y="686.0" text-anchor="middle" class="small blue">RNIC B 可安排 ACK</text>
+<text x="180.0" y="709.0" text-anchor="middle" class="small blue">可能早于实际内存放置</text>
+<path d="M180 721V743" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="44" y="746" width="272" height="55" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="180.0" y="769.5" text-anchor="middle" class="tiny blue">RNIC A 收到有效 ACK</text>
+<text x="180.0" y="791.5" text-anchor="middle" class="tiny blue">且满足工作完成条件</text>
+<path d="M180 801V820" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="44" y="823" width="272" height="53" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="180.0" y="856.5" text-anchor="middle" class="small purple">本地 CQE：W0</text>
+<path d="M180 876V894" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="44" y="897" width="272" height="55" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="180.0" y="920.5" text-anchor="middle" class="small purple">A 确认成功</text>
+<text x="180.0" y="942.5" text-anchor="middle" class="small purple">按契约复用源缓冲区</text>
+<rect x="364" y="660" width="272" height="61" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="500.0" y="686.0" text-anchor="middle" class="small green">RNIC B 将数据放置</text>
+<text x="500.0" y="709.0" text-anchor="middle" class="small green">到 slot 对应内存</text>
+<path d="M500 721V743" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="364" y="746" width="272" height="55" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="500.0" y="769.5" text-anchor="middle" class="small amber">B 消费者需要独立</text>
+<text x="500.0" y="791.5" text-anchor="middle" class="small amber">通知与可见性同步</text>
+<path d="M500 801V820" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<rect x="364" y="823" width="272" height="53" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="500.0" y="856.5" text-anchor="middle" class="small green">允许消费 slot</text>
+<text x="500" y="913" text-anchor="middle" class="small amber">无 B 端接收 CQE</text>
+<text x="500" y="940" text-anchor="middle" class="tiny muted">普通 Write 的语义</text>
+<text x="340" y="1006" text-anchor="middle" class="tiny muted">两条路径不表示固定先后顺序。ACK 可在实际放置前安排；</text>
+<text x="340" y="1029" text-anchor="middle" class="tiny muted">已获得成功完成也不能据此推断 B 应用已消费。</text>
+<text x="340" y="1058" text-anchor="middle" class="tiny muted">实际时序、确认批次与数据分包由协议及实现决定。</text>
+</svg>

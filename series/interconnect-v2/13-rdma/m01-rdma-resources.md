@@ -267,4 +267,6 @@ Linux 的用户态 Verbs 快速路径通常允许应用通过映射后的设备�
 9. [Linux Kernel Documentation: MSG_ZEROCOPY](https://docs.kernel.org/networking/msg_zerocopy.html)（普通 Socket 发送避免复制的条件与完成通知）。
 10. [NVIDIA DOCA DPA Subsystem Programming Guide, v2.2.1](https://docs.nvidia.com/doca/archive/doca-v2.2.1/dpa-subsystem-programming-guide/index.html)（具体设备中 WQE 可见性与 Doorbell 的实现例子）。
 
+下一篇：[一次 RDMA 读、写或消息发送什么时候真正完成？](m02-rdma-operations-completion.md)
+
 返回 [RDMA 与高性能网络传输](README.md)。

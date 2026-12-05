@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1087" viewBox="0 0 680 1087" role="img" aria-labelledby="title desc">
+<title id="title">源缓冲区与目标 slot 的独立生命周期</title><desc id="desc">以 Write with Immediate W0 为例。初始 B 的一个目的 slot 空闲，A 持有一个应用定义的空闲额度，提交写入时扣减至零。A 本地成功 CQE 后可按契约复用源缓冲区，但这不能归还目的 slot 额度。B 取得匹配的成功接收 CQE并完成必要的内存可见性同步后才能消费；B 消费完成并按应用协议返回 slot 额度，A 收到额度才知道可再次使用该目的 slot。图中的 A 与 B 完成事件不存在固定总顺序，接收 WQE 消耗也不同于应用定义的 slot 额度。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1067" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">源缓冲可复用，不代表目标缓冲可覆写</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">Write with Immediate · 一个可重复使用的 slot</text>
+<rect x="48" y="96" width="584" height="71" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340.0" y="126.0" text-anchor="middle" class="label green">B 的 slot 初始空闲</text>
+<text x="340.0" y="151.0" text-anchor="middle" class="label green">A 持有应用定义的目的缓冲额度 1</text>
+<path d="M340 167V190" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="48" y="193" width="584" height="76" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="225.5" text-anchor="middle" class="small purple">A 先保留目标额度，再提交 W0</text>
+<text x="340.0" y="250.5" text-anchor="middle" class="small purple">slot 额度：1 → 0（被本次任务占用）</text>
+<path d="M340 269V290H180V312" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M340 290H500V312" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="28" y="315" width="304" height="536" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="348" y="315" width="304" height="536" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="180" y="348" text-anchor="middle" class="label purple">A 的源缓冲区</text>
+<text x="500" y="348" text-anchor="middle" class="label green">B 的目的缓冲区</text>
+<rect x="44" y="364" width="272" height="70" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="180.0" y="393.5" text-anchor="middle" class="small green">源 src 保持有效</text>
+<text x="180.0" y="418.5" text-anchor="middle" class="small green">W0 尚可能读取它</text>
+<rect x="364" y="364" width="272" height="70" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="500.0" y="393.5" text-anchor="middle" class="small green">slot 被本次任务占用</text>
+<text x="500.0" y="418.5" text-anchor="middle" class="small green">不能提前为后续写重用</text>
+<path d="M180 434V462" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M500 434V462" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="44" y="465" width="272" height="70" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="180.0" y="494.5" text-anchor="middle" class="small purple">A：成功本地 CQE</text>
+<text x="180.0" y="519.5" text-anchor="middle" class="small purple">W0 的源数据使用结束</text>
+<rect x="364" y="465" width="272" height="70" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="500.0" y="494.5" text-anchor="middle" class="small purple">B：匹配的成功接收 CQE</text>
+<text x="500.0" y="519.5" text-anchor="middle" class="small purple">满足内存可见性条件</text>
+<path d="M180 535V563" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M500 535V563" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="44" y="566" width="272" height="76" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="180.0" y="588.0" text-anchor="middle" class="small green">A：按契约复用 src</text>
+<text x="180.0" y="611.0" text-anchor="middle" class="small green">本地其他使用者也已</text>
+<text x="180.0" y="634.0" text-anchor="middle" class="small green">结束访问时才可回收</text>
+<rect x="364" y="566" width="272" height="76" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="500.0" y="588.0" text-anchor="middle" class="small green">B：消费 slot</text>
+<text x="500.0" y="611.0" text-anchor="middle" class="small green">在消费者完成前</text>
+<text x="500.0" y="634.0" text-anchor="middle" class="small green">仍须保持数据不被覆盖</text>
+<text x="180" y="696" text-anchor="middle" class="small muted">本地成功完成</text>
+<text x="180" y="722" text-anchor="middle" class="small muted">不自动归还 slot 额度。</text>
+<path d="M500 642V670" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="364" y="673" width="272" height="70" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="500.0" y="702.5" text-anchor="middle" class="small purple">B：消费者使用结束</text>
+<text x="500.0" y="727.5" text-anchor="middle" class="small purple">按应用协议归还额度</text>
+<path d="M500 743V770" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="364" y="773" width="272" height="55" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="500.0" y="807.5" text-anchor="middle" class="small purple">归还 slot 额度的消息</text>
+<path d="M500 851V877H340V894" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="48" y="897" width="584" height="70" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340.0" y="927.0" text-anchor="middle" class="label green">A 收到 B 的额度归还：0 → 1</text>
+<text x="340.0" y="951.0" text-anchor="middle" class="label green">才能再次占用并写入该 slot</text>
+<rect x="28" y="983" width="624" height="65" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340" y="1008" text-anchor="middle" class="small amber">A 的本地 CQE 与 B 的接收 CQE 没有固定总顺序；</text>
+<text x="340" y="1033" text-anchor="middle" class="small amber">接收 WQE 的容量 ≠ 目的 slot 的应用额度。</text>
+<text x="340" y="1070" text-anchor="middle" class="tiny muted">箭头表示生命周期依赖，不代表周期时间。</text>
+</svg>
