@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="875" viewBox="0 0 1040 875" role="img" aria-labelledby="title desc">
+<title id="title">不同 ID 的读响应可以交错返回</title><desc id="desc">同一 AXI4 发起接口 C。R0 ID0，四拍数据 42、43、44、45，存到 X[0..3]；R1 ID1，一拍 99，存到 Y。E1 AR0 握手，E2 AR1 握手，E3 无交付，E4 RID0=42，E5 RID1=99 末拍，E6 RID0=43 等待，E7 43 交付，E8 44 交付，E9 45 末拍。沿后在途数 1、2、2、2、1、1、1、1、0。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="855" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">不同 ID 的读响应可以交错返回</text>
+<text x="520" y="75" class="sub" text-anchor="middle">只观察 C 侧接口；返回顺序示例，不代表固定时延</text>
+<rect x="34" y="100" width="610" height="88" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="50" y="125" class="label blue" text-anchor="start">R0 → M：ARID=0，4 拍（INCR，每拍 4 B）</text>
+<text x="50" y="152" class="signal blue" text-anchor="start">0x4000_0120 → 42、43、44、45</text>
+<text x="50" y="175" class="small muted" text-anchor="start">本地结果 X[0..3]</text>
+<rect x="654" y="100" width="352" height="88" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="670" y="125" class="label blue" text-anchor="start">R1 → N：ARID=1，1 拍</text>
+<text x="670" y="152" class="signal blue" text-anchor="start">0x5000_0120 → 99</text>
+<text x="670" y="175" class="small muted" text-anchor="start">本地结果 Y</text>
+<text x="34" y="224" class="label" text-anchor="start">R 通道逐沿取样：V/R 表示该沿采样的 RVALID/RREADY</text>
+<rect x="34" y="240" width="64" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="266" class="small muted" text-anchor="middle">采样沿</text>
+<rect x="102" y="240" width="118" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="161.0" y="266" class="small muted" text-anchor="middle">AR 握手</text>
+<rect x="224" y="240" width="85" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="266.5" y="266" class="small muted" text-anchor="middle">RID</text>
+<rect x="313" y="240" width="103" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="364.5" y="266" class="small muted" text-anchor="middle">RDATA</text>
+<rect x="420" y="240" width="96" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468.0" y="266" class="small muted" text-anchor="middle">RLAST</text>
+<rect x="520" y="240" width="96" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="568.0" y="266" class="small muted" text-anchor="middle">R V/R</text>
+<rect x="620" y="240" width="68" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="654.0" y="266" class="small muted" text-anchor="middle">Q 沿后</text>
+<rect x="692" y="240" width="308" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="846.0" y="266" class="small muted" text-anchor="middle">交付与记录</text>
+<rect x="34" y="285" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="315.5" class="signal muted" text-anchor="middle">E1</text>
+<rect x="102" y="285" width="118" height="47" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="161.0" y="315.5" class="small blue" text-anchor="middle">R0</text>
+<rect x="224" y="285" width="85" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="266.5" y="315.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="313" y="285" width="103" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="364.5" y="315.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="420" y="285" width="96" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468.0" y="315.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="520" y="285" width="96" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="568.0" y="315.5" class="signal muted" text-anchor="middle">0 / 0</text>
+<rect x="620" y="285" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="315.5" class="signal purple" text-anchor="middle">1</text>
+<rect x="692" y="285" width="308" height="47" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="846.0" y="315.5" class="small blue" text-anchor="middle">建立 R0 记录</text>
+<rect x="34" y="336" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="366.5" class="signal muted" text-anchor="middle">E2</text>
+<rect x="102" y="336" width="118" height="47" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="161.0" y="366.5" class="small blue" text-anchor="middle">R1</text>
+<rect x="224" y="336" width="85" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="266.5" y="366.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="313" y="336" width="103" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="364.5" y="366.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="420" y="336" width="96" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468.0" y="366.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="520" y="336" width="96" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="568.0" y="366.5" class="signal muted" text-anchor="middle">0 / 0</text>
+<rect x="620" y="336" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="366.5" class="signal purple" text-anchor="middle">2</text>
+<rect x="692" y="336" width="308" height="47" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="846.0" y="366.5" class="small blue" text-anchor="middle">建立 R1 记录</text>
+<rect x="34" y="387" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="417.5" class="signal muted" text-anchor="middle">E3</text>
+<rect x="102" y="387" width="118" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="161.0" y="417.5" class="small muted" text-anchor="middle">—</text>
+<rect x="224" y="387" width="85" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="266.5" y="417.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="313" y="387" width="103" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="364.5" y="417.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="420" y="387" width="96" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468.0" y="417.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="520" y="387" width="96" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="568.0" y="417.5" class="signal muted" text-anchor="middle">0 / 0</text>
+<rect x="620" y="387" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="417.5" class="signal purple" text-anchor="middle">2</text>
+<rect x="692" y="387" width="308" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="846.0" y="417.5" class="small muted" text-anchor="middle">没有交付</text>
+<rect x="34" y="438" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="468.5" class="signal muted" text-anchor="middle">E4</text>
+<rect x="102" y="438" width="118" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="161.0" y="468.5" class="small muted" text-anchor="middle">—</text>
+<rect x="224" y="438" width="85" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="266.5" y="468.5" class="signal green" text-anchor="middle">0</text>
+<rect x="313" y="438" width="103" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="364.5" y="468.5" class="signal green" text-anchor="middle">42</text>
+<rect x="420" y="438" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="468.0" y="468.5" class="signal green" text-anchor="middle">0</text>
+<rect x="520" y="438" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="568.0" y="468.5" class="signal green" text-anchor="middle">1 / 1</text>
+<rect x="620" y="438" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="468.5" class="signal purple" text-anchor="middle">2</text>
+<rect x="692" y="438" width="308" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="846.0" y="468.5" class="small green" text-anchor="middle">R0 第 1 拍 → X[0]</text>
+<rect x="34" y="489" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="519.5" class="signal muted" text-anchor="middle">E5</text>
+<rect x="102" y="489" width="118" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="161.0" y="519.5" class="small muted" text-anchor="middle">—</text>
+<rect x="224" y="489" width="85" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="266.5" y="519.5" class="signal green" text-anchor="middle">1</text>
+<rect x="313" y="489" width="103" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="364.5" y="519.5" class="signal green" text-anchor="middle">99</text>
+<rect x="420" y="489" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="468.0" y="519.5" class="signal green" text-anchor="middle">1</text>
+<rect x="520" y="489" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="568.0" y="519.5" class="signal green" text-anchor="middle">1 / 1</text>
+<rect x="620" y="489" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="519.5" class="signal purple" text-anchor="middle">1</text>
+<rect x="692" y="489" width="308" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="846.0" y="519.5" class="small green" text-anchor="middle">R1 → Y；R1 完成</text>
+<rect x="34" y="540" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="570.5" class="signal muted" text-anchor="middle">E6</text>
+<rect x="102" y="540" width="118" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="161.0" y="570.5" class="small muted" text-anchor="middle">—</text>
+<rect x="224" y="540" width="85" height="47" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="266.5" y="570.5" class="signal amber" text-anchor="middle">0</text>
+<rect x="313" y="540" width="103" height="47" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="364.5" y="570.5" class="signal amber" text-anchor="middle">43</text>
+<rect x="420" y="540" width="96" height="47" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="468.0" y="570.5" class="signal amber" text-anchor="middle">0</text>
+<rect x="520" y="540" width="96" height="47" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="568.0" y="570.5" class="signal amber" text-anchor="middle">1 / 0</text>
+<rect x="620" y="540" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="570.5" class="signal purple" text-anchor="middle">1</text>
+<rect x="692" y="540" width="308" height="47" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="846.0" y="570.5" class="small amber" text-anchor="middle">等待，不增加接收拍数</text>
+<rect x="34" y="591" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="621.5" class="signal muted" text-anchor="middle">E7</text>
+<rect x="102" y="591" width="118" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="161.0" y="621.5" class="small muted" text-anchor="middle">—</text>
+<rect x="224" y="591" width="85" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="266.5" y="621.5" class="signal green" text-anchor="middle">0</text>
+<rect x="313" y="591" width="103" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="364.5" y="621.5" class="signal green" text-anchor="middle">43</text>
+<rect x="420" y="591" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="468.0" y="621.5" class="signal green" text-anchor="middle">0</text>
+<rect x="520" y="591" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="568.0" y="621.5" class="signal green" text-anchor="middle">1 / 1</text>
+<rect x="620" y="591" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="621.5" class="signal purple" text-anchor="middle">1</text>
+<rect x="692" y="591" width="308" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="846.0" y="621.5" class="small green" text-anchor="middle">R0 第 2 拍 → X[1]</text>
+<rect x="34" y="642" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="672.5" class="signal muted" text-anchor="middle">E8</text>
+<rect x="102" y="642" width="118" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="161.0" y="672.5" class="small muted" text-anchor="middle">—</text>
+<rect x="224" y="642" width="85" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="266.5" y="672.5" class="signal green" text-anchor="middle">0</text>
+<rect x="313" y="642" width="103" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="364.5" y="672.5" class="signal green" text-anchor="middle">44</text>
+<rect x="420" y="642" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="468.0" y="672.5" class="signal green" text-anchor="middle">0</text>
+<rect x="520" y="642" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="568.0" y="672.5" class="signal green" text-anchor="middle">1 / 1</text>
+<rect x="620" y="642" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="672.5" class="signal purple" text-anchor="middle">1</text>
+<rect x="692" y="642" width="308" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="846.0" y="672.5" class="small green" text-anchor="middle">R0 第 3 拍 → X[2]</text>
+<rect x="34" y="693" width="64" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="723.5" class="signal muted" text-anchor="middle">E9</text>
+<rect x="102" y="693" width="118" height="47" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="161.0" y="723.5" class="small muted" text-anchor="middle">—</text>
+<rect x="224" y="693" width="85" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="266.5" y="723.5" class="signal green" text-anchor="middle">0</text>
+<rect x="313" y="693" width="103" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="364.5" y="723.5" class="signal green" text-anchor="middle">45</text>
+<rect x="420" y="693" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="468.0" y="723.5" class="signal green" text-anchor="middle">1</text>
+<rect x="520" y="693" width="96" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="568.0" y="723.5" class="signal green" text-anchor="middle">1 / 1</text>
+<rect x="620" y="693" width="68" height="47" rx="5" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="654.0" y="723.5" class="signal purple" text-anchor="middle">0</text>
+<rect x="692" y="693" width="308" height="47" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="846.0" y="723.5" class="small green" text-anchor="middle">R0 第 4 拍；R0 完成</text>
+<rect x="34" y="755" width="972" height="52" rx="9" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="520" y="778" class="small amber" text-anchor="middle">E6 → E7：43 尚未交付，RID、RDATA、RRESP 与 RLAST 必须保持；仅 E7 计数。</text>
+<text x="520" y="796" class="small amber" text-anchor="middle">RRESP 本例均为 OKAY，Q 初值为 0。</text>
+<text x="520" y="838" class="small muted" text-anchor="middle">接收中间拍不会结束事务；最后拍 RLAST=1 且真正握手后，才结束相应的读事务。</text>
+</svg>

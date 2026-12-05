@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="666" viewBox="0 0 1040 666" role="img" aria-labelledby="title desc">
+<title id="title">一笔 AR 可以描述四个连续数据拍</title><desc id="desc">32 位 AXI4 接口。ARADDR 为 0x4000_0120，ARSIZE=2、ARLEN=3、ARBURST=INCR，四拍地址分别是 0x4000_0120、0x4000_0124、0x4000_0128、0x4000_012C，读值 42、43、44、45。只有最后一个 R 拍 RLAST=1。4 KiB 边界禁止一笔突发跨过。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="646" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">一笔 AR 可以描述四个连续数据拍</text>
+<text x="520" y="75" class="sub" text-anchor="middle">32 bit 数据总线 · 每拍 4 B · 对齐 INCR Burst</text>
+<rect x="30" y="96" width="980" height="80" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="50" y="123" class="label blue" text-anchor="start">AR 握手 × 1</text>
+<text x="50" y="152" class="signal blue" text-anchor="start">ARADDR = 0x4000_0120</text>
+<text x="425" y="123" class="signal blue" text-anchor="start">ARLEN = 3 → 4 拍</text>
+<text x="425" y="152" class="signal blue" text-anchor="start">ARSIZE = 2 → 4 B / 拍</text>
+<text x="765" y="123" class="signal blue" text-anchor="start">ARBURST = INCR</text>
+<text x="765" y="152" class="small blue" text-anchor="start">按地址递增</text>
+<path d="M520 176L520 194" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<path d="M112 211V203H1005V211" fill="none" stroke="#0b795c" stroke-width="1.8"/>
+<text x="558" y="223" class="small green" text-anchor="middle">同一笔读事务：16 B 数据，对应四次 R 握手</text>
+<text x="35" y="265" class="small muted" text-anchor="start">拍序</text>
+<text x="35" y="301" class="small muted" text-anchor="start">字节地址</text>
+<text x="35" y="338" class="small muted" text-anchor="start">RDATA</text>
+<text x="35" y="375" class="small muted" text-anchor="start">RLAST</text>
+<rect x="114" y="239" width="218" height="152" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="223" y="265" class="label green" text-anchor="middle">第 1 拍</text>
+<text x="223" y="301" class="signal green" text-anchor="middle">0x4000_0120</text>
+<text x="223" y="338" class="num green" text-anchor="middle">42</text>
+<text x="223" y="375" class="signal green" text-anchor="middle">0</text>
+<rect x="338" y="239" width="218" height="152" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="447" y="265" class="label green" text-anchor="middle">第 2 拍</text>
+<text x="447" y="301" class="signal green" text-anchor="middle">0x4000_0124</text>
+<text x="447" y="338" class="num green" text-anchor="middle">43</text>
+<text x="447" y="375" class="signal green" text-anchor="middle">0</text>
+<rect x="562" y="239" width="218" height="152" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="671" y="265" class="label green" text-anchor="middle">第 3 拍</text>
+<text x="671" y="301" class="signal green" text-anchor="middle">0x4000_0128</text>
+<text x="671" y="338" class="num green" text-anchor="middle">44</text>
+<text x="671" y="375" class="signal green" text-anchor="middle">0</text>
+<rect x="786" y="239" width="218" height="152" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="895" y="265" class="label green" text-anchor="middle">第 4 拍</text>
+<text x="895" y="301" class="signal green" text-anchor="middle">0x4000_012C</text>
+<text x="895" y="338" class="num green" text-anchor="middle">45</text>
+<text x="895" y="375" class="signal green" text-anchor="middle">1</text>
+<text x="520" y="421" class="small muted" text-anchor="middle">地址在 AR 中描述；R 每拍交付数据及状态，并不重复发送地址。</text>
+<text x="34" y="456" class="label" text-anchor="start">4 KiB 边界：这两拍虽连续，却不可属于同一个 INCR Burst</text>
+<rect x="34" y="474" width="482" height="120" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<rect x="524" y="474" width="482" height="120" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="275" y="500" class="small blue" text-anchor="middle">前一 4 KiB 地址区间的末尾</text>
+<text x="275" y="532" class="signal blue" text-anchor="middle">0x4000_0FFC ～ 0x4000_0FFF</text>
+<text x="275" y="573" class="small blue" text-anchor="middle">第 1 笔：ARLEN=0，ARSIZE=2</text>
+<text x="765" y="500" class="small blue" text-anchor="middle">下一 4 KiB 地址区间的开头</text>
+<text x="765" y="532" class="signal blue" text-anchor="middle">0x4000_1000 ～ 0x4000_1003</text>
+<text x="765" y="573" class="small blue" text-anchor="middle">第 2 笔：ARLEN=0，ARSIZE=2</text>
+<path d="M520 470L520 601" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-dasharray="7 5"/>
+<text x="520" y="628" class="small muted" text-anchor="middle">0x4000_1000 为边界；拆成两笔访问（假设两地址均在 M 的映射范围内）。</text>
+</svg>

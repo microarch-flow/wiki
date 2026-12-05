@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="745" viewBox="0 0 1040 745" role="img" aria-labelledby="title desc">
+<title id="title">同 ID 的先后顺序不能靠返回值猜测</title><desc id="desc">同一 C 侧 AXI4 接口先发 R0（四拍 M），后发 R1（一拍 N），均 ARID=0。即使 N 的 99 先准备好，也必须先交付 R0 的四拍读响应并握手 RLAST，再交付 R1；用每 ID 的逻辑队列关联事务，内部可限制请求或缓存提前返回。约束针对接口响应顺序，不规定目标内部执行顺序。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="725" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">同 ID 的先后顺序不能靠返回值猜测</text>
+<text x="520" y="75" class="sub" text-anchor="middle">同一发起接口内、同方向读事务；将前例两笔读改用相同 ARID=0</text>
+<rect x="34" y="98" width="472" height="99" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="50" y="126" class="label blue" text-anchor="start">先接纳 R0 → M（4 拍）</text>
+<text x="50" y="155" class="signal blue" text-anchor="start">ARID=0，0x4000_0120</text>
+<text x="50" y="181" class="small muted" text-anchor="start">预期 42、43、44、45 → X[0..3]</text>
+<rect x="534" y="98" width="472" height="99" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="550" y="126" class="label blue" text-anchor="start">后接纳 R1 → N（1 拍）</text>
+<text x="550" y="155" class="signal blue" text-anchor="start">ARID=0，0x5000_0120</text>
+<text x="550" y="181" class="small muted" text-anchor="start">预期 99 → Y</text>
+<path d="M270 197L270 218" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<path d="M770 197L770 218" fill="none" stroke="#145b9c" stroke-width="2" marker-end="url(#blue-arrow)"/>
+<rect x="34" y="224" width="972" height="82" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="52" y="250" class="label purple" text-anchor="start">C 的 ID=0 事务队列</text>
+<rect x="330" y="237" width="270" height="56" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="465" y="260" class="label purple" text-anchor="middle">队首 R0 → X[0..3]</text>
+<text x="465" y="280" class="small purple" text-anchor="middle">剩余 4 拍</text>
+<path d="M603 265L625 265" fill="none" stroke="#6b3d9b" stroke-width="2" marker-end="url(#purple-arrow)"/>
+<rect x="630" y="237" width="356" height="56" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="808" y="260" class="label purple" text-anchor="middle">后续 R1 → Y</text>
+<text x="808" y="280" class="small purple" text-anchor="middle">剩余 1 拍</text>
+<rect x="34" y="328" width="972" height="80" rx="9" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="52" y="354" class="label amber" text-anchor="start">即使 N 已先准备好 99，也不能把 R1 先交给 C。</text>
+<text x="52" y="383" class="small amber" text-anchor="start">互连可延迟接纳请求、限制推进，或暂存按目标路径提前返回的数据。</text>
+<text x="34" y="444" class="label" text-anchor="start">C 侧合法 R 交付次序（仅画实际握手，不固定周期）</text>
+<rect x="34" y="463" width="188" height="112" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="128" y="489" class="label green" text-anchor="middle">R0</text>
+<text x="128" y="517" class="signal green" text-anchor="middle">RID=0 · 42</text>
+<text x="128" y="551" class="signal green" text-anchor="middle">RLAST=0</text>
+<rect x="230" y="463" width="188" height="112" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="324" y="489" class="label green" text-anchor="middle">R0</text>
+<text x="324" y="517" class="signal green" text-anchor="middle">RID=0 · 43</text>
+<text x="324" y="551" class="signal green" text-anchor="middle">RLAST=0</text>
+<rect x="426" y="463" width="188" height="112" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="520" y="489" class="label green" text-anchor="middle">R0</text>
+<text x="520" y="517" class="signal green" text-anchor="middle">RID=0 · 44</text>
+<text x="520" y="551" class="signal green" text-anchor="middle">RLAST=0</text>
+<rect x="622" y="463" width="188" height="112" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="716" y="489" class="label green" text-anchor="middle">R0</text>
+<text x="716" y="517" class="signal green" text-anchor="middle">RID=0 · 45</text>
+<text x="716" y="551" class="signal green" text-anchor="middle">RLAST=1</text>
+<rect x="818" y="463" width="188" height="112" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="912" y="489" class="label green" text-anchor="middle">R1</text>
+<text x="912" y="517" class="signal green" text-anchor="middle">RID=0 · 99</text>
+<text x="912" y="551" class="signal green" text-anchor="middle">RLAST=1</text>
+<path d="M38 593V585H806V593" fill="none" stroke="#0b795c" stroke-width="1.8"/>
+<text x="422" y="610" class="small green" text-anchor="middle">R0 的四拍按顺序返回，最后拍握手使队首结束</text>
+<path d="M822 593V585H1006V593" fill="none" stroke="#0b795c" stroke-width="1.8"/>
+<text x="914" y="610" class="small green" text-anchor="middle">再完成 R1</text>
+<rect x="34" y="633" width="972" height="76" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="50" y="660" class="label purple" text-anchor="start">队列关联依据：同 ID 返回匹配队首，其 RLAST 握手后处理下一笔。</text>
+<text x="50" y="688" class="small muted" text-anchor="start">这是 C 侧响应的观察顺序约束，不等于强制 M、N 的内部服务按相同周期和顺序执行。</text>
+</svg>

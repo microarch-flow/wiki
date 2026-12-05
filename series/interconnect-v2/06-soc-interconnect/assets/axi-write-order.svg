@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="802" viewBox="0 0 1040 802" role="img" aria-labelledby="title desc">
+<title id="title">写数据没有独立 WID：依靠写事务顺序关联</title><desc id="desc">C 侧独立写示例。W0，AWID0，M 地址 0x4000_0140，两拍 50、51；W1，AWID1，N 地址 0x5000_0140，一拍 77。E1 握手 AW0，E2 握手 AW1 和 W0 第一拍，E3 第二拍51等待，E4 第二拍51握手，E5 W1 握手，E7 BID1 OKAY，E8 BID0 OKAY。W 不能交错而 B 不同 ID 可乱序。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="782" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">写数据没有独立 WID：依靠写事务顺序关联</text>
+<text x="520" y="75" class="sub" text-anchor="middle">C 侧独立写实验；AW、W、B 是独立握手通道</text>
+<rect x="34" y="98" width="552" height="82" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="50" y="124" class="label blue" text-anchor="start">W0 → M：AWID=0，2 拍 4 B</text>
+<text x="50" y="154" class="signal blue" text-anchor="start">0x4000_0140 → 50、51</text>
+<rect x="600" y="98" width="406" height="82" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="616" y="124" class="label blue" text-anchor="start">W1 → N：AWID=1，1 拍 4 B</text>
+<text x="616" y="154" class="signal blue" text-anchor="start">0x5000_0140 → 77</text>
+<text x="34" y="215" class="label" text-anchor="start">W 通道逐沿取样：V/R 表示该沿采样的 WVALID/WREADY</text>
+<rect x="34" y="230" width="64" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="256" class="small muted" text-anchor="middle">采样沿</text>
+<rect x="102" y="230" width="120" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="162.0" y="256" class="small muted" text-anchor="middle">AW 握手</text>
+<rect x="226" y="230" width="126" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="289.0" y="256" class="small muted" text-anchor="middle">WDATA</text>
+<rect x="356" y="230" width="90" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="401.0" y="256" class="small muted" text-anchor="middle">WLAST</text>
+<rect x="450" y="230" width="96" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="498.0" y="256" class="small muted" text-anchor="middle">W V/R</text>
+<rect x="550" y="230" width="132" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="616.0" y="256" class="small muted" text-anchor="middle">B 握手</text>
+<rect x="686" y="230" width="316" height="39" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="844.0" y="256" class="small muted" text-anchor="middle">交付与记录</text>
+<rect x="34" y="275" width="64" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="306.5" class="signal muted" text-anchor="middle">E1</text>
+<rect x="102" y="275" width="120" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="162.0" y="306.5" class="small blue" text-anchor="middle">W0</text>
+<rect x="226" y="275" width="126" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="289.0" y="306.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="356" y="275" width="90" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="401.0" y="306.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="450" y="275" width="96" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="498.0" y="306.5" class="signal muted" text-anchor="middle">0 / 0</text>
+<rect x="550" y="275" width="132" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="616.0" y="306.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="686" y="275" width="316" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="844.0" y="306.5" class="small blue" text-anchor="middle">接纳 W0 地址</text>
+<rect x="34" y="328" width="64" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="359.5" class="signal muted" text-anchor="middle">E2</text>
+<rect x="102" y="328" width="120" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="162.0" y="359.5" class="small blue" text-anchor="middle">W1</text>
+<rect x="226" y="328" width="126" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="289.0" y="359.5" class="signal blue" text-anchor="middle">50</text>
+<rect x="356" y="328" width="90" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="401.0" y="359.5" class="signal blue" text-anchor="middle">0</text>
+<rect x="450" y="328" width="96" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="498.0" y="359.5" class="signal blue" text-anchor="middle">1 / 1</text>
+<rect x="550" y="328" width="132" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="616.0" y="359.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="686" y="328" width="316" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="844.0" y="359.5" class="small blue" text-anchor="middle">接纳 W1 地址；W0 第 1 拍</text>
+<rect x="34" y="381" width="64" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="412.5" class="signal muted" text-anchor="middle">E3</text>
+<rect x="102" y="381" width="120" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="162.0" y="412.5" class="small muted" text-anchor="middle">—</text>
+<rect x="226" y="381" width="126" height="49" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="289.0" y="412.5" class="signal amber" text-anchor="middle">51</text>
+<rect x="356" y="381" width="90" height="49" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="401.0" y="412.5" class="signal amber" text-anchor="middle">1</text>
+<rect x="450" y="381" width="96" height="49" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="498.0" y="412.5" class="signal amber" text-anchor="middle">1 / 0</text>
+<rect x="550" y="381" width="132" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="616.0" y="412.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="686" y="381" width="316" height="49" rx="5" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="844.0" y="412.5" class="small amber" text-anchor="middle">W0 第 2 拍等待，字段保持</text>
+<rect x="34" y="434" width="64" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="465.5" class="signal muted" text-anchor="middle">E4</text>
+<rect x="102" y="434" width="120" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="162.0" y="465.5" class="small muted" text-anchor="middle">—</text>
+<rect x="226" y="434" width="126" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="289.0" y="465.5" class="signal blue" text-anchor="middle">51</text>
+<rect x="356" y="434" width="90" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="401.0" y="465.5" class="signal blue" text-anchor="middle">1</text>
+<rect x="450" y="434" width="96" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="498.0" y="465.5" class="signal blue" text-anchor="middle">1 / 1</text>
+<rect x="550" y="434" width="132" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="616.0" y="465.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="686" y="434" width="316" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="844.0" y="465.5" class="small blue" text-anchor="middle">W0 最后一拍交付</text>
+<rect x="34" y="487" width="64" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="518.5" class="signal muted" text-anchor="middle">E5</text>
+<rect x="102" y="487" width="120" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="162.0" y="518.5" class="small muted" text-anchor="middle">—</text>
+<rect x="226" y="487" width="126" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="289.0" y="518.5" class="signal blue" text-anchor="middle">77</text>
+<rect x="356" y="487" width="90" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="401.0" y="518.5" class="signal blue" text-anchor="middle">1</text>
+<rect x="450" y="487" width="96" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="498.0" y="518.5" class="signal blue" text-anchor="middle">1 / 1</text>
+<rect x="550" y="487" width="132" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="616.0" y="518.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="686" y="487" width="316" height="49" rx="5" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="844.0" y="518.5" class="small blue" text-anchor="middle">W1 唯一数据拍交付</text>
+<rect x="34" y="540" width="64" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="571.5" class="signal muted" text-anchor="middle">E6</text>
+<rect x="102" y="540" width="120" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="162.0" y="571.5" class="small muted" text-anchor="middle">—</text>
+<rect x="226" y="540" width="126" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="289.0" y="571.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="356" y="540" width="90" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="401.0" y="571.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="450" y="540" width="96" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="498.0" y="571.5" class="signal muted" text-anchor="middle">0 / 0</text>
+<rect x="550" y="540" width="132" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="616.0" y="571.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="686" y="540" width="316" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="844.0" y="571.5" class="small muted" text-anchor="middle">等待响应</text>
+<rect x="34" y="593" width="64" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="624.5" class="signal muted" text-anchor="middle">E7</text>
+<rect x="102" y="593" width="120" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="162.0" y="624.5" class="small muted" text-anchor="middle">—</text>
+<rect x="226" y="593" width="126" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="289.0" y="624.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="356" y="593" width="90" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="401.0" y="624.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="450" y="593" width="96" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="498.0" y="624.5" class="signal muted" text-anchor="middle">0 / 0</text>
+<rect x="550" y="593" width="132" height="49" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="616.0" y="624.5" class="signal green" text-anchor="middle">BID=1</text>
+<rect x="686" y="593" width="316" height="49" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="844.0" y="624.5" class="small green" text-anchor="middle">W1 先完成（OKAY）</text>
+<rect x="34" y="646" width="64" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="66.0" y="677.5" class="signal muted" text-anchor="middle">E8</text>
+<rect x="102" y="646" width="120" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="162.0" y="677.5" class="small muted" text-anchor="middle">—</text>
+<rect x="226" y="646" width="126" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="289.0" y="677.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="356" y="646" width="90" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="401.0" y="677.5" class="signal muted" text-anchor="middle">—</text>
+<rect x="450" y="646" width="96" height="49" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="498.0" y="677.5" class="signal muted" text-anchor="middle">0 / 0</text>
+<rect x="550" y="646" width="132" height="49" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="616.0" y="677.5" class="signal green" text-anchor="middle">BID=0</text>
+<rect x="686" y="646" width="316" height="49" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="844.0" y="677.5" class="small green" text-anchor="middle">W0 后完成（OKAY）</text>
+<rect x="34" y="709" width="972" height="54" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="520" y="733" class="small purple" text-anchor="middle">AXI4 的 W 按 AW 发出顺序关联：W0 的数据两拍必须先交付，才能交付 W1 的数据。</text>
+<text x="520" y="752" class="small green" text-anchor="middle">B 则可按不同 BID 乱序返回；这里的 B 握手均表示 BVALID=BREADY=1。</text>
+</svg>

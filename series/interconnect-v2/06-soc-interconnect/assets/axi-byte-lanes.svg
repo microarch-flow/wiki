@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="727" viewBox="0 0 1040 727" role="img" aria-labelledby="title desc">
+<title id="title">WSTRB 选择写入的 byte lane</title><desc id="desc">32 位小端可按字节写的普通内存。0x4000_0120 字初值 0x0000002A。lane 3 至 0 对应地址 0x4000_0123 至 0x4000_0120。WDATA=0x00AB0000，WSTRB[3:0]=0100，仅 lane 2 更新为 0xAB，结果为 0x00AB002A。对齐四字节传输和窄一字节传输的字节地址、大小及选通。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1020" height="707" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">WSTRB 选择写入的 byte lane</text>
+<text x="520" y="75" class="sub" text-anchor="middle">32 bit 总线 · 小端示例 · M 的普通可按字节写内存</text>
+<rect x="248" y="100" width="186" height="62" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="341.0" y="124" class="label muted" text-anchor="middle">lane 3</text>
+<text x="341.0" y="147" class="signal muted" text-anchor="middle">0x4000_0123</text>
+<rect x="438" y="100" width="186" height="62" rx="9" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="531.0" y="124" class="label amber" text-anchor="middle">lane 2</text>
+<text x="531.0" y="147" class="signal amber" text-anchor="middle">0x4000_0122</text>
+<rect x="628" y="100" width="186" height="62" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="721.0" y="124" class="label muted" text-anchor="middle">lane 1</text>
+<text x="721.0" y="147" class="signal muted" text-anchor="middle">0x4000_0121</text>
+<rect x="818" y="100" width="186" height="62" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.0" y="124" class="label muted" text-anchor="middle">lane 0</text>
+<text x="911.0" y="147" class="signal muted" text-anchor="middle">0x4000_0120</text>
+<text x="32" y="201" class="label muted" text-anchor="start">写入前</text>
+<text x="32" y="227" class="signal muted" text-anchor="start">0x0000002A</text>
+<rect x="248" y="174" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="341.0" y="217" class="num muted" text-anchor="middle">00</text>
+<rect x="438" y="174" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="531.0" y="217" class="num muted" text-anchor="middle">00</text>
+<rect x="628" y="174" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="721.0" y="217" class="num muted" text-anchor="middle">00</text>
+<rect x="818" y="174" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.0" y="217" class="num muted" text-anchor="middle">2A</text>
+<text x="32" y="281" class="label blue" text-anchor="start">WDATA</text>
+<text x="32" y="307" class="signal blue" text-anchor="start">0x00AB0000</text>
+<rect x="248" y="254" width="186" height="70" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="341.0" y="297" class="num blue" text-anchor="middle">00</text>
+<rect x="438" y="254" width="186" height="70" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="531.0" y="297" class="num blue" text-anchor="middle">AB</text>
+<rect x="628" y="254" width="186" height="70" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="721.0" y="297" class="num blue" text-anchor="middle">00</text>
+<rect x="818" y="254" width="186" height="70" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="911.0" y="297" class="num blue" text-anchor="middle">00</text>
+<text x="32" y="361" class="label blue" text-anchor="start">WSTRB[3:0]</text>
+<text x="32" y="387" class="signal blue" text-anchor="start">0100</text>
+<rect x="248" y="334" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="341.0" y="377" class="num muted" text-anchor="middle">0</text>
+<rect x="438" y="334" width="186" height="70" rx="9" fill="#fef3d7" stroke="#e8bd72" stroke-width="1.2"/>
+<text x="531.0" y="377" class="num amber" text-anchor="middle">1</text>
+<rect x="628" y="334" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="721.0" y="377" class="num muted" text-anchor="middle">0</text>
+<rect x="818" y="334" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.0" y="377" class="num muted" text-anchor="middle">0</text>
+<text x="32" y="441" class="label green" text-anchor="start">写入后</text>
+<text x="32" y="467" class="signal green" text-anchor="start">0x00AB002A</text>
+<rect x="248" y="414" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="341.0" y="457" class="num muted" text-anchor="middle">00</text>
+<rect x="438" y="414" width="186" height="70" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="531.0" y="457" class="num green" text-anchor="middle">AB</text>
+<rect x="628" y="414" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="721.0" y="457" class="num muted" text-anchor="middle">00</text>
+<rect x="818" y="414" width="186" height="70" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.0" y="457" class="num muted" text-anchor="middle">2A</text>
+<text x="520" y="514" class="label green" text-anchor="middle">只有选通位为 1 的 lane 2 写入 AB；其余三个字节保持原值。</text>
+<rect x="34" y="540" width="478" height="130" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="50" y="568" class="label blue" text-anchor="start">写法 A：对齐 4 B 传输，只选择 lane 2</text>
+<text x="50" y="600" class="signal blue" text-anchor="start">AWADDR = 0x4000_0120</text>
+<text x="50" y="627" class="signal blue" text-anchor="start">AWSIZE=2，WSTRB=0100</text>
+<text x="50" y="654" class="small muted" text-anchor="start">四字节传输范围中只启用一个 byte lane</text>
+<rect x="524" y="540" width="482" height="130" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="540" y="568" class="label blue" text-anchor="start">写法 B：窄 1 B 传输，位置在 lane 2</text>
+<text x="540" y="600" class="signal blue" text-anchor="start">AWADDR = 0x4000_0122</text>
+<text x="540" y="627" class="signal blue" text-anchor="start">AWSIZE=0，WSTRB=0100</text>
+<text x="540" y="654" class="small muted" text-anchor="start">单字节传输只使用相应的 byte lane</text>
+<text x="520" y="700" class="small muted" text-anchor="middle">两种写法在该内存例中的字节更新相同；实际目标是否支持由设备契约决定。</text>
+</svg>
