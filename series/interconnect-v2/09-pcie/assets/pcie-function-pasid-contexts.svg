@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="686" viewBox="0 0 1040 686" role="img" aria-labelledby="title desc">
+  <title id="title">用独立 Function 或 PASID 区分两个获授权地址空间</title>
+  <desc id="desc">独立教学模型之一为 SR-IOV：VF0 的 Requester ID 0x0301 和 VF1 的 Requester ID 0x0302 各自使用数值相同的 DMA IOVA 0x30000000；系统按照获授权的 Function 上下文分别映射到主机物理页 0x1000 和 0x2000。另一个模型为同一 Function A 的获授权共享虚拟地址：Requester ID 均为 0x0300，两个地址空间分别使用 PASID 0x21 和 0x22，同一虚拟地址 0x00403000 分别对应主机物理页 0x1000 和 0x2000。PASID 识别上下文，而 Tag 用于事务匹配。不表示任意设备都支持这些能力，映射依赖平台授权。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:18px;font-weight:600}
+    </style>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="666" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="47" text-anchor="middle" class="title">相同地址数值，不等于相同地址空间</text>
+  <text x="520" y="76" text-anchor="middle" class="small muted">两组独立的教学场景 · 映射均已获平台授权</text>
+  <rect x="30" y="93" width="980" height="246" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="123" class="heading">场景一：不同 Function，RID 区分上下文</text>
+  <rect x="50" y="142" width="294" height="82" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="197" y="166" text-anchor="middle" class="label green">VF0 · RID 0x0301</text>
+  <text x="197" y="192" text-anchor="middle" class="num">IOVA 0x3000_0000</text>
+  <text x="197" y="214" text-anchor="middle" class="small">获准的 DMA 访问</text>
+  <rect x="50" y="238" width="294" height="82" rx="8" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="197" y="262" text-anchor="middle" class="label amber">VF1 · RID 0x0302</text>
+  <text x="197" y="288" text-anchor="middle" class="num">IOVA 0x3000_0000</text>
+  <text x="197" y="310" text-anchor="middle" class="small">获准的 DMA 访问</text>
+  <rect x="395" y="142" width="235" height="178" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="512.5" y="165" text-anchor="middle" class="label">主机 IOMMU</text>
+  <rect x="411" y="177" width="203" height="60" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="512.5" y="201" text-anchor="middle" class="label green">甲的获授权上下文</text>
+  <text x="512.5" y="222" text-anchor="middle" class="small">翻译及权限检查</text>
+  <rect x="411" y="245" width="203" height="60" rx="6" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="512.5" y="269" text-anchor="middle" class="label amber">乙的获授权上下文</text>
+  <text x="512.5" y="290" text-anchor="middle" class="small">翻译及权限检查</text>
+  <path d="M344 183H376V207H409" fill="none" stroke="#0b795c" stroke-width="2.7" marker-end="url(#g)"/>
+  <path d="M344 279H409" fill="none" stroke="#a45f0a" stroke-width="2.7" marker-end="url(#a)"/>
+  <path d="M614 207H650V183H696" fill="none" stroke="#0b795c" stroke-width="2.7" marker-end="url(#g)"/>
+  <path d="M614 275H696" fill="none" stroke="#a45f0a" stroke-width="2.7" marker-end="url(#a)"/>
+  <rect x="698" y="142" width="292" height="82" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="844" y="170" text-anchor="middle" class="label green">甲的主机物理页</text>
+  <text x="844" y="201" text-anchor="middle" class="num">PA 0x0000_1000</text>
+  <rect x="698" y="238" width="292" height="82" rx="8" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="844" y="266" text-anchor="middle" class="label amber">乙的主机物理页</text>
+  <text x="844" y="297" text-anchor="middle" class="num">PA 0x0000_2000</text>
+
+  <rect x="30" y="355" width="980" height="247" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="385" class="heading">场景二：同一 Function，PASID 区分地址空间</text>
+  <rect x="50" y="402" width="294" height="82" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="197" y="426" text-anchor="middle" class="num green">RID 0x0300 · PASID 0x21</text>
+  <text x="197" y="452" text-anchor="middle" class="num">VA 0x0040_3000</text>
+  <text x="197" y="474" text-anchor="middle" class="small">设备 A · 执行上下文甲</text>
+  <rect x="50" y="500" width="294" height="82" rx="8" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="197" y="524" text-anchor="middle" class="num amber">RID 0x0300 · PASID 0x22</text>
+  <text x="197" y="550" text-anchor="middle" class="num">VA 0x0040_3000</text>
+  <text x="197" y="572" text-anchor="middle" class="small">设备 A · 执行上下文乙</text>
+  <rect x="395" y="402" width="235" height="180" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="512.5" y="425" text-anchor="middle" class="label">平台翻译服务</text>
+  <rect x="411" y="437" width="203" height="60" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="512.5" y="461" text-anchor="middle" class="label green">甲的绑定地址空间</text>
+  <text x="512.5" y="482" text-anchor="middle" class="small">翻译及权限检查</text>
+  <rect x="411" y="505" width="203" height="60" rx="6" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="512.5" y="529" text-anchor="middle" class="label amber">乙的绑定地址空间</text>
+  <text x="512.5" y="550" text-anchor="middle" class="small">翻译及权限检查</text>
+  <path d="M344 443H376V467H409" fill="none" stroke="#0b795c" stroke-width="2.7" marker-end="url(#g)"/>
+  <path d="M344 541H409" fill="none" stroke="#a45f0a" stroke-width="2.7" marker-end="url(#a)"/>
+  <path d="M614 467H650V443H696" fill="none" stroke="#0b795c" stroke-width="2.7" marker-end="url(#g)"/>
+  <path d="M614 535H696" fill="none" stroke="#a45f0a" stroke-width="2.7" marker-end="url(#a)"/>
+  <rect x="698" y="402" width="292" height="82" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="844" y="430" text-anchor="middle" class="label green">甲的主机物理页</text>
+  <text x="844" y="461" text-anchor="middle" class="num">PA 0x0000_1000</text>
+  <rect x="698" y="500" width="292" height="82" rx="8" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="844" y="528" text-anchor="middle" class="label amber">乙的主机物理页</text>
+  <text x="844" y="559" text-anchor="middle" class="num">PA 0x0000_2000</text>
+
+  <rect x="30" y="618" width="980" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="520" y="644" text-anchor="middle" class="small">RID 标识 Function；PASID 标识适用地址空间；读取事务由 RID 与 Tag 等关联返回数据。</text>
+</svg>

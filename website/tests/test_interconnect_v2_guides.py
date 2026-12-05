@@ -350,8 +350,51 @@ class InterconnectV2GuideTests(unittest.TestCase):
             ("pcie-dma-address-views.svg", "pcie-dma-submission-lifecycle.svg",
              "pcie-dma-host-read-write.svg", "pcie-dma-completion-boundaries.svg",
              "pcie-p2p-push-pull.svg", "pcie-p2p-direct-vs-staged.svg"),
-            ("i06-pcie-switch-architecture",),
+            ("i06-pcie-switch-architecture", "i08-pcie-virtualization-and-multi-host"),
         )
+
+    def test_pcie_virtualization_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "09-pcie", "主机与设备 I/O 互连（PCIe）",
+            "i08-pcie-virtualization-and-multi-host", "一个 PCIe 设备怎样服务多个执行上下文或主机？（深化）",
+            ("pcie-sriov-pf-vf.svg", "pcie-function-pasid-contexts.svg",
+             "pcie-ats-pri-translation.svg", "pcie-multi-host-partitions.svg",
+             "pcie-ntb-memory-window.svg", "pcie-context-resource-lifecycle.svg"),
+            ("i07-pcie-device-dma-and-p2p",),
+        )
+
+    def test_pcie_virtualization_and_multi_host_worked_example(self):
+        # Independent single-root SR-IOV example, two enabled VFs.
+        pf = 0x0300
+        vf = [pf + 1 + i for i in range(2)]
+        self.assertEqual(vf, [0x0301, 0x0302])
+        self.assertEqual([(rid >> 8, (rid >> 3) & 31, rid & 7) for rid in [pf, *vf]],
+                         [(3,0,0), (3,0,1), (3,0,2)])
+        self.assertEqual(len({(rid,0x21) for rid in vf}), 2)
+        base, size, nvf = 0x80020000, 64*1024, 2
+        self.assertEqual(base % (size*nvf), 0)
+        windows = [(base+i*size, base+(i+1)*size-1) for i in range(nvf)]
+        self.assertEqual(windows, [(0x80020000,0x8002FFFF),(0x80030000,0x8003FFFF)])
+        self.assertLess(0x8000FFFF, windows[0][0])
+        self.assertLessEqual(windows[1][1], 0x800FFFFF)
+        self.assertEqual(windows[-1][1]-windows[0][0]+1,128*1024)
+        vf_mapping = {(vf[0],0x30000000):0x1000,(vf[1],0x30000000):0x2000}
+        sva_mapping = {(pf,0x21,0x00403000):0x1000,(pf,0x22,0x00403000):0x2000}
+        self.assertNotEqual(vf_mapping[(vf[0],0x30000000)],vf_mapping[(vf[1],0x30000000)])
+        self.assertNotEqual(sva_mapping[(pf,0x21,0x00403000)],sva_mapping[(pf,0x22,0x00403000)])
+        capacity = 16e9 * 8 / 8 * 128/130 / 1e9
+        self.assertAlmostEqual(capacity,15.754,places=3)
+        payload = capacity*128/140
+        self.assertAlmostEqual(payload,14.40,places=2)
+        self.assertAlmostEqual(payload/2,7.20,places=2)
+        self.assertGreater(8+8,payload)
+
+        # Separate multi-root NTB example, authorized mapped window.
+        local, remote, length, offset, window = 0x90000000,0x31000000,512,0x200,64*1024
+        self.assertEqual((local%window,remote%window),(0,0))
+        self.assertLessEqual(offset+length,window)
+        self.assertEqual((local+offset,local+offset+length-1),(0x90000200,0x900003FF))
+        self.assertEqual((remote+offset,remote+offset+length-1),(0x31000200,0x310003FF))
 
     def test_pcie_device_dma_and_p2p_worked_example(self):
         # CPU and DMA address views share the same physical storage.

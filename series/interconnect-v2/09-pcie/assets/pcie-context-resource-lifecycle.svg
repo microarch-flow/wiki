@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="824" viewBox="0 0 1040 824" role="img" aria-labelledby="title desc">
+  <title id="title">一个 Function 或地址空间的资源何时可以重新分配？</title>
+  <desc id="desc">计划中的资源迁移或复用，从停止新工作开始，设备、驱动和平台协调，排空或错误终止在途事务并处理完成通知，退出现有软件和硬件资源引用，撤销旧映射并同步 ATC、IOMMU 等翻译缓存失效，按设备和平台契约复位或重新配置；新映射、队列、身份和资源建立且验证可用后进入下一代。实际顺序依赖平台、设备和故障状态。Surprise removal 时旧请求可能未完成，需要隔离故障、处理未知或失败状态、平台恢复并验证资源安全后再分配；不保证其他共享资源无影响。Link ACK、事务 Completion、设备任务完成、资源可复用是不同事件。</desc>
+  <defs>
+    <style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="804" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="44" text-anchor="middle" class="title">资源生命周期：停止、回收，再建立新的归属</text>
+  <text x="520" y="73" text-anchor="middle" class="small muted">旧 Function / 地址空间 / Peer 窗口不能因为编号仍在就直接交给下一项工作</text>
+
+  <rect x="30" y="96" width="624" height="564" rx="12" fill="#ffffff" stroke="#9ebedd"/>
+  <text x="50" y="130" class="heading blue">计划中的释放 / 迁移 / 重分配</text>
+  <rect x="54" y="151" width="576" height="75" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <text x="74" y="178" class="label blue">① 阻止新工作进入</text>
+  <text x="74" y="204" class="small">相关提交队列停收；驱动与设备按约定进入停止状态。</text>
+  <path d="M342 226V241" stroke="#145b9c" stroke-width="2.5" fill="none" marker-end="url(#blue)"/>
+  <rect x="54" y="246" width="576" height="85" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <text x="74" y="275" class="label blue">② 处置旧任务与在途访问</text>
+  <text x="74" y="300" class="small">排空可完成的事务，或按故障契约终止；</text>
+  <text x="74" y="321" class="small">处理请求、Completion、任务状态与通知。</text>
+  <path d="M342 331V346" stroke="#145b9c" stroke-width="2.5" fill="none" marker-end="url(#blue)"/>
+  <rect x="54" y="351" width="576" height="85" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <text x="74" y="380" class="label blue">③ 回收旧资源的访问权和引用</text>
+  <text x="74" y="405" class="small">退役旧的队列、缓冲引用及映射，协调 IOMMU / ATC</text>
+  <text x="74" y="426" class="small">等翻译失效；确认无旧引用后才释放相关资源。</text>
+  <path d="M342 436V451" stroke="#145b9c" stroke-width="2.5" fill="none" marker-end="url(#blue)"/>
+  <rect x="54" y="456" width="576" height="75" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <text x="74" y="484" class="label blue">④ 按契约复位 / 重新配置</text>
+  <text x="74" y="511" class="small">确认作用范围；不把局部复位误认为整个任务成功。</text>
+  <path d="M342 531V546" stroke="#0b795c" stroke-width="2.5" fill="none" marker-end="url(#green)"/>
+  <rect x="54" y="551" width="576" height="80" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="74" y="579" class="label green">⑤ 新一代资源建立并验证就绪</text>
+  <text x="74" y="605" class="small">重新绑定身份、映射、队列和中断，满足资源使用条件。</text>
+  <text x="50" y="650" class="tiny muted">箭头表示本例逻辑依赖；具体顺序依设备、平台和故障状态而定。</text>
+
+  <rect x="674" y="96" width="336" height="564" rx="12" fill="#ffffff" stroke="#e1c78a"/>
+  <text x="694" y="130" class="heading amber">意外移除 / 故障断链</text>
+  <rect x="694" y="151" width="296" height="93" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="842" y="179" text-anchor="middle" class="label amber">Surprise Removal</text>
+  <text x="842" y="207" text-anchor="middle" class="small">设备无法继续通信</text>
+  <text x="842" y="229" text-anchor="middle" class="small">旧任务可能仍未完成</text>
+  <path d="M842 244V262" stroke="#a45f0a" stroke-width="2.5" fill="none" marker-end="url(#amber)"/>
+  <rect x="694" y="267" width="296" height="92" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="842" y="295" text-anchor="middle" class="label amber">进入故障处置状态</text>
+  <text x="842" y="322" text-anchor="middle" class="small">隔离受影响的访问</text>
+  <text x="842" y="343" text-anchor="middle" class="small">未知结果不能当作成功</text>
+  <path d="M842 359V377" stroke="#a45f0a" stroke-width="2.5" fill="none" marker-end="url(#amber)"/>
+  <rect x="694" y="382" width="296" height="111" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="842" y="411" text-anchor="middle" class="label amber">设备 / 平台协调恢复</text>
+  <text x="842" y="438" text-anchor="middle" class="small">检查旧引用和映射状态</text>
+  <text x="842" y="460" text-anchor="middle" class="small">确认故障影响范围</text>
+  <text x="842" y="482" text-anchor="middle" class="tiny muted">不能假定其他共享资源无影响</text>
+  <path d="M842 493V546" stroke="#0b795c" stroke-width="2.5" fill="none" marker-end="url(#green)"/>
+  <rect x="694" y="551" width="296" height="80" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="842" y="579" text-anchor="middle" class="label green">只有确认安全后</text>
+  <text x="842" y="605" text-anchor="middle" class="small">才进入新一代资源分配</text>
+
+  <rect x="30" y="675" width="980" height="123" rx="9" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="704" class="label">四个不同层次的事件，不是同一件事</text>
+  <rect x="50" y="718" width="212" height="45" rx="7" fill="#ffffff" stroke="#a9bed0"/>
+  <rect x="292" y="718" width="212" height="45" rx="7" fill="#ffffff" stroke="#a9bed0"/>
+  <rect x="534" y="718" width="212" height="45" rx="7" fill="#ffffff" stroke="#a9bed0"/>
+  <rect x="776" y="718" width="212" height="45" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="156" y="745" text-anchor="middle" class="small">Link ACK：局部确认</text>
+  <text x="277" y="746" text-anchor="middle" class="label muted">≠</text>
+  <text x="398" y="745" text-anchor="middle" class="small">Completion：事务返回</text>
+  <text x="519" y="747" text-anchor="middle" class="label muted">≠</text>
+  <text x="640" y="745" text-anchor="middle" class="small">设备任务结果</text>
+  <text x="761" y="747" text-anchor="middle" class="label muted">≠</text>
+  <text x="882" y="745" text-anchor="middle" class="small green">资源安全可复用</text>
+  <text x="50" y="786" class="small muted">即使一项任务报告成功，仍需要符合语义、映射、引用和使用权的生命周期约束。</text>
+</svg>

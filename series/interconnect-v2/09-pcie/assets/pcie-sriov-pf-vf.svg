@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="735" viewBox="0 0 1040 735" role="img" aria-labelledby="title desc">
+  <title id="title">SR-IOV 将一张卡的设备资源呈现为多个 Function</title>
+  <desc id="desc">同一主机 H0 的 Root Port 经 Switch 上行端口与下行端口连接一张 Gen4 x8 卡 EP A。教学示例 PF 的 BDF 是 03:00.0、Requester ID 为 0x0300，VF0 和 VF1 分别为 03:00.1 和 03:00.2，Requester ID 分别为 0x0301 和 0x0302。软件分别管理和使用相应 Function，卡内资源按设备设计隔离与调度，但共同使用物理链路和共享资源。PF BAR0 为 0x80000000 到 0x8000FFFF，独立的 VF BAR0 分配区域为 0x80020000 到 0x8003FFFF，其中前 64 KiB 归 VF0、后 64 KiB 归 VF1。不是所有设备的固定布局、功能或性能保证。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:19px;font-weight:600}
+    </style>
+    <marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="715" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="47" text-anchor="middle" class="title">一个 Endpoint、多项 Function 身份、一条物理链路</text>
+  <text x="520" y="76" text-anchor="middle" class="small muted">延续双卡拓扑：本图只观察 Switch 下行到 A 的分支</text>
+
+  <rect x="30" y="93" width="980" height="120" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <rect x="53" y="112" width="215" height="78" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="160.5" y="141" text-anchor="middle" class="label">主机 H0 · RP</text>
+  <text x="160.5" y="168" text-anchor="middle" class="num">00:01.0</text>
+  <path d="M268 151H378" fill="none" stroke="#243b53" stroke-width="3"/>
+  <text x="323" y="137" text-anchor="middle" class="small">x16</text>
+  <rect x="378" y="112" width="280" height="78" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="518" y="141" text-anchor="middle" class="label">Switch · U / DSP A</text>
+  <text x="518" y="168" text-anchor="middle" class="num">01:00.0 / 02:01.0</text>
+  <path d="M658 151H773" fill="none" stroke="#243b53" stroke-width="3"/>
+  <text x="715" y="137" text-anchor="middle" class="small">x8</text>
+  <rect x="773" y="112" width="214" height="78" rx="8" fill="#fff8e7" stroke="#d6aa5d"/>
+  <text x="880" y="141" text-anchor="middle" class="label amber">EP A · Gen4</text>
+  <text x="880" y="168" text-anchor="middle" class="small">同一张物理卡</text>
+  <path d="M880 190V232" fill="none" stroke="#243b53" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ink)"/>
+
+  <rect x="30" y="230" width="980" height="275" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="263" class="heading">设备 A 对软件呈现的 Function 与逻辑资源</text>
+  <rect x="50" y="280" width="300" height="145" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="200" y="307" text-anchor="middle" class="label blue">PF · 管理者</text>
+  <text x="200" y="333" text-anchor="middle" class="num">03:00.0</text>
+  <text x="200" y="357" text-anchor="middle" class="num">RID 0x0300</text>
+  <text x="200" y="385" text-anchor="middle" class="small">相关能力及 VF 管理</text>
+  <text x="200" y="408" text-anchor="middle" class="small">自身队列 / MMIO / DMA</text>
+  <rect x="370" y="280" width="300" height="145" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="520" y="307" text-anchor="middle" class="label green">VF0 · 使用者甲</text>
+  <text x="520" y="333" text-anchor="middle" class="num">03:00.1</text>
+  <text x="520" y="357" text-anchor="middle" class="num">RID 0x0301</text>
+  <text x="520" y="385" text-anchor="middle" class="small">被分配的队列与 MMIO</text>
+  <text x="520" y="408" text-anchor="middle" class="small">受授权约束的 DMA</text>
+  <rect x="690" y="280" width="300" height="145" rx="9" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="840" y="307" text-anchor="middle" class="label amber">VF1 · 使用者乙</text>
+  <text x="840" y="333" text-anchor="middle" class="num">03:00.2</text>
+  <text x="840" y="357" text-anchor="middle" class="num">RID 0x0302</text>
+  <text x="840" y="385" text-anchor="middle" class="small">被分配的队列与 MMIO</text>
+  <text x="840" y="408" text-anchor="middle" class="small">受授权约束的 DMA</text>
+  <path d="M200 425V447 M520 425V447 M840 425V447" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <rect x="50" y="447" width="940" height="40" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="520" y="473" text-anchor="middle" class="label">共享的物理 x8 链路；计算、存储、调度资源由设备分配</text>
+
+  <rect x="30" y="521" width="980" height="152" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="550" class="heading">本例 BAR 地址分配 · VF 地址区域与 PF BAR0 分开</text>
+  <text x="225" y="578" text-anchor="middle" class="small blue">PF BAR0 · 64 KiB</text>
+  <text x="745" y="578" text-anchor="middle" class="small green">VF BAR0 总区域 · 128 KiB</text>
+  <rect x="50" y="589" width="350" height="65" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="225" y="616" text-anchor="middle" class="num">0x8000_0000</text>
+  <text x="225" y="640" text-anchor="middle" class="num">～ 0x8000_FFFF</text>
+  <text x="443" y="624" text-anchor="middle" class="small muted">⋯</text>
+  <rect x="475" y="589" width="257.5" height="65" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="603.75" y="609" text-anchor="middle" class="small green">VF0 · 64 KiB</text>
+  <text x="603.75" y="629" text-anchor="middle" class="num">0x8002_0000</text>
+  <text x="603.75" y="647" text-anchor="middle" class="small">～ 0x8002_FFFF</text>
+  <rect x="732.5" y="589" width="257.5" height="65" rx="7" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="861.25" y="609" text-anchor="middle" class="small amber">VF1 · 64 KiB</text>
+  <text x="861.25" y="629" text-anchor="middle" class="num">0x8003_0000</text>
+  <text x="861.25" y="647" text-anchor="middle" class="small">～ 0x8003_FFFF</text>
+  <text x="520" y="702" text-anchor="middle" class="small muted">地址布局未按比例绘制；资源分配、隔离和带宽取决于相应硬件及平台。</text>
+</svg>

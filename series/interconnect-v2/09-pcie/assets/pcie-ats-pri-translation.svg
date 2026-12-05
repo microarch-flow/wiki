@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="736" viewBox="0 0 1040 736" role="img" aria-labelledby="title desc">
+  <title id="title">ATS、PRI 与正常数据事务承担不同职责</title>
+  <desc id="desc">教学 SVA 场景中，已绑定地址空间的 A 以 Requester ID 0x0300、PASID 0x21 表示 VA 0x00403000。支持 ATS 的 Endpoint 向平台翻译代理 TA 请求合法翻译，平台 IOMMU 以及 IOTLB 管理翻译，设备 ATC 可保存获准的翻译及权限。正常数据事务只有满足适用翻译与访问条件才能访问 PA 0x1000。若页面未就绪并符合支持 PRI 的页面服务条件，可请求平台处理；成功后仍要重新取得合法翻译，失败则进入任务异常处理。映射变更需同步相关翻译缓存失效、处理尚在途的访问并按契约确认资源可安全复用。本图不规定所有实现的固定时序。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:18px;font-weight:600}
+    </style>
+    <marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="716" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="47" text-anchor="middle" class="title">翻译、页面服务与数据访问是三件不同的事</text>
+  <text x="520" y="76" text-anchor="middle" class="small muted">假设设备、平台与软件支持所选 SVA 模式，地址空间已合法绑定</text>
+
+  <rect x="30" y="93" width="980" height="279" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="124" class="heading">ATS：从平台取得有效翻译，设备可保存结果</text>
+  <rect x="50" y="145" width="290" height="152" rx="8" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="195" y="170" text-anchor="middle" class="label blue">EP A · 执行上下文甲</text>
+  <text x="195" y="195" text-anchor="middle" class="num">RID 0x0300 · PASID 0x21</text>
+  <text x="195" y="220" text-anchor="middle" class="num">VA 0x0040_3000</text>
+  <rect x="67" y="232" width="256" height="50" rx="6" fill="#ffffff" stroke="#8bb7e0"/>
+  <text x="195" y="251" text-anchor="middle" class="label blue">设备 ATC</text>
+  <text x="195" y="271" text-anchor="middle" class="small">缓存有效的翻译及权限</text>
+
+  <rect x="708" y="145" width="282" height="152" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="849" y="170" text-anchor="middle" class="label">主机翻译代理 TA</text>
+  <text x="849" y="195" text-anchor="middle" class="small">按绑定上下文与权限处理</text>
+  <rect x="725" y="230" width="248" height="52" rx="6" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="849" y="251" text-anchor="middle" class="label">IOMMU / IOTLB</text>
+  <text x="849" y="273" text-anchor="middle" class="small">平台侧翻译与缓存</text>
+
+  <path d="M340 188H706" fill="none" stroke="#145b9c" stroke-width="3" marker-end="url(#b)"/>
+  <text x="524" y="173" text-anchor="middle" class="small blue">授权上下文中的翻译请求</text>
+  <path d="M708 255H342" fill="none" stroke="#0b795c" stroke-width="3" marker-end="url(#g)"/>
+  <text x="524" y="242" text-anchor="middle" class="small green">有效翻译及相应权限</text>
+  <text x="524" y="280" text-anchor="middle" class="small muted">例如本例页面 → PA 0x1000</text>
+
+  <rect x="50" y="314" width="940" height="40" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="520" y="340" text-anchor="middle" class="small green">有效翻译仍须遵守访问条件 → 发起正常的 MRd / MWr 数据访问（并非翻译请求本身）</text>
+
+  <rect x="30" y="388" width="980" height="189" rx="12" fill="#fff8e7" stroke="#d6aa5d"/>
+  <text x="50" y="419" class="heading amber">PRI：在适用的页面缺失情形下，请求平台页面服务</text>
+  <rect x="50" y="444" width="274" height="92" rx="8" fill="#ffffff" stroke="#d6aa5d"/>
+  <text x="187" y="472" text-anchor="middle" class="label amber">映射所需页面未就绪</text>
+  <text x="187" y="497" text-anchor="middle" class="small">符合页面请求条件</text>
+  <text x="187" y="519" text-anchor="middle" class="small">且平台支持 PRI</text>
+  <rect x="383" y="444" width="274" height="92" rx="8" fill="#ffffff" stroke="#d6aa5d"/>
+  <text x="520" y="472" text-anchor="middle" class="label amber">页面服务</text>
+  <text x="520" y="497" text-anchor="middle" class="small">平台依据权限及映射处理</text>
+  <text x="520" y="519" text-anchor="middle" class="small">请求并非数据事务</text>
+  <path d="M324 490H381" fill="none" stroke="#a45f0a" stroke-width="2.7" marker-end="url(#a)"/>
+  <path d="M657 476H714" fill="none" stroke="#0b795c" stroke-width="2.7" marker-end="url(#g)"/>
+  <rect x="716" y="435" width="274" height="61" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="853" y="460" text-anchor="middle" class="label green">成功 · 重新取合法翻译</text>
+  <text x="853" y="483" text-anchor="middle" class="small">满足条件后再访问数据</text>
+  <path d="M657 513H714" fill="none" stroke="#a45f0a" stroke-width="2.7" marker-end="url(#a)"/>
+  <rect x="716" y="506" width="274" height="38" rx="8" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="853" y="531" text-anchor="middle" class="small amber">失败 · 任务异常处理</text>
+  <text x="50" y="563" class="small muted">页面服务不保证成功；即便成功，它也不授予新的任意访问权限。</text>
+
+  <rect x="30" y="593" width="980" height="99" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="624" class="heading">资源生命周期：映射变更后，缓存和在途访问也要纳入管理</text>
+  <text x="50" y="652" class="small">按平台契约保持相关 ATC / IOTLB 等缓存有效性，处理失效及未结束的访问。</text>
+  <text x="50" y="677" class="small">只有确认旧访问不再使用相应资源，才可安全撤销、释放或重新分配。</text>
+  <text x="520" y="715" text-anchor="middle" class="small muted">逻辑依赖示意，不代表所有设备均支持 ATS、PASID、PRI，也非固定时序。</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="724" viewBox="0 0 1040 724" role="img" aria-labelledby="title desc">
+  <title id="title">单主机透明树与多主机逻辑分区</title>
+  <desc id="desc">左图是原有 H0 Root Complex 经一个上行端口 U 与透明 Switch 连接 A、B 两个 Endpoint。右图是假想具有分区能力的同一颗物理 Switch：H0 经 U0 连接逻辑分区0和 EP A，H1 经 U1 连接分区1和 EP B；两个主机各自枚举独立的配置、地址、Requester ID 域。共享芯片不意味着 Function、资源、地址空间或 P2P 路径自动共享。端口分配仅为示意。</desc>
+  <defs>
+    <style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+  </defs>
+  <rect x="10" y="10" width="1020" height="704" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="44" text-anchor="middle" class="title">一个物理 Switch 可以呈现几个逻辑树？</text>
+  <text x="520" y="73" text-anchor="middle" class="small muted">左：原单主机系统　·　右：支持分区功能的假想多主机系统</text>
+
+  <rect x="30" y="96" width="380" height="492" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="130" class="heading blue">单 Root 的透明树</text>
+  <rect x="105" y="152" width="230" height="79" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <text x="220" y="179" text-anchor="middle" class="label">H0 / Root Complex</text>
+  <text x="220" y="205" text-anchor="middle" class="small blue">本域配置及地址空间</text>
+  <path d="M220 231V279" fill="none" stroke="#145b9c" stroke-width="3"/>
+  <text x="235" y="259" class="small blue">x16 · U</text>
+  <rect x="50" y="279" width="340" height="147" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="220" y="313" text-anchor="middle" class="label">透明 PCIe Switch</text>
+  <text x="220" y="339" text-anchor="middle" class="small muted">同一 Root 的逻辑层次</text>
+  <path d="M220 349V360M127 360H313M127 360V380M313 360V380" fill="none" stroke="#145b9c" stroke-width="2.5"/>
+  <rect x="80" y="380" width="94" height="36" rx="6" fill="#e9f2fb" stroke="#9ebedd"/>
+  <rect x="266" y="380" width="94" height="36" rx="6" fill="#e9f2fb" stroke="#9ebedd"/>
+  <text x="127" y="404" text-anchor="middle" class="small">DSP A</text>
+  <text x="313" y="404" text-anchor="middle" class="small">DSP B</text>
+  <path d="M127 426V468M313 426V468" fill="none" stroke="#145b9c" stroke-width="3"/>
+  <text x="141" y="451" class="tiny blue">x8</text><text x="327" y="451" class="tiny blue">x8</text>
+  <rect x="65" y="468" width="124" height="75" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <rect x="251" y="468" width="124" height="75" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <text x="127" y="495" text-anchor="middle" class="label">EP A</text>
+  <text x="127" y="521" text-anchor="middle" class="small">03:00.0</text>
+  <text x="313" y="495" text-anchor="middle" class="label">EP B</text>
+  <text x="313" y="521" text-anchor="middle" class="small">04:00.0</text>
+  <text x="220" y="568" text-anchor="middle" class="small muted">A、B 均在 H0 的枚举树中</text>
+
+  <rect x="430" y="96" width="580" height="492" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="450" y="130" class="heading green">两个独立 Root 的逻辑分区</text>
+  <rect x="455" y="152" width="246" height="79" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <text x="578" y="179" text-anchor="middle" class="label">H0 / RC0</text>
+  <text x="578" y="205" text-anchor="middle" class="small blue">H0 配置、地址、RID 域</text>
+  <rect x="739" y="152" width="246" height="79" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="862" y="179" text-anchor="middle" class="label">H1 / RC1</text>
+  <text x="862" y="205" text-anchor="middle" class="small green">H1 配置、地址、RID 域</text>
+  <path d="M578 231V279" fill="none" stroke="#145b9c" stroke-width="3"/>
+  <path d="M862 231V279" fill="none" stroke="#0b795c" stroke-width="3"/>
+  <text x="594" y="258" class="small blue">U0</text>
+  <text x="878" y="258" class="small green">U1</text>
+  <rect x="450" y="274" width="540" height="169" rx="10" fill="#edf2f7" stroke="#829ab1" stroke-width="1.6"/>
+  <text x="720" y="301" text-anchor="middle" class="label">同一颗物理 Switch</text>
+  <rect x="464" y="314" width="228" height="110" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <rect x="748" y="314" width="228" height="110" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="578" y="347" text-anchor="middle" class="label blue">逻辑分区 0</text>
+  <text x="578" y="376" text-anchor="middle" class="small">H0 的虚拟交换层次</text>
+  <text x="578" y="406" text-anchor="middle" class="small blue">DSP A</text>
+  <text x="862" y="347" text-anchor="middle" class="label green">逻辑分区 1</text>
+  <text x="862" y="376" text-anchor="middle" class="small">H1 的虚拟交换层次</text>
+  <text x="862" y="406" text-anchor="middle" class="small green">DSP B</text>
+  <path d="M720 313V426" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M578 443V468" fill="none" stroke="#145b9c" stroke-width="3"/>
+  <path d="M862 443V468" fill="none" stroke="#0b795c" stroke-width="3"/>
+  <rect x="506" y="468" width="144" height="75" rx="8" fill="#e9f2fb" stroke="#9ebedd"/>
+  <rect x="790" y="468" width="144" height="75" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="578" y="495" text-anchor="middle" class="label">EP A</text>
+  <text x="578" y="521" text-anchor="middle" class="small blue">归属 H0</text>
+  <text x="862" y="495" text-anchor="middle" class="label">EP B</text>
+  <text x="862" y="521" text-anchor="middle" class="small green">归属 H1</text>
+  <text x="720" y="568" text-anchor="middle" class="small muted">每个 Root 独立枚举；端口归属仅为示意</text>
+
+  <rect x="30" y="604" width="980" height="89" rx="10" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="50" y="633" class="label amber">逻辑分区 ≠ 共享 Function ≠ 跨主机 P2P</text>
+  <text x="50" y="658" class="small">独立逻辑树并不意味着物理资源都独立；也不意味着普通透传 Switch 可以直接接入两个 Root。</text>
+  <text x="50" y="682" class="small muted">实际端口分区、跨域通信与 I/O 共享能力，取决于具体 Switch、设备和平台管理功能。</text>
+</svg>
