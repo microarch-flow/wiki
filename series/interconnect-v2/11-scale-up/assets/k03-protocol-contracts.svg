@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="694" viewBox="0 0 1020 694" role="img" aria-labelledby="title desc">
+<title id="title">Scale-up 远端访问的分层职责</title><desc id="desc">A 读 B 的 4 KiB，分别考察应用与内存访问语义（映射、权限、完成与可见性）、事务请求响应（操作、目的地址、事务关联）、网络转发（目的选择端口）、链路及物理层（封装、适用流控可靠性、SerDes）。每层不能自动保证其他层的契约。不是规定任何真实协议固定分层。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="678" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="45" text-anchor="middle" class="title">从一次远端读取，看 Scale-up 协议的不同层次</text>
+<text x="510" y="74" text-anchor="middle" class="small muted">仍然是 A 读取 B 的 4 KiB 缓冲区 · 分层按职责划分，并非某一规范的固定层名</text>
+<rect x="25" y="92" width="970" height="485" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="45" y="112" width="235" height="96" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="162" y="146" text-anchor="middle" class="heading green">访问语义</text>
+<text x="162" y="179" text-anchor="middle" class="small muted">程序要完成什么？</text>
+<rect x="305" y="112" width="670" height="96" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="323" y="146" text-anchor="start" class="small">A 发起 Load 或 DMA，访问已映射并获授权的 B 缓冲区。</text>
+<text x="323" y="178" text-anchor="start" class="small">读取完成、数据可见及任务依赖，按双方访问契约判定。</text>
+<rect x="45" y="227" width="235" height="96" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="162" y="261" text-anchor="middle" class="heading blue">事务与请求／响应</text>
+<text x="162" y="294" text-anchor="middle" class="small muted">怎样表达这次访问？</text>
+<rect x="305" y="227" width="670" height="96" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="323" y="261" text-anchor="start" class="small">按协议表达目的、地址、读操作、长度等信息。</text>
+<text x="323" y="293" text-anchor="start" class="small">通过事务关联信息匹配返回；响应含义由协议规定。</text>
+<rect x="45" y="342" width="235" height="96" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="162" y="376" text-anchor="middle" class="heading ">网络转发</text>
+<text x="162" y="409" text-anchor="middle" class="small muted">请求怎样到达 B？</text>
+<rect x="305" y="342" width="670" height="96" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="323" y="376" text-anchor="start" class="small">依据目的 ID 或地址等转发信息选择输出端口。</text>
+<text x="323" y="408" text-anchor="start" class="small">交换网络提供路径，但不因此产生内存访问权限。</text>
+<rect x="45" y="457" width="235" height="96" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="162" y="491" text-anchor="middle" class="heading ">链路与物理接口</text>
+<text x="162" y="524" text-anchor="middle" class="small muted">相邻端口怎样交付比特？</text>
+<rect x="305" y="457" width="670" height="96" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="323" y="491" text-anchor="start" class="small">按约定封装数据，执行适用的流控及可靠传输。</text>
+<text x="323" y="523" text-anchor="start" class="small">物理接口负责信号传输，例如串行收发（SerDes）。</text>
+<path d="M162 208V227" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M162 323V342" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M162 438V457" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="25" y="596" width="970" height="73" rx="10" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="510" y="626" text-anchor="middle" class="label amber">链路能够传输 ≠ 上层协议可互操作；目的端口可达 ≠ 获得内存访问权限。</text>
+<text x="510" y="650" text-anchor="middle" class="small amber">响应已到 ≠ 指定观察者可见或后续计算已执行。</text>
+
+</svg>

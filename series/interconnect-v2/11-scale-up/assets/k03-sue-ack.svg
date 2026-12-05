@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="874" viewBox="0 0 1020 874" role="img" aria-labelledby="title desc">
+<title id="title">SUE-T 1.0.0 Delivery ACK 与 Operational ACK</title><desc id="desc">Delivery ACK 是目的端命令交付的确认，不是 XPU 处理完成。目的 XPU 处理命令产生独立事务响应回发，由源 XPU 匹配原事务。Operational ACK 在目的 XPU 处理后携带响应信息，由 SUE-T 跟踪并返回源端。图中的两组箭头是独立逻辑过程，不表示真实时序、报文布局或跨设备数据可见性保证。两种 ACK 不同于 ESUN 的链路级 LLR。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="858" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">SUE-T 1.0.0：两种 ACK 对应不同的确认边界</text>
+<text x="510" y="74" text-anchor="middle" class="small muted">两个独立的抽象例子：不要把交付确认当成命令已经得到处理</text>
+<rect x="25" y="94" width="970" height="323" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="126" text-anchor="start" class="heading amber">Delivery ACK：确认交付</text>
+<rect x="55" y="141" width="150" height="40" rx="7" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="130" y="167" text-anchor="middle" class="label">源 XPU</text>
+<path d="M130 181V397" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="305" y="141" width="150" height="40" rx="7" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="380" y="167" text-anchor="middle" class="label">源 SUE-T</text>
+<path d="M380 181V397" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="565" y="141" width="150" height="40" rx="7" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="640" y="167" text-anchor="middle" class="label">目的 SUE-T</text>
+<path d="M640 181V397" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="815" y="141" width="150" height="40" rx="7" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="890" y="167" text-anchor="middle" class="label">目的 XPU</text>
+<path d="M890 181V397" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M130 212H380" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M380 212H640" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M640 212H890" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="255" y="200" text-anchor="middle" class="tiny blue">命令</text>
+<text x="510" y="200" text-anchor="middle" class="tiny blue">网络传输</text>
+<text x="765" y="200" text-anchor="middle" class="tiny blue">交付命令</text>
+<rect x="25" y="436" width="970" height="302" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="468" text-anchor="start" class="heading amber">Operational ACK：确认处理，带响应信息</text>
+<rect x="55" y="483" width="150" height="40" rx="7" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="130" y="509" text-anchor="middle" class="label">源 XPU</text>
+<path d="M130 523V718" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="305" y="483" width="150" height="40" rx="7" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="380" y="509" text-anchor="middle" class="label">源 SUE-T</text>
+<path d="M380 523V718" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="565" y="483" width="150" height="40" rx="7" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="640" y="509" text-anchor="middle" class="label">目的 SUE-T</text>
+<path d="M640 523V718" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="815" y="483" width="150" height="40" rx="7" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="890" y="509" text-anchor="middle" class="label">目的 XPU</text>
+<path d="M890 523V718" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M130 554H380" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M380 554H640" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M640 554H890" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="255" y="542" text-anchor="middle" class="tiny blue">命令</text>
+<text x="510" y="542" text-anchor="middle" class="tiny blue">网络传输</text>
+<text x="765" y="542" text-anchor="middle" class="tiny blue">交付命令</text>
+<path d="M640 246H380" stroke="#a45f0a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="510" y="236" text-anchor="middle" class="label amber">Delivery ACK</text>
+<text x="510" y="270" text-anchor="middle" class="small amber">只确认目标端命令交付</text>
+<rect x="806" y="233" width="168" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="890.0" y="258" text-anchor="middle" class="label green">处理命令</text>
+<text x="890.0" y="283" text-anchor="middle" class="small">再构造事务响应</text>
+<path d="M890 332H640" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M640 332H380" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M380 332H130" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="510" y="320" text-anchor="middle" class="label green">独立的事务响应</text>
+<text x="130" y="359" text-anchor="middle" class="small green">匹配原事务</text>
+<text x="510" y="393" text-anchor="middle" class="small muted">源 SUE-T 的交付确认，不表示目标 XPU 已经处理命令。</text>
+<rect x="806" y="578" width="168" height="62" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="890.0" y="603" text-anchor="middle" class="label green">处理命令</text>
+<text x="890.0" y="628" text-anchor="middle" class="small">产生响应信息</text>
+<path d="M890 653H640" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="765" y="645" text-anchor="middle" class="tiny green">响应信息</text>
+<path d="M640 677H380" stroke="#a45f0a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="510" y="665" text-anchor="middle" class="label amber">Operational ACK</text>
+<text x="510" y="701" text-anchor="middle" class="small amber">ACK 携带响应信息（SUE-T 跟踪）</text>
+<path d="M380 677H130" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="255" y="665" text-anchor="middle" class="small green">向源 XPU 返回</text>
+<text x="510" y="761" text-anchor="middle" class="small muted">箭头表示逻辑交付与反馈关系，不是真实时间、字段布局或报文数量。</text>
+<rect x="25" y="778" width="970" height="72" rx="10" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="510" y="807" text-anchor="middle" class="label amber">不同于 ESUN 链路级 LLR；也不能仅凭这些 ACK 推断跨设备数据可见性。</text>
+<text x="510" y="833" text-anchor="middle" class="small amber">后续消费者还须满足适用的访问与同步契约。</text>
+
+</svg>

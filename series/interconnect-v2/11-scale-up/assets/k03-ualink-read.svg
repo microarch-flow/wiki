@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="828" viewBox="0 0 1020 828" role="img" aria-labelledby="title desc">
+<title id="title">UALink 200G 1.0 的远端读取逻辑路径</title><desc id="desc">A UPLI 读请求逻辑字段 Src/Dst PhysAccID 1/2、ReqTag 7、ReqCmd Read、读 256 B、已映射目标 ReqAddr，不等同于 B 的本地 PA。UPLI 到 TL 64 B flit，经 DL 640 B flit 与 PHY，到 S 逐跳收下转发，再到 B UPLI 与本地存储；B 返回数据最多四个64 B UPLI 数据节拍，A 按 Tag 匹配。链路 ACK 和信用不等于原始事务完成。不表示线上字节布局或计数。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="812" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">UALink 200G 1.0：沿一笔 256 B 读取观察各层职责</text>
+<text x="510" y="73" text-anchor="middle" class="small muted">用 UPLI 语义字段与分层通路举例，不是传输线上逐字节布局</text>
+<rect x="25" y="94" width="970" height="155" rx="10" fill="#fff" stroke="#9ebcda"/>
+<text x="45" y="125" text-anchor="start" class="heading blue">A 端 UPLI 读请求（教学选择端点 ID、Tag 与长度）</text>
+<text x="45" y="158" text-anchor="start" class="small">Src/Dst PhysAccID：1 / 2</text>
+<text x="450" y="158" text-anchor="start" class="small">ReqTag：7</text>
+<text x="45" y="189" text-anchor="start" class="small">ReqCmd：Read（读 256 B）</text>
+<text x="450" y="189" text-anchor="start" class="small">ReqAddr：已映射的目标地址</text>
+<text x="45" y="220" text-anchor="start" class="small muted">ReqAddr 不应直接理解为 B 的本地物理地址。</text>
+<rect x="25" y="268" width="293" height="359" rx="10" fill="#fff" stroke="#9ebcda"/>
+<rect x="702" y="268" width="293" height="359" rx="10" fill="#fff" stroke="#82c4ab"/>
+<rect x="352" y="268" width="316" height="359" rx="10" fill="#fff" stroke="#a9bed0"/>
+<text x="172" y="300" text-anchor="middle" class="heading blue">加速器 A</text>
+<text x="510" y="300" text-anchor="middle" class="heading">交换节点 S</text>
+<text x="848" y="300" text-anchor="middle" class="heading green">加速器 B</text>
+<rect x="45" y="321" width="253" height="75" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="171.5" y="346" text-anchor="middle" class="label blue">UPLI</text>
+<text x="171.5" y="371" text-anchor="middle" class="small">产生读请求</text>
+<rect x="45" y="422" width="253" height="68" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="171.5" y="447" text-anchor="middle" class="label ">TL</text>
+<text x="171.5" y="472" text-anchor="middle" class="small">64 B flit</text>
+<rect x="45" y="516" width="253" height="77" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="171.5" y="541" text-anchor="middle" class="label ">DL / PHY</text>
+<text x="171.5" y="566" text-anchor="middle" class="small">640 B DL flit / 物理传输</text>
+<path d="M172 396V422" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M172 490V516" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="722" y="321" width="253" height="75" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="848.5" y="346" text-anchor="middle" class="label green">UPLI</text>
+<text x="848.5" y="371" text-anchor="middle" class="small">目标侧处理读请求</text>
+<rect x="722" y="422" width="253" height="68" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="848.5" y="447" text-anchor="middle" class="label ">TL</text>
+<text x="848.5" y="472" text-anchor="middle" class="small">解析事务信息</text>
+<rect x="722" y="516" width="253" height="77" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="848.5" y="541" text-anchor="middle" class="label ">DL / PHY</text>
+<text x="848.5" y="566" text-anchor="middle" class="small">接收相邻链路传输</text>
+<path d="M848 516V490" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M848 422V396" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="373" y="448" width="274" height="145" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="510.0" y="473" text-anchor="middle" class="label ">逐跳收下，选择出口</text>
+<text x="510.0" y="498" text-anchor="middle" class="small">路由依据目的信息</text>
+<text x="510.0" y="522" text-anchor="middle" class="small">转发至下一条链路</text>
+<path d="M298 553H373" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M647 553H722" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="510" y="370" text-anchor="middle" class="small amber">链路的 ACK／信用等机制</text>
+<text x="510" y="398" text-anchor="middle" class="small amber">不等于原始读取已完成</text>
+<rect x="25" y="647" width="970" height="125" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="680" text-anchor="start" class="heading green">B 提供数据，经反向逻辑路径返回 A</text>
+<rect x="45" y="697" width="224" height="58" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="157.0" y="722" text-anchor="middle" class="label blue">A 按 Tag 匹配</text>
+<text x="157.0" y="747" text-anchor="middle" class="small">收齐成功读响应</text>
+<rect x="751" y="697" width="224" height="58" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="863.0" y="722" text-anchor="middle" class="label green">B 目标服务</text>
+<text x="863.0" y="747" text-anchor="middle" class="small">从本地存储读数据</text>
+<path d="M751 728H269" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="510" y="713" text-anchor="middle" class="small green">返回 256 B（最多 4 × 64 B UPLI 数据节拍）</text>
+<text x="510" y="750" text-anchor="middle" class="small muted">ReqTag = 7 对应的读事务</text>
+<text x="510" y="804" text-anchor="middle" class="small muted">flit、UPLI 数据节拍不是相同计数单位；图不推导本读操作的实际链路 flit 数。</text>
+
+</svg>

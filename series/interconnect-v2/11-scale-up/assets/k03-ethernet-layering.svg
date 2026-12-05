@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="784" viewBox="0 0 1020 784" role="img" aria-labelledby="title desc">
+<title id="title">原生互连与 ESUN Ethernet 网络层的抽象对照</title><desc id="desc">原生 Scale-up 栈采用彼此匹配的事务端点和相应链路交换结构。以 ESUN 为网络传输基础的方案，端点的上层事务或消息契约需另行规定，包括远端地址、权限、支持的读写原子及完成。ESUN 注重基于 Ethernet 的网络传输、帧、链路、转发和适用流控及可靠交付机制；不据此断言 SUE、UALink 或原生栈互操作。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="768" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">网络传输契约，与上层访问契约并不是同一问题</text>
+<text x="510" y="74" text-anchor="middle" class="small muted">仍以 A 要读取 B 的缓冲区为例；两端的访问／消息协议必须彼此理解</text>
+<rect x="25" y="94" width="970" height="223" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="127" text-anchor="start" class="heading">抽象方案 1：厂商原生 Scale-up 栈</text>
+<rect x="45" y="148" width="220" height="82" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="155.0" y="173" text-anchor="middle" class="label blue">加速器 A</text>
+<text x="155.0" y="198" text-anchor="middle" class="small">原生事务／消息端点</text>
+<rect x="45" y="247" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="155.0" y="272" text-anchor="middle" class="label ">原生通信端口</text>
+<path d="M155 230V247" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="755" y="148" width="220" height="82" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="865.0" y="173" text-anchor="middle" class="label blue">加速器 B</text>
+<text x="865.0" y="198" text-anchor="middle" class="small">原生事务／消息端点</text>
+<rect x="755" y="247" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="865.0" y="272" text-anchor="middle" class="label ">原生通信端口</text>
+<path d="M865 230V247" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M265 189H755" stroke="#145b9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)" stroke-dasharray="5 6"/>
+<text x="510" y="171" text-anchor="middle" class="label blue">双方遵循相应访问契约</text>
+<text x="510" y="215" text-anchor="middle" class="small muted">地址、权限、操作、完成与同步</text>
+<rect x="381" y="240" width="258" height="56" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="510.0" y="265" text-anchor="middle" class="label green">原生链路／交换结构</text>
+<path d="M265 268H381" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639 268H755" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="334" width="970" height="341" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="367" text-anchor="start" class="heading">抽象方案 2：采用 ESUN Ethernet 网络传输</text>
+<rect x="45" y="388" width="220" height="82" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="155.0" y="413" text-anchor="middle" class="label blue">加速器 A</text>
+<text x="155.0" y="438" text-anchor="middle" class="small">上层事务／消息端点</text>
+<path d="M155 470V523" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="755" y="388" width="220" height="82" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="865.0" y="413" text-anchor="middle" class="label blue">加速器 B</text>
+<text x="865.0" y="438" text-anchor="middle" class="small">上层事务／消息端点</text>
+<path d="M865 470V523" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<path d="M265 429H755" stroke="#145b9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)" stroke-dasharray="5 6"/>
+<text x="510" y="409" text-anchor="middle" class="label blue">上层协议另行约定</text>
+<text x="510" y="453" text-anchor="middle" class="small muted">内存地址及权限、读写／原子能力、完成语义</text>
+<rect x="45" y="506" width="930" height="146" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+<rect x="60" y="523" width="205" height="67" rx="8" fill="#fff" stroke="#82c4ab"/>
+<text x="162.5" y="548" text-anchor="middle" class="label green">Ethernet 端口 A</text>
+<text x="162.5" y="573" text-anchor="middle" class="small">帧／链路</text>
+<rect x="381" y="523" width="258" height="67" rx="8" fill="#fff" stroke="#82c4ab"/>
+<text x="510.0" y="548" text-anchor="middle" class="label green">Ethernet Switch</text>
+<text x="510.0" y="573" text-anchor="middle" class="small">网络转发</text>
+<rect x="755" y="523" width="205" height="67" rx="8" fill="#fff" stroke="#82c4ab"/>
+<text x="857.5" y="548" text-anchor="middle" class="label green">Ethernet 端口 B</text>
+<text x="857.5" y="573" text-anchor="middle" class="small">帧／链路</text>
+<path d="M265 557H381" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M639 557H755" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="510" y="621" text-anchor="middle" class="small green">ESUN：基于 Ethernet 的网络传输、适用链路与流控／可靠交付机制</text>
+<rect x="25" y="692" width="970" height="69" rx="10" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="510" y="721" text-anchor="middle" class="label amber">不能仅凭 Ethernet 层一致，推断 SUE、UALink 或其他事务栈直接互操作。</text>
+<text x="510" y="745" text-anchor="middle" class="small amber">实际栈的承载方式、兼容性和访问保证应按具体规范与产品核查。</text>
+
+</svg>

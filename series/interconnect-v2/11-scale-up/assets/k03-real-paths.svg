@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="668" viewBox="0 0 1020 668" role="img" aria-labelledby="title desc">
+<title id="title">MI300X 八卡直连与 GB200 NVL72 交换平面对照</title><desc id="desc">AMD MI300X 八 GPU 全连接，总 28 对，每 GPU 连接其余七 GPU，单对128 GB/s 双向，每 GPU 加总896 GB/s 双向。NVIDIA GB200 NVL72 公开系统的72 GPU 连接18个交换 ASIC 平面，每 GPU 有18条连接，100GB/s双向乘18等于1.8TB/s双向端口汇总值。仅展示 A、B 与第0、1平面以及缩并的其余16平面，未画其他70 GPU。不是产品芯片内部。带宽加总不保证任意端点对的峰值吞吐。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="652" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">两种公开系统组织：专用直连与交换平面</text>
+<text x="510" y="74" text-anchor="middle" class="small muted">同样支持设备之间通信，但端点端口与路径如何连接并不相同</text>
+<rect x="25" y="92" width="470" height="494" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="525" y="92" width="470" height="494" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="125" text-anchor="start" class="heading">AMD Instinct MI300X 八卡系统</text>
+<text x="545" y="125" text-anchor="start" class="heading">NVIDIA GB200 NVL72</text>
+<text x="260" y="155" text-anchor="middle" class="label green">8 GPU 形成全连接网络</text>
+<text x="760" y="155" text-anchor="middle" class="label green">72 GPU · 18 个交换平面（ASIC）</text>
+<path d="M202 208L399 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M202 208L399 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M202 208L318 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M202 208L202 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M202 208L121 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M202 208L121 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 208L399 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 208L399 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 208L318 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 208L202 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 208L121 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 208L121 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 281L399 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 281L318 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 281L202 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 281L121 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 281L121 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 370L318 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 370L202 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 370L121 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M399 370L121 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 443L202 443" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 443L121 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M318 443L121 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M202 443L121 370" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M202 443L121 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M121 370L121 281" fill="none" stroke="#a9bed0" stroke-width="1.9" opacity=".75"/>
+<path d="M202 208H318" stroke="#0b795c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="169.0" y="185.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="202" y="215" text-anchor="middle" class="label green">A</text>
+<rect x="285.0" y="185.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="318" y="215" text-anchor="middle" class="label green">B</text>
+<rect x="366.0" y="258.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="399" y="288" text-anchor="middle" class="label green">C</text>
+<rect x="366.0" y="347.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="399" y="377" text-anchor="middle" class="label green">D</text>
+<rect x="285.0" y="420.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="318" y="450" text-anchor="middle" class="label green">E</text>
+<rect x="169.0" y="420.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="202" y="450" text-anchor="middle" class="label green">F</text>
+<rect x="88.0" y="347.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="121" y="377" text-anchor="middle" class="label green">G</text>
+<rect x="88.0" y="258.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="121" y="288" text-anchor="middle" class="label green">H</text>
+<text x="260" y="185" text-anchor="middle" class="label green">A ↔ B</text>
+<text x="260" y="484" text-anchor="middle" class="small">每 GPU 连接其余 7 GPU，共 28 对</text>
+<text x="260" y="513" text-anchor="middle" class="label green">单对 128 GB/s 双向</text>
+<text x="260" y="548" text-anchor="middle" class="small">单 GPU 汇总：7 × 128 = 896 GB/s 双向</text>
+<rect x="691" y="178" width="138" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="760.0" y="203" text-anchor="middle" class="label green">GPU A</text>
+<text x="760.0" y="228" text-anchor="middle" class="small">18 条连接</text>
+<rect x="691" y="414" width="138" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="760.0" y="439" text-anchor="middle" class="label green">GPU B</text>
+<text x="760.0" y="464" text-anchor="middle" class="small">18 条连接</text>
+<path d="M760 242L600 318" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M600 386L760 414" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="535" y="318" width="130" height="68" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="600.0" y="343" text-anchor="middle" class="label green">S0</text>
+<text x="600.0" y="368" text-anchor="middle" class="small">平面 0</text>
+<path d="M760 242L755 318" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M755 386L760 414" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="690" y="318" width="130" height="68" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="755.0" y="343" text-anchor="middle" class="label ">S1</text>
+<text x="755.0" y="368" text-anchor="middle" class="small">平面 1</text>
+<path d="M760 242L910 318" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M910 386L760 414" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="845" y="318" width="130" height="68" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="910.0" y="343" text-anchor="middle" class="label ">S2 … S17</text>
+<text x="910.0" y="368" text-anchor="middle" class="small">其余 16 平面</text>
+<text x="937" y="210" text-anchor="middle" class="tiny muted">其他 70 GPU</text>
+<text x="937" y="232" text-anchor="middle" class="tiny muted">未画出</text>
+<text x="760" y="505" text-anchor="middle" class="small">每条 100 GB/s 双向</text>
+<text x="760" y="537" text-anchor="middle" class="small">单 GPU 汇总：18 × 100 = 1800 GB/s 双向</text>
+<text x="760" y="565" text-anchor="middle" class="label green">= 1.8 TB/s 双向</text>
+<text x="510" y="616" text-anchor="middle" class="small muted">绿色突出 A、B 的一条逻辑连接路径；虚线表示合并绘制的其他交换平面。</text>
+<text x="510" y="643" text-anchor="middle" class="small muted">端口汇总带宽不是任意 GPU 对保证的吞吐；实际路径、负载与效率均需核查。</text>
+
+</svg>
