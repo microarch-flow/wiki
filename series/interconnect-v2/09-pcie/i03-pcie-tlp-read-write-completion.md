@@ -289,7 +289,7 @@ CQE 是软件与设备约定的数据结构，不是 PCIe 的 Cpl 或 CplD。设
 
 读的 Requester ID 和 Tag 关联返回与在途记录，写的 Posted 语义减少等待事务回复的资源，却需要后续的顺序及可观察状态来建立正确使用数据的条件。
 
-下一篇将重新初始化教学算例，把这次 4 B 读取扩展成多笔同时在途的访问。请求和响应可能变大、拆分或等待：系统怎样限制未完成请求数量、匹配多个 Completion，并在有限资源下保持正确推进？
+下一篇[《多笔 PCIe 事务同时在途时，怎样进行控制？》](i04-pcie-ordering-and-credit.md)将重新初始化教学算例，把这次 4 B 读取扩展成多笔同时在途的访问。请求和响应可能变大、拆分或等待：系统怎样限制未完成请求数量、匹配多个 Completion，并在有限资源下保持正确推进？
 
 - [上一篇：CPU 访问一个 BAR 地址时，请求怎样找到设备？](i02-pcie-address-windows-bar.md) · [主机与设备 I/O 互连（PCIe）](README.md)。
 - [一笔事务为什么要拆成多个传输单元？](../01-foundations/a04-transfer-granularity.md)与[下一跳没有空间时，发送方怎样知道？](../03-routing-and-flow-control/c03-credit-backpressure.md)为之后的分段及流控提供共同机制。

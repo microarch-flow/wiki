@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="838" viewBox="0 0 1040 838" role="img" aria-labelledby="title desc">
+  <title id="title">有限 Completion 信用耗尽与累计信用更新的事件过程</title>
+  <desc id="desc">以 Endpoint A 通过 DSP A 向主机返回四个各有 128 字节载荷的 Completion 为例。未缩放有限信用的 Switch 接收端初始化承诺 CplH=2、CplD=16。A 的发送信用上限 L 与已消耗计数 U 以 Header/Data 成对记账。先发 C0、C1 后 U 为 2/16、可用为零。ACK 不归还信用。Switch 出队 C0 并释放对应接收空间，累计更新 L 为 3/24；只有 UpdateFC 到达 A 后，A 才获得 1/8 信用。发送 C2 后 U=3/24。C1 的接收空间释放并更新到达后，L=4/32、再次可用 1/8，发送 C3 后 U=4/32。到主机的下一跳信用独立。主机仍要收齐原请求的合法返回才能正常释放 Tag。本图不是实际周期或内部队列布局，无计数回绕。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}.amber{fill:#a45f0a}.red{fill:#a63b35}
+    </style>
+    <marker id="go" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="next" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+    <marker id="update" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="818" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">接收空间腾出来后，还要等信用更新抵达发送方</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">VC0 · Cpl 有限信用 · 未缩放、无计数回绕的教学记账</text>
+  <!-- topology and independence -->
+  <rect x="30" y="96" width="191" height="82" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="125" y="128" text-anchor="middle" class="label green">Endpoint A</text>
+  <text x="125" y="155" text-anchor="middle" class="small">发送 C0…C3</text>
+  <rect x="425" y="96" width="213" height="82" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="531" y="128" text-anchor="middle" class="label">Switch</text>
+  <text x="531" y="155" text-anchor="middle" class="small">DSP A 接收、USP 转发</text>
+  <rect x="822" y="96" width="188" height="82" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="916" y="128" text-anchor="middle" class="label">主机 / RP</text>
+  <text x="916" y="155" text-anchor="middle" class="small muted">收齐才正常释放 Tag</text>
+  <path d="M221 123H424" stroke="#0b795c" stroke-width="3.5" marker-end="url(#go)"/>
+  <text x="323" y="113" text-anchor="middle" class="small green">每片 128 B</text>
+  <path d="M425 157H222" stroke="#a45f0a" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#update)"/>
+  <text x="323" y="148" text-anchor="middle" class="small amber">UpdateFC</text>
+  <path d="M638 136H821" stroke="#627d98" stroke-width="2.5" marker-end="url(#next)"/>
+  <text x="730" y="120" text-anchor="middle" class="small muted">下一跳</text>
+  <text x="730" y="161" text-anchor="middle" class="small muted">信用独立</text>
+  <!-- table -->
+  <rect x="30" y="197" width="980" height="73" rx="9" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="51" y="225" class="label">A 看到的累计信用上限 L，已消耗计数 U（均按 H / D 成对记录）</text>
+  <text x="51" y="250" class="small muted">可用信用 = L − U；初始 L=(2,16)，C0…C3 每片消耗 (1,8)。</text>
+  <rect x="30" y="284" width="980" height="43" rx="8" fill="#dce6ee"/>
+  <text x="51" y="312" class="label">先后事件（非时钟周期）</text>
+  <text x="582" y="312" text-anchor="middle" class="label">L（H / D）</text>
+  <text x="744" y="312" text-anchor="middle" class="label">U（H / D）</text>
+  <text x="909" y="312" text-anchor="middle" class="label">可用</text>
+  <!-- rows of 39 px -->
+  <rect x="30" y="331" width="980" height="39" rx="4" fill="#edf2f7"/>
+  <text x="51" y="357" class="small">初始：已完成信用初始化</text>
+  <text x="582" y="357" text-anchor="middle" class="num">2 / 16</text><text x="744" y="357" text-anchor="middle" class="num">0 / 0</text><text x="909" y="357" text-anchor="middle" class="num green">2 / 16</text>
+  <rect x="30" y="373" width="980" height="39" rx="4" fill="#e7f6ef"/>
+  <text x="51" y="399" class="small green">A 新发 C0、C1</text>
+  <text x="582" y="399" text-anchor="middle" class="num">2 / 16</text><text x="744" y="399" text-anchor="middle" class="num">2 / 16</text><text x="909" y="399" text-anchor="middle" class="num red">0 / 0</text>
+  <rect x="30" y="415" width="980" height="39" rx="4" fill="#fff8e7"/>
+  <text x="51" y="441" class="small amber">A 收到 ACK；C2 仍因信用不足而等待</text>
+  <text x="582" y="441" text-anchor="middle" class="num">2 / 16</text><text x="744" y="441" text-anchor="middle" class="num">2 / 16</text><text x="909" y="441" text-anchor="middle" class="num red">0 / 0</text>
+  <rect x="30" y="457" width="980" height="39" rx="4" fill="#fff8e7"/>
+  <text x="51" y="483" class="small amber">Switch 释放 C0 的接收空间；累计 3 / 24 在途</text>
+  <text x="582" y="483" text-anchor="middle" class="num">2 / 16</text><text x="744" y="483" text-anchor="middle" class="num">2 / 16</text><text x="909" y="483" text-anchor="middle" class="num red">0 / 0</text>
+  <rect x="30" y="499" width="980" height="39" rx="4" fill="#e7f6ef"/>
+  <text x="51" y="525" class="small green">UpdateFC 到达 A；可以继续争取发送 C2</text>
+  <text x="582" y="525" text-anchor="middle" class="num green">3 / 24</text><text x="744" y="525" text-anchor="middle" class="num">2 / 16</text><text x="909" y="525" text-anchor="middle" class="num green">1 / 8</text>
+  <rect x="30" y="541" width="980" height="39" rx="4" fill="#edf2f7"/>
+  <text x="51" y="567" class="small">A 新发 C2</text>
+  <text x="582" y="567" text-anchor="middle" class="num">3 / 24</text><text x="744" y="567" text-anchor="middle" class="num">3 / 24</text><text x="909" y="567" text-anchor="middle" class="num red">0 / 0</text>
+  <rect x="30" y="583" width="980" height="39" rx="4" fill="#e7f6ef"/>
+  <text x="51" y="609" class="small green">Switch 释放 C1 的空间，累计更新 4 / 32 到达 A</text>
+  <text x="582" y="609" text-anchor="middle" class="num green">4 / 32</text><text x="744" y="609" text-anchor="middle" class="num">3 / 24</text><text x="909" y="609" text-anchor="middle" class="num green">1 / 8</text>
+  <rect x="30" y="625" width="980" height="39" rx="4" fill="#edf2f7"/>
+  <text x="51" y="651" class="small">A 新发 C3</text>
+  <text x="582" y="651" text-anchor="middle" class="num">4 / 32</text><text x="744" y="651" text-anchor="middle" class="num">4 / 32</text><text x="909" y="651" text-anchor="middle" class="num red">0 / 0</text>
+  <!-- takeaway -->
+  <rect x="30" y="684" width="980" height="113" rx="10" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="51" y="714" class="label amber">2 / 16 → 3 / 24 → 4 / 32 是累计信用上限，不是每次更新增加的数量。</text>
+  <text x="51" y="743" class="small">更新在途时，A 不能提前用新额度；ACK 也不表示 Switch 已释放这块接收空间。</text>
+  <text x="51" y="772" class="small muted">接收空间可在 Completion 转交下一模块时归还；不等于主机已收齐原请求，更不释放主机 Tag。</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="710" viewBox="0 0 1040 710" role="img" aria-labelledby="title desc">
+  <title id="title">两个在途读取的 Completion 可以交错返回</title>
+  <desc id="desc">同一 Requester ID 0x0008 发出两笔独立读取。R0 读 A 的 512 B（Tag 0x12，CID 0x0300），R1 读 B 的 4 B（Tag 0x13，CID 0x0400）。E0 发 R0 在途数为1；E1 发 R1 在途数为2；E2 接收 A 第一片 128 B，R0 剩 384 B；E3 接收 B 的 4 B 并释放 R1，R0 仍剩384 B；E4 和 E5 收到 A 的第二、第三片，R0 分别剩256和128 B；E6 收到第四片，R0 全部返回并释放，在途数为0。各事件是教学先后关系，不表示固定周期。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}
+    </style>
+  </defs>
+  <rect x="10" y="10" width="1020" height="690" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">Completion 交错返回，按 Requester ID 与 Tag 匹配</text>
+  <text x="520" y="73" text-anchor="middle" class="small muted">同一 Requester ID = 0x0008；不同事务可乱序完成，同一读的分片仍按地址递增。</text>
+  <rect x="30" y="95" width="480" height="107" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="49" y="122" class="heading blue">R0 · 读卡 A（512 B）</text>
+  <text x="49" y="150" class="num">Tag 0x12 · CID 0x0300</text>
+  <text x="49" y="179" class="small muted">0x8000_0200 起；四个 128 B CplD</text>
+  <rect x="530" y="95" width="480" height="107" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="549" y="122" class="heading blue">R1 · 读卡 B（4 B）</text>
+  <text x="549" y="150" class="num">Tag 0x13 · CID 0x0400</text>
+  <text x="549" y="179" class="small muted">0x8010_0120；一个 4 B CplD</text>
+  <!-- Table in which columns correspond to event, action, state, count. -->
+  <rect x="30" y="219" width="980" height="420" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M30 258H1010M110 219V639M470 219V639M682 219V639M894 219V639" stroke="#dbe4ed"/>
+  <rect x="31" y="220" width="978" height="37" rx="8" fill="#edf2f7"/>
+  <text x="70" y="245" class="small" text-anchor="middle">事件</text><text x="290" y="245" class="small" text-anchor="middle">操作</text>
+  <text x="576" y="245" class="small" text-anchor="middle">R0 / Tag 0x12</text><text x="788" y="245" class="small" text-anchor="middle">R1 / Tag 0x13</text>
+  <text x="952" y="245" class="small" text-anchor="middle">在途数</text>
+  <path d="M30 312H1010M30 366H1010M30 420H1010M30 474H1010M30 528H1010M30 582H1010" stroke="#dbe4ed"/>
+  <!-- E0 -->
+  <text x="70" y="292" class="num" text-anchor="middle">E0</text><text x="127" y="292" class="label blue">发出 R0（MRd）</text>
+  <rect x="484" y="269" width="184" height="31" rx="6" fill="#e7f1fc"/><text x="576" y="291" text-anchor="middle" class="small blue">待 512 B</text>
+  <text x="788" y="292" text-anchor="middle" class="small muted">空闲</text><text x="952" y="292" class="num" text-anchor="middle">1</text>
+  <!-- E1 -->
+  <text x="70" y="346" class="num" text-anchor="middle">E1</text><text x="127" y="346" class="label blue">发出 R1（MRd）</text>
+  <rect x="484" y="323" width="184" height="31" rx="6" fill="#e7f1fc"/><text x="576" y="345" text-anchor="middle" class="small blue">待 512 B</text>
+  <rect x="696" y="323" width="184" height="31" rx="6" fill="#e7f1fc"/><text x="788" y="345" text-anchor="middle" class="small blue">待 4 B</text>
+  <text x="952" y="346" class="num" text-anchor="middle">2</text>
+  <!-- E2 -->
+  <text x="70" y="400" class="num" text-anchor="middle">E2</text><text x="127" y="400" class="label green">收 A 的 C0（128 B）</text>
+  <rect x="484" y="377" width="184" height="31" rx="6" fill="#e7f1fc"/><text x="576" y="399" text-anchor="middle" class="small blue">待 384 B</text>
+  <rect x="696" y="377" width="184" height="31" rx="6" fill="#e7f1fc"/><text x="788" y="399" text-anchor="middle" class="small blue">待 4 B</text>
+  <text x="952" y="400" class="num" text-anchor="middle">2</text>
+  <!-- E3 -->
+  <text x="70" y="454" class="num" text-anchor="middle">E3</text><text x="127" y="454" class="label green">收 B 的 CplD（4 B）</text>
+  <rect x="484" y="431" width="184" height="31" rx="6" fill="#e7f1fc"/><text x="576" y="453" text-anchor="middle" class="small blue">待 384 B</text>
+  <rect x="696" y="431" width="184" height="31" rx="6" fill="#e7f6ef"/><text x="788" y="453" text-anchor="middle" class="small green">完成 · 释放</text>
+  <text x="952" y="454" class="num" text-anchor="middle">1</text>
+  <!-- E4 -->
+  <text x="70" y="508" class="num" text-anchor="middle">E4</text><text x="127" y="508" class="label green">收 A 的 C1（128 B）</text>
+  <rect x="484" y="485" width="184" height="31" rx="6" fill="#e7f1fc"/><text x="576" y="507" text-anchor="middle" class="small blue">待 256 B</text>
+  <text x="788" y="508" text-anchor="middle" class="small muted">空闲</text><text x="952" y="508" class="num" text-anchor="middle">1</text>
+  <!-- E5 -->
+  <text x="70" y="562" class="num" text-anchor="middle">E5</text><text x="127" y="562" class="label green">收 A 的 C2（128 B）</text>
+  <rect x="484" y="539" width="184" height="31" rx="6" fill="#e7f1fc"/><text x="576" y="561" text-anchor="middle" class="small blue">待 128 B</text>
+  <text x="788" y="562" text-anchor="middle" class="small muted">空闲</text><text x="952" y="562" class="num" text-anchor="middle">1</text>
+  <!-- E6 -->
+  <text x="70" y="617" class="num" text-anchor="middle">E6</text><text x="127" y="617" class="label green">收 A 的 C3（128 B）</text>
+  <rect x="484" y="594" width="184" height="31" rx="6" fill="#e7f6ef"/><text x="576" y="616" text-anchor="middle" class="small green">完成 · 释放</text>
+  <text x="788" y="617" text-anchor="middle" class="small muted">空闲</text><text x="952" y="617" class="num" text-anchor="middle">0</text>
+  <text x="520" y="662" text-anchor="middle" class="small muted">主机收到 A 的第一片时 R0 未完成；R1 后发却先结束，释放其 Tag。</text>
+  <text x="520" y="687" text-anchor="middle" class="small muted">E0～E6 仅表示事件顺序，不对应固定周期；待返回字节数为事件处理后的状态。</text>
+</svg>

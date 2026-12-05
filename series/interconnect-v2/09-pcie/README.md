@@ -25,6 +25,8 @@ A 的 BAR0 内偏移 `0x100` 为 32 位版本寄存器（`0x0001_0002`），偏�
 
 沿 SRAM 的 4 B 读写解释 TLP 及完成：主机侧教学 Requester ID 为 `0x0008`（BDF `00:01.0`），A 的 Completer ID 为 `0x0300`；读的 Tag 为 `0x12`，成功 CplD 交付 42，再对照普通 Posted Write 更新为 43。真实 RC 的 Requester ID 取值由平台决定。
 
+并发篇从 PCIe Requester 的生成边界观察 A 的连续 SRAM 区：`0x8000_0200` 起读 512 B，同一 Tag=`0x12`，MPS=128 B、MRRS=512 B、A RCB=128 B，四个 CplD 交错于 B 的 4 B 读取（Tag=`0x13`）。沿 A→DSP A 的有限 Completion Credit 观察逐跳归还、反压及排序。
+
 本专题主讲 PCIe 的配置、事务、链路规则及 Switch 内部架构。DMA 引擎内部、IOMMU 翻译机制、驱动与软件生命周期分别归其他系列，高速电信号由物理层分支负责；区分协议要求与厂商可选实现。
 
 ## 知识关系
@@ -39,14 +41,14 @@ A 的 BAR0 内偏移 `0x100` 为 32 位版本寄存器（`0x0001_0002`），偏�
 
 ## 阅读顺序 {#计划阅读顺序}
 
-初版规划 8 篇（7 篇常规、1 篇深化）；已发布前三篇正文，建立了双卡拓扑、配置路径、BAR 分配、MMIO 地址路由及 TLP 读写和完成契约；其余五篇待逐篇编写。建议按问题及前置认知选择阅读，深化不是基本主线的必修。编号仅供规划与阅读定位，具体篇数可以按认知密度合并或拆分。
+初版规划 8 篇（7 篇常规、1 篇深化）；已发布前四篇正文，建立了双卡拓扑、配置路径、BAR、TLP 读写、并发窗口、逐跳流控和排序；其余四篇待逐篇编写。建议按问题及前置认知选择阅读，深化不是基本主线的必修。编号仅供规划与阅读定位，具体篇数可以按认知密度合并或拆分。
 
 | 编号 | 文章计划 | 读完应理解什么 | 建议先了解 | 状态 |
 | --- | --- | --- | --- | --- |
 | I01 | [主机怎样从一棵 PCIe 拓扑树找到设备？](i01-pcie-topology-and-enumeration.md) | RC、EP、Switch、Port、Link、Lane、Function、BDF；配置空间、枚举及 Bus Number 分配；区分逻辑拓扑与物理连接。 | 认识端点及交换拓扑、地址和配置访问；无需先掌握高速电路。 | 已发布 |
 | I02 | [CPU 访问一个 BAR 地址时，请求怎样找到设备？](i02-pcie-address-windows-bar.md) | BAR 的资源分配、桥地址窗口、MMIO、地址译码及路由；配置和 Memory 事务的角色与方向。 | 理解设备枚举、BDF 和配置空间，认识物理地址与设备寄存器访问。 | 已发布 |
 | I03 | [为什么 PCIe 读取需要 Completion，而普通写入通常不需要？](i03-pcie-tlp-read-write-completion.md) | TLP 类型、Memory Read/Write、Posted/Non-posted、Completion、Requester/Completer/Tag、Message；错误响应与事务完成边界。 | 认识 PCIe 设备、地址窗口，能够区分请求、响应和目标服务。 | 已发布 |
-| I04 | 多笔 PCIe 事务同时在途时，怎样进行控制？ | MPS、MRRS、拆分和边界、多个 Completion、在途窗口、Tag、顺序规则和属性、TC/VC、Credit 类型及反压；区分链路层确认与事务完成。 | 会跟踪 Memory TLP 及 Completion，理解信用流控、在途事务和多笔请求的竞争。 | 未发布 |
+| I04 | [多笔 PCIe 事务同时在途时，怎样进行控制？](i04-pcie-ordering-and-credit.md) | MPS、MRRS、拆分和边界、多个 Completion、在途窗口、Tag、顺序规则和属性、TC/VC、Credit 类型及反压；区分链路层确认与事务完成。 | 会跟踪 Memory TLP 及 Completion，理解信用流控、在途事务和多笔请求的竞争。 | 已发布 |
 | I05 | PCIe 链路怎样建立，传输出错后又怎样恢复？ | 宽度与速率协商、LTSSM 状态；传统 Non-Flit 与 Flit Mode 的校验、确认及 Replay 差异、FEC 的位置；AER、DPC 及故障时的在途事务处置。 | 理解 PCIe 的链路和事务，认识错误检测、确认、重传及链路建立的基本概念。 | 未发布 |
 | I06 | PCIe Switch 怎样同时接收和转发多个端口的 TLP？ | 入口解析、地址/ID/隐式路由、内部交换 Fabric、端口缓冲、VC、可能采用的 VOQ 等组织、流控域、返回路径、仲裁、错误传播、端口规模与瓶颈；区分规范要求与实现选择。 | 认识 PCIe 的地址路由、TLP、信用及链路状态；理解交换矩阵、队列和仲裁。 | 未发布 |
 | I07 | PCIe 设备怎样在主机内存和其他设备之间搬运数据？ | DMA 描述符、Doorbell、MSI/MSI-X 的接口及通知路径；主机内存 DMA 与设备 P2P；拓扑、地址、权限、隔离、完成和消费条件；ATS 接口按需。 | 了解 PCIe 地址和在途事务、DMA 发起端及设备内存的接口；有交换机时了解其路由。 | 未发布 |

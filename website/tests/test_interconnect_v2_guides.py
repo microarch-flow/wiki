@@ -310,8 +310,78 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "i03-pcie-tlp-read-write-completion", "为什么 PCIe 读取需要 Completion，而普通写入通常不需要？",
             ("pcie-read-write-tlp.svg", "pcie-read-completion-path.svg",
              "pcie-posted-write-events.svg", "pcie-completion-boundaries.svg"),
-            ("i02-pcie-address-windows-bar",),
+            ("i02-pcie-address-windows-bar", "i04-pcie-ordering-and-credit"),
         )
+
+    def test_pcie_ordering_and_credit_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "09-pcie", "主机与设备 I/O 互连（PCIe）",
+            "i04-pcie-ordering-and-credit", "多笔 PCIe 事务同时在途时，怎样进行控制？",
+            ("pcie-request-completion-splitting.svg", "pcie-request-4k-boundary.svg",
+             "pcie-outstanding-read-matching.svg", "pcie-credit-pools.svg",
+             "pcie-credit-update-lifecycle.svg", "pcie-ordering-and-progress.svg"),
+            ("i03-pcie-tlp-read-write-completion",),
+        )
+
+    def test_pcie_request_splitting_and_window_example(self):
+        import math
+
+        start, size, mps, mrrs, rcb = 0x80000200, 512, 128, 512, 128
+        self.assertLessEqual(size, mrrs)
+        self.assertEqual(start >> 12, (start + size - 1) >> 12)
+        self.assertEqual(start % rcb, 0)
+        self.assertEqual(size // 4, 128)
+        pieces = [(start + off, min(mps, size - off)) for off in range(0, size, mps)]
+        self.assertEqual([addr for addr, _ in pieces],
+                         [0x80000200, 0x80000280, 0x80000300, 0x80000380])
+        self.assertEqual([length // 4 for _, length in pieces], [32] * 4)
+        self.assertEqual([size - addr + start for addr, _ in pieces], [512, 384, 256, 128])
+        self.assertEqual([addr & 0x7f for addr, _ in pieces], [0] * 4)
+        self.assertEqual(2 * (12 + sum(12 + length for _, length in pieces)), 1144)
+        crossing, total = 0x80000F80, 512
+        first = min(total, mrrs, 4096 - (crossing % 4096))
+        chunks = [(crossing, first), (crossing + first, total - first)]
+        self.assertEqual(chunks, [(0x80000F80, 128), (0x80001000, 384)])
+        self.assertEqual(chunks[-1][0] + chunks[-1][1] - 1, 0x8000117F)
+        for addr, length in chunks:
+            self.assertEqual(addr >> 12, (addr + length - 1) >> 12)
+        pending = {}
+        events = ((0x12, 512), (0x13, 4), (0x12, -128), (0x13, -4),
+                  (0x12, -128), (0x12, -128), (0x12, -128))
+        counts = []
+        for tag, change in events:
+            if change > 0:
+                self.assertNotIn(tag, pending)
+                pending[tag] = change
+            else:
+                pending[tag] += change
+                self.assertGreaterEqual(pending[tag], 0)
+                if pending[tag] == 0:
+                    del pending[tag]
+            counts.append(len(pending))
+        self.assertEqual(counts, [1, 2, 2, 1, 1, 1, 0])
+        self.assertAlmostEqual(16e9 * 8 * 128 / 130 / 8 / 1e9, 15.753846, places=5)
+        self.assertAlmostEqual(16e9 * 8 * 128 / 130 / 8 * 512 / 560 / 1e9,
+                               14.403516, places=5)
+        self.assertEqual(math.ceil(12.8e9 * 1e-6 / 512), 25)
+        self.assertAlmostEqual(16 * 512 / 1e-6 / 1e9, 8.192)
+        self.assertAlmostEqual(32 * 512 / 1e-6 / 1e9, 16.384)
+
+    def test_pcie_credit_limit_consumed_example(self):
+        import math
+
+        self.assertEqual([math.ceil(x / 16) for x in (128, 0, 128, 4)], [8, 0, 8, 1])
+        # (receive advertised cumulative limit, transmit cumulative consumed).
+        states = [
+            ((2, 16), (0, 0)), ((2, 16), (2, 16)),  # initial, send C0 and C1
+            ((2, 16), (2, 16)), ((2, 16), (2, 16)),  # ACK, UpdateFC in flight
+            ((3, 24), (2, 16)), ((3, 24), (3, 24)),  # update received, send C2
+            ((4, 32), (3, 24)), ((4, 32), (4, 32)),  # update received, send C3
+        ]
+        available = [tuple(l - u for l, u in zip(limit, used)) for limit, used in states]
+        self.assertEqual(available,
+                         [(2, 16), (0, 0), (0, 0), (0, 0), (1, 8), (0, 0), (1, 8), (0, 0)])
+
 
     def test_pcie_read_write_example(self):
         # PCIe 4.0 Non-Flit, 32-bit PCIe address despite a wider Host PA.

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="552" viewBox="0 0 1040 552" role="img" aria-labelledby="title desc">
+  <title id="title">MRd 未超过 MRRS 仍可能跨越 4 KiB 边界</title>
+  <desc id="desc">在 A 的 BAR0 内，从 PCIe 地址 0x8000_0F80 起读 512 B，最后一个字节是 0x8000_117F。请求跨越 0x8000_1000 的自然 4 KiB 边界，因此不能使用一个 Memory Read。可合法地先读 0x8000_0F80 至 0x8000_0FFF 共 128 B，再读 0x8000_1000 至 0x8000_117F 共 384 B。两笔请求分别使用不同在途 Tag。这个分法满足 MRRS 512 B，未跨 4 KiB 边界，返回分片须另外考虑 MPS 与 RCB。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}.warning{fill:#a14d16}
+    </style>
+  </defs>
+  <rect x="10" y="10" width="1020" height="532" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">没有超过 MRRS，也不一定能发一个读请求</text>
+  <text x="520" y="73" text-anchor="middle" class="small muted">本例 MRRS = 512 B · A BAR0 内的 PCIe 总线地址</text>
+  <!-- The 512 bytes are drawn to scale, crossing boundary at 128/512. -->
+  <rect x="30" y="95" width="980" height="205" rx="11" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="124" class="heading">尝试一个 512 B MRd</text>
+  <text x="105" y="160" class="num" text-anchor="start">0x8000_0F80</text>
+  <text x="960" y="160" class="num" text-anchor="end">0x8000_117F</text>
+  <rect x="105" y="177" width="855" height="68" rx="8" fill="#fff1e2" stroke="#d89e66" stroke-width="2"/>
+  <text x="532.5" y="204" text-anchor="middle" class="label warning">一个 MRd，512 B</text>
+  <text x="532.5" y="231" text-anchor="middle" class="small warning">不能跨越自然 4 KiB 边界</text>
+  <path d="M318.75 168V260" stroke="#a14d16" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="318.75" y="285" text-anchor="middle" class="num warning">边界 0x8000_1000</text>
+  <!-- Two legal requests -->
+  <rect x="30" y="319" width="980" height="180" rx="11" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="348" class="heading">合法分法：在边界处切成两个独立请求</text>
+  <rect x="105" y="370" width="213.75" height="74" rx="8" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <rect x="318.75" y="370" width="641.25" height="74" rx="8" fill="#d9eaf9" stroke="#8bb7e0"/>
+  <text x="211.875" y="399" text-anchor="middle" class="label blue">MRd 128 B</text>
+  <text x="211.875" y="427" text-anchor="middle" class="small blue">Tag X</text>
+  <text x="639.375" y="399" text-anchor="middle" class="label blue">MRd 384 B</text>
+  <text x="639.375" y="427" text-anchor="middle" class="small blue">Tag Y</text>
+  <path d="M318.75 362V456" stroke="#a14d16" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="105" y="478" class="small blue">0F80–0FFF</text>
+  <text x="331" y="478" class="small blue">1000–117F</text>
+  <text x="960" y="478" class="small muted" text-anchor="end">Tag X ≠ Tag Y（同时在途）</text>
+  <text x="520" y="528" text-anchor="middle" class="small muted">128 B + 384 B = 512 B；每笔 MRd 仍需按 MPS、RCB 分析返回片。</text>
+</svg>

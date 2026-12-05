@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="692" viewBox="0 0 1040 692" role="img" aria-labelledby="title desc">
+  <title id="title">一个 512 B Memory Read 请求与四个 128 B Completion</title>
+  <desc id="desc">PCIe 4.0 Non-Flit 教学例，Requester ID 0x0008，Tag 0x12，A Endpoint Completer ID 0x0300，MRRS 512 B、MPS 128 B、RCB 128 B。一个 512 B MRd 无数据载荷，其基本头部为 12 B，从 0x8000_0200 读取至 0x8000_03FF。成功返回四个地址顺序递增的 CplD，起始地址分别为 0x8000_0200、0x8000_0280、0x8000_0300、0x8000_0380；每片数据 128 B，Length 32 DW，Lower Address 0x00，Byte Count 依次 512、384、256、128 B，使用同一请求身份和 Tag。普通 512 B Memory Write 则需要四个各带 128 B 载荷的 MWr。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:19px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}
+      .arrow{fill:none;stroke:#145b9c;stroke-width:3;marker-end:url(#req)}
+    </style>
+    <marker id="req" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="672" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">读请求与完成片的大小约束不同</text>
+  <text x="520" y="73" text-anchor="middle" class="small muted">PCIe 4.0 Non-Flit · MRRS = 512 B · MPS = 128 B · A 的 RCB = 128 B</text>
+  <rect x="30" y="95" width="980" height="130" rx="11" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="124" class="heading">一个 MRd32 请求</text>
+  <rect x="50" y="139" width="940" height="68" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="69" y="165" class="num blue">RID 0x0008 · Tag 0x12</text>
+  <text x="69" y="191" class="small blue">3 DW 基本头部，12 B；无数据载荷</text>
+  <text x="971" y="165" class="num blue" text-anchor="end">0x8000_0200–0x8000_03FF</text>
+  <text x="971" y="191" class="small blue" text-anchor="end">读取 512 B（Length = 128 DW）</text>
+  <path d="M520 225V251" class="arrow"/>
+  <rect x="30" y="256" width="980" height="260" rx="11" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="285" class="heading">A 返回四个成功 CplD</text>
+  <text x="50" y="312" class="small green">共享 RID 0x0008 · Tag 0x12 · CID 0x0300 · 按地址递增返回</text>
+  <g>
+    <rect x="50" y="329" width="225" height="147" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+    <text x="162.5" y="354" text-anchor="middle" class="label green">C0 · 128 B</text>
+    <text x="162.5" y="379" text-anchor="middle" class="num">0x8000_0200</text>
+    <path d="M65 389H260" stroke="#b7dcca"/>
+    <text x="65" y="415" class="small">Length</text><text x="260" y="415" class="num" text-anchor="end">32 DW</text>
+    <text x="65" y="440" class="small">Byte Count</text><text x="260" y="440" class="num green" text-anchor="end">512 B</text>
+    <text x="65" y="465" class="small">Lower Addr.</text><text x="260" y="465" class="num" text-anchor="end">0x00</text>
+    <rect x="288" y="329" width="225" height="147" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+    <text x="400.5" y="354" text-anchor="middle" class="label green">C1 · 128 B</text>
+    <text x="400.5" y="379" text-anchor="middle" class="num">0x8000_0280</text>
+    <path d="M303 389H498" stroke="#b7dcca"/>
+    <text x="303" y="415" class="small">Length</text><text x="498" y="415" class="num" text-anchor="end">32 DW</text>
+    <text x="303" y="440" class="small">Byte Count</text><text x="498" y="440" class="num green" text-anchor="end">384 B</text>
+    <text x="303" y="465" class="small">Lower Addr.</text><text x="498" y="465" class="num" text-anchor="end">0x00</text>
+    <rect x="526" y="329" width="225" height="147" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+    <text x="638.5" y="354" text-anchor="middle" class="label green">C2 · 128 B</text>
+    <text x="638.5" y="379" text-anchor="middle" class="num">0x8000_0300</text>
+    <path d="M541 389H736" stroke="#b7dcca"/>
+    <text x="541" y="415" class="small">Length</text><text x="736" y="415" class="num" text-anchor="end">32 DW</text>
+    <text x="541" y="440" class="small">Byte Count</text><text x="736" y="440" class="num green" text-anchor="end">256 B</text>
+    <text x="541" y="465" class="small">Lower Addr.</text><text x="736" y="465" class="num" text-anchor="end">0x00</text>
+    <rect x="764" y="329" width="225" height="147" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+    <text x="876.5" y="354" text-anchor="middle" class="label green">C3 · 128 B</text>
+    <text x="876.5" y="379" text-anchor="middle" class="num">0x8000_0380</text>
+    <path d="M779 389H974" stroke="#b7dcca"/>
+    <text x="779" y="415" class="small">Length</text><text x="974" y="415" class="num" text-anchor="end">32 DW</text>
+    <text x="779" y="440" class="small">Byte Count</text><text x="974" y="440" class="num green" text-anchor="end">128 B</text>
+    <text x="779" y="465" class="small">Lower Addr.</text><text x="974" y="465" class="num" text-anchor="end">0x00</text>
+  </g>
+  <text x="520" y="501" text-anchor="middle" class="small muted">每片 12 B 基本头部 + 128 B 数据；完整返回后释放原读请求占用的 Tag。</text>
+  <rect x="30" y="533" width="980" height="112" rx="11" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="564" class="heading">同样写入 512 B：每个 MWr 载荷 128 B（受 MPS 限制）</text>
+  <g class="small blue">
+    <rect x="50" y="579" width="225" height="46" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+    <text x="162.5" y="608" text-anchor="middle" class="label blue">MWr · 128 B</text>
+    <rect x="288" y="579" width="225" height="46" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+    <text x="400.5" y="608" text-anchor="middle" class="label blue">MWr · 128 B</text>
+    <rect x="526" y="579" width="225" height="46" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+    <text x="638.5" y="608" text-anchor="middle" class="label blue">MWr · 128 B</text>
+    <rect x="764" y="579" width="225" height="46" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+    <text x="876.5" y="608" text-anchor="middle" class="label blue">MWr · 128 B</text>
+  </g>
+  <text x="520" y="669" text-anchor="middle" class="small muted">图为事务字段与分段示意；不表示实际位布局、固定时序，也不含链路层开销。</text>
+</svg>
