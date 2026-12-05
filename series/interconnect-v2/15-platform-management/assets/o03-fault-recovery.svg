@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 755" role="img" aria-labelledby="title desc">
+<title id="title">故障观测、报告及恢复不是一个事件</title><desc id="desc">PGOOD 丢失后 H 可以检测状态、报告并触发受影响服务的安全处理。实际恢复需要满足策略授权和条件，重新初始化验证之后才可能恢复服务。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1100" height="755" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="24" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">检测到故障，不能等同于设备已经恢复</text>
+<text x="24" y="72" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">以业务供电 PGOOD 丢失为例；保护动作与报告的具体先后由平台决定。</text>
+<rect x="335" y="94" width="364" height="52" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="517.0" y="126.0" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">正常服务</text>
+<line x1="517" y1="146" x2="517" y2="168" stroke="#a3353d" stroke-width="1.8" marker-end="url(#arrow-a3353d)"/>
+<rect x="335" y="168" width="364" height="62" rx="8" fill="#fcebed" stroke="#a3353d" stroke-width="1.5"/>
+<text x="517.0" y="193.0" text-anchor="middle" font-size="18" fill="#a3353d" font-weight="700">P 的 PGOOD 由高变低</text>
+<text x="517.0" y="218.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">H 观察到电源异常信号</text>
+<line x1="517" y1="230" x2="517" y2="254" stroke="#a3353d" stroke-width="1.8" marker-end="url(#arrow-a3353d)"/>
+<rect x="211" y="254" width="612" height="101" rx="8" fill="#ffffff" stroke="#a3353d" stroke-width="1.4"/>
+<text x="517" y="277" text-anchor="middle" font-size="19" fill="#a3353d" font-weight="700">状态/故障处理（相关动作不强制串行）</text>
+<rect x="224" y="291" width="184" height="51" rx="8" fill="#fcebed" stroke="#a3353d" stroke-width="1.5"/>
+<text x="316.0" y="310.5" text-anchor="middle" font-size="18" fill="#a3353d" font-weight="700">上报 M</text>
+<text x="316.0" y="335.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">故障与时间</text>
+<rect x="425" y="291" width="184" height="51" rx="8" fill="#fcebed" stroke="#a3353d" stroke-width="1.5"/>
+<text x="517.0" y="310.5" text-anchor="middle" font-size="18" fill="#a3353d" font-weight="700">标记旧数据</text>
+<text x="517.0" y="335.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">可能失效</text>
+<rect x="626" y="291" width="184" height="51" rx="8" fill="#fcebed" stroke="#a3353d" stroke-width="1.5"/>
+<text x="718.0" y="310.5" text-anchor="middle" font-size="18" fill="#a3353d" font-weight="700">安全保护</text>
+<text x="718.0" y="335.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">停止受影响服务</text>
+<line x1="517" y1="355" x2="517" y2="376" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-64748b)"/>
+<path d="M517,376 L726,429 L517,482 L308,429 Z" fill="#fff4dc" stroke="#a6550f" stroke-width="1.8"/>
+<text x="517" y="420" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">恢复动作有权限？</text>
+<text x="517" y="444" text-anchor="middle" font-size="16" fill="#a6550f" font-weight="600">电源、时钟等条件允许？</text>
+<rect x="820" y="398" width="255" height="71" rx="8" fill="#fcebed" stroke="#a3353d" stroke-width="1.5"/>
+<text x="947.5" y="427.5" text-anchor="middle" font-size="18" fill="#a3353d" font-weight="700">保留故障/隔离状态</text>
+<text x="947.5" y="452.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">等待处理或限制服务</text>
+<line x1="726" y1="429" x2="820" y2="429" stroke="#a3353d" stroke-width="1.8" marker-end="url(#arrow-a3353d)"/>
+<text x="772" y="419" text-anchor="middle" font-size="15" fill="#a3353d" font-weight="700">否</text>
+<line x1="517" y1="482" x2="517" y2="510" stroke="#147d61" stroke-width="1.8" marker-end="url(#arrow-147d61)"/>
+<text x="531" y="501" text-anchor="start" font-size="15" fill="#147d61" font-weight="700">是</text>
+<rect x="334" y="510" width="366" height="60" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="517.0" y="534.0" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">按策略执行恢复动作</text>
+<text x="517.0" y="559.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">如复位 / 电源循环（可选）</text>
+<line x1="517" y1="570" x2="517" y2="589" stroke="#147d61" stroke-width="1.8" marker-end="url(#arrow-147d61)"/>
+<rect x="334" y="589" width="366" height="54" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="517.0" y="622.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">重新建立条件、初始化、验证</text>
+<line x1="517" y1="643" x2="517" y2="660" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-64748b)"/>
+<line x1="517" y1="660" x2="517" y2="673" stroke="#64748b" stroke-width="1.4"/>
+<line x1="232" y1="673" x2="928" y2="673" stroke="#64748b" stroke-width="1.4"/>
+<line x1="232" y1="673" x2="232" y2="694" stroke="#147d61" stroke-width="1.8" marker-end="url(#arrow-147d61)"/>
+<text x="249" y="688" text-anchor="start" font-size="15" fill="#147d61" font-weight="700">通过</text>
+<line x1="928" y1="673" x2="928" y2="694" stroke="#a3353d" stroke-width="1.8" marker-end="url(#arrow-a3353d)"/>
+<text x="945" y="688" text-anchor="start" font-size="15" fill="#a3353d" font-weight="700">失败</text>
+<rect x="40" y="694" width="385" height="47" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="232.5" y="723.5" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">业务恢复（状态条件重新满足）</text>
+<rect x="752" y="694" width="315" height="47" rx="8" fill="#fcebed" stroke="#a3353d" stroke-width="1.5"/>
+<text x="909.5" y="723.5" text-anchor="middle" font-size="18" fill="#a3353d" font-weight="700">仍故障 / 保持不可用</text>
+<text x="26" y="371" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">IRQ / 低电平只是观测；</text>
+<text x="26" y="393" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">报告不代表已经恢复。</text>
+<text x="26" y="520" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">恢复过程中管理路径本身</text>
+<text x="26" y="544" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">也可能暂时不可达。</text>
+<text x="743" y="608" text-anchor="start" font-size="15" fill="#a3353d" font-weight="700">“复位已执行”≠“设备可用”</text>
+</svg>

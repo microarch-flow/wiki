@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 584" role="img" aria-labelledby="title desc">
+<title id="title">教学板级启动时间线</title><desc id="desc">t=0 请求接纳，4 ms PGOOD，7 ms REFCLK 稳定，9 ms 保护间隔结束并释放本地复位，14 ms 本地初始化与业务链路就绪，16 ms 主机完成枚举配置，22 ms 固件及驱动就绪后设备可用。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1140" height="584" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="25" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">沿时间跟踪：每个“就绪”都是不同的观察事件</text>
+<text x="25" y="72" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">假设平台独立链路条件已满足，数字仅用于说明依赖；本地 RESET_N ≠ PCIe PERST#。</text>
+<line x1="285" y1="102" x2="285" y2="487" stroke="#a5b6c9" stroke-width="1.1" stroke-dasharray="4 5"/>
+<text x="285" y="97" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600" class="mono">0</text>
+<line x1="425" y1="102" x2="425" y2="487" stroke="#a5b6c9" stroke-width="1.1" stroke-dasharray="4 5"/>
+<text x="425" y="97" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600" class="mono">4</text>
+<line x1="530" y1="102" x2="530" y2="487" stroke="#a5b6c9" stroke-width="1.1" stroke-dasharray="4 5"/>
+<text x="530" y="97" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600" class="mono">7</text>
+<line x1="600" y1="102" x2="600" y2="487" stroke="#a5b6c9" stroke-width="1.1" stroke-dasharray="4 5"/>
+<text x="600" y="97" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600" class="mono">9</text>
+<line x1="775" y1="102" x2="775" y2="487" stroke="#a5b6c9" stroke-width="1.1" stroke-dasharray="4 5"/>
+<text x="775" y="97" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600" class="mono">14</text>
+<line x1="845" y1="102" x2="845" y2="487" stroke="#a5b6c9" stroke-width="1.1" stroke-dasharray="4 5"/>
+<text x="845" y="97" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600" class="mono">16</text>
+<line x1="1055" y1="102" x2="1055" y2="487" stroke="#a5b6c9" stroke-width="1.1" stroke-dasharray="4 5"/>
+<text x="1055" y="97" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600" class="mono">22</text>
+<text x="1108" y="97" text-anchor="end" font-size="15" fill="#465a72" font-weight="600" class="mono">ms</text>
+<text x="25" y="146" text-anchor="start" font-size="17" fill="#1664aa" font-weight="600">EN 请求已接纳</text>
+<line x1="269" y1="151" x2="1090" y2="151" stroke="#a5b6c9" stroke-width="1"/>
+<polyline points="269,151 285,151 285,124 1090,124" fill="none" stroke="#1664aa" stroke-width="2.9" stroke-linejoin="round"/>
+<circle cx="285" cy="124" r="4" fill="#1664aa"/>
+<text x="295" y="119" text-anchor="start" font-size="13" fill="#1664aa" font-weight="600">请求接纳</text>
+<text x="25" y="197" text-anchor="start" font-size="17" fill="#a6550f" font-weight="600">PGOOD 电源有效</text>
+<line x1="269" y1="202" x2="1090" y2="202" stroke="#a5b6c9" stroke-width="1"/>
+<polyline points="269,202 425,202 425,175 1090,175" fill="none" stroke="#a6550f" stroke-width="2.9" stroke-linejoin="round"/>
+<circle cx="425" cy="175" r="4" fill="#a6550f"/>
+<text x="25" y="248" text-anchor="start" font-size="17" fill="#147d61" font-weight="600">REFCLK 时钟有效</text>
+<line x1="269" y1="253" x2="1090" y2="253" stroke="#a5b6c9" stroke-width="1"/>
+<polyline points="269,253 530,253 530,226 1090,226" fill="none" stroke="#147d61" stroke-width="2.9" stroke-linejoin="round"/>
+<circle cx="530" cy="226" r="4" fill="#147d61"/>
+<text x="25" y="299" text-anchor="start" font-size="17" fill="#147d61" font-weight="600">本地 RESET_N</text>
+<line x1="269" y1="304" x2="1090" y2="304" stroke="#a5b6c9" stroke-width="1"/>
+<polyline points="269,304 600,304 600,277 1090,277" fill="none" stroke="#147d61" stroke-width="2.9" stroke-linejoin="round"/>
+<circle cx="600" cy="277" r="4" fill="#147d61"/>
+<text x="292" y="299" text-anchor="start" font-size="13" fill="#465a72" font-weight="400">0（保持复位）</text>
+<text x="620" y="272" text-anchor="start" font-size="13" fill="#147d61" font-weight="600">1（释放）</text>
+<text x="25" y="350" text-anchor="start" font-size="17" fill="#1664aa" font-weight="600">内部初始化及链路就绪</text>
+<line x1="269" y1="355" x2="1090" y2="355" stroke="#a5b6c9" stroke-width="1"/>
+<polyline points="269,355 775,355 775,328 1090,328" fill="none" stroke="#1664aa" stroke-width="2.9" stroke-linejoin="round"/>
+<circle cx="775" cy="328" r="4" fill="#1664aa"/>
+<text x="25" y="401" text-anchor="start" font-size="17" fill="#1664aa" font-weight="600">主机枚举/配置完成</text>
+<line x1="269" y1="406" x2="1090" y2="406" stroke="#a5b6c9" stroke-width="1"/>
+<polyline points="269,406 845,406 845,379 1090,379" fill="none" stroke="#1664aa" stroke-width="2.9" stroke-linejoin="round"/>
+<circle cx="845" cy="379" r="4" fill="#1664aa"/>
+<text x="25" y="452" text-anchor="start" font-size="17" fill="#7543a3" font-weight="600">固件、驱动就绪 / 可用</text>
+<line x1="269" y1="457" x2="1090" y2="457" stroke="#a5b6c9" stroke-width="1"/>
+<polyline points="269,457 1055,457 1055,430 1090,430" fill="none" stroke="#7543a3" stroke-width="2.9" stroke-linejoin="round"/>
+<circle cx="1055" cy="430" r="4" fill="#7543a3"/>
+<text x="1046" y="424" text-anchor="end" font-size="13" fill="#7543a3" font-weight="700">设备可用</text>
+<line x1="530" y1="505" x2="600" y2="505" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow-64748b)" marker-start="url(#arrow-64748b)"/>
+<text x="565.0" y="530" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600">2 ms 保护间隔</text>
+<line x1="285" y1="493" x2="1090" y2="493" stroke="#64748b" stroke-width="1" marker-end="url(#arrow-64748b)"/>
+<rect x="24" y="546" width="1092" height="26" rx="4" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="570" y="565" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600">合成例子：0 → 4 → 7 → 9 → 14 → 16 → 22 ms，不能用作任何 PCIe / 电源器件时序规范。</text>
+</svg>

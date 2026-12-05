@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 690" role="img" aria-labelledby="title desc">
+<title id="title">同一加速卡的业务、控制与管理通路</title><desc id="desc">主机业务链路未就绪时，独立供电的 BMC M 可使用专用边带访问控制子系统 H；H 可以访问自己的本地 SPI/I²C 外围设备并控制 NPU 供电、复位。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1130" height="690" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="26" y="40" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">业务链路尚不可用，启动和管理仍可能独立进行</text>
+<text x="26" y="72" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">教学加速卡及主机：业务数据面、控制面与管理面按用途区分。</text>
+<rect x="291" y="91" width="811" height="529" rx="13" fill="#eef4fa" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="311" y="117" text-anchor="start" font-size="18" fill="#465a72" font-weight="600">加速卡</text>
+<rect x="33" y="124" width="218" height="72" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="142.0" y="154.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">主机 CPU</text>
+<text x="142.0" y="179.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">等待 NPU 就绪</text>
+<rect x="810" y="124" width="270" height="82" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="945.0" y="159.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">主业务设备 NPU</text>
+<text x="945.0" y="184.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">本地复位有效 / 初始化前</text>
+<line x1="251" y1="159" x2="810" y2="159" stroke="#1664aa" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrow-1664aa)"/>
+<text x="525" y="150" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="700">PCIe 高速业务链路（未就绪）</text>
+<rect x="647" y="147" width="30" height="25" rx="4" fill="#fcebed" stroke="#a3353d" stroke-width="1.4"/>
+<text x="662" y="167" text-anchor="middle" font-size="20" fill="#a3353d" font-weight="700">×</text>
+<rect x="33" y="347" width="218" height="92" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="142.0" y="387.0" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">BMC M</text>
+<text x="142.0" y="412.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">独立管理供电</text>
+<rect x="33" y="529" width="218" height="65" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="142.0" y="567.5" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">远程管理客户端</text>
+<line x1="142" y1="529" x2="142" y2="439" stroke="#7543a3" stroke-width="2.2" marker-end="url(#arrow-7543a3)" marker-start="url(#arrow-7543a3)"/>
+<text x="157" y="478" text-anchor="start" font-size="16" fill="#7543a3" font-weight="700">管理 Ethernet</text>
+<text x="157" y="502" text-anchor="start" font-size="14" fill="#465a72" font-weight="400">独立于业务链路</text>
+<rect x="315" y="312" width="239" height="277" rx="10" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.9"/>
+<text x="434.5" y="340" text-anchor="middle" font-size="22" fill="#1664aa" font-weight="700">控制子系统 H</text>
+<text x="434.5" y="364" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">管理 / 待机电源已就绪</text>
+<rect x="331" y="380" width="207" height="53" rx="6" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="434.5" y="402" text-anchor="middle" font-size="17" fill="#7543a3" font-weight="700">管理端点</text>
+<text x="434.5" y="421" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">接收、处理管理请求</text>
+<rect x="331" y="451" width="207" height="117" rx="6" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="434.5" y="479" text-anchor="middle" font-size="17" fill="#147d61" font-weight="700">本地控制接口</text>
+<text x="434.5" y="506" text-anchor="middle" font-size="17" fill="#172b4d" font-weight="600">SPI / I²C / GPIO</text>
+<text x="434.5" y="539" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">发起外围访问</text>
+<text x="434.5" y="558" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">控制板级状态</text>
+<line x1="251" y1="393" x2="315" y2="393" stroke="#7543a3" stroke-width="2.3" marker-end="url(#arrow-7543a3)" marker-start="url(#arrow-7543a3)"/>
+<text x="281" y="326" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="700">独立</text>
+<text x="281" y="346" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="700">边带</text>
+<text x="281" y="366" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="700">段</text>
+<polyline points="438,312 438,216 838,216" fill="none" stroke="#147d61" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="838" y1="216" x2="838" y2="206" stroke="#147d61" stroke-width="2.3" marker-end="url(#arrow-147d61)"/>
+<text x="582" y="207" text-anchor="middle" font-size="17" fill="#147d61" font-weight="700">RESET_N（本地复位）</text>
+<rect x="810" y="236" width="270" height="69" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="945.0" y="264.5" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">参考时钟源</text>
+<text x="945.0" y="289.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">REFCLK</text>
+<line x1="952" y1="236" x2="952" y2="206" stroke="#147d61" stroke-width="2.2" marker-end="url(#arrow-147d61)"/>
+<text x="968" y="228" text-anchor="start" font-size="14" fill="#147d61" font-weight="600">时钟</text>
+<line x1="810" y1="272" x2="554" y2="272" stroke="#147d61" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="554" y1="272" x2="554" y2="312" stroke="#147d61" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-147d61)"/>
+<text x="672" y="262" text-anchor="middle" font-size="15" fill="#147d61" font-weight="600">可观测时钟有效条件</text>
+<rect x="800" y="328" width="280" height="60" rx="8" fill="#fff4dc" stroke="#a6550f" stroke-width="1.5"/>
+<text x="940.0" y="352.0" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">原 SPI 传感器 S</text>
+<text x="940.0" y="377.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">ADT7310</text>
+<line x1="554" y1="359" x2="800" y2="359" stroke="#a6550f" stroke-width="2.1" marker-end="url(#arrow-a6550f)" marker-start="url(#arrow-a6550f)"/>
+<text x="677" y="349" text-anchor="middle" font-size="15" fill="#a6550f" font-weight="700">SPI</text>
+<rect x="799" y="407" width="281" height="197" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<rect x="817" y="418" width="245" height="65" rx="8" fill="#fff4dc" stroke="#a6550f" stroke-width="1.5"/>
+<text x="939.5" y="444.5" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">温度传感器 T</text>
+<text x="939.5" y="469.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">TMP117：0x48</text>
+<rect x="817" y="511" width="245" height="73" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="939.5" y="541.5" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">电源控制器 P（假设）</text>
+<text x="939.5" y="566.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">本地地址 0x40</text>
+<line x1="759" y1="455" x2="554" y2="455" stroke="#147d61" stroke-width="2.3" marker-end="url(#arrow-147d61)"/>
+<line x1="759" y1="451" x2="759" y2="514" stroke="#147d61" stroke-width="2.1"/>
+<line x1="759" y1="451" x2="817" y2="451" stroke="#147d61" stroke-width="2.1" marker-end="url(#arrow-147d61)"/>
+<line x1="759" y1="514" x2="817" y2="514" stroke="#147d61" stroke-width="2.1" marker-end="url(#arrow-147d61)"/>
+<circle cx="759" cy="455" r="4" fill="#147d61"/>
+<text x="658" y="445" text-anchor="middle" font-size="15" fill="#147d61" font-weight="700">本地 I²C 共享段</text>
+<line x1="554" y1="544" x2="817" y2="544" stroke="#147d61" stroke-width="2.2" marker-end="url(#arrow-147d61)"/>
+<text x="682" y="533" text-anchor="middle" font-size="16" fill="#147d61" font-weight="700" class="mono">EN</text>
+<line x1="817" y1="574" x2="554" y2="574" stroke="#a6550f" stroke-width="2.2" marker-end="url(#arrow-a6550f)"/>
+<text x="682" y="565" text-anchor="middle" font-size="16" fill="#a6550f" font-weight="700" class="mono">PGOOD</text>
+<text x="33" y="643" text-anchor="start" font-size="16" fill="#172b4d" font-weight="600">蓝：业务面（本例未就绪）     绿 / 橙：本地控制、状态路径     紫：独立管理路径</text>
+<text x="33" y="670" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">颜色表示此图中的主要职责；实际控制、管理信息可能复用同一物理通道。</text>
+</svg>

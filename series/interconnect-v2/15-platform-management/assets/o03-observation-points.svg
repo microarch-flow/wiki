@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 652" role="img" aria-labelledby="title desc">
+<title id="title">板级状态的观察点与边界</title><desc id="desc">P 在输入同一测量时点报告 12V×4A=48W，在某个输出电源轨报告 0.8V×45A=36W；T 最近有效板温 25℃，NPU 内部温度不一定可读。链路状态与主机软件状态分别由不同观察者产生。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1120" height="652" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="24" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">管理信息来自具体观察点，不是一个全知的状态值</text>
+<text x="24" y="73" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">同一加速卡：功率、温度及链路状态的作用域不同。</text>
+<rect x="26" y="94" width="1068" height="240" rx="9" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="43" y="124" text-anchor="start" font-size="20" fill="#147d61" font-weight="700">1  电源控制器 P：不同位置的电压、电流与功率</text>
+<rect x="45" y="159" width="217" height="72" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="153.5" y="189.0" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">12 V 板级输入</text>
+<text x="153.5" y="214.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">输入观测点</text>
+<rect x="433" y="159" width="217" height="72" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="541.5" y="189.0" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">电源控制器 P</text>
+<text x="541.5" y="214.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">转换 / 其他负载</text>
+<rect x="818" y="159" width="255" height="72" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="945.5" y="189.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">NPU 内核供电轨</text>
+<text x="945.5" y="214.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">0.8 V 观测点</text>
+<line x1="262" y1="195" x2="433" y2="195" stroke="#147d61" stroke-width="2.4" marker-end="url(#arrow-147d61)"/>
+<text x="347" y="181" text-anchor="middle" font-size="17" fill="#147d61" font-weight="700">12 V × 4 A</text>
+<text x="347" y="219" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">48 W</text>
+<line x1="650" y1="195" x2="818" y2="195" stroke="#147d61" stroke-width="2.4" marker-end="url(#arrow-147d61)"/>
+<text x="734" y="181" text-anchor="middle" font-size="17" fill="#147d61" font-weight="700">0.8 V × 45 A</text>
+<text x="734" y="219" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">36 W</text>
+<line x1="544" y1="231" x2="544" y2="255" stroke="#147d61" stroke-width="1.8" marker-end="url(#arrow-147d61)"/>
+<text x="564" y="253" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">其他输出轨、负载及损耗未完整观测</text>
+<text x="43" y="288" text-anchor="start" font-size="16" fill="#172b4d" font-weight="600">假设每个乘法中的 V、I 对应同一观测时刻；输入与某一输出轨不能直接用于计算整体转换效率。</text>
+<text x="43" y="312" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">若读取结果来自不同更新周期，还需核对时间、有效状态与器件测量定义。</text>
+<rect x="26" y="349" width="529" height="233" rx="9" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="44" y="380" text-anchor="start" font-size="19" fill="#a6550f" font-weight="700">2  温度：板面与芯片内部是不同位置</text>
+<rect x="45" y="408" width="212" height="79" rx="8" fill="#fff4dc" stroke="#a6550f" stroke-width="1.5"/>
+<text x="151.0" y="430.5" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">T：TMP117</text>
+<text x="151.0" y="455.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">最近一次有效板温</text>
+<text x="151.0" y="478.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">25 °C</text>
+<rect x="319" y="408" width="217" height="79" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="427.5" y="441.5" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">NPU 内部温度</text>
+<text x="427.5" y="466.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">掉电时可能不可访问</text>
+<line x1="257" y1="448" x2="319" y2="448" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="288" y="442" text-anchor="middle" font-size="20" fill="#a3353d" font-weight="700">≠</text>
+<text x="43" y="524" text-anchor="start" font-size="16" fill="#172b4d" font-weight="600">读取寄存器不意味着重新测量；</text>
+<text x="43" y="550" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">板面温度不能直接当作芯片内部温度。</text>
+<rect x="570" y="349" width="524" height="233" rx="9" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="590" y="380" text-anchor="start" font-size="19" fill="#1664aa" font-weight="700">3  链路：不同层次由不同实体观察</text>
+<rect x="588" y="410" width="222" height="78" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="699.0" y="443.0" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">端口 / PHY</text>
+<text x="699.0" y="468.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">电气、链路训练、就绪</text>
+<rect x="852" y="410" width="224" height="78" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="964.0" y="443.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">主机软件</text>
+<text x="964.0" y="468.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">枚举、配置、驱动状态</text>
+<line x1="810" y1="449" x2="852" y2="449" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="831" y="441" text-anchor="middle" font-size="20" fill="#a3353d" font-weight="700">≠</text>
+<text x="590" y="524" text-anchor="start" font-size="16" fill="#172b4d" font-weight="600">链路进入可传输状态，并不自动</text>
+<text x="590" y="550" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">代表主机完成设备配置与驱动初始化。</text>
+<rect x="26" y="601" width="1068" height="35" rx="6" fill="#f2eafa" stroke="#7543a3" stroke-width="1.4"/>
+<text x="560" y="625" text-anchor="middle" font-size="17" fill="#7543a3" font-weight="700">每个状态值都应配合：观察者、观察对象、采样时间/更新时间、有效性与访问路径。</text>
+</svg>
