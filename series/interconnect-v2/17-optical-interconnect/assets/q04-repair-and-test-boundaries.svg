@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="590" viewBox="0 0 920 590" role="img" aria-labelledby="title desc">
+<title id="title">集成越紧密，更换与测试边界也会改变</title><desc id="desc">比较常见可更换边界、制造前后的测试与光耦合、热管理之间的关系。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}</style>
+<marker id="arr-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+<marker id="arr-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#245ea0"/></marker>
+<marker id="arr-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087a5d"/></marker>
+<marker id="arr-orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a64915"/></marker>
+<marker id="arr-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#6846a0"/></marker>
+</defs>
+<rect x="10" y="10" width="900" height="570" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="460" y="44" text-anchor="middle" class="title" style="fill:#243b53">集成越紧密，更换与测试边界也会改变</text>
+<text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53">这里比较典型结构，不把某种产品的可维修性当成整个类别的保证</text>
+<rect x="30" y="96" width="860" height="244" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="50" y="124" text-anchor="start" class="heading" style="fill:#243b53">典型现场维护边界</text>
+<rect x="42" y="141" width="148" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="116" y="171" text-anchor="middle" class="heading" style="fill:#087a5d">可插拔光模块</text>
+<rect x="204" y="141" width="186" height="48" rx="6" fill="#ffffff" stroke="#087a5d" stroke-dasharray="5 4"/>
+<text x="297" y="171" text-anchor="middle" class="small" style="fill:#087a5d">模块</text>
+<text x="407" y="170" text-anchor="start" class="detail" style="fill:#243b53">可以独立热插拔或更换（取决于实现）</text>
+<rect x="42" y="198" width="148" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="116" y="228" text-anchor="middle" class="heading" style="fill:#a64915">OBO / NPO</text>
+<rect x="204" y="198" width="186" height="48" rx="6" fill="#ffffff" stroke="#a64915" stroke-dasharray="5 4"/>
+<text x="297" y="228" text-anchor="middle" class="small" style="fill:#a64915">板上引擎 / 板卡</text>
+<text x="407" y="227" text-anchor="start" class="detail" style="fill:#243b53">插接式与焊接式的更换范围不同</text>
+<rect x="42" y="255" width="148" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="116" y="285" text-anchor="middle" class="heading" style="fill:#6846a0">CPO</text>
+<rect x="204" y="255" width="186" height="48" rx="6" fill="#ffffff" stroke="#6846a0" stroke-dasharray="5 4"/>
+<text x="297" y="285" text-anchor="middle" class="small" style="fill:#6846a0">更大组件 / 系统</text>
+<text x="407" y="284" text-anchor="start" class="detail" style="fill:#243b53">光引擎通常难以像前面板模块一样单独更换</text>
+<text x="460" y="326" text-anchor="middle" class="small" style="fill:#a64915">若采用可更换外置激光源，激光器可能具有独立于光引擎的维修边界。</text>
+<rect x="30" y="355" width="860" height="208" rx="10" fill="#fffdf7" stroke="#e6c18b"/>
+<text x="50" y="383" text-anchor="start" class="heading" style="fill:#a64915">测试、集成与系统验证</text>
+<rect x="48" y="404" width="164" height="70" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="130.0" y="436.0" text-anchor="middle" class="heading" style="fill:#245ea0">封装前测试</text>
+<text x="130.0" y="459.0" text-anchor="middle" class="small" style="fill:#243b53">电 / 光器件</text>
+<rect x="267" y="404" width="164" height="70" rx="9" fill="#e5f4ec" stroke="#99c9b6"/>
+<text x="349.0" y="436.0" text-anchor="middle" class="heading" style="fill:#087a5d">集成与耦合</text>
+<text x="349.0" y="459.0" text-anchor="middle" class="small" style="fill:#243b53">封装、对准</text>
+<rect x="487" y="404" width="164" height="70" rx="9" fill="#f3edfc" stroke="#d2c2ee"/>
+<text x="569.0" y="436.0" text-anchor="middle" class="heading" style="fill:#6846a0">封装后测试</text>
+<text x="569.0" y="459.0" text-anchor="middle" class="small" style="fill:#243b53">电光联合链路</text>
+<rect x="707" y="404" width="164" height="70" rx="9" fill="#fdf1df" stroke="#e6c18b"/>
+<text x="789.0" y="436.0" text-anchor="middle" class="heading" style="fill:#a64915">系统验证</text>
+<text x="789.0" y="459.0" text-anchor="middle" class="small" style="fill:#243b53">散热与维修</text>
+<path d="M212 439L264 439" fill="none" stroke="#526d82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<path d="M431 439L483 439" fill="none" stroke="#526d82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<path d="M651 439L703 439" fill="none" stroke="#526d82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="460" y="505" text-anchor="middle" class="small" style="fill:#243b53">封装前筛查可以降低组装失效风险，但不能替代封装后对准及链路验证。</text>
+<text x="460" y="533" text-anchor="middle" class="small" style="fill:#a64915">更短电链路的收益，还需权衡光纤耦合、热耦合、良率及故障更换范围。</text>
+</svg>

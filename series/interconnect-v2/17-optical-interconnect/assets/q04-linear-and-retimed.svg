@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="606" viewBox="0 0 920 606" role="img" aria-labelledby="title desc">
+<title id="title">模块是否重定时，是另一个独立设计选择</title><desc id="desc">比较模块内数字重定时和线性光模块的双向数据路径。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}</style>
+<marker id="arr-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+<marker id="arr-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#245ea0"/></marker>
+<marker id="arr-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087a5d"/></marker>
+<marker id="arr-orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a64915"/></marker>
+<marker id="arr-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#6846a0"/></marker>
+</defs>
+<rect x="10" y="10" width="900" height="586" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="460" y="44" text-anchor="middle" class="title" style="fill:#243b53">模块是否重定时，是另一个独立设计选择</text>
+<text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53">发送方向与接收方向分开观察；电子路径为蓝色，光路径为绿色</text>
+<rect x="30" y="94" width="860" height="212" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="50" y="122" text-anchor="start" class="heading" style="fill:#245ea0">重定时光模块：模块内恢复并再生数字数据</text>
+<rect x="46" y="133" width="163" height="146" rx="8" fill="#e6eefb" stroke="#abc5e4"/>
+<text x="127" y="155" text-anchor="middle" class="heading" style="fill:#245ea0">Host ASIC</text>
+<rect x="224" y="133" width="572" height="153" rx="8" fill="#f5faf7" stroke="#99c9b6"/>
+<text x="510" y="155" text-anchor="middle" class="heading" style="fill:#087a5d">光模块（示意）</text>
+<text x="55" y="171" text-anchor="start" class="tiny" style="fill:#526d82">Tx</text>
+<rect x="83" y="172" width="113" height="38" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="139.5" y="197.0" text-anchor="middle" class="heading" style="fill:#245ea0">SerDes</text>
+<rect x="246" y="172" width="153" height="38" rx="9" fill="#f3edfc" stroke="#d2c2ee"/>
+<text x="322.5" y="197.0" text-anchor="middle" class="heading" style="fill:#6846a0">数字重定时</text>
+<text x="321" y="223" text-anchor="middle" class="tiny" style="fill:#6846a0">采样 / CDR / 再生</text>
+<rect x="427" y="172" width="111" height="38" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="482.5" y="197.0" text-anchor="middle" class="heading" style="fill:#245ea0">Driver</text>
+<rect x="570" y="172" width="127" height="38" rx="9" fill="#e5f4ec" stroke="#99c9b6"/>
+<text x="633.5" y="197.0" text-anchor="middle" class="heading" style="fill:#087a5d">调制器</text>
+<path d="M196 191L246 191" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M399 191L427 191" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M538 191L570 191" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M697 191L849 191" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="55" y="230" text-anchor="start" class="tiny" style="fill:#526d82">Rx</text>
+<rect x="83" y="231" width="113" height="38" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="139.5" y="256.0" text-anchor="middle" class="heading" style="fill:#245ea0">SerDes</text>
+<rect x="246" y="231" width="153" height="38" rx="9" fill="#f3edfc" stroke="#d2c2ee"/>
+<text x="322.5" y="256.0" text-anchor="middle" class="heading" style="fill:#6846a0">数字重定时</text>
+<text x="321" y="282" text-anchor="middle" class="tiny" style="fill:#6846a0">采样 / CDR / 再生</text>
+<rect x="427" y="231" width="111" height="38" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="482.5" y="256.0" text-anchor="middle" class="heading" style="fill:#245ea0">TIA</text>
+<rect x="570" y="231" width="127" height="38" rx="9" fill="#e5f4ec" stroke="#99c9b6"/>
+<text x="633.5" y="256.0" text-anchor="middle" class="heading" style="fill:#087a5d">PD</text>
+<path d="M246 250L196 250" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M427 250L399 250" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M570 250L538 250" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M849 250L697 250" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="854" y="162" text-anchor="middle" class="tiny" style="fill:#087a5d">光纤</text>
+<rect x="30" y="323" width="860" height="212" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="50" y="351" text-anchor="start" class="heading" style="fill:#a64915">线性光模块：不在模块内做数字重定时</text>
+<rect x="46" y="362" width="163" height="146" rx="8" fill="#e6eefb" stroke="#abc5e4"/>
+<text x="127" y="384" text-anchor="middle" class="heading" style="fill:#245ea0">Host ASIC</text>
+<rect x="224" y="362" width="572" height="153" rx="8" fill="#f5faf7" stroke="#99c9b6"/>
+<text x="510" y="384" text-anchor="middle" class="heading" style="fill:#087a5d">光模块（示意）</text>
+<text x="55" y="400" text-anchor="start" class="tiny" style="fill:#526d82">Tx</text>
+<rect x="83" y="401" width="113" height="38" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="139.5" y="426.0" text-anchor="middle" class="heading" style="fill:#245ea0">SerDes</text>
+<rect x="349" y="401" width="142" height="38" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="420.0" y="426.0" text-anchor="middle" class="heading" style="fill:#245ea0">线性 Driver</text>
+<rect x="570" y="401" width="127" height="38" rx="9" fill="#e5f4ec" stroke="#99c9b6"/>
+<text x="633.5" y="426.0" text-anchor="middle" class="heading" style="fill:#087a5d">调制器</text>
+<path d="M196 420L349 420" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M491 420L570 420" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M697 420L849 420" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="55" y="459" text-anchor="start" class="tiny" style="fill:#526d82">Rx</text>
+<rect x="83" y="460" width="113" height="38" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="139.5" y="485.0" text-anchor="middle" class="heading" style="fill:#245ea0">SerDes</text>
+<rect x="349" y="460" width="142" height="38" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="420.0" y="485.0" text-anchor="middle" class="heading" style="fill:#245ea0">线性 TIA</text>
+<rect x="570" y="460" width="127" height="38" rx="9" fill="#e5f4ec" stroke="#99c9b6"/>
+<text x="633.5" y="485.0" text-anchor="middle" class="heading" style="fill:#087a5d">PD</text>
+<path d="M349 479L196 479" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M570 479L491 479" fill="none" stroke="#245ea0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M849 479L697 479" fill="none" stroke="#087a5d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="854" y="391" text-anchor="middle" class="tiny" style="fill:#087a5d">光纤</text>
+<text x="460" y="562" text-anchor="middle" class="small" style="fill:#a64915">线性模块仍有模拟电路；Host SerDes 承担更完整的均衡、采样与数据恢复。</text>
+<text x="460" y="585" text-anchor="middle" class="small" style="fill:#243b53">布局位置与是否重定时是不同维度；还可能有仅一个方向重定时的混合方案。</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="510" viewBox="0 0 920 510" role="img" aria-labelledby="title desc">
+<title id="title">缩短电链路为什么可能减少高速信号损伤？</title><desc id="desc">两条电路径的 13 与 7 dB 插入损耗在等阻抗下对应 0.224 和 0.447 幅值比例。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#243b53}.title{font-size:25px;font-weight:650}.heading{font-size:19px;font-weight:650}.detail{font-size:17px}.small{font-size:16px}.tiny{font-size:14px}</style>
+<marker id="arr-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+<marker id="arr-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#245ea0"/></marker>
+<marker id="arr-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087a5d"/></marker>
+<marker id="arr-orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a64915"/></marker>
+<marker id="arr-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#6846a0"/></marker>
+</defs>
+<rect x="10" y="10" width="900" height="490" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="460" y="44" text-anchor="middle" class="title" style="fill:#243b53">缩短电链路为什么可能减少高速信号损伤？</text>
+<text x="460" y="71" text-anchor="middle" class="detail" style="fill:#243b53">同一 10 Gb/s NRZ 电 Lane；在 5 GHz 奈奎斯特频率处比较教学损耗</text>
+<rect x="30" y="109" width="860" height="96" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="44" y="136" text-anchor="start" class="heading" style="fill:#245ea0">较长电路径</text>
+<rect x="44" y="150" width="90" height="43" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="89.0" y="177.5" text-anchor="middle" class="heading" style="fill:#245ea0">ASIC</text>
+<path d="M134 171L435 171" fill="none" stroke="#245ea0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="205" y="161" width="9" height="20" rx="1" fill="#d4deea" stroke="#245ea0"/>
+<rect x="310" y="161" width="9" height="20" rx="1" fill="#d4deea" stroke="#245ea0"/>
+<rect x="435" y="150" width="104" height="43" rx="9" fill="#e5f4ec" stroke="#99c9b6"/>
+<text x="487.0" y="177.5" text-anchor="middle" class="heading" style="fill:#087a5d">光引擎</text>
+<path d="M539 171L565 171" fill="none" stroke="#087a5d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="595" y="141" text-anchor="start" class="heading" style="fill:#a64915">13 dB</text>
+<text x="595" y="169" text-anchor="start" class="small" style="fill:#243b53">接收／发射幅值 ≈ 0.224</text>
+<rect x="595" y="182" width="261" height="12" rx="6" fill="#dce5ef" stroke="none"/>
+<rect x="595" y="182" width="58.464" height="12" rx="6" fill="#245ea0" stroke="none"/>
+<rect x="30" y="220" width="860" height="96" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="44" y="247" text-anchor="start" class="heading" style="fill:#245ea0">较短电路径</text>
+<rect x="44" y="261" width="90" height="43" rx="9" fill="#e5eef9" stroke="#abc5e4"/>
+<text x="89.0" y="288.5" text-anchor="middle" class="heading" style="fill:#245ea0">ASIC</text>
+<path d="M134 282L262 282" fill="none" stroke="#245ea0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="262" y="261" width="104" height="43" rx="9" fill="#e5f4ec" stroke="#99c9b6"/>
+<text x="314.0" y="288.5" text-anchor="middle" class="heading" style="fill:#087a5d">光引擎</text>
+<path d="M366 282L565 282" fill="none" stroke="#087a5d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="595" y="252" text-anchor="start" class="heading" style="fill:#a64915">7 dB</text>
+<text x="595" y="280" text-anchor="start" class="small" style="fill:#243b53">接收／发射幅值 ≈ 0.447</text>
+<rect x="595" y="293" width="261" height="12" rx="6" fill="#dce5ef" stroke="none"/>
+<rect x="595" y="293" width="116.667" height="12" rx="6" fill="#245ea0" stroke="none"/>
+<rect x="30" y="335" width="860" height="65" rx="9" fill="#fdf1df" stroke="#e6c18b"/>
+<text x="460" y="362" text-anchor="middle" class="heading" style="fill:#a64915">幅值比 = 10^(−插入损耗 dB / 20)（等参考阻抗）</text>
+<text x="460" y="387" text-anchor="middle" class="small" style="fill:#243b53">7 dB 与 13 dB 相差 6 dB：该频率分量的幅值约相差 2 倍。</text>
+<rect x="30" y="414" width="860" height="72" rx="9" fill="#e5f4ec" stroke="#99c9b6"/>
+<text x="460" y="441" text-anchor="middle" class="detail" style="fill:#087a5d">电光转换位置移动，不会自动改变相同 Tx、Rx 光口之间的光功率预算。</text>
+<text x="460" y="465" text-anchor="middle" class="small" style="fill:#243b53">此处只比较单个频率分量，不代表完整眼图、实际可达距离或 BER。</text>
+</svg>
