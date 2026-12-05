@@ -233,7 +233,16 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "c06-congestion-and-qos", "为什么仅靠反压不能消除网络拥塞？",
             ("congestion-shared-bottleneck.svg", "congestion-finite-queues.svg",
              "congestion-feedback-loop.svg"),
-            ("c05-virtual-channels",),
+            ("c05-virtual-channels", "c07-forward-progress"),
+        )
+
+    def test_forward_progress_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "03-routing-and-flow-control", "路由、仲裁与流控",
+            "c07-forward-progress", "每个节点都在等待，为什么网络可能永远无法继续？",
+            ("deadlock-four-packet-cycle.svg", "deadlock-routing-dependencies.svg",
+             "deadlock-protocol-endpoint.svg", "deadlock-escape-vc.svg"),
+            ("c06-congestion-and-qos",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):
