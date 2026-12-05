@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="576" viewBox="0 0 920 576" role="img" aria-labelledby="title desc">
+  <title id="title">零错误计数并不意味着真实错误概率为零</title>
+  <desc id="desc">PRBS测试序列在接收端同步比较，只有有效比较的比特计入N。独立同分布且稳定的比特错误概率p模型，观察N个比特零错误的概率(1−p)^N。单侧95%零错上界p_U=1−0.05^(1/N)≈2.996/N。10Gb/s连续有效比较100秒N=10^12，则上界约2.996×10^−12；300秒N=3×10^12，上界约9.986×10^−13。此统计区间方法不能直接与失锁期间未比较、突发或不稳定过程的计数合并，也不能替代真实测量与合规。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="556" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">零错误计数并不意味着真实错误概率为零</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">PRBS 同步比较计数；以下另作独立、同分布且稳定的零错概率模型</text>
+  <rect x="33" y="102" width="205" height="87" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="135.5" y="130" class="label" text-anchor="middle" style="fill:#0b795c;">PRBS 发生器</text>
+  <text x="135.5" y="154" class="small" text-anchor="middle" style="fill:#0b795c;">已知测试序列</text>
+  <rect x="358" y="102" width="202" height="87" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="459.0" y="130" class="label" text-anchor="middle" style="fill:#627d98;">被测链路</text>
+  <text x="459.0" y="154" class="small" text-anchor="middle" style="fill:#627d98;">发送 / 通道 / 接收</text>
+  <rect x="680" y="102" width="207" height="87" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="783.5" y="130" class="label" text-anchor="middle" style="fill:#145b9c;">同步比对计数</text>
+  <text x="783.5" y="154" class="small" text-anchor="middle" style="fill:#145b9c;">仅计实际比较 N</text>
+  <path d="M238 145L358 145" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M560 145L680 145" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M33 209L886 209" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="241" class="heading" text-anchor="start" style="">若每 bit 的错误概率都是 p，且相互独立：</text>
+  <text x="40" y="273" class="label" text-anchor="start" style="">P(0 错误 | p) = (1 − p)^N</text>
+  <text x="40" y="307" class="heading" text-anchor="start" style="fill:#145b9c;">95% 单侧上界：p_U = 1 − 0.05^(1/N) ≈ 2.996 / N</text>
+  <text x="40" y="339" class="small" text-anchor="start" style="">令零错发生概率等于 0.05 得到边界（大 N 时用近似）</text>
+  <text x="126" y="376" class="small" text-anchor="middle" style="">有效时长</text>
+  <text x="322" y="376" class="small" text-anchor="middle" style="">有效速率</text>
+  <text x="520" y="376" class="small" text-anchor="middle" style="">实际比较 N</text>
+  <text x="747" y="376" class="small" text-anchor="middle" style="">95% 零错概率上界</text>
+  <rect x="33" y="389" width="854" height="49" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="126" y="420" class="label" text-anchor="middle" style="fill:#0b795c;">100 s</text>
+  <text x="322" y="420" class="label" text-anchor="middle" style="fill:#0b795c;">10 Gb/s</text>
+  <text x="520" y="420" class="label" text-anchor="middle" style="fill:#0b795c;">1 × 10¹²</text>
+  <text x="747" y="420" class="label" text-anchor="middle" style="fill:#0b795c;">2.996 × 10⁻¹²</text>
+  <rect x="33" y="447" width="854" height="49" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="126" y="478" class="label" text-anchor="middle" style="fill:#145b9c;">300 s</text>
+  <text x="322" y="478" class="label" text-anchor="middle" style="fill:#145b9c;">10 Gb/s</text>
+  <text x="520" y="478" class="label" text-anchor="middle" style="fill:#145b9c;">3 × 10¹²</text>
+  <text x="747" y="478" class="label" text-anchor="middle" style="fill:#145b9c;">9.986 × 10⁻¹³</text>
+  <text x="460" y="523" class="detail" text-anchor="middle" style="">实际计数为 0 ≠ 真实 p = 0；上界依赖比较数量与独立、稳定假设</text>
+  <text x="460" y="551" class="small" text-anchor="middle" style="">不能将失锁未比较、突发错误或其他不稳定过程直接套入该 IID 零错模型</text>
+  </svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="632" viewBox="0 0 920 632" role="img" aria-labelledby="title desc">
+  <title id="title">误码概率对距离门限的幅度与噪声假设非常敏感</title>
+  <desc id="desc">沿用W0=0xB2000000、W1=0xA5A5A5A5，共64个符号，前一位0；固定采样，无TX FFE、CTLE、DFE。两项采样模型中的翻转历史有31个，样本绝对幅度0.5，相同历史有33个，绝对幅度0.9；归一化1对应200mV，得到门限距离100和180mV。额外噪声零均值高斯、标准差20mV。把判决符号归一方向后，错误就是噪声越过负门限−m。相应Q(5)≈2.8665×10^−7，Q(9)≈1.1286×10^−19，按出现比例加权得到期望误码比例≈1.3885×10^−7。曲线只示意高斯形状与阈值位置，图形面积不能分辨极小尾部概率。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="612" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">误码概率对距离门限的幅度与噪声假设非常敏感</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">W0/W1 共 64 位，前位 0；固定采样，TX FFE / CTLE / DFE 旁路</text>
+  <text x="40" y="112" class="heading" text-anchor="start" style="">示例噪声 n：零均值高斯；σ = 20 mV；把判决符号统一到正向</text>
+  <path d="M144.0 279L820.2 279" stroke="#627d98" stroke-width="1.7" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M144 279L147.22 279L150.44 279L153.66 279L156.88 279L160.1 279L163.32 279L166.54 279L169.76 279L172.98 279L176.2 279L179.42 279L182.64 279L185.86 279L189.08 279L192.3 279L195.52 279L198.74 279L201.96 279L205.18 279L208.4 279L211.62 279L214.84 279L218.06 279L221.28 279L224.5 279L227.72 279L230.94 279L234.16 279L237.38 279L240.6 279L243.82 279L247.04 279L250.26 279L253.48 279L256.7 279L259.92 279L263.14 279L266.36 279L269.58 279L272.8 279L276.02 279L279.24 279L282.46 279L285.68 279L288.9 279L292.12 279L295.34 279L298.56 279L301.78 279L305 279L308.22 278.999L311.44 278.999L314.66 278.998L317.88 278.997L321.1 278.996L324.32 278.993L327.54 278.99L330.76 278.984L333.98 278.977L337.2 278.965L340.42 278.948L343.64 278.923L346.86 278.888L350.08 278.839L353.3 278.77L356.52 278.676L359.74 278.547L362.96 278.373L366.18 278.14L369.4 277.834L372.62 277.433L375.84 276.917L379.06 276.257L382.28 275.425L385.5 274.387L388.72 273.106L391.94 271.544L395.16 269.663L398.38 267.424L401.6 264.79L404.82 261.73L408.04 258.221L411.26 254.247L414.48 249.806L417.7 244.911L420.92 239.592L424.14 233.896L427.36 227.891L430.58 221.662L433.8 215.314L437.02 208.967L440.24 202.754L443.46 196.816L446.68 191.297L449.9 186.338L453.12 182.073L456.34 178.62L459.56 176.079L462.78 174.524L466 174L469.22 174.524L472.44 176.079L475.66 178.62L478.88 182.073L482.1 186.338L485.32 191.297L488.54 196.816L491.76 202.754L494.98 208.967L498.2 215.314L501.42 221.662L504.64 227.891L507.86 233.896L511.08 239.592L514.3 244.911L517.52 249.806L520.74 254.247L523.96 258.221L527.18 261.73L530.4 264.79L533.62 267.424L536.84 269.663L540.06 271.544L543.28 273.106L546.5 274.387L549.72 275.425L552.94 276.257L556.16 276.917L559.38 277.433L562.6 277.834L565.82 278.14L569.04 278.373L572.26 278.547L575.48 278.676L578.7 278.77L581.92 278.839L585.14 278.888L588.36 278.923L591.58 278.948L594.8 278.965L598.02 278.977L601.24 278.984L604.46 278.99L607.68 278.993L610.9 278.996L614.12 278.997L617.34 278.998L620.56 278.999L623.78 278.999L627 279L630.22 279L633.44 279L636.66 279L639.88 279L643.1 279L646.32 279L649.54 279L652.76 279L655.98 279L659.2 279L662.42 279L665.64 279L668.86 279L672.08 279L675.3 279L678.52 279L681.74 279L684.96 279L688.18 279L691.4 279L694.62 279L697.84 279L701.06 279L704.28 279L707.5 279L710.72 279L713.94 279L717.16 279L720.38 279L723.6 279L726.82 279L730.04 279L733.26 279L736.48 279L739.7 279L742.92 279L746.14 279L749.36 279L752.58 279L755.8 279L759.02 279L762.24 279L765.46 279L768.68 279L771.9 279L775.12 279L778.34 279L781.56 279L784.78 279L788 279L791.22 279L794.44 279L797.66 279L800.88 279L804.1 279" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+  <path d="M176.2 155L176.2 279" stroke="#6b3d9b" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="176.2" y="303" class="small" text-anchor="middle" style="fill:#6b3d9b;">−180 mV</text>
+  <path d="M305.0 155L305.0 279" stroke="#a05b10" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="305.0" y="303" class="small" text-anchor="middle" style="fill:#a05b10;">−100 mV</text>
+  <path d="M466.0 155L466.0 279" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="466.0" y="303" class="small" text-anchor="middle" style="fill:#627d98;">0</text>
+  <path d="M627.0 155L627.0 279" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="627.0" y="303" class="small" text-anchor="middle" style="fill:#627d98;">100</text>
+  <text x="460" y="168" class="small" text-anchor="middle" style="fill:#145b9c;">高斯形状示意</text>
+  <text x="167.2" y="147" class="tiny" text-anchor="middle" style="fill:#6b3d9b;">Q(9) 阈值</text>
+  <text x="305.0" y="147" class="tiny" text-anchor="middle" style="fill:#a05b10;">Q(5) 阈值</text>
+  <text x="844" y="306" class="small" text-anchor="end" style="">n (mV)</text>
+  <text x="460" y="331" class="small" text-anchor="middle" style="">错误条件：n &lt; −m；极小概率尾部不能从可见面积准确读取</text>
+  <path d="M33 350L886 350" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="149" y="380" class="small" text-anchor="middle" style="">当前 / 前位</text>
+  <text x="353" y="380" class="small" text-anchor="middle" style="">出现次数</text>
+  <text x="546" y="380" class="small" text-anchor="middle" style="">理想门限距离 m</text>
+  <text x="772" y="380" class="small" text-anchor="middle" style="">条件错误概率</text>
+  <rect x="33" y="393" width="854" height="47" rx="10" fill="#fbf0e0" stroke="#cbd5e1"/>
+  <text x="149" y="422" class="small" text-anchor="middle" style="fill:#a05b10;">翻转</text>
+  <text x="353" y="422" class="small" text-anchor="middle" style="fill:#a05b10;">31 / 64</text>
+  <text x="546" y="422" class="small" text-anchor="middle" style="fill:#a05b10;">100 mV = 5σ</text>
+  <text x="772" y="422" class="small" text-anchor="middle" style="fill:#a05b10;">Q(5) ≈ 2.8665 × 10⁻⁷</text>
+  <rect x="33" y="448" width="854" height="47" rx="10" fill="#f0eaf7" stroke="#cbd5e1"/>
+  <text x="149" y="477" class="small" text-anchor="middle" style="fill:#6b3d9b;">同号</text>
+  <text x="353" y="477" class="small" text-anchor="middle" style="fill:#6b3d9b;">33 / 64</text>
+  <text x="546" y="477" class="small" text-anchor="middle" style="fill:#6b3d9b;">180 mV = 9σ</text>
+  <text x="772" y="477" class="small" text-anchor="middle" style="fill:#6b3d9b;">Q(9) ≈ 1.1286 × 10⁻¹⁹</text>
+  <rect x="33" y="518" width="854" height="76" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="460" y="547" class="heading" text-anchor="middle" style="fill:#145b9c;">(31/64) Q(5) + (33/64) Q(9) ≈ 1.3885 × 10⁻⁷</text>
+  <text x="460" y="574" class="small" text-anchor="middle" style="fill:#145b9c;">在指定噪声模型与64位模式下的期望错误比例，不是实测 BER</text>
+  <text x="460" y="618" class="small" text-anchor="middle" style="">噪声尾部、信道记忆、采样时序和码型一旦改变，不能直接套用这个数值</text>
+  </svg>

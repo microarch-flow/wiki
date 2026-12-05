@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="562" viewBox="0 0 920 562" role="img" aria-labelledby="title desc">
+  <title id="title">近锁的小信号模型：CDR 跟踪低频相位变化，不同频率残差不同</title>
+  <desc id="desc">独立近锁一阶相位反馈教学模型 H(f)=1/(1+jf/fc)，fc=1MHz；输入抖动用时间偏差表示，正弦相位扰动幅度10ps。相位恢复幅度为10|H|，相对于输入信号的残余相对采样抖动为10|1−H|，其中1−H是复数相量相减，不是幅度相减。0.1MHz时恢复9.95ps、残差0.995ps；10MHz时恢复0.995ps、残差9.95ps。模型不表示实际CDR环路的捕获条件、抖动容限、误码性能或完整实现。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="542" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">近锁的小信号模型：CDR 跟踪低频相位变化，不同频率残差不同</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立近锁一阶相位反馈模型；f_c = 1 MHz；输入正弦时差扰动幅值 10 ps</text>
+  <text x="40" y="114" class="heading" text-anchor="start" style="">H(f) = 1 / (1 + j f / f_c)</text>
+  <text x="40" y="146" class="label" text-anchor="start" style="fill:#145b9c;">恢复时钟的时差幅度 = 10|H|；相对输入的残差幅度 = 10|1 − H|（ps）</text>
+  <text x="42" y="177" class="detail" text-anchor="start" style="fill:#a05b10;">注意：1 − H 是复数相量之差，不是 1 − |H|。</text>
+  <path d="M265 200L265 453" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="265" y="474" class="small" text-anchor="middle" style="">0</text>
+  <path d="M383 200L383 453" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="383" y="474" class="small" text-anchor="middle" style="">2</text>
+  <path d="M501 200L501 453" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="501" y="474" class="small" text-anchor="middle" style="">4</text>
+  <path d="M619 200L619 453" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="619" y="474" class="small" text-anchor="middle" style="">6</text>
+  <path d="M737 200L737 453" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="737" y="474" class="small" text-anchor="middle" style="">8</text>
+  <path d="M855 200L855 453" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="855" y="474" class="small" text-anchor="middle" style="">10 ps</text>
+  <text x="42" y="252" class="heading" text-anchor="start" style="">0.1 MHz</text>
+  <text x="42" y="278" class="small" text-anchor="start" style="fill:#0b795c;">恢复时钟</text>
+  <text x="42" y="307" class="small" text-anchor="start" style="fill:#a05b10;">相对残差</text>
+  <rect x="265" y="260" width="587.05" height="26" rx="5" fill="#0b795c" stroke="none"/>
+  <text x="843.05" y="279" class="small" text-anchor="end" style="fill:#ffffff;">9.95</text>
+  <rect x="265" y="293" width="58.705" height="26" rx="5" fill="#a05b10" stroke="none"/>
+  <text x="332.705" y="312" class="small" text-anchor="start" style="fill:#a05b10;">0.995</text>
+  <text x="42" y="370" class="heading" text-anchor="start" style="">10 MHz</text>
+  <text x="42" y="396" class="small" text-anchor="start" style="fill:#0b795c;">恢复时钟</text>
+  <text x="42" y="425" class="small" text-anchor="start" style="fill:#a05b10;">相对残差</text>
+  <rect x="265" y="378" width="58.705" height="26" rx="5" fill="#0b795c" stroke="none"/>
+  <text x="332.705" y="397" class="small" text-anchor="start" style="fill:#0b795c;">0.995</text>
+  <rect x="265" y="411" width="587.05" height="26" rx="5" fill="#a05b10" stroke="none"/>
+  <text x="843.05" y="430" class="small" text-anchor="end" style="fill:#ffffff;">9.95</text>
+  <path d="M33 494L886 494" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="460" y="523" class="detail" text-anchor="middle" style="">低频变化更易被恢复时钟跟踪；高频变化在模型中留下较大相对残差</text>
+  <text x="460" y="548" class="small" text-anchor="middle" style="">这是局部线性教学模型，不代表某真实 CDR 环路、抖动容限或 BER</text>
+  </svg>

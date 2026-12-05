@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="643" viewBox="0 0 920 643" role="img" aria-labelledby="title desc">
+  <title id="title">S 参数描述规定参考面和端口条件下的波之间关系</title>
+  <desc id="desc">二端口线性网络示意，采用功率波归一化且第二端匹配无入射波a₂=0。从端口1入射a₁，反射b₁、由端口2出射b₂；S₁₁=b₁/a₁，给定幅度0.2则20log₁₀|S₁₁|≈−13.98dB、正回波损耗13.98dB，反射功率比0.2²=4%。S₂₁=b₂/a₁，幅度0.5，对数幅值−6.02dB、正插入损耗6.02dB。参考面划定被测对象的范围，外部夹具应依需求测量或去嵌。若将差分对以四个单端端口测量，混合模Sdd21表征差分输入到差分输出的关系。功率波幅值不等于任意开路端电压。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="623" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">S 参数描述规定参考面和端口条件下的波之间关系</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立单端二端口示例；这里假设功率波归一化与端口参考阻抗条件适用</text>
+  <rect x="284" y="134" width="352" height="112" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="460" y="174" class="heading" text-anchor="middle" style="fill:#0b795c;">被测二端口网络</text>
+  <text x="460" y="203" class="small" text-anchor="middle" style="">封装 / PCB / 连接器等</text>
+  <path d="M257 112L257 259" stroke="#6b3d9b" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="257" y="105" class="small" text-anchor="middle" style="fill:#6b3d9b;">参考面 1</text>
+  <path d="M663 112L663 259" stroke="#6b3d9b" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="663" y="105" class="small" text-anchor="middle" style="fill:#6b3d9b;">参考面 2</text>
+  <rect x="40" y="157" width="104" height="56" rx="7" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="92" y="190" class="small" text-anchor="middle" style="">外部夹具</text>
+  <rect x="777" y="157" width="104" height="56" rx="7" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="829" y="190" class="small" text-anchor="middle" style="">外部夹具</text>
+  <path d="M144 171L284 171" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="206" y="162" class="small" text-anchor="middle" style="fill:#0b795c;">入射 a₁</text>
+  <path d="M284 213L144 213" stroke="#a05b10" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="206" y="237" class="small" text-anchor="middle" style="fill:#a05b10;">反射 b₁</text>
+  <path d="M636 171L777 171" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="702" y="162" class="small" text-anchor="middle" style="fill:#0b795c;">出射 b₂</text>
+  <path d="M777 213L636 213" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="705" y="237" class="small" text-anchor="middle" style="fill:#627d98;">匹配：a₂ = 0</text>
+  <text x="460" y="285" class="small" text-anchor="middle" style="">参考面规定被测范围；外部夹具要按需要校准、测量或去嵌</text>
+  <rect x="32" y="307" width="421" height="133" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <rect x="468" y="307" width="420" height="133" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="242.5" y="338" class="label" text-anchor="middle" style="fill:#145b9c;">S₁₁ = b₁ / a₁，幅度 0.2</text>
+  <text x="242.5" y="365" class="small" text-anchor="middle" style="fill:#145b9c;">20 log₁₀(0.2) = −13.98 dB</text>
+  <text x="242.5" y="392" class="label" text-anchor="middle" style="fill:#145b9c;">正回波损耗：13.98 dB</text>
+  <text x="242.5" y="419" class="small" text-anchor="middle" style="">反射功率比：0.2² = 4%</text>
+  <text x="678" y="338" class="label" text-anchor="middle" style="fill:#0b795c;">S₂₁ = b₂ / a₁，幅度 0.5</text>
+  <text x="678" y="365" class="small" text-anchor="middle" style="fill:#0b795c;">20 log₁₀(0.5) = −6.02 dB</text>
+  <text x="678" y="392" class="label" text-anchor="middle" style="fill:#0b795c;">正插入损耗：6.02 dB</text>
+  <text x="678" y="419" class="tiny" text-anchor="middle" style="">本例是波幅之比，不是任意开路电压</text>
+  <path d="M32 457L887 457" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="41" y="489" class="heading" text-anchor="start" style="">差分通道：四个单端端口可以转换为混合模描述</text>
+  <rect x="336" y="511" width="207" height="55" rx="7" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="439.5" y="544" class="label" text-anchor="middle" style="">被测差分对</text>
+  <path d="M242 522L336 522" stroke="#0b795c" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M543 522L637 522" stroke="#0b795c" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M242 553L336 553" stroke="#6b3d9b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M543 553L637 553" stroke="#6b3d9b" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="229" y="528" class="small" text-anchor="end" style="">P / N</text>
+  <text x="650" y="528" class="small" text-anchor="start" style="">P / N</text>
+  <text x="97" y="547" class="label" text-anchor="start" style="fill:#0b795c;">差分输入</text>
+  <text x="693" y="547" class="label" text-anchor="start" style="fill:#0b795c;">差分输出</text>
+  <text x="460" y="598" class="detail" text-anchor="middle" style="">Sdd21 描述差分输入到差分输出的传递，区别于单端 S21</text>
+  <text x="460" y="625" class="small" text-anchor="middle" style="">四端口可进一步分析混合模各项，包括差分与共模的相互转换</text>
+  </svg>

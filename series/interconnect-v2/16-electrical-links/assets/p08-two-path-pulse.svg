@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="663" viewBox="0 0 920 663" role="img" aria-labelledby="title desc">
+  <title id="title">一个简单的连续通道模型，可以解释为什么采样相位重要</title>
+  <desc id="desc">独立人造连续时间模型，h(t)=0.7δ(t−500ps)+0.2δ(t−600ps)，因此r(t)=0.7s(t−500ps)+0.2s(t−600ps)。输入为NRZ归一化电平±1，UI100ps，变化时边沿线性20ps；W0前四位1011，前两个历史位均0。输出r在500ps为−.9、510ps为−.2、520ps为+.5，保持至600；610为0、620为−.5，保持至700；710为0、720为+.5，保持至800；810为+.7、820为+.9、保持至900。理想中心采样550、650、750、850ps分别为+.5、−.5、+.5、+.9；若第一样本提前到510ps则为−.2。图中的连续轨迹仅由明示人造输入及两路径模型计算，非真实物理通道实测，也非从P02离散点直接插值。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="643" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">一个简单的连续通道模型，可以解释为什么采样相位重要</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">W0 首四位 1011，前两位 0；NRZ ±1，UI 100 ps，变化边沿 20 ps 线性过渡</text>
+  <text x="39" y="112" class="heading" text-anchor="start" style="">h(t) = 0.7δ(t − 500 ps) + 0.2δ(t − 600 ps)</text>
+  <text x="39" y="146" class="label" text-anchor="start" style="fill:#145b9c;">r(t) = 0.7s(t − 500 ps) + 0.2s(t − 600 ps)</text>
+  <path d="M675 171L877 171" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+  <path d="M741 171L741 120.6" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="741" y="112.6" class="small" text-anchor="middle" style="fill:#145b9c;">0.7</text>
+  <text x="741" y="190" class="tiny" text-anchor="middle" style="">500 ps</text>
+  <path d="M826 171L826 156.6" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="826" y="148.6" class="small" text-anchor="middle" style="fill:#145b9c;">0.2</text>
+  <text x="826" y="190" class="tiny" text-anchor="middle" style="">600 ps</text>
+  <text x="665" y="119" class="tiny" text-anchor="end" style="">权重</text>
+  <path d="M33 208L887 208" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="41" y="238" class="heading" text-anchor="start" style="">输出 r(t)：按给定连续模型逐段计算（非离散采样点插值）</text>
+  <path d="M124 550L852.0 550" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="110" y="555" class="small" text-anchor="end" style="">-1</text>
+  <path d="M124 484.0L852.0 484.0" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="110" y="489.0" class="small" text-anchor="end" style="">-0.5</text>
+  <path d="M124 418L852.0 418" stroke="#627d98" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="110" y="423" class="small" text-anchor="end" style="">0</text>
+  <path d="M124 352.0L852.0 352.0" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="110" y="357.0" class="small" text-anchor="end" style="">0.5</text>
+  <path d="M124 286L852.0 286" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="110" y="291" class="small" text-anchor="end" style="">+1</text>
+  <path d="M124.0 286L124.0 550" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <text x="124.0" y="576" class="small" text-anchor="middle" style="">500</text>
+  <path d="M306.0 286L306.0 550" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <text x="306.0" y="576" class="small" text-anchor="middle" style="">600</text>
+  <path d="M488.0 286L488.0 550" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <text x="488.0" y="576" class="small" text-anchor="middle" style="">700</text>
+  <path d="M670.0 286L670.0 550" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <text x="670.0" y="576" class="small" text-anchor="middle" style="">800</text>
+  <path d="M852.0 286L852.0 550" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <text x="852.0" y="576" class="small" text-anchor="middle" style="">900 ps</text>
+  <path d="M124 536.8L142.2 444.4L160.4 352L306 352L324.2 418L342.4 484L488 484L506.2 418L524.4 352L670 352L688.2 325.6L706.4 299.2L852 299.2" stroke="#0b795c" stroke-width="3.8" stroke-linejoin="round" fill="none"/>
+  <circle cx="215.0" cy="352.0" r="5.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M215.0 352.0L215.0 550" stroke="#145b9c" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="215.0" y="340.0" class="small" text-anchor="middle" style="fill:#145b9c;">+0.5</text>
+  <text x="215.0" y="598" class="tiny" text-anchor="middle" style="fill:#145b9c;">550</text>
+  <circle cx="397.0" cy="484.0" r="5.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M397.0 484.0L397.0 550" stroke="#145b9c" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="397.0" y="507.0" class="small" text-anchor="middle" style="fill:#145b9c;">-0.5</text>
+  <text x="397.0" y="598" class="tiny" text-anchor="middle" style="fill:#145b9c;">650</text>
+  <circle cx="579.0" cy="352.0" r="5.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M579.0 352.0L579.0 550" stroke="#145b9c" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="579.0" y="340.0" class="small" text-anchor="middle" style="fill:#145b9c;">+0.5</text>
+  <text x="579.0" y="598" class="tiny" text-anchor="middle" style="fill:#145b9c;">750</text>
+  <circle cx="761.0" cy="299.2" r="5.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M761.0 299.2L761.0 550" stroke="#145b9c" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <text x="761.0" y="287.2" class="small" text-anchor="middle" style="fill:#145b9c;">+0.9</text>
+  <text x="761.0" y="598" class="tiny" text-anchor="middle" style="fill:#145b9c;">850</text>
+  <circle cx="142.2" cy="444.4" r="5.7" fill="#b2373e" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M146.2 444.4L174.2 437.4" stroke="#b2373e" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <text x="180.2" y="441.4" class="small" text-anchor="start" style="fill:#b2373e;">510 ps：−0.2</text>
+  <text x="131.0" y="539.8" class="tiny" text-anchor="start" style="fill:#0b795c;">−0.9</text>
+  <text x="157.4" y="342.0" class="tiny" text-anchor="middle" style="fill:#0b795c;">+0.5</text>
+  <text x="327.20000000000005" y="408" class="tiny" text-anchor="start" style="fill:#0b795c;">0</text>
+  <text x="346.4" y="506.0" class="tiny" text-anchor="start" style="fill:#0b795c;">−0.5</text>
+  <text x="511.2" y="408" class="tiny" text-anchor="start" style="fill:#0b795c;">0</text>
+  <text x="527.4000000000001" y="339.0" class="tiny" text-anchor="start" style="fill:#0b795c;">+0.5</text>
+  <text x="686.2" y="318.6" class="tiny" text-anchor="end" style="fill:#0b795c;">+0.7</text>
+  <text x="709.4" y="289.2" class="tiny" text-anchor="start" style="fill:#0b795c;">+0.9</text>
+  <text x="460" y="628" class="small" text-anchor="middle" style="">蓝点：各 UI 的理想中点采样；红点：提前到 510 ps，可能得到不同判决</text>
+  <text x="460" y="651" class="small" text-anchor="middle" style="">输入及通道均为教学构造，不是实际仿真或实测波形</text>
+  </svg>

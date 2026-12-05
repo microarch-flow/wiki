@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="545" viewBox="0 0 920 545" role="img" aria-labelledby="title desc">
+  <title id="title">同一路信号的延迟副本，需要按幅度和相位一起相加</title>
+  <desc id="desc">沿用人造两路径连续模型的频域形式H(f)=e^(−j2πf×500ps)[0.7+0.2e^(−j2πf×100ps)]。忽略共同的500ps延迟所造成的相位旋转，括号中两相量在0GHz相加得到0.9，2.5GHz相加得到0.7−j0.2、幅度约0.728，5GHz相加得0.5。增加纯延迟因子e^(−j2πfτ)将旋转相位而不改变幅度。此为独立通道模型示例，不是实际Sdd21或P02的独立频点示例。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="525" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">同一路信号的延迟副本，需要按幅度和相位一起相加</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">沿用人造两路径通道；不是实际 Sdd21 或先前独立频响例</text>
+  <text x="40" y="113" class="heading" text-anchor="start" style="">H(f) = e^(−j2πf × 500 ps) · [0.7 + 0.2e^(−j2πf × 100 ps)]</text>
+  <text x="40" y="146" class="detail" text-anchor="start" style="">移除共同延迟引入的相位，观察括号内的两个相量（同一尺度）</text>
+  <rect x="33" y="170" width="277" height="227" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="171.5" y="199" class="heading" text-anchor="middle" style="">0 GHz</text>
+  <path d="M55 277L289 277" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M65 352L65 223" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="286" y="268" class="tiny" text-anchor="end" style="">Re</text>
+  <text x="62" y="218" class="tiny" text-anchor="middle" style="">Im</text>
+  <path d="M65 277L213.39999999999998 277" stroke="#145b9c" stroke-width="3.5" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="139.2" y="266" class="small" text-anchor="middle" style="fill:#145b9c;">0.7</text>
+  <path d="M213.39999999999998 277L255.79999999999998 277" stroke="#a05b10" stroke-width="3.4" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="234.59999999999997" y="298" class="tiny" text-anchor="middle" style="fill:#a05b10;">+0.2</text>
+  <path d="M65 324L255.79999999999998 324" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="160.39999999999998" y="343" class="tiny" text-anchor="middle" style="fill:#0b795c;">和</text>
+  <text x="171.5" y="364" class="small" text-anchor="middle" style="">0.7 + 0.2</text>
+  <text x="171.5" y="387" class="label" text-anchor="middle" style="fill:#0b795c;">|H| = 0.9</text>
+  <rect x="320" y="170" width="277" height="227" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="458.5" y="199" class="heading" text-anchor="middle" style="">2.5 GHz</text>
+  <path d="M342 277L576 277" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M352 352L352 223" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="573" y="268" class="tiny" text-anchor="end" style="">Re</text>
+  <text x="349" y="218" class="tiny" text-anchor="middle" style="">Im</text>
+  <path d="M352 277L500.4 277" stroke="#145b9c" stroke-width="3.5" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="426.2" y="266" class="small" text-anchor="middle" style="fill:#145b9c;">0.7</text>
+  <path d="M500.4 277L500.4 319.4" stroke="#a05b10" stroke-width="3.4" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="510.4" y="308" class="small" text-anchor="start" style="fill:#a05b10;">−j0.2</text>
+  <path d="M352 277L500.4 319.4" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="458.5" y="364" class="small" text-anchor="middle" style="">0.7 − j0.2</text>
+  <text x="458.5" y="387" class="label" text-anchor="middle" style="fill:#0b795c;">|H| ≈ 0.728</text>
+  <rect x="607" y="170" width="277" height="227" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="745.5" y="199" class="heading" text-anchor="middle" style="">5 GHz</text>
+  <path d="M629 277L863 277" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M639 352L639 223" stroke="#dce5ee" stroke-width="1.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="860" y="268" class="tiny" text-anchor="end" style="">Re</text>
+  <text x="636" y="218" class="tiny" text-anchor="middle" style="">Im</text>
+  <path d="M639 277L787.4 277" stroke="#145b9c" stroke-width="3.5" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="713.2" y="266" class="small" text-anchor="middle" style="fill:#145b9c;">0.7</text>
+  <path d="M787.4 277L787.4 290" stroke="#627d98" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="3 3"/>
+  <path d="M745.0 277L745.0 290" stroke="#627d98" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="3 3"/>
+  <path d="M787.4 290L745.0 290" stroke="#a05b10" stroke-width="3.0" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="766.2" y="309" class="tiny" text-anchor="middle" style="fill:#a05b10;">−0.2</text>
+  <path d="M639 324L745.0 324" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="692.0" y="343" class="tiny" text-anchor="middle" style="fill:#0b795c;">和</text>
+  <text x="745.5" y="364" class="small" text-anchor="middle" style="">0.7 − 0.2</text>
+  <text x="745.5" y="387" class="label" text-anchor="middle" style="fill:#0b795c;">|H| = 0.5</text>
+  <path d="M33 418L886 418" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="448" class="heading" text-anchor="start" style="">若再追加纯传播延迟 τ：</text>
+  <text x="40" y="481" class="label" text-anchor="start" style="fill:#145b9c;">H′(f) = H(f) e^(−j2πfτ)；|H′(f)| = |H(f)|</text>
+  <text x="40" y="512" class="detail" text-anchor="start" style="">幅度不变、相位改变；仅凭幅度曲线无法得知完整的时域响应。</text>
+  </svg>
