@@ -1,4 +1,5 @@
 """Verify the system-networking article's public entry and its teaching example."""
+import ipaddress
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -51,7 +52,7 @@ class SystemNetworkingTests(unittest.TestCase):
         guides.InterconnectV2GuideTests.check_article(
             self, route, "Ethernet 与通用系统网络", slug,
             "一个以太网帧怎样到达目标网口？",
-            figures, ("l01-host-nic-data-path",),
+            figures, ("l01-host-nic-data-path", "l03-ip-routing"),
         )
         for name in figures:
             root = ET.parse(guides.SOURCE / route / "assets" / name).getroot()
@@ -98,6 +99,64 @@ class SystemNetworkingTests(unittest.TestCase):
         # After a fresh learning epoch, VLAN 20 is not a candidate.
         fdb.clear()
         self.assertEqual(forward(10, 1, "A", "B", {1, 2}), {2})
+
+
+    def test_ip_routing_article(self):
+        route = "12-system-networking"
+        slug = "l03-ip-routing"
+        figures = (
+            "l03-two-subnet-path.svg",
+            "l03-arp-next-hop.svg",
+            "l03-hop-reencapsulation.svg",
+            "l03-longest-prefix-match.svg",
+            "l03-ecmp-paths.svg",
+        )
+        guides.InterconnectV2GuideTests.check_article(
+            self, route, "Ethernet 与通用系统网络", slug,
+            "两个不同子网中的节点怎样通信？",
+            figures, ("l01-host-nic-data-path", "l02-ethernet-switching"),
+        )
+        for name in figures:
+            root = ET.parse(guides.SOURCE / route / "assets" / name).getroot()
+            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+
+    def test_routing_and_neighbor_example(self):
+        a = ipaddress.IPv4Interface("192.0.2.10/24")
+        b = ipaddress.IPv4Interface("198.51.100.20/24")
+        r_left = ipaddress.IPv4Interface("192.0.2.1/24")
+        r_right = ipaddress.IPv4Interface("198.51.100.1/24")
+        self.assertNotEqual(a.network, b.network)
+        self.assertEqual(a.network, r_left.network)
+        self.assertEqual(b.network, r_right.network)
+
+        def lookup(dst, entries):
+            matches = [(ipaddress.IPv4Network(prefix), next_hop)
+                       for prefix, next_hop in entries
+                       if dst in ipaddress.IPv4Network(prefix)]
+            return max(matches, key=lambda row: row[0].prefixlen)[1]
+
+        a_routes = [("192.0.2.0/24", None), ("0.0.0.0/0", r_left.ip)]
+        next_hop_a = lookup(b.ip, a_routes)
+        self.assertEqual(next_hop_a, r_left.ip)
+        self.assertIsNone(lookup(ipaddress.IPv4Address("192.0.2.30"), a_routes))
+        r_routes = [("192.0.2.0/24", r_left), ("198.51.100.0/24", r_right)]
+        self.assertEqual(lookup(b.ip, r_routes), r_right)
+
+        # Each neighbor mapping is scoped to the output interface.
+        neighbor = {(a, r_left.ip): "02:00:00:00:01:01",
+                    (r_right, b.ip): "02:00:00:00:00:0b"}
+        self.assertEqual(neighbor[a, next_hop_a], "02:00:00:00:01:01")
+        self.assertEqual(neighbor[r_right, b.ip], "02:00:00:00:00:0b")
+        self.assertNotIn((a, b.ip), neighbor)
+        ip_length = 20 + 8 + 1024
+        self.assertEqual((ip_length, 14 + ip_length + 4, 64 - 1),
+                         (1052, 1070, 63))
+
+        overlap = [("198.51.100.0/24", "R2"),
+                   ("198.51.100.0/25", "R3"), ("0.0.0.0/0", "R4")]
+        self.assertEqual(lookup(b.ip, overlap), "R3")
+        self.assertEqual(lookup(ipaddress.IPv4Address("198.51.100.200"), overlap), "R2")
+        self.assertEqual(lookup(ipaddress.IPv4Address("203.0.113.9"), overlap), "R4")
 
 
 if __name__ == "__main__":

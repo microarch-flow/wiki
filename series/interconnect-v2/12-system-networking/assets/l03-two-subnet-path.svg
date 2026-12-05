@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="807" viewBox="0 0 680 807" role="img" aria-labelledby="title desc">
+<title id="title">跨子网：先决定下一跳</title><desc id="desc">A 通过 S1 接路由器 R 的左接口，R 右接口通过 S2 接 B。A 路由表中 192.0.2.0/24 为直连，默认路由通过 192.0.2.1。B 的目的地址 198.51.100.20 不匹配直连前缀，选择默认网关。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+</style><marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="660" height="787" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="340" y="44" class="heading " text-anchor="middle">跨子网：先决定下一跳</text>
+<text x="340" y="76" class="small muted" text-anchor="middle">IP 目的地址指向 B，但 A 只需先把帧送给 R。</text>
+<rect x="30" y="91" width="620" height="230" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="44" y="104" width="592" height="92" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340" y="130" class="label blue" text-anchor="middle">左侧二层域：192.0.2.0/24</text>
+<rect x="62" y="143" width="108" height="42" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/><text x="116.0" y="172.0" class="label green" text-anchor="middle">A</text>
+<rect x="274" y="143" width="108" height="42" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/><text x="328.0" y="172.0" class="label blue" text-anchor="middle">S1</text>
+<rect x="480" y="143" width="140" height="42" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/><text x="550.0" y="172.0" class="label purple" text-anchor="middle">R 左接口</text>
+<path d="M170 164 H271" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M382 164 H477" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="44" y="216" width="592" height="92" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="340" y="242" class="label purple" text-anchor="middle">右侧二层域：198.51.100.0/24</text>
+<rect x="480" y="255" width="140" height="42" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/><text x="550.0" y="284.0" class="label purple" text-anchor="middle">R 右接口</text>
+<rect x="274" y="255" width="108" height="42" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/><text x="328.0" y="284.0" class="label blue" text-anchor="middle">S2</text>
+<rect x="62" y="255" width="108" height="42" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/><text x="116.0" y="284.0" class="label green" text-anchor="middle">B</text>
+<path d="M480 276 H385" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M274 276 H173" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M550 185 V252" fill="none" stroke="#6b3d9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<text x="340" y="211" class="tiny purple" text-anchor="middle">R 连接两个二层域</text>
+<rect x="30" y="331" width="620" height="190" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="362" class="small " text-anchor="start">各接口的 IPv4 地址与 MAC 地址</text>
+<text x="48" y="396" class="small green" text-anchor="start">A：192.0.2.10/24</text>
+<text x="47" y="427" class="small purple" text-anchor="start">R 左：192.0.2.1/24</text>
+<text x="48" y="458" class="small purple" text-anchor="start">R 右：198.51.100.1/24</text>
+<text x="48" y="489" class="small green" text-anchor="start">B：198.51.100.20/24</text>
+<text x="350" y="396" class="mono " text-anchor="start">02:00:00:00:00:0a</text>
+<text x="350" y="427" class="mono " text-anchor="start">02:00:00:00:01:01</text>
+<text x="350" y="458" class="mono " text-anchor="start">02:00:00:00:01:02</text>
+<text x="350" y="489" class="mono " text-anchor="start">02:00:00:00:00:0b</text>
+<rect x="30" y="531" width="620" height="192" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="562" class="label " text-anchor="start">A 的路由表（教学示例）</text>
+<text x="54" y="596" class="small muted" text-anchor="start">目的前缀</text>
+<text x="338" y="596" class="small muted" text-anchor="start">下一跳</text>
+<text x="570" y="596" class="small muted" text-anchor="middle">出口</text>
+<rect x="43" y="607" width="594" height="43" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="54" y="635" class="mono " text-anchor="start">192.0.2.0/24</text>
+<text x="338" y="635" class="small " text-anchor="start">直连</text>
+<text x="570" y="635" class="small " text-anchor="middle">网卡</text>
+<rect x="43" y="656" width="594" height="44" rx="4" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="54" y="685" class="mono amber" text-anchor="start">0.0.0.0/0</text>
+<text x="338" y="685" class="mono amber" text-anchor="start">192.0.2.1</text>
+<text x="570" y="685" class="small amber" text-anchor="middle">网卡</text>
+<text x="340" y="751" class="small amber" text-anchor="middle">B 不匹配直连前缀，因此匹配默认路由。</text>
+<text x="340" y="782" class="small " text-anchor="middle">A 需得到下一跳 192.0.2.1 的 MAC 地址。</text>
+</svg>

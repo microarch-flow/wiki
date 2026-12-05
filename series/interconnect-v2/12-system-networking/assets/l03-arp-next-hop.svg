@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="753" viewBox="0 0 680 753" role="img" aria-labelledby="title desc">
+<title id="title">用 ARP 解析下一跳 MAC</title><desc id="desc">A 向 192.0.2.1 发送 ARP 请求并取得 R 左接口的 MAC。R 路由后在另一二层域解析 198.51.100.20，取得 B 的 MAC。两个广播相互独立。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+</style><marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="660" height="733" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="340" y="44" class="heading " text-anchor="middle">用 ARP 解析下一跳 MAC</text>
+<text x="340" y="76" class="small muted" text-anchor="middle">ARP 只解析当前二层域内的下一跳。</text>
+<rect x="30" y="91" width="620" height="253" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="124" class="label " text-anchor="start">① 左域：A 解析网关</text>
+<rect x="48" y="140" width="150" height="65" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/><text x="123.0" y="169" class="label green" text-anchor="middle">A</text><text x="123.0" y="194" class="small green" text-anchor="middle">192.0.2.10</text>
+<rect x="270" y="148" width="140" height="49" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/><text x="340.0" y="180.5" class="label blue" text-anchor="middle">S1</text>
+<rect x="480" y="140" width="150" height="65" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/><text x="555.0" y="169" class="label purple" text-anchor="middle">R 左接口</text><text x="555.0" y="194" class="small purple" text-anchor="middle">192.0.2.1</text>
+<path d="M198 174 H267" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<path d="M410 174 H477" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<text x="340" y="231" class="small amber" text-anchor="middle">请求（广播）：谁拥有 192.0.2.1？</text>
+<path d="M555 251 H120" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="340" y="280" class="small blue" text-anchor="middle">应答（发回请求端）：</text>
+<text x="340" y="308" class="mono blue" text-anchor="middle">02:00:00:00:01:01</text>
+<text x="340" y="334" class="small " text-anchor="middle">A 保存 192.0.2.1 的邻接映射。</text>
+<rect x="30" y="355" width="620" height="48" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="340" y="386" class="small purple" text-anchor="middle">R 路由后，右域需要独立的邻接解析。</text>
+<rect x="30" y="415" width="620" height="253" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="448" class="label " text-anchor="start">② 右域：R 解析最终目的主机</text>
+<rect x="48" y="464" width="150" height="65" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/><text x="123.0" y="493" class="label purple" text-anchor="middle">R 右接口</text><text x="123.0" y="518" class="small purple" text-anchor="middle">198.51.100.1</text>
+<rect x="270" y="472" width="140" height="49" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/><text x="340.0" y="504.5" class="label blue" text-anchor="middle">S2</text>
+<rect x="480" y="464" width="150" height="65" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/><text x="555.0" y="493" class="label green" text-anchor="middle">B</text><text x="555.0" y="518" class="small green" text-anchor="middle">198.51.100.20</text>
+<path d="M198 498 H267" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<path d="M410 498 H477" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<text x="340" y="555" class="small amber" text-anchor="middle">请求（广播）：谁拥有 198.51.100.20？</text>
+<path d="M555 575 H120" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="340" y="604" class="small blue" text-anchor="middle">应答（发回请求端）：</text>
+<text x="340" y="632" class="mono blue" text-anchor="middle">02:00:00:00:00:0b</text>
+<text x="340" y="658" class="small " text-anchor="middle">R 右接口 保存 198.51.100.20 的邻接映射。</text>
+<text x="340" y="700" class="small muted" text-anchor="middle">两个 ARP 请求都是各自二层域内的广播。</text>
+<text x="340" y="728" class="small muted" text-anchor="middle">普通三层转发不会把左域的 ARP 请求送到右域。</text>
+</svg>

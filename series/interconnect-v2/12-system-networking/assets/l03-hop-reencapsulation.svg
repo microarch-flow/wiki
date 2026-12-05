@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="775" viewBox="0 0 680 775" role="img" aria-labelledby="title desc">
+<title id="title">跨过路由器，二层帧需要重封装</title><desc id="desc">左域无标签以太网帧的目的 MAC 为 R 左接口，源 MAC 为 A；右域目的 MAC 为 B，源 MAC 为 R 右接口。源目的 IP 和 UDP 端口不变，TTL 从 64 减为 63，IPv4 首部校验和更新。两侧 IP 包为 1052 B、MAC 帧为 1070 B，出方向建立新 FCS。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+</style><marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="660" height="755" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="340" y="44" class="heading " text-anchor="middle">跨过路由器，二层帧需要重封装</text>
+<text x="340" y="76" class="small muted" text-anchor="middle">两侧无 VLAN 标签；IPv4 无选项、无 NAT、无分片。</text>
+<rect x="30" y="91" width="620" height="215" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="125" class="label " text-anchor="start">① 左域：A → R 左接口，帧长 1070 B</text>
+<rect x="43" y="138" width="594" height="67" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="54" y="163" class="mono blue" text-anchor="start">DA 02:00:00:00:01:01</text>
+<text x="54" y="192" class="mono blue" text-anchor="start">SA 02:00:00:00:00:0a</text>
+<rect x="43" y="213" width="594" height="83" rx="9" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="54" y="239" class="small amber" text-anchor="start">IPv4：192.0.2.10 → 198.51.100.20</text>
+<text x="54" y="265" class="small amber" text-anchor="start">TTL = 64；首部校验和：原值</text>
+<text x="54" y="288" class="small amber" text-anchor="start">UDP：40000 → 9000；应用数据 1024 B</text>
+<path d="M340 306 V326" fill="none" stroke="#6b3d9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<rect x="30" y="331" width="620" height="122" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="340" y="361" class="label purple" text-anchor="middle">路由器 R</text>
+<text x="340" y="390" class="small purple" text-anchor="middle">去掉入方向二层封装，按目的 IP 查路由表。</text>
+<text x="340" y="418" class="small purple" text-anchor="middle">TTL 减 1，更新 IPv4 首部校验和；</text>
+<text x="340" y="442" class="small purple" text-anchor="middle">为出方向创建新的二层首部和 FCS。</text>
+<path d="M340 453 V473" fill="none" stroke="#6b3d9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<rect x="30" y="478" width="620" height="215" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="512" class="label " text-anchor="start">② 右域：R 右接口 → B，帧长 1070 B</text>
+<rect x="43" y="525" width="594" height="67" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="54" y="550" class="mono blue" text-anchor="start">DA 02:00:00:00:00:0b</text>
+<text x="54" y="579" class="mono blue" text-anchor="start">SA 02:00:00:00:01:02</text>
+<rect x="43" y="600" width="594" height="83" rx="9" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="54" y="626" class="small amber" text-anchor="start">IPv4：192.0.2.10 → 198.51.100.20</text>
+<text x="54" y="652" class="small amber" text-anchor="start">TTL = 63；首部校验和：更新后</text>
+<text x="54" y="675" class="small amber" text-anchor="start">UDP：40000 → 9000；应用数据 1024 B</text>
+<text x="340" y="719" class="small muted" text-anchor="middle">IP 包长 1052 B；UDP 端口及应用数据不变。</text>
+<text x="340" y="748" class="small muted" text-anchor="middle">FCS 是每个出方向帧的检错值，不随 IP 包跨路由传递。</text>
+</svg>

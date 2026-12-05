@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="701" viewBox="0 0 680 701" role="img" aria-labelledby="title desc">
+<title id="title">ECMP：多条等价下一跳如何承载流</title><desc id="desc">路由器 R0 可以在等价的 R1 和 R2 中选择下一跳，两条路径汇聚于 R3 后通往 B。以两条 UDP 流为例，流哈希可能分别映射到不同路径，也可能映射到同一路径；不承诺均分。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+</style><marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="660" height="681" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="340" y="44" class="heading " text-anchor="middle">ECMP：多条等价下一跳如何承载流</text>
+<text x="340" y="75" class="small muted" text-anchor="middle">R0 对同一目的前缀拥有两个等价的可用下一跳。</text>
+<rect x="30" y="92" width="620" height="250" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="51" y="173" width="105" height="58" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/><text x="103.5" y="210.0" class="label purple" text-anchor="middle">R0</text>
+<rect x="273" y="117" width="108" height="58" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/><text x="327.0" y="154.0" class="label blue" text-anchor="middle">R1</text>
+<rect x="273" y="233" width="108" height="58" rx="9" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/><text x="327.0" y="270.0" class="label amber" text-anchor="middle">R2</text>
+<rect x="490" y="173" width="105" height="58" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/><text x="542.5" y="210.0" class="label purple" text-anchor="middle">R3</text>
+<path d="M156 186 H209 V146 H270" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M381 146 H437 V186 H487" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M156 218 H209 V262 H270" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<path d="M381 262 H437 V218 H487" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<path d="M542.5 231 V253" fill="none" stroke="#6b3d9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<rect x="490" y="255" width="105" height="58" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/><text x="542.5" y="292.0" class="label green" text-anchor="middle">B</text>
+<text x="327" y="106" class="tiny blue" text-anchor="middle">等价路径 1</text>
+<text x="327" y="312" class="tiny amber" text-anchor="middle">等价路径 2</text>
+<text x="327" y="331" class="tiny muted" text-anchor="middle">两条路径最终都通往 B，仍可能共享后续资源。</text>
+<rect x="30" y="352" width="620" height="174" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="382" class="label " text-anchor="start">一种可能结果：两条流分别走不同路径</text>
+<text x="48" y="412" class="small " text-anchor="start">流 1（UDP 源端口 40000）</text>
+<text x="48" y="445" class="small " text-anchor="start">流 2（UDP 源端口 40001）</text>
+<rect x="484" y="389" width="148" height="34" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="558" y="412" class="small blue" text-anchor="middle">路径 1</text>
+<rect x="484" y="422" width="148" height="34" rx="4" fill="#fff3df" stroke="#d9bb80" stroke-width="1.5"/>
+<text x="558" y="445" class="small amber" text-anchor="middle">路径 2</text>
+<text x="340" y="490" class="small muted" text-anchor="middle">如果流标识的映射不同，两条流可使用不同下一跳。</text>
+<text x="340" y="514" class="small muted" text-anchor="middle">同一流在稳定映射下通常保持同一路径。</text>
+<rect x="30" y="536" width="620" height="140" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="568" class="label " text-anchor="start">另一种可能结果：两条流映射到同一路径</text>
+<text x="48" y="603" class="small " text-anchor="start">流 1</text>
+<text x="48" y="636" class="small " text-anchor="start">流 2</text>
+<path d="M113 597 H409 L480 614" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M113 630 H409 L480 614" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="484" y="590" width="148" height="50" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="558" y="623" class="small blue" text-anchor="middle">路径 1</text>
+<text x="340" y="664" class="tiny muted" text-anchor="middle">等价路径不是逐包均分或每条流必然走不同路径的保证。</text>
+</svg>

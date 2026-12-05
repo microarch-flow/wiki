@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="725" viewBox="0 0 680 725" role="img" aria-labelledby="title desc">
+<title id="title">最长前缀匹配：先匹配，再比较长度</title><desc id="desc">路由表包含默认经 R4、198.51.100.0/24 经 R2、198.51.100.0/25 经 R3。198.51.100.20 同时匹配三条，最长 /25 胜出；198.51.100.200 不匹配 /25，最长 /24 胜出。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:20px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+</style><marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker><marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker><marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="660" height="705" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="340" y="44" class="heading " text-anchor="middle">最长前缀匹配：先匹配，再比较长度</text>
+<text x="340" y="76" class="small muted" text-anchor="middle">扩展例：已安装的三条路由均有可用下一跳。</text>
+<rect x="30" y="92" width="620" height="280" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="124" class="label " text-anchor="start">路由表项</text>
+<text x="48" y="157" class="small muted" text-anchor="start">目的前缀</text>
+<text x="330" y="157" class="small muted" text-anchor="middle">下一跳</text>
+<text x="475" y="145" class="small muted" text-anchor="middle">目的 .20</text>
+<text x="475" y="166" class="tiny muted" text-anchor="middle">是否匹配</text>
+<text x="582" y="145" class="small muted" text-anchor="middle">目的 .200</text>
+<text x="582" y="166" class="tiny muted" text-anchor="middle">是否匹配</text>
+<rect x="43" y="184" width="594" height="50" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="54" y="216" class="mono " text-anchor="start">0.0.0.0/0</text>
+<text x="330" y="216" class="small " text-anchor="middle">R4</text>
+<text x="475" y="216" class="small muted" text-anchor="middle">匹配</text>
+<text x="582" y="216" class="small muted" text-anchor="middle">匹配</text>
+<rect x="43" y="244" width="594" height="50" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="54" y="276" class="mono " text-anchor="start">198.51.100.0/24</text>
+<text x="330" y="276" class="small " text-anchor="middle">R2</text>
+<text x="475" y="276" class="small muted" text-anchor="middle">匹配</text>
+<text x="582" y="276" class="small green" text-anchor="middle">最长</text>
+<rect x="43" y="304" width="594" height="50" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="54" y="336" class="mono " text-anchor="start">198.51.100.0/25</text>
+<text x="330" y="336" class="small " text-anchor="middle">R3</text>
+<text x="475" y="336" class="small green" text-anchor="middle">最长</text>
+<text x="582" y="336" class="small muted" text-anchor="middle">不匹配</text>
+<rect x="30" y="382" width="620" height="187" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="414" class="label " text-anchor="start">前缀范围（198.51.100.x）</text>
+<rect x="48" y="437" width="584" height="38" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340" y="463" class="small blue" text-anchor="middle">/24：0～255</text>
+<rect x="48" y="481" width="292" height="38" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="194" y="507" class="small green" text-anchor="middle">/25：0～127</text>
+<rect x="340" y="481" width="292" height="38" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="486" y="507" class="small muted" text-anchor="middle">128～255</text>
+<path d="M94 549 V522" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M506 549 V522" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="94" y="563" class="tiny green" text-anchor="middle">.20</text>
+<text x="506" y="563" class="tiny blue" text-anchor="middle">.200</text>
+<rect x="30" y="579" width="620" height="89" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="340" y="613" class="label green" text-anchor="middle">198.51.100.20：选择 /25 → R3</text>
+<text x="340" y="645" class="label green" text-anchor="middle">198.51.100.200：选择 /24 → R2</text>
+<text x="340" y="700" class="small muted" text-anchor="middle">“最长”比较匹配的前缀位数，而不是距离或链路长度。</text>
+</svg>
