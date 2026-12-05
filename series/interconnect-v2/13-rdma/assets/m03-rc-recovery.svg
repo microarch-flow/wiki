@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1267" viewBox="0 0 680 1267" role="img" aria-labelledby="title desc">
+<title id="title">RC 顺序检测、重试与完成</title><desc id="desc">本例假定 A 发出 P0、P1、P2，B 初始期望 PSN 0x000100，成功接纳 P0 后期望 0x000101。P1 因网络错误未被正确接纳，P2 到 B 后序号不匹配而被丢弃，B 以序号错误 NAK 指明期望 0x000101；假定此前 A 尚未发送 P3。A 从 0x000101 继续，重传 P1 和已发送的 P2，随后首次发送 P3；B 依序接纳，期望序号最终为 0x000104，返回足以完成操作的适用 ACK。A 满足 RC 完成条件后报告本地 CQE。普通 Write 不产生 B 的接收 CQE，传输 ACK 不等于 B 的 CPU 所见数据或已经消费。网络错误引起重试，与缺信用造成等待不同。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1247" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">RC：序号不匹配时，重传从哪里开始？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">经典顺序重试示意 · P3 尚未发送时收到了 NAK</text>
+<rect x="48" y="94" width="186" height="52" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="141.0" y="116.5" text-anchor="middle" class="small blue">RNIC A</text>
+<text x="141.0" y="137.5" text-anchor="middle" class="small blue">QP 0x000021</text>
+<rect x="446" y="94" width="186" height="52" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="539.0" y="116.5" text-anchor="middle" class="small blue">RNIC B</text>
+<text x="539.0" y="137.5" text-anchor="middle" class="small blue">QP 0x000032</text>
+<path d="M141 146V1006" fill="none" stroke="#627d98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M539 146V1006" fill="none" stroke="#627d98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="539" y="171" text-anchor="middle" class="tiny muted">期望 0x000100</text>
+<path d="M141 203H536" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="340" y="194" text-anchor="middle" class="small blue">P0 · PSN 0x000100</text>
+<rect x="459" y="218" width="160" height="51" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="539.0" y="240.5" text-anchor="middle" class="tiny green">接纳 P0</text>
+<text x="539.0" y="260.5" text-anchor="middle" class="tiny green">期望 0x000101</text>
+<path d="M141 303H327" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M329 294L347 312M329 312L347 294" fill="none" stroke="#a05b10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="290" text-anchor="middle" class="small amber">P1 · PSN 0x000101</text>
+<text x="340" y="334" text-anchor="middle" class="tiny amber">网络错误 → 未被 B 接纳</text>
+<path d="M141 370H536" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="340" y="361" text-anchor="middle" class="small blue">P2 · PSN 0x000102</text>
+<rect x="451" y="383" width="176" height="64" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="539.0" y="403.0" text-anchor="middle" class="tiny amber">非期望序号</text>
+<text x="539.0" y="422.0" text-anchor="middle" class="tiny amber">丢弃 P2</text>
+<text x="539.0" y="441.0" text-anchor="middle" class="tiny amber">期望仍为 0x000101</text>
+<path d="M539 480H144" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<text x="340" y="471" text-anchor="middle" class="small amber">序号错误 NAK：期望 0x000101</text>
+<rect x="47" y="493" width="188" height="66" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="141.0" y="522.0" text-anchor="middle" class="tiny amber">从期望序号重试</text>
+<text x="141.0" y="544.0" text-anchor="middle" class="tiny amber">P3 此前未发送</text>
+<rect x="252" y="514" width="176" height="42" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340" y="541" text-anchor="middle" class="label">顺序恢复</text>
+<path d="M141 603H536" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="340" y="594" text-anchor="middle" class="small blue">重传 P1 · 0x000101</text>
+<rect x="459" y="618" width="160" height="51" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="539.0" y="640.5" text-anchor="middle" class="tiny green">接纳 P1</text>
+<text x="539.0" y="660.5" text-anchor="middle" class="tiny green">期望 0x000102</text>
+<path d="M141 706H536" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="340" y="697" text-anchor="middle" class="small blue">重传 P2 · 0x000102</text>
+<rect x="459" y="721" width="160" height="51" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="539.0" y="743.5" text-anchor="middle" class="tiny green">接纳 P2</text>
+<text x="539.0" y="763.5" text-anchor="middle" class="tiny green">期望 0x000103</text>
+<path d="M141 809H536" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="340" y="800" text-anchor="middle" class="small blue">首次发送 P3 · 0x000103</text>
+<rect x="459" y="824" width="160" height="51" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="539.0" y="846.5" text-anchor="middle" class="tiny green">接纳 P3</text>
+<text x="539.0" y="866.5" text-anchor="middle" class="tiny green">期望 0x000104</text>
+<path d="M539 909H144" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="340" y="900" text-anchor="middle" class="small blue">适用 ACK：确认所需传输进度</text>
+<rect x="47" y="930" width="234" height="68" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="164.0" y="959.0" text-anchor="middle" class="small purple">A：满足 RC 完成条件</text>
+<text x="164.0" y="983.0" text-anchor="middle" class="small purple">报告本地 CQE</text>
+<rect x="399" y="930" width="234" height="68" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="516.0" y="959.0" text-anchor="middle" class="small amber">B：无普通 Write</text>
+<text x="516.0" y="983.0" text-anchor="middle" class="small amber">的接收 CQE</text>
+<text x="340" y="1030" text-anchor="middle" class="tiny muted">未逐包画出所有可能的 ACK，图不规定 ACK 的发送频率。</text>
+<rect x="28" y="1086" width="624" height="137" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="1117" text-anchor="start" class="label">两种等待不能混为一谈</text>
+<text x="48" y="1146" text-anchor="start" class="small">信用不足：暂不可注入下一包，等待容量反馈。</text>
+<text x="48" y="1171" text-anchor="start" class="small">网络错误：已经发出的包未被正确接纳，按 RC 重试。</text>
+<text x="48" y="1196" text-anchor="start" class="small">RC 传输确认不等于 B 的 CPU 已看到或消费数据。</text>
+<text x="340" y="1246" text-anchor="middle" class="tiny muted">箭头仅表示此教学事件顺序；不规定真实时间间隔。</text>
+</svg>

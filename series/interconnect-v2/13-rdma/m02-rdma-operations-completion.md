@@ -315,4 +315,6 @@ RDMA 的工作完成有明确的观察者和保证范围。要从一次成功通
 
 上一篇：[为什么网卡可以直接访问应用程序的内存？](m01-rdma-resources.md)
 
+下一篇：[InfiniBand 怎样通过专用 Fabric 传输 RDMA 操作？](m03-infiniband-fabric.md)
+
 返回 [RDMA 与高性能网络传输](README.md)。

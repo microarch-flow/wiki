@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="938" viewBox="0 0 680 938" role="img" aria-labelledby="title desc">
+<title id="title">VL2 的逐跳信用累计状态</title><desc id="desc">同一 S1 p3 到 S2 p1 出口 VL2，假定每个数据包需要 17 个 64 B 流控块，不考虑计数器回卷。发送端累计已发送流控块数 FCTBS（F），接收端通告的累计流控信用上限 FCCL（发送端最后收到的 L）；可发送额度 L-F。初始 F0 L34 余34，发 P0 F17 L34 余17，发 P1 F34 L34 余0，接收 P0 释放后发送端收到更新 L51 F34 余17，发 P2 F51 L51 余0，P1 释放后收到更新 L68 F51 余17，发 P3 F68 L68 余0。释放和反馈抵达不是同一事件。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="918" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">VL2 的信用怎样限制发送？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">S1 p3 → S2 p1 · 每个数据包占 17 个 64 B 块</text>
+<rect x="48" y="94" width="274" height="77" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="117.5" text-anchor="middle" class="small blue">发送侧 S1</text>
+<text x="185.0" y="139.5" text-anchor="middle" class="small blue">F = FCTBS</text>
+<text x="185.0" y="161.5" text-anchor="middle" class="small blue">累计发送块数</text>
+<rect x="358" y="94" width="274" height="77" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="495.0" y="117.5" text-anchor="middle" class="small green">接收侧 S2</text>
+<text x="495.0" y="139.5" text-anchor="middle" class="small green">L = FCCL</text>
+<text x="495.0" y="161.5" text-anchor="middle" class="small green">通告累计信用上限</text>
+<path d="M322 117H355" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M358 151H325" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="340" y="198" text-anchor="middle" class="small">发送端只按已收到的 L 判断：可发送额度 = L − F</text>
+<rect x="28" y="220" width="624" height="512" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="48" y="235" width="244" height="43" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="170.0" y="263.5" text-anchor="middle" class="small blue">发送端观察到的事件</text>
+<rect x="300" y="235" width="77" height="43" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="338.5" y="263.5" text-anchor="middle" class="small blue">F</text>
+<rect x="385" y="235" width="77" height="43" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="423.5" y="263.5" text-anchor="middle" class="small blue">L</text>
+<rect x="470" y="235" width="162" height="43" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="551.0" y="263.5" text-anchor="middle" class="small blue">可发送额度</text>
+<rect x="48" y="286" width="584" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="60" y="309" text-anchor="start" class="small">初始</text>
+<text x="338" y="319" text-anchor="middle" class="label blue">0</text>
+<text x="423" y="319" text-anchor="middle" class="label green">34</text>
+<text x="493" y="318" text-anchor="middle" class="label green">34</text>
+<rect x="524" y="302" width="43" height="23" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="573" y="302" width="43" height="23" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="48" y="346" width="584" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="60" y="369" text-anchor="start" class="small">发送 P0</text>
+<text x="60" y="390" text-anchor="start" class="tiny muted">消耗 17 块</text>
+<text x="338" y="379" text-anchor="middle" class="label blue">17</text>
+<text x="423" y="379" text-anchor="middle" class="label green">34</text>
+<text x="493" y="378" text-anchor="middle" class="label green">17</text>
+<rect x="524" y="362" width="43" height="23" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="573" y="362" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="48" y="406" width="584" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="60" y="429" text-anchor="start" class="small">发送 P1</text>
+<text x="60" y="450" text-anchor="start" class="tiny muted">消耗 17 块</text>
+<text x="338" y="439" text-anchor="middle" class="label blue">34</text>
+<text x="423" y="439" text-anchor="middle" class="label green">34</text>
+<text x="493" y="438" text-anchor="middle" class="label amber">0</text>
+<rect x="524" y="422" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="573" y="422" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="48" y="466" width="584" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="60" y="489" text-anchor="start" class="small">P0 槽释放</text>
+<text x="60" y="510" text-anchor="start" class="tiny muted">收到 L 更新</text>
+<text x="338" y="499" text-anchor="middle" class="label blue">34</text>
+<text x="423" y="499" text-anchor="middle" class="label green">51</text>
+<text x="493" y="498" text-anchor="middle" class="label green">17</text>
+<rect x="524" y="482" width="43" height="23" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="573" y="482" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="48" y="526" width="584" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="60" y="549" text-anchor="start" class="small">发送 P2</text>
+<text x="60" y="570" text-anchor="start" class="tiny muted">消耗 17 块</text>
+<text x="338" y="559" text-anchor="middle" class="label blue">51</text>
+<text x="423" y="559" text-anchor="middle" class="label green">51</text>
+<text x="493" y="558" text-anchor="middle" class="label amber">0</text>
+<rect x="524" y="542" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="573" y="542" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="48" y="586" width="584" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="60" y="609" text-anchor="start" class="small">P1 槽释放</text>
+<text x="60" y="630" text-anchor="start" class="tiny muted">收到 L 更新</text>
+<text x="338" y="619" text-anchor="middle" class="label blue">51</text>
+<text x="423" y="619" text-anchor="middle" class="label green">68</text>
+<text x="493" y="618" text-anchor="middle" class="label green">17</text>
+<rect x="524" y="602" width="43" height="23" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<rect x="573" y="602" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="48" y="646" width="584" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="60" y="669" text-anchor="start" class="small">发送 P3</text>
+<text x="60" y="690" text-anchor="start" class="tiny muted">消耗 17 块</text>
+<text x="338" y="679" text-anchor="middle" class="label blue">68</text>
+<text x="423" y="679" text-anchor="middle" class="label green">68</text>
+<text x="493" y="678" text-anchor="middle" class="label amber">0</text>
+<rect x="524" y="662" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="573" y="662" width="43" height="23" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<rect x="28" y="750" width="624" height="112" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="48" y="780" text-anchor="start" class="label amber">为何 P1 发出后必须等待？</text>
+<text x="48" y="808" text-anchor="start" class="small amber">已有额度为 0，即使 S2 内部已释放容量，</text>
+<text x="48" y="833" text-anchor="start" class="small amber">S1 仍需等相应信用更新到达，再发送占 17 块的 P2。</text>
+<text x="340" y="895" text-anchor="middle" class="tiny muted">教学事件序列：信用块数是流控容量，不是包线速字节数；</text>
+<text x="340" y="918" text-anchor="middle" class="tiny muted">未给出实际反馈时延，不考虑计数器回卷。</text>
+</svg>

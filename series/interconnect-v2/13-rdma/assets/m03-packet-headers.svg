@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1045" viewBox="0 0 680 1045" role="img" aria-labelledby="title desc">
+<title id="title">4 KiB RC RDMA Write 的传统 InfiniBand 分包示意</title><desc id="desc">同子网传统 InfiniBand RC Write，无 GRH，不显示物理层定界符。P0 first 的 PSN 为 0x000100：LRH 8 B、BTH 12 B、RETH 16 B、载荷 1024 B、ICRC 4 B、VCRC 2 B，总计 1066 B。P1、P2 middle 和 P3 last 的 PSN 依次 0x000101、0x000102、0x000103；其传统基本头部 LRH、BTH，无 RETH，各 1050 B。LRH 中有 DLID，BTH 中有目标 QP、PSN 和 P_Key，RETH 包含远端地址、rkey 与 DMA 长度。各字段宽度示意，不按字节比例。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1025" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">一笔 4 KiB Write，怎样进入 InfiniBand？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">传统 RC · 同一子网 · 无 GRH · 1 KiB 载荷/包</text>
+<rect x="28" y="94" width="624" height="627" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label blue">P0：RDMA Write First</text>
+<text x="632" y="153" text-anchor="end" class="small muted">PSN 0x000100 · 1066 B</text>
+<rect x="48" y="164" width="84" height="67" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="90.0" y="191" text-anchor="middle" class="small blue">LRH</text>
+<text x="90.0" y="215" text-anchor="middle" class="tiny blue">8 B</text>
+<rect x="136" y="164" width="91" height="67" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="181.5" y="191" text-anchor="middle" class="small purple">BTH</text>
+<text x="181.5" y="215" text-anchor="middle" class="tiny purple">12 B</text>
+<rect x="231" y="164" width="91" height="67" rx="4" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="276.5" y="191" text-anchor="middle" class="small amber">RETH</text>
+<text x="276.5" y="215" text-anchor="middle" class="tiny amber">16 B</text>
+<rect x="326" y="164" width="142" height="67" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="397.0" y="191" text-anchor="middle" class="small green">载荷</text>
+<text x="397.0" y="215" text-anchor="middle" class="tiny green">1024 B</text>
+<rect x="472" y="164" width="80" height="67" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="512.0" y="191" text-anchor="middle" class="small neutral">ICRC</text>
+<text x="512.0" y="215" text-anchor="middle" class="tiny neutral">4 B</text>
+<rect x="556" y="164" width="76" height="67" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="594.0" y="191" text-anchor="middle" class="small neutral">VCRC</text>
+<text x="594.0" y="215" text-anchor="middle" class="tiny neutral">2 B</text>
+<text x="48" y="257" text-anchor="start" class="label blue">P1：RDMA Write Middle</text>
+<text x="632" y="285" text-anchor="end" class="small muted">PSN 0x000101 · 1050 B</text>
+<rect x="48" y="296" width="94" height="67" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="95.0" y="323" text-anchor="middle" class="small blue">LRH</text>
+<text x="95.0" y="347" text-anchor="middle" class="tiny blue">8 B</text>
+<rect x="146" y="296" width="101" height="67" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="196.5" y="323" text-anchor="middle" class="small purple">BTH</text>
+<text x="196.5" y="347" text-anchor="middle" class="tiny purple">12 B</text>
+<rect x="251" y="296" width="213" height="67" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="357.5" y="323" text-anchor="middle" class="small green">载荷</text>
+<text x="357.5" y="347" text-anchor="middle" class="tiny green">1024 B</text>
+<rect x="468" y="296" width="84" height="67" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="510.0" y="323" text-anchor="middle" class="small neutral">ICRC</text>
+<text x="510.0" y="347" text-anchor="middle" class="tiny neutral">4 B</text>
+<rect x="556" y="296" width="76" height="67" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="594.0" y="323" text-anchor="middle" class="small neutral">VCRC</text>
+<text x="594.0" y="347" text-anchor="middle" class="tiny neutral">2 B</text>
+<text x="48" y="389" text-anchor="start" class="label blue">P2：RDMA Write Middle</text>
+<text x="632" y="417" text-anchor="end" class="small muted">PSN 0x000102 · 1050 B</text>
+<rect x="48" y="428" width="94" height="67" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="95.0" y="455" text-anchor="middle" class="small blue">LRH</text>
+<text x="95.0" y="479" text-anchor="middle" class="tiny blue">8 B</text>
+<rect x="146" y="428" width="101" height="67" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="196.5" y="455" text-anchor="middle" class="small purple">BTH</text>
+<text x="196.5" y="479" text-anchor="middle" class="tiny purple">12 B</text>
+<rect x="251" y="428" width="213" height="67" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="357.5" y="455" text-anchor="middle" class="small green">载荷</text>
+<text x="357.5" y="479" text-anchor="middle" class="tiny green">1024 B</text>
+<rect x="468" y="428" width="84" height="67" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="510.0" y="455" text-anchor="middle" class="small neutral">ICRC</text>
+<text x="510.0" y="479" text-anchor="middle" class="tiny neutral">4 B</text>
+<rect x="556" y="428" width="76" height="67" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="594.0" y="455" text-anchor="middle" class="small neutral">VCRC</text>
+<text x="594.0" y="479" text-anchor="middle" class="tiny neutral">2 B</text>
+<text x="48" y="521" text-anchor="start" class="label blue">P3：RDMA Write Last</text>
+<text x="632" y="549" text-anchor="end" class="small muted">PSN 0x000103 · 1050 B</text>
+<rect x="48" y="560" width="94" height="67" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="95.0" y="587" text-anchor="middle" class="small blue">LRH</text>
+<text x="95.0" y="611" text-anchor="middle" class="tiny blue">8 B</text>
+<rect x="146" y="560" width="101" height="67" rx="4" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="196.5" y="587" text-anchor="middle" class="small purple">BTH</text>
+<text x="196.5" y="611" text-anchor="middle" class="tiny purple">12 B</text>
+<rect x="251" y="560" width="213" height="67" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="357.5" y="587" text-anchor="middle" class="small green">载荷</text>
+<text x="357.5" y="611" text-anchor="middle" class="tiny green">1024 B</text>
+<rect x="468" y="560" width="84" height="67" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="510.0" y="587" text-anchor="middle" class="small neutral">ICRC</text>
+<text x="510.0" y="611" text-anchor="middle" class="tiny neutral">4 B</text>
+<rect x="556" y="560" width="76" height="67" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="594.0" y="587" text-anchor="middle" class="small neutral">VCRC</text>
+<text x="594.0" y="611" text-anchor="middle" class="tiny neutral">2 B</text>
+<rect x="48" y="651" width="584" height="52" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340" y="682" text-anchor="middle" class="tiny green">4 × 1024 B = 4096 B 载荷；分组字段非按比例绘制</text>
+<rect x="28" y="742" width="624" height="224" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="48" y="773" text-anchor="start" class="label">三个关键包头承担不同职责</text>
+<rect x="48" y="791" width="111" height="46" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="103.5" y="821.0" text-anchor="middle" class="label blue">LRH</text>
+<text x="177" y="810" text-anchor="start" class="small">链路层头：DLID 供子网内交换机选出口</text>
+<rect x="48" y="846" width="111" height="46" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="103.5" y="876.0" text-anchor="middle" class="label purple">BTH</text>
+<text x="177" y="862" text-anchor="start" class="small">传输层基础头：目标 QP、PSN、P_Key 等</text>
+<text x="177" y="885" text-anchor="start" class="small">对应端点、顺序及分区信息</text>
+<rect x="48" y="909" width="111" height="40" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="103.5" y="936.0" text-anchor="middle" class="label amber">RETH</text>
+<text x="177" y="935" text-anchor="start" class="small">Write 扩展头：远端地址、rkey、长度</text>
+<text x="340" y="997" text-anchor="middle" class="tiny muted">这里统计所列字段及完整性校验字节；不计物理定界、</text>
+<text x="340" y="1020" text-anchor="middle" class="tiny muted">链路流控包、确认报文和其他传输成本。</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="963" viewBox="0 0 680 963" role="img" aria-labelledby="title desc">
+<title id="title">InfiniBand 子网中的交换路径与管理面</title><desc id="desc">教学单子网：A 的 LID 0x0011 接 S1 p1，C 的 LID 0x0033 接 S1 p2，S1 p3 与 S2 p1 相连，S2 p2 接 B 的 LID 0x0022。活动 SM 配置子网、端口 LID 和交换机转发表等；SA 提供管理服务与路径记录等信息。SM/SA 的逻辑管理关系不是应用数据每包经过的链路。S1 与 S2 对发往 B 的 DLID 0x0022 分别选择 p3 与 p2；反向到 A 的 DLID 0x0011 分别选择 S2 p1、S1 p1。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="943" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">InfiniBand 子网：数据面与管理面分离</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">传统 LID 转发示意 · 省略物理信令与所有其他端口</text>
+<rect x="48" y="93" width="584" height="86" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="130.0" text-anchor="middle" class="small purple">活动 SM / SA（逻辑管理面）</text>
+<text x="340.0" y="156.0" text-anchor="middle" class="small purple">SM 配置子网与转发表；SA 提供路径查询等服务</text>
+<rect x="28" y="205" width="624" height="466" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="236" text-anchor="start" class="label">数据面 · 交换机查本地 LFT</text>
+<rect x="52" y="252" width="256" height="65" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="180.0" y="279.5" text-anchor="middle" class="label blue">HCA A</text>
+<text x="180.0" y="303.5" text-anchor="middle" class="label blue">LID 0x0011</text>
+<rect x="372" y="252" width="256" height="65" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="500.0" y="279.5" text-anchor="middle" class="label blue">HCA C</text>
+<text x="500.0" y="303.5" text-anchor="middle" class="label blue">LID 0x0033</text>
+<path d="M180 317V346H265V374" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500 317V346H415V374" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="338" text-anchor="end" class="small blue">p1</text>
+<text x="438" y="338" text-anchor="start" class="small blue">p2</text>
+<rect x="242" y="375" width="196" height="53" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="408.5" text-anchor="middle" class="label blue">Switch S1</text>
+<text x="392" y="449" text-anchor="start" class="small blue">p3</text>
+<path d="M340 428V482" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="392" y="478" text-anchor="start" class="small blue">p1</text>
+<rect x="242" y="484" width="196" height="53" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="517.5" text-anchor="middle" class="label blue">Switch S2</text>
+<path d="M340 537V585" fill="none" stroke="#145b9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="355" y="562" text-anchor="start" class="small blue">p2</text>
+<rect x="212" y="587" width="256" height="60" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="612.5" text-anchor="middle" class="label blue">HCA B</text>
+<text x="340.0" y="635.5" text-anchor="middle" class="label blue">LID 0x0022</text>
+<path d="M310 428V483" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M370 483V430" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<path d="M628 179H641V401H440" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M641 401V510H440" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="632" y="393" text-anchor="end" class="tiny purple">配置</text>
+<text x="632" y="502" text-anchor="end" class="tiny purple">配置</text>
+<text x="170" y="453" text-anchor="middle" class="small green">A → B</text>
+<text x="510" y="453" text-anchor="middle" class="small amber">B → A</text>
+<text x="340" y="695" text-anchor="middle" class="tiny muted">蓝线：物理链路　彩色箭头：行进方向　虚线：管理关系</text>
+<rect x="28" y="716" width="624" height="169" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="48" y="747" text-anchor="start" class="label">每到一台交换机，查目的 LID（DLID）</text>
+<rect x="48" y="759" width="150" height="39" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="123.0" y="785.5" text-anchor="middle" class="small blue">交换机</text>
+<rect x="208" y="759" width="212" height="39" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="314.0" y="785.5" text-anchor="middle" class="small blue">到 B · 0x0022</text>
+<rect x="430" y="759" width="202" height="39" rx="4" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="531.0" y="785.5" text-anchor="middle" class="small blue">到 A · 0x0011</text>
+<text x="123" y="825" text-anchor="middle" class="label">S1</text>
+<text x="314" y="825" text-anchor="middle" class="label green">p3</text>
+<text x="531" y="825" text-anchor="middle" class="label amber">p1</text>
+<text x="123" y="865" text-anchor="middle" class="label">S2</text>
+<text x="314" y="865" text-anchor="middle" class="label green">p2</text>
+<text x="531" y="865" text-anchor="middle" class="label amber">p1</text>
+<text x="340" y="916" text-anchor="middle" class="tiny muted">SM 不在每个数据包的转发路径中。</text>
+<text x="340" y="939" text-anchor="middle" class="tiny muted">具体每跳输出端口由相应交换机的 LFT 决定。</text>
+</svg>
