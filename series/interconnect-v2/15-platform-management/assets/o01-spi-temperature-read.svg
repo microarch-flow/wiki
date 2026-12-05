@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" role="img" aria-labelledby="title desc">
+<title id="title">SPI 温度寄存器读取</title><desc id="desc">ADT7310 模式 3、MSB 先发、CS 低有效。先发送命令 0x50，接着发送 16 个零产生所需时钟，同时接收 0x0C80。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1100" height="480" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="24" y="42" text-anchor="start" font-size="27" fill="#172b4d" font-weight="700">一次 SPI 读取：命令 8 位，返回数据 16 位</text>
+<text x="24" y="73" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">ADT7310 示例；SCLK 空闲为高，下降沿更新位，上升沿采样。</text>
+<rect x="208" y="93" width="280" height="38" rx="5" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<rect x="488" y="93" width="560" height="38" rx="5" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="348" y="118" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="700">发送命令 0x50（8 个时钟）</text>
+<text x="768" y="118" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">读出温度寄存器 0x0C80（16 个时钟）</text>
+<line x1="208" y1="134" x2="208" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="243" y1="134" x2="243" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="278" y1="134" x2="278" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="313" y1="134" x2="313" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="348" y1="134" x2="348" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="383" y1="134" x2="383" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="418" y1="134" x2="418" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="453" y1="134" x2="453" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="488" y1="134" x2="488" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="523" y1="134" x2="523" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="558" y1="134" x2="558" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="593" y1="134" x2="593" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="628" y1="134" x2="628" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="663" y1="134" x2="663" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="698" y1="134" x2="698" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="733" y1="134" x2="733" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="768" y1="134" x2="768" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="803" y1="134" x2="803" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="838" y1="134" x2="838" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="873" y1="134" x2="873" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="908" y1="134" x2="908" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="943" y1="134" x2="943" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="978" y1="134" x2="978" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="1013" y1="134" x2="1013" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<line x1="1048" y1="134" x2="1048" y2="408" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="225.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">1</text>
+<line x1="225.5" y1="161" x2="225.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="260.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">2</text>
+<line x1="260.5" y1="161" x2="260.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="295.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">3</text>
+<line x1="295.5" y1="161" x2="295.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="330.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">4</text>
+<line x1="330.5" y1="161" x2="330.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="365.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">5</text>
+<line x1="365.5" y1="161" x2="365.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="400.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">6</text>
+<line x1="400.5" y1="161" x2="400.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="435.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">7</text>
+<line x1="435.5" y1="161" x2="435.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="470.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">8</text>
+<line x1="470.5" y1="161" x2="470.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="505.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">9</text>
+<line x1="505.5" y1="161" x2="505.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="540.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">10</text>
+<line x1="540.5" y1="161" x2="540.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="575.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">11</text>
+<line x1="575.5" y1="161" x2="575.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="610.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">12</text>
+<line x1="610.5" y1="161" x2="610.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="645.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">13</text>
+<line x1="645.5" y1="161" x2="645.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="680.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">14</text>
+<line x1="680.5" y1="161" x2="680.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="715.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">15</text>
+<line x1="715.5" y1="161" x2="715.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="750.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">16</text>
+<line x1="750.5" y1="161" x2="750.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="785.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">17</text>
+<line x1="785.5" y1="161" x2="785.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="820.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">18</text>
+<line x1="820.5" y1="161" x2="820.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="855.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">19</text>
+<line x1="855.5" y1="161" x2="855.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="890.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">20</text>
+<line x1="890.5" y1="161" x2="890.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="925.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">21</text>
+<line x1="925.5" y1="161" x2="925.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="960.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">22</text>
+<line x1="960.5" y1="161" x2="960.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="995.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">23</text>
+<line x1="995.5" y1="161" x2="995.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="1030.5" y="151" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400" class="mono">24</text>
+<line x1="1030.5" y1="161" x2="1030.5" y2="398" stroke="#c1d8e9" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="22" y="201" text-anchor="start" font-size="20" fill="#1664aa" font-weight="700" class="mono">CS</text>
+<text x="22" y="223" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">低有效</text>
+<polyline points="188,180 201,180 201,206 1055,206 1055,180 1070,180" fill="none" stroke="#1664aa" stroke-width="2.7" stroke-linejoin="round"/>
+<text x="22" y="270" text-anchor="start" font-size="20" fill="#1664aa" font-weight="700" class="mono">SCLK</text>
+<text x="22" y="291" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">控制器输出</text>
+<polyline points="188,238 208,238 208,266 225.5,266 225.5,238 243,238 243,266 260.5,266 260.5,238 278,238 278,266 295.5,266 295.5,238 313,238 313,266 330.5,266 330.5,238 348,238 348,266 365.5,266 365.5,238 383,238 383,266 400.5,266 400.5,238 418,238 418,266 435.5,266 435.5,238 453,238 453,266 470.5,266 470.5,238 488,238 488,266 505.5,266 505.5,238 523,238 523,266 540.5,266 540.5,238 558,238 558,266 575.5,266 575.5,238 593,238 593,266 610.5,266 610.5,238 628,238 628,266 645.5,266 645.5,238 663,238 663,266 680.5,266 680.5,238 698,238 698,266 715.5,266 715.5,238 733,238 733,266 750.5,266 750.5,238 768,238 768,266 785.5,266 785.5,238 803,238 803,266 820.5,266 820.5,238 838,238 838,266 855.5,266 855.5,238 873,238 873,266 890.5,266 890.5,238 908,238 908,266 925.5,266 925.5,238 943,238 943,266 960.5,266 960.5,238 978,238 978,266 995.5,266 995.5,238 1013,238 1013,266 1030.5,266 1030.5,238 1048,238 1070,238" fill="none" stroke="#1664aa" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="22" y="333" text-anchor="start" font-size="19" fill="#1664aa" font-weight="700" class="mono">MOSI / DIN</text>
+<text x="22" y="354" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">控制器 → 传感器</text>
+<text x="225.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="260.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">1</text>
+<text x="295.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="330.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">1</text>
+<text x="365.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="400.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="435.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="470.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="505.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="540.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="575.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="610.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="645.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="680.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="715.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="750.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="785.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="820.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="855.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="890.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="925.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="960.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="995.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<text x="1030.5" y="342" text-anchor="middle" font-size="13" fill="#1664aa" font-weight="600" class="mono">0</text>
+<polyline points="208,323 243,323 243,299 278,299 278,323 313,323 313,299 348,299 348,323 383,323 418,323 453,323 488,323 523,323 558,323 593,323 628,323 663,323 698,323 733,323 768,323 803,323 838,323 873,323 908,323 943,323 978,323 1013,323 1048,323" fill="none" stroke="#1664aa" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="22" y="392" text-anchor="start" font-size="19" fill="#a6550f" font-weight="700" class="mono">MISO / DOUT</text>
+<text x="22" y="413" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">传感器 → 控制器</text>
+<rect x="208" y="368" width="280" height="33" rx="2" fill="#e7ebf0" stroke="#a5b6c9" stroke-width="1"/>
+<text x="348" y="390" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600">此阶段返回位不解释</text>
+<text x="505.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="540.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="575.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="610.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="645.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">1</text>
+<text x="680.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">1</text>
+<text x="715.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="750.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="785.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">1</text>
+<text x="820.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="855.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="890.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="925.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="960.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="995.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<text x="1030.5" y="408" text-anchor="middle" font-size="13" fill="#a6550f" font-weight="600" class="mono">0</text>
+<polyline points="488,389 523,389 558,389 593,389 628,389 628,365 663,365 698,365 698,389 733,389 768,389 768,365 803,365 803,389 838,389 873,389 908,389 943,389 978,389 1013,389 1048,389" fill="none" stroke="#a6550f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="348" y="450" text-anchor="middle" font-size="16" fill="#465a72" font-weight="400">前 8 位不是寄存器结果</text>
+<text x="768" y="450" text-anchor="middle" font-size="17" fill="#465a72" font-weight="400">后 16 位 MOSI 填零；同时采样 MISO（MSB 在前）</text>
+</svg>

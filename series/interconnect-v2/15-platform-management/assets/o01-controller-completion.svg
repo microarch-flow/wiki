@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 550" role="img" aria-labelledby="title desc">
+<title id="title">一次外围读取中的不同完成边界</title><desc id="desc">CPU 写本地 SPI 控制器 MMIO，控制器将命令串行化，ADT7310 读取温度寄存器，控制器接收数据，CPU 再读取 RX FIFO。实际温度转换可在此前完成。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1060" height="550" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="26" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">CPU 写入发送 FIFO 后，外围读事务还没有完成</text>
+<text x="26" y="73" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">同一次温度读取，三个观察边界：片上寄存器、板级 SPI、传感器内部转换。</text>
+<rect x="25" y="100" width="558" height="297" rx="10" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<text x="42" y="126" text-anchor="start" font-size="19" fill="#1664aa" font-weight="700">本地 SoC H</text>
+<rect x="44" y="156" width="155" height="214" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="121" y="186" text-anchor="middle" font-size="23" fill="#1664aa" font-weight="700">CPU</text>
+<text x="121" y="210" text-anchor="middle" font-size="16" fill="#465a72" font-weight="400">软件</text>
+<text x="121" y="328" text-anchor="middle" font-size="16" fill="#147d61" font-weight="600">取得温度编码</text>
+<text x="121" y="349" text-anchor="middle" font-size="19" fill="#147d61" font-weight="700" class="mono">0x0C80</text>
+<rect x="325" y="156" width="239" height="214" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="444" y="182" text-anchor="middle" font-size="21" fill="#1664aa" font-weight="700">SPI 控制器</text>
+<rect x="343" y="198" width="203" height="42" rx="4" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<text x="444" y="225" text-anchor="middle" font-size="15" fill="#1664aa" font-weight="600">TX FIFO / 发送寄存器</text>
+<rect x="343" y="248" width="203" height="42" rx="4" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="444" y="275" text-anchor="middle" font-size="16" fill="#172b4d" font-weight="600">移位电路 / 状态机</text>
+<path d="M441,241 L447,241 L444,248 Z" fill="#1664aa"/>
+<path d="M441,291 L447,291 L444,298 Z" fill="#147d61"/>
+<rect x="343" y="298" width="203" height="42" rx="4" fill="#e7f7f1" stroke="#147d61" stroke-width="1.4"/>
+<text x="444" y="325" text-anchor="middle" font-size="15" fill="#147d61" font-weight="600">RX FIFO / 接收寄存器</text>
+<line x1="199" y1="220" x2="325" y2="220" stroke="#1664aa" stroke-width="2" marker-end="url(#arrow-1664aa)"/>
+<text x="262" y="200" text-anchor="middle" font-size="15" fill="#1664aa" font-weight="700">① MMIO</text>
+<text x="262" y="239" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">写入命令</text>
+<line x1="325" y1="320" x2="199" y2="320" stroke="#147d61" stroke-width="2" marker-end="url(#arrow-147d61)"/>
+<text x="262" y="302" text-anchor="middle" font-size="15" fill="#147d61" font-weight="700">④ MMIO</text>
+<text x="262" y="341" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">读取结果</text>
+<rect x="801" y="100" width="233" height="297" rx="10" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="918" y="127" text-anchor="middle" font-size="20" fill="#a6550f" font-weight="700">传感器 S</text>
+<rect x="821" y="151" width="193" height="77" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="918" y="179" text-anchor="middle" font-size="18" fill="#172b4d" font-weight="600">命令解析</text>
+<text x="918" y="204" text-anchor="middle" font-size="15" fill="#a6550f" font-weight="600">选择寄存器 0x02</text>
+<rect x="821" y="265" width="193" height="76" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="918" y="292" text-anchor="middle" font-size="18" fill="#172b4d" font-weight="600">温度值寄存器</text>
+<text x="918" y="318" text-anchor="middle" font-size="21" fill="#147d61" font-weight="700" class="mono">0x0C80</text>
+<line x1="918" y1="228" x2="918" y2="265" stroke="#a6550f" stroke-width="2" marker-end="url(#arrow-a6550f)"/>
+<line x1="564" y1="213" x2="801" y2="213" stroke="#a6550f" stroke-width="2" marker-end="url(#arrow-a6550f)"/>
+<text x="683" y="187" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="700">② SPI 命令</text>
+<text x="683" y="206" text-anchor="middle" font-size="13" fill="#465a72" font-weight="400">0x50 + 16 个后续时钟</text>
+<line x1="801" y1="320" x2="564" y2="320" stroke="#147d61" stroke-width="2" marker-end="url(#arrow-147d61)"/>
+<text x="683" y="295" text-anchor="middle" font-size="17" fill="#147d61" font-weight="700">③ SPI 返回</text>
+<text x="683" y="340" text-anchor="middle" font-size="17" fill="#147d61" font-weight="700" class="mono">0x0C80</text>
+<rect x="801" y="419" width="233" height="56" rx="8" fill="#ffffff" stroke="#a6550f" stroke-width="1.4"/>
+<text x="918" y="443" text-anchor="middle" font-size="17" fill="#a6550f" font-weight="600">温度转换电路</text>
+<text x="918" y="464" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">独立产生测量结果</text>
+<line x1="918" y1="419" x2="918" y2="341" stroke="#a6550f" stroke-width="1.8" stroke-dasharray="4 5" marker-end="url(#arrow-a6550f)"/>
+<text x="25" y="432" text-anchor="start" font-size="20" fill="#172b4d" font-weight="700">① CPU 写入接纳 ≠ ②、③ 串行传输结束 ≠ ④ 软件取得结果</text>
+<text x="25" y="468" text-anchor="start" font-size="18" fill="#465a72" font-weight="400">温度转换可能在 ① 之前已经完成；</text>
+<text x="25" y="494" text-anchor="start" font-size="18" fill="#465a72" font-weight="400">本次串行读取取得的是寄存器当前保存的结果。</text>
+<text x="25" y="525" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">图中 FIFO / 寄存器结构为教学模型；实际控制器的状态与完成契约以器件手册为准。</text>
+</svg>

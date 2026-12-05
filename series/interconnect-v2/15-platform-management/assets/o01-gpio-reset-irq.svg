@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" role="img" aria-labelledby="title desc">
+<title id="title">GPIO 控制与状态输入</title><desc id="desc">假定电压兼容，0 V 为逻辑低、3.3 V 为逻辑高。控制器先保持 RESET_N 为低再置高；传感器独立把 INT_N 拉低，控制器收到告警并读取状态。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1000" height="610" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="25" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">两个 GPIO：一根用于控制，另一根用于通知</text>
+<text x="25" y="72" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">示意：兼容的 3.3 V 逻辑，实际有效电平取决于器件阈值。</text>
+<rect x="26" y="85" width="462" height="186" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="42" y="110" text-anchor="start" font-size="18" fill="#1664aa" font-weight="700">H 的推挽 GPIO 输出</text>
+<text x="42" y="130" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">上拉、下拉驱动择一开启</text>
+<text x="75" y="159" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600">3.3 V</text>
+<line x1="135" y1="154" x2="180" y2="154" stroke="#1664aa" stroke-width="2"/>
+<rect x="180" y="143" width="70" height="24" rx="4" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<text x="215" y="160" text-anchor="middle" font-size="12" fill="#1664aa" font-weight="600">上拉驱动</text>
+<line x1="250" y1="154" x2="272" y2="154" stroke="#1664aa" stroke-width="2"/>
+<line x1="272" y1="154" x2="272" y2="218" stroke="#1664aa" stroke-width="2"/>
+<circle cx="272" cy="185" r="4" fill="#1664aa"/>
+<line x1="272" y1="185" x2="451" y2="185" stroke="#1664aa" stroke-width="2" marker-end="url(#arrow-1664aa)"/>
+<text x="358" y="174" text-anchor="middle" font-size="15" fill="#1664aa" font-weight="600">RESET_N → NPU</text>
+<line x1="135" y1="218" x2="180" y2="218" stroke="#1664aa" stroke-width="2"/>
+<rect x="180" y="206" width="70" height="24" rx="4" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<text x="215" y="222" text-anchor="middle" font-size="12" fill="#1664aa" font-weight="600">下拉驱动</text>
+<line x1="250" y1="218" x2="272" y2="218" stroke="#1664aa" stroke-width="2"/>
+<text x="75" y="224" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600">0 V / 地</text>
+<text x="42" y="253" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">主动驱动高或低电平。</text>
+<rect x="510" y="85" width="464" height="186" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="526" y="110" text-anchor="start" font-size="18" fill="#7543a3" font-weight="700">S 的开漏 INT 输出</text>
+<text x="526" y="130" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">线路可由电阻上拉，器件只能下拉</text>
+<text x="590" y="156" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600">3.3 V</text>
+<line x1="630" y1="151" x2="686" y2="151" stroke="#7543a3" stroke-width="2"/>
+<polyline points="686,151 686,155 678,160 694,166 678,172 694,178 686,183 686,185" fill="none" stroke="#7543a3" stroke-width="2" stroke-linejoin="round"/>
+<text x="710" y="164" text-anchor="start" font-size="14" fill="#465a72" font-weight="400">上拉电阻</text>
+<line x1="686" y1="185" x2="945" y2="185" stroke="#7543a3" stroke-width="2" marker-end="url(#arrow-7543a3)"/>
+<circle cx="686" cy="185" r="4" fill="#7543a3"/>
+<text x="831" y="175" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="600">INT_N → H 输入</text>
+<line x1="686" y1="185" x2="686" y2="205" stroke="#7543a3" stroke-width="2"/>
+<rect x="660" y="205" width="52" height="24" rx="4" fill="#f2eafa" stroke="#7543a3" stroke-width="1.4"/>
+<text x="686" y="222" text-anchor="middle" font-size="12" fill="#7543a3" font-weight="600">下拉</text>
+<line x1="686" y1="229" x2="630" y2="229" stroke="#7543a3" stroke-width="2"/>
+<text x="590" y="234" text-anchor="middle" font-size="15" fill="#465a72" font-weight="600">0 V / 地</text>
+<text x="526" y="253" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">下拉关闭 → 电阻上拉；下拉开启 → 低电平。</text>
+<g transform="translate(0 200)">
+<line x1="435" y1="104" x2="435" y2="331" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="590" y1="104" x2="590" y2="331" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="755" y1="104" x2="755" y2="331" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="866" y1="104" x2="866" y2="331" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="270" y1="145" x2="946" y2="145" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 6"/>
+<line x1="270" y1="191" x2="946" y2="191" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 6"/>
+<line x1="270" y1="275" x2="946" y2="275" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 6"/>
+<line x1="270" y1="321" x2="946" y2="321" stroke="#a5b6c9" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="27" y="144" text-anchor="start" font-size="21" fill="#1664aa" font-weight="700" class="mono">RESET_N</text>
+<text x="27" y="172" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">控制器 → NPU</text>
+<text x="250" y="151" text-anchor="end" font-size="16" fill="#465a72" font-weight="400">3.3 V</text>
+<text x="250" y="197" text-anchor="end" font-size="16" fill="#465a72" font-weight="400">0 V</text>
+<polyline points="270,191 435,191 435,145 946,145" fill="none" stroke="#1664aa" stroke-width="3" stroke-linejoin="round"/>
+<text x="350" y="217" text-anchor="middle" font-size="16" fill="#1664aa" font-weight="600">保持复位</text>
+<text x="435" y="124" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="600">控制器释放复位</text>
+<text x="665" y="170" text-anchor="middle" font-size="17" fill="#465a72" font-weight="400">NPU 仍可能正在初始化</text>
+<text x="27" y="273" text-anchor="start" font-size="21" fill="#7543a3" font-weight="700" class="mono">INT_N</text>
+<text x="27" y="301" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">传感器 → 控制器</text>
+<text x="250" y="281" text-anchor="end" font-size="16" fill="#465a72" font-weight="400">3.3 V</text>
+<text x="250" y="327" text-anchor="end" font-size="16" fill="#465a72" font-weight="400">0 V</text>
+<polyline points="270,275 590,275 590,321 866,321 866,275 946,275" fill="none" stroke="#7543a3" stroke-width="3" stroke-linejoin="round"/>
+<text x="398" y="261" text-anchor="middle" font-size="16" fill="#7543a3" font-weight="600">无告警</text>
+<text x="590" y="254" text-anchor="middle" font-size="17" fill="#7543a3" font-weight="600">传感器产生告警</text>
+<circle cx="755" cy="321" r="5" fill="#a3353d"/>
+<text x="755" y="347" text-anchor="middle" font-size="17" fill="#a3353d" font-weight="600">控制器发现低电平</text>
+<text x="866" y="254" text-anchor="middle" font-size="16" fill="#7543a3" font-weight="600">告警条件解除（示意）</text>
+<line x1="270" y1="371" x2="946" y2="371" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-64748b)"/>
+<text x="955" y="377" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">时间</text>
+</g>
+</svg>
