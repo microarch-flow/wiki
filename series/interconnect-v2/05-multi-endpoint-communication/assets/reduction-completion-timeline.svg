@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="686" viewBox="0 0 980 686" role="img" aria-labelledby="title desc">
+<title id="title">四个归约块完成与结果包跨链路交付</title><desc id="desc">R2 的四个块故意以稀疏的固定顺序接收贡献。每块 k 在 E(1+6k)、E(3+6k)、E(5+6k) 接纳 T7、T2、T6 的输入，并于下一沿分别提交更新。四块完成 E6、E12、E18、E24。E24 全部归约结果就绪。无额外流水延迟且每条有向链路能连续接受一个 Flit 时，结果包 H、B0、B1、B2、T 分别在 E25 至 E29 交给 R1，在 E26 至 E30 交给 R0，在 E27 至 E31 交给 T0，假设本例 E31 可见，源缓冲区释放条件没有由该时序确定。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}.medium{font-size:20px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker>
+<marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+<marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="666" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="45" class="title" text-anchor="middle">块完成、结果包发出、目的端数据可用是不同事件</text>
+<text x="490" y="76" class="note" text-anchor="middle">只为复算：依次接纳 T7、T2、T6；每份贡献下一沿提交，本例未重叠各块计算</text>
+<text x="34" y="115" class="label" text-anchor="start">① R2 的接纳 → 累加更新</text>
+<text x="87.0" y="150" class="medium" text-anchor="middle">数据块</text>
+<text x="233.0" y="150" class="medium" text-anchor="middle">T7</text>
+<text x="419.0" y="150" class="medium" text-anchor="middle">T2</text>
+<text x="605.0" y="150" class="medium" text-anchor="middle">T6</text>
+<text x="822.0" y="150" class="medium" text-anchor="middle">本块归约就绪</text>
+<rect x="34" y="165" width="912" height="33" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="87.0" y="188" class="small" text-anchor="middle">块0</text>
+<text x="233.0" y="188" class="small" text-anchor="middle">E1 → E2</text>
+<text x="419.0" y="188" class="small" text-anchor="middle">E3 → E4</text>
+<text x="605.0" y="188" class="small" text-anchor="middle">E5 → E6</text>
+<text x="822.0" y="188" class="small green" text-anchor="middle">E6</text>
+<rect x="34" y="204" width="912" height="33" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="87.0" y="227" class="small" text-anchor="middle">块1</text>
+<text x="233.0" y="227" class="small" text-anchor="middle">E7 → E8</text>
+<text x="419.0" y="227" class="small" text-anchor="middle">E9 → E10</text>
+<text x="605.0" y="227" class="small" text-anchor="middle">E11 → E12</text>
+<text x="822.0" y="227" class="small green" text-anchor="middle">E12</text>
+<rect x="34" y="243" width="912" height="33" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="87.0" y="266" class="small" text-anchor="middle">块2</text>
+<text x="233.0" y="266" class="small" text-anchor="middle">E13 → E14</text>
+<text x="419.0" y="266" class="small" text-anchor="middle">E15 → E16</text>
+<text x="605.0" y="266" class="small" text-anchor="middle">E17 → E18</text>
+<text x="822.0" y="266" class="small green" text-anchor="middle">E18</text>
+<rect x="34" y="282" width="912" height="33" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.2"/>
+<text x="87.0" y="305" class="small" text-anchor="middle">块3</text>
+<text x="233.0" y="305" class="small" text-anchor="middle">E19 → E20</text>
+<text x="419.0" y="305" class="small" text-anchor="middle">E21 → E22</text>
+<text x="605.0" y="305" class="small" text-anchor="middle">E23 → E24</text>
+<text x="822.0" y="305" class="small green" text-anchor="middle">E24</text>
+<text x="490" y="345" class="medium green" text-anchor="middle">E24 沿后四块齐全，R2 可以组织并发送含 64 B 结果的包。</text>
+<path d="M32 364 L948 364" stroke="#cbd5e1" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<text x="34" y="397" class="label" text-anchor="start">② 每条链路的实际交付沿（直接交接模型）</text>
+<text x="300" y="429" class="small gray" text-anchor="middle">E25</text>
+<path d="M300 442 L300 568" stroke="#d6e0ea" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="395" y="429" class="small gray" text-anchor="middle">E26</text>
+<path d="M395 442 L395 568" stroke="#d6e0ea" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="490" y="429" class="small gray" text-anchor="middle">E27</text>
+<path d="M490 442 L490 568" stroke="#d6e0ea" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="585" y="429" class="small gray" text-anchor="middle">E28</text>
+<path d="M585 442 L585 568" stroke="#d6e0ea" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="680" y="429" class="small gray" text-anchor="middle">E29</text>
+<path d="M680 442 L680 568" stroke="#d6e0ea" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="775" y="429" class="small gray" text-anchor="middle">E30</text>
+<path d="M775 442 L775 568" stroke="#d6e0ea" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="870" y="429" class="small gray" text-anchor="middle">E31</text>
+<path d="M870 442 L870 568" stroke="#d6e0ea" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="38" y="470" class="medium" text-anchor="start">R2 → R1</text>
+<rect x="259" y="448" width="82" height="33" rx="5" fill="#eef3f8" stroke="#a7b8c7" stroke-width="1.3"/>
+<text x="300" y="471" class="medium gray" text-anchor="middle">H</text>
+<rect x="354" y="448" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="395" y="471" class="medium blue" text-anchor="middle">B0</text>
+<rect x="449" y="448" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="490" y="471" class="medium blue" text-anchor="middle">B1</text>
+<rect x="544" y="448" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="585" y="471" class="medium blue" text-anchor="middle">B2</text>
+<rect x="639" y="448" width="82" height="33" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.3"/>
+<text x="680" y="471" class="medium green" text-anchor="middle">T</text>
+<text x="38" y="512" class="medium" text-anchor="start">R1 → R0</text>
+<rect x="354" y="490" width="82" height="33" rx="5" fill="#eef3f8" stroke="#a7b8c7" stroke-width="1.3"/>
+<text x="395" y="513" class="medium gray" text-anchor="middle">H</text>
+<rect x="449" y="490" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="490" y="513" class="medium blue" text-anchor="middle">B0</text>
+<rect x="544" y="490" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="585" y="513" class="medium blue" text-anchor="middle">B1</text>
+<rect x="639" y="490" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="680" y="513" class="medium blue" text-anchor="middle">B2</text>
+<rect x="734" y="490" width="82" height="33" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.3"/>
+<text x="775" y="513" class="medium green" text-anchor="middle">T</text>
+<text x="38" y="554" class="medium" text-anchor="start">R0 → T0</text>
+<rect x="449" y="532" width="82" height="33" rx="5" fill="#eef3f8" stroke="#a7b8c7" stroke-width="1.3"/>
+<text x="490" y="555" class="medium gray" text-anchor="middle">H</text>
+<rect x="544" y="532" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="585" y="555" class="medium blue" text-anchor="middle">B0</text>
+<rect x="639" y="532" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="680" y="555" class="medium blue" text-anchor="middle">B1</text>
+<rect x="734" y="532" width="82" height="33" rx="5" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.3"/>
+<text x="775" y="555" class="medium blue" text-anchor="middle">B2</text>
+<rect x="829" y="532" width="82" height="33" rx="5" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.3"/>
+<text x="870" y="555" class="medium green" text-anchor="middle">T</text>
+<rect x="34" y="586" width="431" height="62" rx="8" fill="#ffffff" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="249.5" y="612" class="medium green" text-anchor="middle">E24：R2 整份结果已归约</text>
+<text x="249.5" y="634" class="small gray" text-anchor="middle">E25 起才有结果包链路交付</text>
+<rect x="487" y="586" width="459" height="62" rx="8" fill="#ffffff" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="716.5" y="612" class="medium green" text-anchor="middle">E31：T0 接纳最后一个 Flit</text>
+<text x="716.5" y="634" class="small gray" text-anchor="middle">本例假设此沿后整份结果已可见</text>
+<text x="490" y="669" class="tiny gray" text-anchor="middle">假设各链路持续接纳 1 Flit/周期；T 携带最后一块数据，不从此图推断源缓冲释放时刻。</text>
+</svg>
