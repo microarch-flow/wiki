@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="607" viewBox="0 0 920 607" role="img" aria-labelledby="title desc">
+  <title id="title">相同组的数据，不一定在相同时刻到达</title>
+  <desc id="desc">独立两条NRZ串行lane示例，各5 GBd，200ps每UI，不计标记开销，原始单向合计10Gb/s。发送端按零基序号k的偶奇分配，W0前8位10110010，lane0=1101，lane1=0100，同组标记结束时间分别0和400ps。lane0各组0至3的数据位采样或交付时刻200、400、600、800ps；lane1为600、800、1000、1200ps。t=600ps时lane0组2与lane1组0同时到达，不能错误配对；缓存先到数据按已识别组序，lane0组0与lane1组0合并10，后续11、00、10。标记是可识别的辅助结构而非单一裸比特，不画持续时间，不规定FIFO实现或实际协议。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="587" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">相同组的数据，不一定在相同时刻到达</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立例：2 条 NRZ lane，各 5 GBd（UI=200 ps）；不计标记，原始合计 10 Gb/s</text>
+  <text x="40" y="113" class="heading" text-anchor="start" style="">W0 前 8 位：10110010，按零基序号 k 的偶 / 奇分配</text>
+  <text x="40" y="145" class="label" text-anchor="start" style="fill:#0b795c;">lane 0：1101（偶数 k）</text>
+  <text x="530" y="145" class="label" text-anchor="start" style="fill:#145b9c;">lane 1：0100（奇数 k）</text>
+  <path d="M207 169L207 350" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="207" y="165" class="small" text-anchor="middle" style="">0</text>
+  <path d="M310 169L310 350" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="310" y="165" class="small" text-anchor="middle" style="">200</text>
+  <path d="M413 169L413 350" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="413" y="165" class="small" text-anchor="middle" style="">400</text>
+  <path d="M516 169L516 350" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="516" y="165" class="small" text-anchor="middle" style="">600</text>
+  <path d="M619 169L619 350" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="619" y="165" class="small" text-anchor="middle" style="">800</text>
+  <path d="M722 169L722 350" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="722" y="165" class="small" text-anchor="middle" style="">1000</text>
+  <path d="M825 169L825 350" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="825" y="165" class="small" text-anchor="middle" style="">1200 ps</text>
+  <text x="40" y="229" class="label" text-anchor="start" style="fill:#0b795c;">lane 0</text>
+  <path d="M194 225L843 225" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <rect x="144" y="173" width="126" height="30" rx="5" fill="#fbf0e0" stroke="#a9bed0"/>
+  <text x="207" y="193" class="tiny" text-anchor="middle" style="fill:#a05b10;">标记结束</text>
+  <path d="M207 203L207 220" stroke="#a05b10" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <circle cx="207" cy="225" r="5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <rect x="277" y="202" width="66" height="47" rx="6" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="310" y="221" class="tiny" text-anchor="middle" style="fill:#0b795c;">组0</text>
+  <text x="310" y="242" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="380" y="202" width="66" height="47" rx="6" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="413" y="221" class="tiny" text-anchor="middle" style="fill:#0b795c;">组1</text>
+  <text x="413" y="242" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="483" y="202" width="66" height="47" rx="6" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="516" y="221" class="tiny" text-anchor="middle" style="fill:#0b795c;">组2</text>
+  <text x="516" y="242" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="586" y="202" width="66" height="47" rx="6" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="619" y="221" class="tiny" text-anchor="middle" style="fill:#0b795c;">组3</text>
+  <text x="619" y="242" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="40" y="332" class="label" text-anchor="start" style="fill:#145b9c;">lane 1</text>
+  <path d="M194 328L843 328" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <rect x="350" y="276" width="126" height="30" rx="5" fill="#fbf0e0" stroke="#a9bed0"/>
+  <text x="413" y="296" class="tiny" text-anchor="middle" style="fill:#a05b10;">标记结束</text>
+  <path d="M413 306L413 323" stroke="#a05b10" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <circle cx="413" cy="328" r="5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <rect x="483" y="305" width="66" height="47" rx="6" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="516" y="324" class="tiny" text-anchor="middle" style="fill:#145b9c;">组0</text>
+  <text x="516" y="345" class="label mono" text-anchor="middle" style="fill:#145b9c;">0</text>
+  <rect x="586" y="305" width="66" height="47" rx="6" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="619" y="324" class="tiny" text-anchor="middle" style="fill:#145b9c;">组1</text>
+  <text x="619" y="345" class="label mono" text-anchor="middle" style="fill:#145b9c;">1</text>
+  <rect x="689" y="305" width="66" height="47" rx="6" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="722" y="324" class="tiny" text-anchor="middle" style="fill:#145b9c;">组2</text>
+  <text x="722" y="345" class="label mono" text-anchor="middle" style="fill:#145b9c;">0</text>
+  <rect x="792" y="305" width="66" height="47" rx="6" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="825" y="324" class="tiny" text-anchor="middle" style="fill:#145b9c;">组3</text>
+  <text x="825" y="345" class="label mono" text-anchor="middle" style="fill:#145b9c;">0</text>
+  <path d="M516 248L516 305" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="4 3"/>
+  <text x="523" y="281" class="small" text-anchor="start" style="fill:#a05b10;">同到达 ≠ 同组</text>
+  <path d="M33 373L886 373" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="404" class="heading" text-anchor="start" style="">缓存先到的数据，按已识别的组编号合并</text>
+  <text x="40" y="447" class="small" text-anchor="start" style="fill:#0b795c;">lane 0（缓存）</text>
+  <text x="40" y="480" class="small" text-anchor="start" style="fill:#145b9c;">lane 1（后到）</text>
+  <text x="40" y="520" class="label" text-anchor="start" style="">输出组（偶,奇）</text>
+  <text x="286" y="428" class="small" text-anchor="middle" style="">组0</text>
+  <rect x="253" y="432" width="66" height="24" rx="3" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="286" y="450" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="253" y="463" width="66" height="24" rx="3" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="286" y="481" class="small mono" text-anchor="middle" style="fill:#145b9c;">0</text>
+  <rect x="237" y="495" width="98" height="33" rx="6" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="286" y="518" class="label mono" text-anchor="middle" style="">10</text>
+  <text x="450" y="428" class="small" text-anchor="middle" style="">组1</text>
+  <rect x="417" y="432" width="66" height="24" rx="3" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="450" y="450" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="417" y="463" width="66" height="24" rx="3" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="450" y="481" class="small mono" text-anchor="middle" style="fill:#145b9c;">1</text>
+  <rect x="401" y="495" width="98" height="33" rx="6" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="450" y="518" class="label mono" text-anchor="middle" style="">11</text>
+  <text x="614" y="428" class="small" text-anchor="middle" style="">组2</text>
+  <rect x="581" y="432" width="66" height="24" rx="3" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="614" y="450" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="581" y="463" width="66" height="24" rx="3" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="614" y="481" class="small mono" text-anchor="middle" style="fill:#145b9c;">0</text>
+  <rect x="565" y="495" width="98" height="33" rx="6" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="614" y="518" class="label mono" text-anchor="middle" style="">00</text>
+  <text x="778" y="428" class="small" text-anchor="middle" style="">组3</text>
+  <rect x="745" y="432" width="66" height="24" rx="3" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="778" y="450" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="745" y="463" width="66" height="24" rx="3" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="778" y="481" class="small mono" text-anchor="middle" style="fill:#145b9c;">0</text>
+  <rect x="729" y="495" width="98" height="33" rx="6" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="778" y="518" class="label mono" text-anchor="middle" style="">10</text>
+  <text x="460" y="555" class="detail" text-anchor="middle" style="">示例在 600 / 800 / 1000 / 1200 ps 分别收齐组 0 / 1 / 2 / 3</text>
+  <text x="460" y="585" class="small" text-anchor="middle" style="">标记用于识别对齐位置，图只标记其结束时刻；未画标记持续时间或实际缓存深度</text>
+  </svg>

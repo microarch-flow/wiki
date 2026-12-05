@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="629" viewBox="0 0 920 629" role="img" aria-labelledby="title desc">
+  <title id="title">以经典 10GBASE-R 为例，PHY 内还有不同的功能子层</title>
+  <desc id="desc">经典IEEE 802.3 10GBASE-R Ethernet功能分层例，从MAC和RS经XGMII进入PCS，PCS负责64b/66b编码解码、扰码解扰和接收块同步；PMA负责物理媒介接入相关的位序列映射、串并转换及时钟相关功能；PMD负责与特定物理媒介相关的收发，例如对应具体光、电实现；再经MDI连接物理媒介。图为规范参考模型的功能分层示意，不表示一定对应不同芯片、不泛化所有协议。接收块对齐恢复PHY数据组织，与MAC帧的语义边界不同。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="609" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">以经典 10GBASE-R 为例，PHY 内还有不同的功能子层</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">功能参考模型：展示一种 Ethernet PHY 的职责划分，不规定芯片内部实现</text>
+  <rect x="56" y="101" width="570" height="62" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="70" y="127" class="label" text-anchor="start" style="fill:#627d98;">MAC / RS</text>
+  <text x="70" y="150" class="small" text-anchor="start" style="fill:#627d98;">MAC 帧语义；协调子层将 MAC 与接口相接</text>
+  <path d="M341.0 163L341.0 183" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="353.0" y="179" class="small" text-anchor="start" style="fill:#627d98;">XGMII（参考接口）</text>
+  <rect x="56" y="184" width="570" height="62" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="70" y="210" class="label" text-anchor="start" style="fill:#0b795c;">PCS · Physical Coding Sublayer</text>
+  <text x="70" y="233" class="small" text-anchor="start" style="fill:#0b795c;">64b/66b 编解码、加扰 / 解扰、接收块同步</text>
+  <path d="M341.0 246L341.0 267" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <rect x="56" y="268" width="570" height="62" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="70" y="294" class="label" text-anchor="start" style="fill:#145b9c;">PMA · Physical Medium Attachment</text>
+  <text x="70" y="317" class="small" text-anchor="start" style="fill:#145b9c;">位序列映射、串并及相关时钟功能</text>
+  <path d="M341.0 330L341.0 351" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <rect x="56" y="352" width="570" height="62" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="70" y="378" class="label" text-anchor="start" style="fill:#145b9c;">PMD · Physical Medium Dependent</text>
+  <text x="70" y="401" class="small" text-anchor="start" style="fill:#145b9c;">依指定物理媒介的收发功能</text>
+  <path d="M341.0 414L341.0 436" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="353.0" y="430" class="small" text-anchor="start" style="">MDI · 介质接口</text>
+  <rect x="56" y="437" width="570" height="62" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="70" y="463" class="label" text-anchor="start" style="fill:#627d98;">物理媒介</text>
+  <text x="70" y="486" class="small" text-anchor="start" style="fill:#627d98;">指定的光纤、电通道等，取决于具体 PHY</text>
+  <path d="M640 184H651V414H640" stroke="#6b3d9b" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+  <rect x="668" y="205" width="215" height="187" rx="10" fill="#f0eaf7" stroke="#cbd5e1"/>
+  <text x="775.5" y="236" class="heading" text-anchor="middle" style="fill:#6b3d9b;">PHY 功能子层</text>
+  <text x="775.5" y="268" class="small" text-anchor="middle" style="fill:#6b3d9b;">PCS / PMA / PMD</text>
+  <text x="775.5" y="299" class="small" text-anchor="middle" style="fill:#6b3d9b;">概念上划分职责</text>
+  <text x="775.5" y="327" class="small" text-anchor="middle" style="fill:#6b3d9b;">并不表示三个</text>
+  <text x="775.5" y="352" class="small" text-anchor="middle" style="fill:#6b3d9b;">独立器件或芯片</text>
+  <path d="M33 520L886 520" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="460" y="549" class="detail" text-anchor="middle" style="">PCS 块同步使 PHY 知道编码块的位置，不等于识别完成了某个 MAC 帧</text>
+  <text x="460" y="584" class="small" text-anchor="middle" style="">此图使用经典 10GBASE-R 的术语；其他标准中的 PHY 结构、层名和功能边界可能不同</text>
+  </svg>
