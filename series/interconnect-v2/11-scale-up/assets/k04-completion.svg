@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="836" viewBox="0 0 1020 836" role="img" aria-labelledby="title desc">
+<title id="title">部分和、块完成、rank完成与组完成的依赖区别</title><desc id="desc">C0 在 ReduceScatter 中由 B 产生贡献，C 接收可见并本地归约得 BC、D 同理得 BCD，A 合入本地贡献得 ABCD。AllGather 将最终块从A复制给B C D。各rank自己的消费者须满足所需的C0至C3结果全可见和本地任务依赖。组完成取决于整组契约，不能从局部块或rank完成直接推断。B输入何时回收需最后使用与协议资源生命周期。箭头不是全局Barrier，也不是实际时间。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="820" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">一个块完成、一个 rank 完成和整个通信组完成，不是同一件事</text>
+<text x="510" y="74" text-anchor="middle" class="small muted">沿 C0 观察依赖推进；只表示教学中的逻辑必要顺序，不代表实测时序</text>
+<rect x="25" y="92" width="970" height="213" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="123" text-anchor="start" class="heading">ReduceScatter：每次去往后继的是新的部分和</text>
+<rect x="45" y="155" width="205" height="72" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="147.5" y="180" text-anchor="middle" class="label blue">B 的 C0</text>
+<text x="147.5" y="205" text-anchor="middle" class="small">B</text>
+<path d="M250 191H287" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="287" y="155" width="205" height="72" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="389.5" y="180" text-anchor="middle" class="label blue">C 的 C0</text>
+<text x="389.5" y="205" text-anchor="middle" class="small">B+C</text>
+<path d="M492 191H529" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="529" y="155" width="205" height="72" rx="8" fill="#e9f3fa" stroke="#9ebcda"/>
+<text x="631.5" y="180" text-anchor="middle" class="label blue">D 的 C0</text>
+<text x="631.5" y="205" text-anchor="middle" class="small">B+C+D</text>
+<path d="M734 191H771" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="771" y="155" width="205" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="873.5" y="180" text-anchor="middle" class="label green">A 的 C0</text>
+<text x="873.5" y="205" text-anchor="middle" class="small">A+B+C+D</text>
+<text x="510" y="259" text-anchor="middle" class="small muted">C、D、A：接收数据 → 满足可见性要求 → 合入本地贡献 → 才可发下一段或交付结果</text>
+<text x="510" y="282" text-anchor="middle" class="small green">贡献集合 B → BC → BCD → ABCD；A 得到已归约的 C0</text>
+<rect x="25" y="323" width="970" height="156" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="354" text-anchor="start" class="heading">AllGather：已归约的 C0 沿环复制</text>
+<rect x="45" y="375" width="205" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="147.5" y="400" text-anchor="middle" class="label green">A 的 C0</text>
+<text x="147.5" y="425" text-anchor="middle" class="small">ABCD</text>
+<path d="M250 411H287" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="287" y="375" width="205" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="389.5" y="400" text-anchor="middle" class="label green">B 的 C0</text>
+<text x="389.5" y="425" text-anchor="middle" class="small">ABCD</text>
+<path d="M492 411H529" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="529" y="375" width="205" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="631.5" y="400" text-anchor="middle" class="label green">C 的 C0</text>
+<text x="631.5" y="425" text-anchor="middle" class="small">ABCD</text>
+<path d="M734 411H771" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="771" y="375" width="205" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="873.5" y="400" text-anchor="middle" class="label green">D 的 C0</text>
+<text x="873.5" y="425" text-anchor="middle" class="small">ABCD</text>
+<text x="510" y="464" text-anchor="middle" class="small muted">只转发最终块，不再次进行归约</text>
+<rect x="25" y="497" width="970" height="176" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="528" text-anchor="start" class="heading">本地执行推进：每个 rank 独立判断自身依赖和资源状态</text>
+<rect x="45" y="548" width="205" height="84" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="147.5" y="573" text-anchor="middle" class="label ">A 的消费者</text>
+<text x="147.5" y="598" text-anchor="middle" class="small">C0…C3 全部可用</text>
+<text x="147.5" y="622" text-anchor="middle" class="small">本地依赖解除</text>
+<rect x="287" y="548" width="205" height="84" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="389.5" y="573" text-anchor="middle" class="label ">B 的消费者</text>
+<text x="389.5" y="598" text-anchor="middle" class="small">C0…C3 全部可用</text>
+<text x="389.5" y="622" text-anchor="middle" class="small">本地依赖解除</text>
+<rect x="529" y="548" width="205" height="84" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="631.5" y="573" text-anchor="middle" class="label ">C 的消费者</text>
+<text x="631.5" y="598" text-anchor="middle" class="small">C0…C3 全部可用</text>
+<text x="631.5" y="622" text-anchor="middle" class="small">本地依赖解除</text>
+<rect x="771" y="548" width="205" height="84" rx="8" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="873.5" y="573" text-anchor="middle" class="label ">D 的消费者</text>
+<text x="873.5" y="598" text-anchor="middle" class="small">C0…C3 全部可用</text>
+<text x="873.5" y="622" text-anchor="middle" class="small">本地依赖解除</text>
+<text x="510" y="657" text-anchor="middle" class="small muted">某一 rank 的消费者就绪，不能据此宣称应用定义的整组完成。</text>
+<rect x="25" y="691" width="970" height="94" rx="10" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="510" y="721" text-anchor="middle" class="label amber">B 的输入缓冲区是否可回收：看最后一次使用与适用的事务／协议资源生命周期。</text>
+<text x="510" y="751" text-anchor="middle" class="small amber">组完成需要满足整组约定；这些局部箭头不能替代全局 Barrier。</text>
+<text x="510" y="813" text-anchor="middle" class="tiny muted">本图只描述依赖，不进行时延估计；前述纯载荷模型的每链路方向 50 GB/s 假设不变。</text>
+
+</svg>

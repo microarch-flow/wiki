@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="687" viewBox="0 0 1020 687" role="img" aria-labelledby="title desc">
+<title id="title">非均匀与均匀 All-to-All 的流量对照</title><desc id="desc">EP 源行目的列 KiB 矩阵 A=[1,2,1,0], B=[1,1,0,2], C=[0,2,1,1], D=[0,3,0,1]。本地对角总量4KiB。各源远端发送3KiB，远端接收分别1,7,1,3KiB，热点B的7KiB方向纯载荷服务时间下界143.36ns。两叶SL(A,B)SR(C,D)跨左到右3KiB反方向5KiB，端点接入24加跨叶8，总32KiB·hop。均匀对照非对角各1KiB，每源/目的远端各3KiB，跨叶各4KiB，同为12KiB远端业务载荷、32KiB·hop。每方向50GB/s。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="671" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">EP All-to-All：发送量相同，也可能产生接收热点</text>
+<text x="510" y="73" text-anchor="middle" class="small muted">每源 rank 远端发送 3 KiB；行是源、列是目的；矩阵元素与链路标注单位均为 KiB</text>
+<rect x="25" y="92" width="610" height="407" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="655" y="92" width="340" height="407" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="124" text-anchor="start" class="heading">非均匀分配矩阵</text>
+<text x="675" y="124" text-anchor="start" class="heading">同一单级物理星</text>
+<text x="156.0" y="168" text-anchor="middle" class="label">A</text>
+<text x="236.0" y="168" text-anchor="middle" class="label">B</text>
+<text x="316.0" y="168" text-anchor="middle" class="label">C</text>
+<text x="396.0" y="168" text-anchor="middle" class="label">D</text>
+<text x="72" y="168" text-anchor="middle" class="small muted">源</text>
+<text x="531" y="168" text-anchor="middle" class="label blue">远端发送</text>
+<text x="72" y="222" text-anchor="middle" class="label">A</text>
+<rect x="116" y="187" width="76" height="52" rx="5" fill="#e2e8f0" stroke="#cbd5e1"/>
+<text x="154.0" y="222" text-anchor="middle" class="title muted">1</text>
+<rect x="196" y="187" width="76" height="52" rx="5" fill="#fff0cd" stroke="#e1c78a"/>
+<text x="234.0" y="222" text-anchor="middle" class="title amber">2</text>
+<rect x="276" y="187" width="76" height="52" rx="5" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="314.0" y="222" text-anchor="middle" class="title green">1</text>
+<rect x="356" y="187" width="76" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="394.0" y="222" text-anchor="middle" class="title muted">0</text>
+<text x="531" y="222" text-anchor="middle" class="label blue">3</text>
+<text x="72" y="278" text-anchor="middle" class="label">B</text>
+<rect x="116" y="243" width="76" height="52" rx="5" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="154.0" y="278" text-anchor="middle" class="title green">1</text>
+<rect x="196" y="243" width="76" height="52" rx="5" fill="#e2e8f0" stroke="#cbd5e1"/>
+<text x="234.0" y="278" text-anchor="middle" class="title muted">1</text>
+<rect x="276" y="243" width="76" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="314.0" y="278" text-anchor="middle" class="title muted">0</text>
+<rect x="356" y="243" width="76" height="52" rx="5" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="394.0" y="278" text-anchor="middle" class="title green">2</text>
+<text x="531" y="278" text-anchor="middle" class="label blue">3</text>
+<text x="72" y="334" text-anchor="middle" class="label">C</text>
+<rect x="116" y="299" width="76" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="154.0" y="334" text-anchor="middle" class="title muted">0</text>
+<rect x="196" y="299" width="76" height="52" rx="5" fill="#fff0cd" stroke="#e1c78a"/>
+<text x="234.0" y="334" text-anchor="middle" class="title amber">2</text>
+<rect x="276" y="299" width="76" height="52" rx="5" fill="#e2e8f0" stroke="#cbd5e1"/>
+<text x="314.0" y="334" text-anchor="middle" class="title muted">1</text>
+<rect x="356" y="299" width="76" height="52" rx="5" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="394.0" y="334" text-anchor="middle" class="title green">1</text>
+<text x="531" y="334" text-anchor="middle" class="label blue">3</text>
+<text x="72" y="390" text-anchor="middle" class="label">D</text>
+<rect x="116" y="355" width="76" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="154.0" y="390" text-anchor="middle" class="title muted">0</text>
+<rect x="196" y="355" width="76" height="52" rx="5" fill="#fff0cd" stroke="#e1c78a"/>
+<text x="234.0" y="390" text-anchor="middle" class="title amber">3</text>
+<rect x="276" y="355" width="76" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="314.0" y="390" text-anchor="middle" class="title muted">0</text>
+<rect x="356" y="355" width="76" height="52" rx="5" fill="#e2e8f0" stroke="#cbd5e1"/>
+<text x="394.0" y="390" text-anchor="middle" class="title muted">1</text>
+<text x="531" y="390" text-anchor="middle" class="label blue">3</text>
+<text x="70" y="446" text-anchor="middle" class="small muted">远端接收</text>
+<text x="154.0" y="446" text-anchor="middle" class="label green">1</text>
+<text x="234.0" y="446" text-anchor="middle" class="title amber">7</text>
+<text x="314.0" y="446" text-anchor="middle" class="label green">1</text>
+<text x="394.0" y="446" text-anchor="middle" class="label green">3</text>
+<text x="315" y="476" text-anchor="middle" class="small muted">灰色对角仅本地使用：4 KiB，不经过物理网络</text>
+<path d="M710 201L825 297" stroke="#0b795c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="677.0" y="178.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="710" y="208" text-anchor="middle" class="label green">A</text>
+<text x="710" y="248" text-anchor="middle" class="small green">3 / 1</text>
+<path d="M940 201L825 297" stroke="#a45f0a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="907.0" y="178.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="940" y="208" text-anchor="middle" class="label green">B</text>
+<text x="940" y="248" text-anchor="middle" class="label amber">3 / 7</text>
+<path d="M940 392L825 297" stroke="#0b795c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="907.0" y="369.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="940" y="399" text-anchor="middle" class="label green">C</text>
+<text x="940" y="356" text-anchor="middle" class="small green">3 / 1</text>
+<path d="M710 392L825 297" stroke="#0b795c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="677.0" y="369.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="710" y="399" text-anchor="middle" class="label green">D</text>
+<text x="710" y="356" text-anchor="middle" class="small green">3 / 3</text>
+<rect x="792.0" y="274.0" width="66" height="46" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+<text x="825" y="304" text-anchor="middle" class="label">S</text>
+<text x="825" y="155" text-anchor="middle" class="small muted">标注 = 发往 S / 从 S 接收</text>
+<text x="825" y="448" text-anchor="middle" class="label amber">热点 B：接收 7 KiB</text>
+<text x="825" y="476" text-anchor="middle" class="small amber">方向下界 143.36 ns</text>
+<rect x="25" y="517" width="470" height="116" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="525" y="517" width="470" height="116" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="545" text-anchor="start" class="heading">非均匀：两叶 SL(A,B)、SR(C,D)</text>
+<text x="45" y="576" text-anchor="start" class="label amber">左 → 右：3 KiB；右 → 左：5 KiB</text>
+<text x="45" y="605" text-anchor="start" class="small">两叶物理网络总量 32 KiB·hop</text>
+<text x="545" y="545" text-anchor="start" class="heading">均匀对照：所有非对角均为 1 KiB</text>
+<text x="545" y="576" text-anchor="start" class="small green">每 rank 发／收都 3 KiB，跨叶各 4 KiB</text>
+<text x="545" y="605" text-anchor="start" class="small">两叶物理网络总量仍为 32 KiB·hop</text>
+<text x="510" y="663" text-anchor="middle" class="small muted">两种远端总载荷均 12 KiB；每方向 50 GB/s；仅比较纯载荷，不计其他开销与依赖。</text>
+
+</svg>

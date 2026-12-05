@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="610" viewBox="0 0 1020 610" role="img" aria-labelledby="title desc">
+<title id="title">逻辑环映射到直连环和交换式星形物理网络</title><desc id="desc">各逻辑边总计6KiB，直连物理环顺向方向各6KiB反向0，24KiB·hop；交换星形四条spoke每方向6KiB，48KiB·hop。每方向物理带宽假设50GB/s，两组瓶颈方向6KiB占线下界122.88ns。仅计载荷。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="594" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">相同的逻辑环，物理路径可能不同</text>
+<text x="510" y="73" text-anchor="middle" class="small muted">每条逻辑边：ReduceScatter 3 KiB + AllGather 3 KiB = 6 KiB</text>
+<rect x="25" y="92" width="470" height="400" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="525" y="92" width="470" height="400" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="124" text-anchor="start" class="heading">物理环直连</text>
+<text x="545" y="124" text-anchor="start" class="heading">单级交换式星形网络</text>
+<path d="M138 183H380" stroke="#0b795c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M415 206V323" stroke="#0b795c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M382 348H140" stroke="#0b795c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M105 325V208" stroke="#0b795c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="72.0" y="160.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="105" y="190" text-anchor="middle" class="label green">A</text>
+<rect x="382.0" y="160.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="415" y="190" text-anchor="middle" class="label green">B</text>
+<rect x="382.0" y="325.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="415" y="355" text-anchor="middle" class="label green">C</text>
+<rect x="72.0" y="325.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="105" y="355" text-anchor="middle" class="label green">D</text>
+<text x="260" y="173" text-anchor="middle" class="label green">6 KiB</text>
+<text x="367" y="270" text-anchor="middle" class="label green">6 KiB</text>
+<text x="260" y="338" text-anchor="middle" class="label green">6 KiB</text>
+<text x="152" y="270" text-anchor="middle" class="label green">6 KiB</text>
+<text x="260" y="251" text-anchor="middle" class="small">顺时针每边 6 KiB</text>
+<text x="260" y="281" text-anchor="middle" class="small muted">反向为 0</text>
+<text x="260" y="388" text-anchor="middle" class="small">4 条有向边 × 6 KiB</text>
+<text x="260" y="416" text-anchor="middle" class="heading green">= 24 KiB·hop</text>
+<text x="260" y="459" text-anchor="middle" class="small">最大方向载荷：6 KiB</text>
+<path d="M605 183L760 266" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M915 183L760 266" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M915 348L760 266" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M605 348L760 266" stroke="#0b795c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="572.0" y="160.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="605" y="190" text-anchor="middle" class="label green">A</text>
+<rect x="882.0" y="160.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="915" y="190" text-anchor="middle" class="label green">B</text>
+<rect x="882.0" y="325.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="915" y="355" text-anchor="middle" class="label green">C</text>
+<rect x="572.0" y="325.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="605" y="355" text-anchor="middle" class="label green">D</text>
+<rect x="727.0" y="243.0" width="66" height="46" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+<text x="760" y="273" text-anchor="middle" class="label">S</text>
+<text x="760" y="162" text-anchor="middle" class="small">每条加速器—S 链路</text>
+<text x="760" y="191" text-anchor="middle" class="small green">两个方向均各 6 KiB</text>
+<text x="760" y="388" text-anchor="middle" class="small">4 条双向链路 × 2 × 6 KiB</text>
+<text x="760" y="416" text-anchor="middle" class="heading green">= 48 KiB·hop</text>
+<text x="760" y="459" text-anchor="middle" class="small">最大方向载荷：6 KiB</text>
+<rect x="25" y="511" width="970" height="74" rx="10" fill="#fff8e7" stroke="#e1c78a"/>
+<text x="510" y="541" text-anchor="middle" class="label amber">两种路径的最大方向载荷均为 6 KiB：6 × 1024 B ÷ 50 GB/s = 122.88 ns</text>
+<text x="510" y="566" text-anchor="middle" class="small amber">这是该方向仅传输载荷的服务时间下界，不是任务的实际完成时间。</text>
+
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="670" viewBox="0 0 1020 670" role="img" aria-labelledby="title desc">
+<title id="title">普通树形归约与理想交换节点内归约对照</title><desc id="desc">普通星S上逻辑树B→A,D→C,C→A归约，各边4KiB，分发反向。A与C每方向8KiB、B与D每方向4KiB，总48KiB·hop，最大方向8KiB/50GB/s=163.84ns。理想S内归约与多播各rank上下方向各4KiB，总32KiB·hop，最大方向4KiB/50GB/s=81.92ns。均教学纯载荷比较，不表示真实交换ASIC内部或性能实测。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="654" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">树形归约：由端点处理，还是由交换节点处理？</text>
+<text x="510" y="73" text-anchor="middle" class="small muted">每 rank 4 KiB 输入；教学模型，每物理链路方向 50 GB/s；不计协议与计算开销</text>
+<rect x="25" y="92" width="470" height="500" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<rect x="525" y="92" width="470" height="500" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="125" text-anchor="start" class="heading">普通交换：端点完成归约与分发</text>
+<text x="545" y="125" text-anchor="start" class="heading">理想网内归约 + 多播</text>
+<path d="M148 222L227 185" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M372 222L293 185" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M405 283L405 259" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="227.0" y="143.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="260" y="173" text-anchor="middle" class="label green">A</text>
+<rect x="82.0" y="212.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="115" y="242" text-anchor="middle" class="label green">B</text>
+<rect x="372.0" y="212.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="405" y="242" text-anchor="middle" class="label green">C</text>
+<rect x="372.0" y="283.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="405" y="313" text-anchor="middle" class="label green">D</text>
+<text x="260" y="217" text-anchor="middle" class="label blue">逻辑树</text>
+<text x="260" y="242" text-anchor="middle" class="small muted">归约向根，分发反向</text>
+<text x="260" y="269" text-anchor="middle" class="small muted">每逻辑边各 4 KiB</text>
+<path d="M114 359L260 413" stroke="#a45f0a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M406 359L260 413" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M406 463L260 413" stroke="#a45f0a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 463L260 413" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="227.0" y="390.0" width="66" height="46" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+<text x="260" y="420" text-anchor="middle" class="label">S</text>
+<rect x="81.0" y="336.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="114" y="366" text-anchor="middle" class="label green">A</text>
+<text x="187.0" y="370.0" text-anchor="middle" class="small amber">8 KiB</text>
+<rect x="373.0" y="336.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="406" y="366" text-anchor="middle" class="label green">B</text>
+<text x="333.0" y="370.0" text-anchor="middle" class="small green">4 KiB</text>
+<rect x="373.0" y="440.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="406" y="470" text-anchor="middle" class="label green">C</text>
+<text x="333.0" y="458.0" text-anchor="middle" class="small amber">8 KiB</text>
+<rect x="81.0" y="440.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="114" y="470" text-anchor="middle" class="label green">D</text>
+<text x="187.0" y="458.0" text-anchor="middle" class="small green">4 KiB</text>
+<text x="260" y="500" text-anchor="middle" class="small">每条接入链路，两方向各为标注值</text>
+<text x="260" y="536" text-anchor="middle" class="heading green">总载荷：48 KiB·hop</text>
+<text x="260" y="565" text-anchor="middle" class="label amber">最大方向：8 KiB = 163.84 ns</text>
+<path d="M614 359L760 413" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M906 359L760 413" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M906 463L760 413" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614 463L760 413" stroke="#0b795c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="727.0" y="390.0" width="66" height="46" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+<text x="760" y="420" text-anchor="middle" class="label">S</text>
+<rect x="581.0" y="336.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="614" y="366" text-anchor="middle" class="label green">A</text>
+<text x="687.0" y="370.0" text-anchor="middle" class="small green">4 KiB</text>
+<rect x="873.0" y="336.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="906" y="366" text-anchor="middle" class="label green">B</text>
+<text x="833.0" y="370.0" text-anchor="middle" class="small green">4 KiB</text>
+<rect x="873.0" y="440.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="906" y="470" text-anchor="middle" class="label green">C</text>
+<text x="833.0" y="458.0" text-anchor="middle" class="small green">4 KiB</text>
+<rect x="581.0" y="440.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="614" y="470" text-anchor="middle" class="label green">D</text>
+<text x="687.0" y="458.0" text-anchor="middle" class="small green">4 KiB</text>
+<text x="760" y="500" text-anchor="middle" class="small">每条接入链路，两方向各为标注值</text>
+<text x="760" y="536" text-anchor="middle" class="heading green">总载荷：32 KiB·hop</text>
+<text x="760" y="565" text-anchor="middle" class="label amber">最大方向：4 KiB = 81.92 ns</text>
+<rect x="555" y="151" width="410" height="146" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="760.0" y="176" text-anchor="middle" class="label green">理想交换节点 S</text>
+<text x="760.0" y="201" text-anchor="middle" class="small">各 rank 向 S 发送 4 KiB 输入</text>
+<text x="760.0" y="225" text-anchor="middle" class="small">S 完成同一操作的归约</text>
+<text x="760.0" y="249" text-anchor="middle" class="small">再向四个 rank 交付 4 KiB 结果</text>
+<text x="760" y="329" text-anchor="middle" class="small muted">需要额外计算、状态及复制资源</text>
+<text x="510" y="620" text-anchor="middle" class="small muted">线宽表示相对载荷；普通树中 A、C 端口负载较大。这里只比较选定路径，不是实测。</text>
+<text x="510" y="646" text-anchor="middle" class="small muted">理想 S 内归约模型不表示任一真实交换 ASIC 的内部结构或产品支持保证。</text>
+
+</svg>

@@ -288,7 +288,7 @@ UALink Common 2.0 则已经引入网内计算接口能力，但仅凭规范发�
 
 以前两篇的 A、B、C、D 四卡网络为基础，这篇已经明确实际互连如何承载访问，以及协议可能为端点和交换节点提供哪些功能。
 
-下一篇《多卡集合通信的数据究竟经过哪些物理链路？》将从一组数据块出发，将 Tensor Parallelism、Expert Parallelism 的逻辑通信映射到物理端口、链路和交换设备，分析复制、归约、热点与任务同步。
+下一篇[《多卡集合通信的数据究竟经过哪些物理链路？》](k04-accelerator-collective-paths.md)将从一组数据块出发，将 Tensor Parallelism、Expert Parallelism 的逻辑通信映射到物理端口、链路和交换设备，分析复制、归约、热点与任务同步。
 
 - [上一篇：多颗加速器怎样共享高带宽通信网络？](k02-scale-up-fabric.md) · [回到加速器 Scale-up 导读](README.md) · [新版系列导读](../README.md)
 - 对照[PCIe 读写响应](../09-pcie/i03-pcie-tlp-read-write-completion.md)、[CXL 的内存访问语义](../10-memory-fabric/j01-cxl-io-cache-mem-semantics.md)和[RDMA 操作与完成](../13-rdma/m02-rdma-operations-completion.md)，理解不同系统提供的不同访问契约。

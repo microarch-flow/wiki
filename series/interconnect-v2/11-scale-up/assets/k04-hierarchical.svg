@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="674" viewBox="0 0 1020 674" role="img" aria-labelledby="title desc">
+<title id="title">分组环与交错环的两叶交换网络</title><desc id="desc">逻辑边累计6KiB。分组环A→B→C→D→A跨叶每向6KiB，端点接入共48KiB·hop，跨叶12，共60KiB·hop，瓶颈下界122.88ns。交错环A→C→B→D→A跨叶每向12KiB，端点接入48、跨叶24，共72KiB·hop，瓶颈下界245.76ns。每端点方向6KiB不变，每链路每方向50GB/s，纯载荷。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style><marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker><marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker><marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker><marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker></defs>
+<rect x="8" y="8" width="1004" height="658" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="510" y="44" text-anchor="middle" class="title">两级交换网络：逻辑环的排列改变共享链路负载</text>
+<text x="510" y="73" text-anchor="middle" class="small muted">SL—SR 只有一条全双工链路；每逻辑边 6 KiB，端点的每方向均 6 KiB</text>
+<rect x="25" y="92" width="970" height="242" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="122" text-anchor="start" class="heading">分组环：A → B → C → D → A</text>
+<rect x="45" y="144" width="263" height="130" rx="10" fill="#e9f3fa" stroke="#9ebcda"/>
+<rect x="712" y="144" width="263" height="130" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="176" y="166" text-anchor="middle" class="small blue">左叶：A、B</text>
+<text x="843" y="166" text-anchor="middle" class="small green">右叶：C、D</text>
+<rect x="75.0" y="179.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="108" y="209" text-anchor="middle" class="label green">A</text>
+<rect x="212.0" y="179.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="245" y="209" text-anchor="middle" class="label green">B</text>
+<rect x="742.0" y="179.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="775" y="209" text-anchor="middle" class="label green">C</text>
+<rect x="879.0" y="179.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="912" y="209" text-anchor="middle" class="label green">D</text>
+<path d="M108 225V245H176" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 225V245H176" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M775 225V245H843" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M912 225V245H843" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="143" y="241" width="66" height="30" rx="5" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="176" y="262" text-anchor="middle" class="label">SL</text>
+<rect x="810" y="241" width="66" height="30" rx="5" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="843" y="262" text-anchor="middle" class="label">SR</text>
+<path d="M209 247H345V181H675V247H810" stroke="#a45f0a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M810 265H655V209H365V265H209" stroke="#a45f0a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="510" y="169" text-anchor="middle" class="label amber">6 KiB（左 → 右）</text>
+<text x="510" y="233" text-anchor="middle" class="label amber">6 KiB（右 → 左）</text>
+<text x="45" y="305" text-anchor="start" class="label">物理路径总量：60 KiB·hop</text>
+<text x="975" y="305" text-anchor="end" class="label amber">瓶颈方向载荷下界：122.88 ns</text>
+<rect x="25" y="351" width="970" height="242" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="45" y="381" text-anchor="start" class="heading">交错环：A → C → B → D → A</text>
+<rect x="45" y="403" width="263" height="130" rx="10" fill="#e9f3fa" stroke="#9ebcda"/>
+<rect x="712" y="403" width="263" height="130" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="176" y="425" text-anchor="middle" class="small blue">左叶：A、B</text>
+<text x="843" y="425" text-anchor="middle" class="small green">右叶：C、D</text>
+<rect x="75.0" y="438.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="108" y="468" text-anchor="middle" class="label green">A</text>
+<rect x="212.0" y="438.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="245" y="468" text-anchor="middle" class="label green">B</text>
+<rect x="742.0" y="438.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="775" y="468" text-anchor="middle" class="label green">C</text>
+<rect x="879.0" y="438.0" width="66" height="46" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+<text x="912" y="468" text-anchor="middle" class="label green">D</text>
+<path d="M108 484V504H176" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 484V504H176" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M775 484V504H843" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M912 484V504H843" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="143" y="500" width="66" height="30" rx="5" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="176" y="521" text-anchor="middle" class="label">SL</text>
+<rect x="810" y="500" width="66" height="30" rx="5" fill="#f1f5f9" stroke="#a9bed0"/>
+<text x="843" y="521" text-anchor="middle" class="label">SR</text>
+<path d="M209 506H345V440H675V506H810" stroke="#a45f0a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M810 524H655V468H365V524H209" stroke="#a45f0a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="510" y="428" text-anchor="middle" class="label amber">12 KiB（左 → 右）</text>
+<text x="510" y="492" text-anchor="middle" class="label amber">12 KiB（右 → 左）</text>
+<text x="45" y="564" text-anchor="start" class="label">物理路径总量：72 KiB·hop</text>
+<text x="975" y="564" text-anchor="end" class="label amber">瓶颈方向载荷下界：245.76 ns</text>
+<text x="510" y="622" text-anchor="middle" class="small muted">四条端点接入链路：4 × 2 × 6 KiB = 48 KiB·hop；其余为跨叶链路工作量。</text>
+<text x="510" y="649" text-anchor="middle" class="tiny muted">每物理链路方向 50 GB/s；只计纯载荷的服务时间下界，不等于全体完成时延。</text>
+
+</svg>
