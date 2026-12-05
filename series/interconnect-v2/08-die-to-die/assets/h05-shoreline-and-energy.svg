@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="714" viewBox="0 0 1040 714" role="img" aria-labelledby="title desc">
+<title id="title">芯粒划分会重新分配接口边缘与传输能耗</title><desc id="desc">假设每方向原始16GB/s的双向模块需要1mm裸片边缘；两条双向链路4端点模块，单向密度16GB/s/mm。直连B两个模块2mm，A和D各1mm；链式A两个2mm，B和D各1mm。假设每数据bit-hop发送和接收合计0.5pJ，仅统计教学数据传输，直连96B-hop为384pJ、链式144B-hop为576pJ；应用有效8B共64bit，分别6和9pJ每有效bit。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="694" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">芯粒划分会重新分配接口边缘与传输能耗</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">示例假设：每个双向端口模块占 1 mm 裸片边缘，单方向原始速率 16 GB/s</text>
+<rect x="33" y="97" width="974" height="299" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="125" class="label" text-anchor="start">① 相同两条链路 × 两端模块 = 4 个端点模块</text>
+<text x="52" y="151" class="small amber" text-anchor="start">直连 · 接口资源集中在 B</text>
+<rect x="82" y="164" width="196" height="80" rx="8" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="180" y="192" class="label blue" text-anchor="middle">Die A</text>
+<text x="180" y="217" class="small" text-anchor="middle">1 端口 · 1 mm</text>
+<rect x="422" y="164" width="196" height="80" rx="8" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="520" y="192" class="label green" text-anchor="middle">Die B</text>
+<text x="520" y="217" class="small" text-anchor="middle">2 端口 · 2 mm</text>
+<rect x="762" y="164" width="196" height="80" rx="8" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="860" y="192" class="label blue" text-anchor="middle">Die D</text>
+<text x="860" y="217" class="small" text-anchor="middle">1 端口 · 1 mm</text>
+<rect x="269" y="172" width="18" height="64" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.5"/>
+<rect x="413" y="172" width="18" height="64" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.5"/>
+<rect x="609" y="172" width="18" height="64" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.5"/>
+<rect x="753" y="172" width="18" height="64" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.5"/>
+<path d="M289 195 H411" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M411 214 H289" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M751 195 H629" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M629 214 H751" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="52" y="267" class="small amber" text-anchor="start">链式 · 接口资源集中在 A</text>
+<rect x="82" y="280" width="196" height="80" rx="8" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="180" y="308" class="label blue" text-anchor="middle">Die D</text>
+<text x="180" y="333" class="small" text-anchor="middle">1 端口 · 1 mm</text>
+<rect x="422" y="280" width="196" height="80" rx="8" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="520" y="308" class="label blue" text-anchor="middle">Die A</text>
+<text x="520" y="333" class="small" text-anchor="middle">2 端口 · 2 mm</text>
+<rect x="762" y="280" width="196" height="80" rx="8" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="860" y="308" class="label green" text-anchor="middle">Die B</text>
+<text x="860" y="333" class="small" text-anchor="middle">1 端口 · 1 mm</text>
+<rect x="269" y="288" width="18" height="64" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.5"/>
+<rect x="413" y="288" width="18" height="64" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.5"/>
+<rect x="609" y="288" width="18" height="64" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.5"/>
+<rect x="753" y="288" width="18" height="64" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.5"/>
+<path d="M289 311 H411" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M411 330 H289" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M629 311 H751" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M751 330 H629" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="385" class="small muted" text-anchor="middle">每模块单方向原始带宽密度：16 GB/s ÷ 1 mm = 16 GB/s/mm。未计其他封装资源。</text>
+<rect x="33" y="411" width="974" height="250" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="440" class="label" text-anchor="start">② 只估算数据线传输：假设 Tx + Rx 合计 0.5 pJ / bit·hop</text>
+<rect x="55" y="456" width="450" height="166" rx="8" fill="#f8fafc" stroke="#145b9c" stroke-width="1.2"/>
+<text x="280" y="483" class="label blue" text-anchor="middle">直连</text>
+<text x="280" y="508" class="signal" text-anchor="middle">96 B·hop × 8 × 0.5</text>
+<text x="280" y="548" class="heading blue" text-anchor="middle">384 pJ</text>
+<text x="280" y="581" class="small blue" text-anchor="middle">384 pJ ÷ 64 bit = 6 pJ / 有效 bit</text>
+<text x="280" y="606" class="tiny muted" text-anchor="middle">成功交付的有效数据量：8 B = 64 bit</text>
+<rect x="534" y="456" width="450" height="166" rx="8" fill="#f8fafc" stroke="#a05b10" stroke-width="1.2"/>
+<text x="759" y="483" class="label amber" text-anchor="middle">链式</text>
+<text x="759" y="508" class="signal" text-anchor="middle">144 B·hop × 8 × 0.5</text>
+<text x="759" y="548" class="heading amber" text-anchor="middle">576 pJ</text>
+<text x="759" y="581" class="small amber" text-anchor="middle">576 pJ ÷ 64 bit = 9 pJ / 有效 bit</text>
+<text x="759" y="606" class="tiny muted" text-anchor="middle">成功交付的有效数据量：8 B = 64 bit</text>
+<text x="520" y="647" class="small muted" text-anchor="middle">只统计请求与响应所占的数据 bit·hop；不含时钟、控制、待机、重放、网关及计算存储功耗。</text>
+<text x="520" y="691" class="small muted" text-anchor="middle">这些边缘长度和能耗系数均为教学假设，不是任意 D2D 标准或芯片的规格与实测值。</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="762" viewBox="0 0 1040 762" role="img" aria-labelledby="title desc">
+<title id="title">加深缓冲之前，先知道系统被哪项资源限制</title><desc id="desc">给定平均占用或信用往返时间：源事务直连A/D各16ns；链式A16ns D24ns；B本地在途项平均4ns；相关方向的每份信用平均4ns；目标M有效3GB/s。初始每计算Die2条源记录、B2条记录、相关方向每条链接1信用，源窗口上限直连1GB/s链式5/6GB/s，B表2，信用2/1，原始线4/2，M3；聚合上界1和5/6。扩大源记录到8、B4、每相关方向信用2后，分别是源4、10/3，B4、信用4/2，线4/2，M3；聚合上界3和2。所有数值是必要上限而非实测。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="742" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">加深缓冲之前，先知道系统被哪项资源限制</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">每笔读 4 B；所有表中吞吐量均为聚合有效读取量，单位 GB/s</text>
+<rect x="33" y="95" width="974" height="155" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="124" class="label" text-anchor="start">采用本算例的平均资源占用时间</text>
+<text x="60" y="151" class="small" text-anchor="start">源事务槽：直连 A/D 各 16 ns；链式 A 16 ns、D 24 ns。</text>
+<text x="60" y="179" class="small" text-anchor="start">B 本地表项：平均占用 4 ns；每相关方向、每份消息信用：平均往返 4 ns。</text>
+<text x="60" y="207" class="small" text-anchor="start">M 可提供的有效读取服务上限：3 GB/s。线容量保持每方向 16 GB/s。</text>
+<text x="60" y="233" class="tiny muted" text-anchor="start">假设相应平均时间在比较工作点成立；它们不是从布线距离或线速直接得到的实测延迟。</text>
+<rect x="33" y="264" width="974" height="424" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="525" y="328" class="label" text-anchor="middle">直连</text>
+<text x="655" y="328" class="label" text-anchor="middle">链式</text>
+<text x="807" y="328" class="label" text-anchor="middle">直连</text>
+<text x="937" y="328" class="label" text-anchor="middle">链式</text>
+<rect x="460" y="277" width="260" height="26" rx="4" fill="#e5f0fa" stroke="none" stroke-width="1.2"/>
+<rect x="742" y="277" width="260" height="26" rx="4" fill="#fff3df" stroke="none" stroke-width="1.2"/>
+<text x="590" y="295" class="small blue" text-anchor="middle">初始：每源 2 · B 2 · 信用 1</text>
+<text x="872" y="295" class="small amber" text-anchor="middle">扩容：每源 8 · B 4 · 信用 2</text>
+<rect x="49" y="340" width="943" height="49" rx="4" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="60" y="360" class="label " text-anchor="start">源窗口</text>
+<text x="60" y="381" class="tiny muted" text-anchor="start">条数 × 4 B ÷ 平均在途时间</text>
+<rect x="475" y="345" width="100" height="39" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="525" y="371" class="signal amber" text-anchor="middle">1</text>
+<rect x="605" y="345" width="100" height="39" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="655" y="371" class="signal amber" text-anchor="middle">5/6</text>
+<rect x="757" y="345" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="807" y="371" class="signal " text-anchor="middle">4</text>
+<rect x="887" y="345" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="937" y="371" class="signal " text-anchor="middle">10/3</text>
+<rect x="49" y="393" width="943" height="49" rx="4" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="60" y="413" class="label " text-anchor="start">B 本地项</text>
+<text x="60" y="434" class="tiny muted" text-anchor="start">表项数 × 4 B ÷ 4 ns</text>
+<rect x="475" y="398" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="525" y="424" class="signal " text-anchor="middle">2</text>
+<rect x="605" y="398" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="655" y="424" class="signal " text-anchor="middle">2</text>
+<rect x="757" y="398" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="807" y="424" class="signal " text-anchor="middle">4</text>
+<rect x="887" y="398" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="937" y="424" class="signal " text-anchor="middle">4</text>
+<rect x="49" y="446" width="943" height="49" rx="4" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="60" y="466" class="label " text-anchor="start">接收信用</text>
+<text x="60" y="487" class="tiny muted" text-anchor="start">每份信用对应一个完整消息</text>
+<rect x="475" y="451" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="525" y="477" class="signal " text-anchor="middle">2</text>
+<rect x="605" y="451" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="655" y="477" class="signal " text-anchor="middle">1</text>
+<rect x="757" y="451" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="807" y="477" class="signal " text-anchor="middle">4</text>
+<rect x="887" y="451" width="100" height="39" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="937" y="477" class="signal amber" text-anchor="middle">2</text>
+<rect x="49" y="499" width="943" height="49" rx="4" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="60" y="519" class="label " text-anchor="start">线容量</text>
+<text x="60" y="540" class="tiny muted" text-anchor="start">回程 32 B 传输只交付 4 B</text>
+<rect x="475" y="504" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="525" y="530" class="signal " text-anchor="middle">4</text>
+<rect x="605" y="504" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="655" y="530" class="signal " text-anchor="middle">2</text>
+<rect x="757" y="504" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="807" y="530" class="signal " text-anchor="middle">4</text>
+<rect x="887" y="504" width="100" height="39" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="937" y="530" class="signal amber" text-anchor="middle">2</text>
+<rect x="49" y="552" width="943" height="49" rx="4" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="60" y="572" class="label " text-anchor="start">目标服务</text>
+<text x="60" y="593" class="tiny muted" text-anchor="start">M 的有效数据供给能力</text>
+<rect x="475" y="557" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="525" y="583" class="signal " text-anchor="middle">3</text>
+<rect x="605" y="557" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="655" y="583" class="signal " text-anchor="middle">3</text>
+<rect x="757" y="557" width="100" height="39" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="807" y="583" class="signal amber" text-anchor="middle">3</text>
+<rect x="887" y="557" width="100" height="39" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="937" y="583" class="signal " text-anchor="middle">3</text>
+<rect x="49" y="605" width="943" height="49" rx="4" fill="#e3f3ed" stroke="none" stroke-width="1.2"/>
+<text x="60" y="625" class="label green" text-anchor="start">以上各项的最小值</text>
+<text x="60" y="646" class="tiny muted" text-anchor="start">必要上界（不是达到保证）</text>
+<rect x="475" y="610" width="100" height="39" rx="6" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="525" y="636" class="signal green" text-anchor="middle">1</text>
+<rect x="605" y="610" width="100" height="39" rx="6" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="655" y="636" class="signal green" text-anchor="middle">5/6</text>
+<rect x="757" y="610" width="100" height="39" rx="6" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="807" y="636" class="signal green" text-anchor="middle">3</text>
+<rect x="887" y="610" width="100" height="39" rx="6" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="937" y="636" class="signal green" text-anchor="middle">2</text>
+<text x="520" y="711" class="small" text-anchor="middle">例如扩容后直连：源窗口 4、B 4、信用 4、线 4、M 3，故必要上界为 3 GB/s。</text>
+<text x="520" y="739" class="small muted" text-anchor="middle">实际吞吐还受流量组合、排队、仲裁、调度、占用时间变化等影响，必须通过动态模型或测量验证。</text>
+</svg>

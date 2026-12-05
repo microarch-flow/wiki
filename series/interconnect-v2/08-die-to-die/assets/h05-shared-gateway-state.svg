@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="803" viewBox="0 0 1040 803" role="img" aria-labelledby="title desc">
+<title id="title">两个入口共享同一目标，谁保留哪些状态？</title><desc id="desc">B有来自A和D的独立请求接收槽，每槽16B各有自己的信用；两条接收槽均占用后，假设M下一次可接纳机会按轮询先选择A随后D，B使用共享两项本地表分别分配ARID2和3。当M接纳对应请求并移交信息后，独立槽占用Q转为待归还信用K。M可先返回RID3及43至D的源事务Tag7，随后RID2及42至A的源事务Tag7；两个C端完成仍以各自R握手为准。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="783" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">两个入口共享同一目标，谁保留哪些状态？</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">直连拓扑；B 具有独立入口槽及共享本地事务表，事件顺序示意，不代表同一周期</text>
+<rect x="33" y="96" width="974" height="426" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="58" y="116" width="368" height="55" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="242" y="138" class="label blue" text-anchor="middle">A：C 发 R_A</text>
+<text x="242" y="159" class="signal" text-anchor="middle">(A, Tag7) · 地址 0x4000_0120</text>
+<rect x="614" y="116" width="368" height="55" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="798" y="138" class="label blue" text-anchor="middle">D：C2 发 R_D</text>
+<text x="798" y="159" class="signal" text-anchor="middle">(D, Tag7) · 地址 0x4000_0124</text>
+<rect x="40" y="198" width="960" height="310" rx="10" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="520" y="224" class="label green" text-anchor="middle">I/O Die B · 入口、事务映射与目标调度</text>
+<path d="M242 171 V240" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M798 171 V240" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<rect x="58" y="244" width="368" height="65" rx="7" fill="#ffffff" stroke="#145b9c" stroke-width="1.2"/>
+<text x="242" y="269" class="label blue" text-anchor="middle">A 入口：独立请求槽</text>
+<text x="242" y="294" class="signal" text-anchor="middle">16 B · 占用 Q_A = 1</text>
+<rect x="614" y="244" width="368" height="65" rx="7" fill="#ffffff" stroke="#145b9c" stroke-width="1.2"/>
+<text x="798" y="269" class="label blue" text-anchor="middle">D 入口：独立请求槽</text>
+<text x="798" y="294" class="signal" text-anchor="middle">16 B · 占用 Q_D = 1</text>
+<path d="M100 244 V192" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<text x="110" y="190" class="tiny amber" text-anchor="start">释放后：Q_A → K_A</text>
+<path d="M940 244 V192" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<text x="930" y="190" class="tiny amber" text-anchor="end">释放后：Q_D → K_D</text>
+<path d="M242 309 V326 H430" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M798 309 V326 H610" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<rect x="434" y="312" width="172" height="44" rx="7" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="520" y="339" class="small amber" text-anchor="middle">入口仲裁 RR</text>
+<path d="M520 358 V373" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<rect x="58" y="374" width="924" height="75" rx="8" fill="#ffffff" stroke="#a05b10" stroke-width="1.2"/>
+<text x="78" y="399" class="label amber" text-anchor="start">共享表 · 容量 2</text>
+<rect x="305" y="385" width="300" height="53" rx="6" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="455" y="407" class="small blue" text-anchor="middle">先选 A：本地 ARID2</text>
+<text x="455" y="428" class="signal" text-anchor="middle">(A, Tag7) ↔ 2</text>
+<rect x="626" y="385" width="336" height="53" rx="6" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="794" y="407" class="small blue" text-anchor="middle">后选 D：本地 ARID3</text>
+<text x="794" y="428" class="signal" text-anchor="middle">(D, Tag7) ↔ 3</text>
+<path d="M520 450 V464" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<rect x="316" y="466" width="408" height="31" rx="5" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="520" y="488" class="small green" text-anchor="middle">SRAM 控制器 M · 各自本地 AR 接纳</text>
+<rect x="33" y="537" width="974" height="214" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="565" class="label" text-anchor="start">若 M 先完成 D 的读取，返回路径仍按原始身份恢复</text>
+<rect x="48" y="585" width="206" height="62" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="151" y="610" class="small green" text-anchor="middle">M：RID3</text>
+<text x="151" y="633" class="small" text-anchor="middle">数据 43</text>
+<rect x="294" y="585" width="206" height="62" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="397" y="610" class="small green" text-anchor="middle">B 查 RID3</text>
+<text x="397" y="633" class="small" text-anchor="middle">恢复 (D, Tag7)</text>
+<rect x="540" y="585" width="206" height="62" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="643" y="610" class="small green" text-anchor="middle">(D, Tag7)</text>
+<text x="643" y="633" class="small" text-anchor="middle">响应 43 · 32 B</text>
+<rect x="786" y="585" width="206" height="62" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="889" y="610" class="small green" text-anchor="middle">C2：RID0</text>
+<text x="889" y="633" class="small" text-anchor="middle">接纳 43 后完成</text>
+<path d="M256 616 H290" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M502 616 H536" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M748 616 H782" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<rect x="48" y="660" width="206" height="62" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="151" y="685" class="small green" text-anchor="middle">M：RID2</text>
+<text x="151" y="708" class="small" text-anchor="middle">数据 42</text>
+<rect x="294" y="660" width="206" height="62" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="397" y="685" class="small green" text-anchor="middle">B 查 RID2</text>
+<text x="397" y="708" class="small" text-anchor="middle">恢复 (A, Tag7)</text>
+<rect x="540" y="660" width="206" height="62" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="643" y="685" class="small green" text-anchor="middle">(A, Tag7)</text>
+<text x="643" y="708" class="small" text-anchor="middle">响应 42 · 32 B</text>
+<rect x="786" y="660" width="206" height="62" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="889" y="685" class="small green" text-anchor="middle">C：RID0</text>
+<text x="889" y="708" class="small" text-anchor="middle">接纳 42 后完成</text>
+<path d="M256 691 H290" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M502 691 H536" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M748 691 H782" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="778" class="small muted" text-anchor="middle">M 接纳对应 AR 后才腾槽。入口信用不保证共享表空闲；两个原发起端的 R 握手时刻相互独立。</text>
+</svg>

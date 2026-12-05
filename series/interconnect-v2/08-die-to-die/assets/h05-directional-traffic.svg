@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="750" viewBox="0 0 1040 750" role="img" aria-labelledby="title desc">
+<title id="title">同样只返回 8 B，链式路径为什么搬运更多数据？</title><desc id="desc">两笔成功4B读取，每次请求16B、响应32B。直连 A到B16、D到B16、B到A32、B到D32，共96字节跳；链式 D到A16、A到B32、B到A64、A到D32，共144字节跳。每方向原始16GB/s。如果A和D各以1GB/s有效读取，直连每条链路请求4GB/s、响应8GB/s，链式AB请求8GB/s、响应16GB/s、DA请求4GB/s、响应8GB/s。仅按导线上限直连聚合4GB/s、链式2GB/s。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="730" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">同样只返回 8 B，链式路径为什么搬运更多数据？</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">每笔 4 B 读取：去程 16 B 请求，回程 32 B 响应 · 双方向数据线独立</text>
+<rect x="33" y="95" width="974" height="200" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="123" class="label" text-anchor="start">① 直连：两条独立的读路径</text>
+<rect x="67" y="144" width="226" height="83" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="180" y="173" class="label blue" text-anchor="middle">计算 Die A</text>
+<text x="180" y="203" class="small" text-anchor="middle">C</text>
+<rect x="407" y="144" width="226" height="83" rx="7" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="520" y="173" class="label green" text-anchor="middle">I/O Die B</text>
+<text x="520" y="203" class="small" text-anchor="middle">M</text>
+<rect x="747" y="144" width="226" height="83" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="860" y="173" class="label blue" text-anchor="middle">计算 Die D</text>
+<text x="860" y="203" class="small" text-anchor="middle">C2</text>
+<path d="M296 168 H403" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<text x="349.5" y="160" class="signal blue" text-anchor="middle">16 B</text>
+<path d="M403 202 H296" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="349.5" y="222" class="signal green" text-anchor="middle">32 B</text>
+<path d="M743 168 H636" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<text x="689.5" y="160" class="signal blue" text-anchor="middle">16 B</text>
+<path d="M636 202 H743" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="689.5" y="222" class="signal green" text-anchor="middle">32 B</text>
+<text x="520" y="256" class="label purple" text-anchor="middle">16 + 16 + 32 + 32 = 96 B·hop</text>
+<text x="520" y="280" class="small muted" text-anchor="middle">最终 C 与 C2 各取得 4 B，有效读取量合计 8 B。</text>
+<rect x="33" y="309" width="974" height="200" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="337" class="label" text-anchor="start">② 链式：A ↔ B 同时承载两颗计算芯粒的请求和返回</text>
+<rect x="67" y="358" width="226" height="83" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="180" y="387" class="label blue" text-anchor="middle">计算 Die D</text>
+<text x="180" y="417" class="small" text-anchor="middle">C2</text>
+<rect x="407" y="358" width="226" height="83" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="520" y="387" class="label blue" text-anchor="middle">计算 Die A</text>
+<text x="520" y="417" class="small" text-anchor="middle">C</text>
+<rect x="747" y="358" width="226" height="83" rx="7" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="860" y="387" class="label green" text-anchor="middle">I/O Die B</text>
+<text x="860" y="417" class="small" text-anchor="middle">M</text>
+<path d="M296 382 H403" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<text x="349.5" y="374" class="signal blue" text-anchor="middle">16 B</text>
+<path d="M403 416 H296" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="349.5" y="436" class="signal green" text-anchor="middle">32 B</text>
+<path d="M636 382 H743" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<text x="689.5" y="374" class="signal blue" text-anchor="middle">32 B</text>
+<path d="M743 416 H636" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="689.5" y="436" class="signal green" text-anchor="middle">64 B</text>
+<text x="520" y="470" class="label purple" text-anchor="middle">16 + 32 + 32 + 64 = 144 B·hop</text>
+<text x="520" y="494" class="small muted" text-anchor="middle">最终 C 与 C2 各取得 4 B，有效读取量合计 8 B。</text>
+<rect x="33" y="523" width="974" height="179" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="552" class="label" text-anchor="start">若 C 和 C2 各要求 1 GB/s 的有效读数据：</text>
+<text x="688" y="577" class="small blue" text-anchor="middle">请求方向</text>
+<text x="877" y="577" class="small green" text-anchor="middle">返回方向</text>
+<rect x="50" y="586" width="941" height="29" rx="3" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="63" y="606" class="small" text-anchor="start">直连 A ↔ B、D ↔ B（各自）</text>
+<text x="688" y="606" class="signal blue" text-anchor="middle">4 GB/s</text>
+<text x="877" y="606" class="signal green" text-anchor="middle">8 GB/s</text>
+<rect x="50" y="619" width="941" height="29" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="63" y="639" class="small" text-anchor="start">链式 D ↔ A</text>
+<text x="688" y="639" class="signal blue" text-anchor="middle">4 GB/s</text>
+<text x="877" y="639" class="signal green" text-anchor="middle">8 GB/s</text>
+<rect x="50" y="652" width="941" height="29" rx="3" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="63" y="672" class="small" text-anchor="start">链式 A ↔ B（共享）</text>
+<text x="688" y="672" class="signal blue" text-anchor="middle">8 GB/s</text>
+<text x="877" y="672" class="signal green" text-anchor="middle">16 GB/s</text>
+<text x="520" y="728" class="small muted" text-anchor="middle">每链路各方向原始 16 GB/s；仅由返回线容量推出的聚合有效上限：直连 4 GB/s，链式 2 GB/s。</text>
+</svg>
