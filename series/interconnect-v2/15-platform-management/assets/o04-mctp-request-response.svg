@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 555" role="img" aria-labelledby="title desc">
+<title id="title">一组请求响应的多层关联</title><desc id="desc">M 向 H 发送 MCTP PLDM 请求，EID 8 到 9，类型 0x01，Message Tag=3，TO=1；响应使用源目的互换、相同 Tag 和 TO=0。物理上是两个独立写事务。PLDM Instance ID=2 不等于 MCTP Tag。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1080" height="555" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="24" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">一次管理请求的返回，不是同一笔总线读事务</text>
+<text x="24" y="73" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">两端均具备发起与接收管理 SMBus 事务的能力；此处为请求与响应的独立传输。</text>
+<rect x="28" y="101" width="250" height="82" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="153.0" y="136.0" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">BMC M</text>
+<text x="153.0" y="161.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">7 位地址 0x20 / EID 8</text>
+<rect x="803" y="101" width="250" height="82" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="928.0" y="136.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">管理端 H</text>
+<text x="928.0" y="161.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">7 位地址 0x30 / EID 9</text>
+<line x1="153" y1="183" x2="153" y2="456" stroke="#7543a3" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line x1="928" y1="183" x2="928" y2="456" stroke="#1664aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="192" y="197" width="696" height="87" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.6"/>
+<text x="540" y="220" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">① M 发起写事务：物理目的地址 0x30</text>
+<text x="540" y="247" text-anchor="middle" font-size="17" fill="#172b4d" font-weight="600" class="mono">MCTP：8 → 9 · 类型 0x01（PLDM）· Tag=3 · TO=1</text>
+<text x="540" y="269" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="600" class="mono">PLDM 请求：Instance ID = 2</text>
+<line x1="153" y1="288" x2="928" y2="288" stroke="#1664aa" stroke-width="2.6" marker-end="url(#arrow-1664aa)"/>
+<text x="540" y="311" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">链路上的 ACK 只是该总线传输的局部应答</text>
+<rect x="192" y="330" width="696" height="87" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.6"/>
+<text x="540" y="353" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">② H 发起另一笔写事务：物理目的地址 0x20</text>
+<text x="540" y="380" text-anchor="middle" font-size="17" fill="#172b4d" font-weight="600" class="mono">MCTP：9 → 8 · 类型 0x01（PLDM）· Tag=3 · TO=0</text>
+<text x="540" y="402" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="600" class="mono">PLDM 响应：Instance ID = 2</text>
+<line x1="928" y1="421" x2="153" y2="421" stroke="#7543a3" stroke-width="2.6" marker-end="url(#arrow-7543a3)"/>
+<rect x="28" y="468" width="1025" height="66" rx="8" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="43" y="490" text-anchor="start" font-size="16" fill="#172b4d" font-weight="600">相同 MCTP Tag、相应的端点及 TO 标记用于请求/响应关联；PLDM 使用自身的 Instance ID。</text>
+<text x="43" y="516" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">收到物理 ACK 不等于管理请求完成；收到响应后还要解释管理消息的完成码、状态和数据。</text>
+</svg>

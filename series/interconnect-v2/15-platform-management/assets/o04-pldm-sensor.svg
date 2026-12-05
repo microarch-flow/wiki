@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 696" role="img" aria-labelledby="title desc">
+<title id="title">PLDM 数值传感器的元数据与读取结果</title><desc id="desc">H 读取本地 TMP117 原始字 0x0C80，换算为 25℃，再按所提供的 PDR 编码成示例 PLDM 数值 2500。M 先发现元数据，再按 Sensor ID 42 读取，并检查完成码及状态。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1120" height="696" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="26" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">管理系统怎样知道一个整数表示多少摄氏度？</text>
+<text x="26" y="72" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">本例自己定义 PLDM 传感器的元数据和数值编码；不是 TMP117 的总线字段。</text>
+<rect x="26" y="96" width="1068" height="148" rx="9" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="42" y="124" text-anchor="start" font-size="19" fill="#147d61" font-weight="700">板内局部转换（H 实现）</text>
+<rect x="43" y="145" width="247" height="75" rx="8" fill="#fff4dc" stroke="#a6550f" stroke-width="1.5"/>
+<text x="166.5" y="176.5" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">T：TMP117</text>
+<text x="166.5" y="201.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">原始 0x0C80（= 3200）</text>
+<rect x="404" y="145" width="247" height="75" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="527.5" y="176.5" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">H：还原物理量</text>
+<text x="527.5" y="201.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">3200 ÷ 128 = 25 °C</text>
+<rect x="800" y="145" width="276" height="75" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="938.0" y="176.5" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">H：编码管理数值</text>
+<text x="938.0" y="201.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">2500 × 10⁻² °C = 25 °C</text>
+<line x1="290" y1="183" x2="404" y2="183" stroke="#147d61" stroke-width="2.2" marker-end="url(#arrow-147d61)"/>
+<text x="346" y="171" text-anchor="middle" font-size="15" fill="#147d61" font-weight="600">I²C</text>
+<line x1="651" y1="183" x2="800" y2="183" stroke="#7543a3" stroke-width="2.2" marker-end="url(#arrow-7543a3)"/>
+<text x="726" y="171" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="600">映射</text>
+<rect x="26" y="260" width="1068" height="337" rx="9" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="42" y="289" text-anchor="start" font-size="19" fill="#7543a3" font-weight="700">M 发现并读取 H 提供的传感器（PLDM）</text>
+<rect x="43" y="306" width="183" height="64" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="134.5" y="332.0" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">BMC M</text>
+<text x="134.5" y="357.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">管理请求方</text>
+<rect x="890" y="306" width="186" height="64" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="983.0" y="332.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">端点 H</text>
+<text x="983.0" y="357.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">传感器提供方</text>
+<line x1="134" y1="370" x2="134" y2="581" stroke="#7543a3" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="983" y1="370" x2="983" y2="581" stroke="#1664aa" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="134" y1="389" x2="983" y2="389" stroke="#1664aa" stroke-width="2" marker-end="url(#arrow-1664aa)"/>
+<text x="557" y="381" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="700">① GetPDR：取得描述记录</text>
+<rect x="265" y="403" width="603" height="87" rx="7" fill="#f2eafa" stroke="#7543a3" stroke-width="1.4"/>
+<text x="566" y="425" text-anchor="middle" font-size="17" fill="#7543a3" font-weight="700">Sensor ID = 42；BaseUnit = °C</text>
+<text x="566" y="451" text-anchor="middle" font-size="16" fill="#172b4d" font-weight="600" class="mono">Resolution = 1；Offset = 0；Unit Modifier = −2</text>
+<text x="566" y="474" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400" class="mono">数值格式：sint16；无速率单位（本例）</text>
+<line x1="983" y1="498" x2="134" y2="498" stroke="#7543a3" stroke-width="2" marker-end="url(#arrow-7543a3)"/>
+<text x="557" y="517" text-anchor="middle" font-size="17" fill="#1664aa" font-weight="700">② GetSensorReading：Sensor ID = 42</text>
+<line x1="134" y1="527" x2="983" y2="527" stroke="#1664aa" stroke-width="2" marker-end="url(#arrow-1664aa)"/>
+<line x1="983" y1="556" x2="134" y2="556" stroke="#7543a3" stroke-width="2.2" marker-end="url(#arrow-7543a3)"/>
+<text x="557" y="549" text-anchor="middle" font-size="15" fill="#7543a3" font-weight="700">③ 响应：完成码 / Sensor Operational State / Present Reading=2500</text>
+<text x="557" y="580" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">M 依据描述与有效状态解释数值，而不是把 2500 直接当作温度。</text>
+<rect x="26" y="613" width="1068" height="64" rx="7" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="43" y="638" text-anchor="start" font-size="16" fill="#172b4d" font-weight="600">事件通知可以提示 M 检查状态或再次读取；事件本身不是一次电源、复位或故障恢复操作。</text>
+<text x="43" y="661" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">描述记录是数字的语义契约，实际执行是否正常还需检查响应及设备状态。</text>
+</svg>

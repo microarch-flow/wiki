@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 667" role="img" aria-labelledby="title desc">
+<title id="title">从管理意图到板级传输的分层</title><desc id="desc">远程管理应用经管理网络与 M 交互，M 与 H 使用 PLDM 或 SPDM 等消息，由 MCTP 封装传输，再由管理 SMBus/I²C 或 PCIe VDM 承载；H 的本地传感器访问仍可用普通 I²C/SPI。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1120" height="667" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="24" y="41" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">管理请求怎样经过不同层次到达目标？</text>
+<text x="24" y="72" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">管理意图、管理消息、传输协议及物理承载并不是同一件事。</text>
+<rect x="26" y="100" width="266" height="66" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="159.0" y="127.0" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">远程管理应用</text>
+<text x="159.0" y="152.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">查询设备或传感器</text>
+<rect x="827" y="100" width="266" height="66" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="960.0" y="127.0" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">BMC M</text>
+<text x="960.0" y="152.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">管理网络的服务端</text>
+<line x1="292" y1="133" x2="827" y2="133" stroke="#7543a3" stroke-width="2.3" marker-end="url(#arrow-7543a3)" marker-start="url(#arrow-7543a3)"/>
+<text x="560" y="122" text-anchor="middle" font-size="17" fill="#7543a3" font-weight="700">例如 Redfish（HTTPS）经管理 Ethernet</text>
+<polyline points="960,166 960,182 279,182" fill="none" stroke="#7543a3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="279" y1="182" x2="279" y2="199" stroke="#7543a3" stroke-width="1.8" marker-end="url(#arrow-7543a3)"/>
+<rect x="26" y="199" width="1059" height="322" rx="9" fill="#ffffff" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="46" y="225" text-anchor="start" font-size="18" fill="#172b4d" font-weight="700">M 与 H：消息两端封装/解封装，选择一种承载路径</text>
+<rect x="48" y="247" width="199" height="79" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="147.5" y="280.5" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">PLDM</text>
+<text x="147.5" y="305.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">设备、状态、传感器</text>
+<rect x="48" y="350" width="199" height="79" rx="8" fill="#fff4dc" stroke="#a6550f" stroke-width="1.5"/>
+<text x="147.5" y="383.5" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">SPDM</text>
+<text x="147.5" y="408.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">设备身份与信任</text>
+<text x="264" y="345" text-anchor="middle" font-size="16" fill="#465a72" font-weight="700">或</text>
+<line x1="247" y1="287" x2="283" y2="287" stroke="#7543a3" stroke-width="2"/>
+<line x1="247" y1="390" x2="283" y2="390" stroke="#a6550f" stroke-width="2"/>
+<line x1="283" y1="287" x2="283" y2="390" stroke="#64748b" stroke-width="1.8"/>
+<line x1="283" y1="339" x2="319" y2="339" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-64748b)"/>
+<rect x="319" y="294" width="227" height="90" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="432.5" y="322.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">MCTP</text>
+<text x="432.5" y="347.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">消息类型、端点、分包</text>
+<text x="432.5" y="370.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">传输管理消息</text>
+<line x1="546" y1="339" x2="581" y2="339" stroke="#1664aa" stroke-width="1.8"/>
+<line x1="581" y1="287" x2="581" y2="390" stroke="#1664aa" stroke-width="1.8"/>
+<line x1="581" y1="287" x2="615" y2="287" stroke="#1664aa" stroke-width="1.8" marker-end="url(#arrow-1664aa)"/>
+<line x1="581" y1="390" x2="615" y2="390" stroke="#1664aa" stroke-width="1.8" marker-end="url(#arrow-1664aa)"/>
+<rect x="615" y="247" width="238" height="79" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="734.0" y="280.5" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">SMBus/I²C 绑定</text>
+<text x="734.0" y="305.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">独立管理总线（本例）</text>
+<rect x="615" y="350" width="238" height="79" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="734.0" y="383.5" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">PCIe VDM 绑定</text>
+<text x="734.0" y="408.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">另一种承载（按平台）</text>
+<line x1="853" y1="287" x2="880" y2="287" stroke="#147d61" stroke-width="2" marker-end="url(#arrow-147d61)"/>
+<rect x="880" y="247" width="183" height="79" rx="8" fill="#e7f7f1" stroke="#147d61" stroke-width="1.5"/>
+<text x="971.5" y="280.5" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">实际边带段</text>
+<text x="971.5" y="305.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">SDA / SCL</text>
+<line x1="853" y1="390" x2="880" y2="390" stroke="#1664aa" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow-1664aa)"/>
+<rect x="880" y="350" width="183" height="79" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="971.5" y="383.5" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">实际 PCIe 链路</text>
+<text x="971.5" y="408.5" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">需满足链路条件</text>
+<text x="46" y="467" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">PLDM 和 SPDM 处理不同的问题；MCTP 负责传递带类型的消息，绑定决定如何在接口上传输包。</text>
+<text x="46" y="494" text-anchor="start" font-size="16" fill="#465a72" font-weight="400">两种绑定是备选例子，不能把 PCIe 路径的前置条件直接套到独立 SMBus。</text>
+<rect x="26" y="540" width="1059" height="101" rx="8" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<rect x="46" y="559" width="232" height="62" rx="8" fill="#ffffff" stroke="#a6550f" stroke-width="1.5"/>
+<text x="162.0" y="596.0" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">H：处理管理消息</text>
+<rect x="425" y="559" width="286" height="62" rx="8" fill="#ffffff" stroke="#147d61" stroke-width="1.5"/>
+<text x="568.0" y="596.0" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">本地 I²C：T、P</text>
+<rect x="850" y="559" width="211" height="62" rx="8" fill="#ffffff" stroke="#1664aa" stroke-width="1.5"/>
+<text x="955.5" y="596.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">本地 SPI：S</text>
+<line x1="278" y1="589" x2="425" y2="589" stroke="#147d61" stroke-width="2.2" marker-end="url(#arrow-147d61)" marker-start="url(#arrow-147d61)"/>
+<text x="351" y="579" text-anchor="middle" font-size="14" fill="#147d61" font-weight="600">寄存器读取</text>
+<polyline points="278,613 306,613 306,632 827,632 827,589" fill="none" stroke="#1664aa" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="827" y1="589" x2="850" y2="589" stroke="#1664aa" stroke-width="1.8" marker-end="url(#arrow-1664aa)"/>
+<line x1="306" y1="613" x2="278" y2="613" stroke="#1664aa" stroke-width="1.8" marker-end="url(#arrow-1664aa)"/>
+<text x="805" y="555" text-anchor="middle" font-size="14" fill="#a6550f" font-weight="700">本地事务不必是 MCTP</text>
+</svg>

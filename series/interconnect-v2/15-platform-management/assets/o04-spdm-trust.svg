@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 641" role="img" aria-labelledby="title desc">
+<title id="title">SPDM 提供设备身份与信任材料</title><desc id="desc">SPDM 请求者 M 与响应者 H 协商能力和算法；以证书认证为例，M 依据可信链和证明验证 H 的身份，按支持情况访问测量证据并选择受保护的会话。身份信任不等于访问授权或设备健康。</desc>
+<defs>
+<marker id="arrow-1664aa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1664aa"/></marker>
+<marker id="arrow-147d61" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#147d61"/></marker>
+<marker id="arrow-a6550f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a6550f"/></marker>
+<marker id="arrow-64748b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+<marker id="arrow-a3353d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#a3353d"/></marker>
+<marker id="arrow-7543a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7543a3"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;} .mono{font-family:ui-monospace,Consolas,monospace}</style>
+<rect x="0" y="0" width="1080" height="641" rx="12" fill="#f8fafc" stroke="#a5b6c9" stroke-width="1.4"/>
+<text x="24" y="42" text-anchor="start" font-size="26" fill="#172b4d" font-weight="700">管理消息到达某个端点，不代表它的身份可信</text>
+<text x="24" y="72" text-anchor="start" font-size="17" fill="#465a72" font-weight="400">以支持证书认证的 SPDM 管理场景为例；能力与具体方案依赖端点实现。</text>
+<rect x="34" y="103" width="238" height="74" rx="8" fill="#f2eafa" stroke="#7543a3" stroke-width="1.5"/>
+<text x="153.0" y="134.0" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">请求者 M</text>
+<text x="153.0" y="159.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">管理控制器</text>
+<rect x="808" y="103" width="238" height="74" rx="8" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.5"/>
+<text x="927.0" y="134.0" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">响应者 H</text>
+<text x="927.0" y="159.0" text-anchor="middle" font-size="15" fill="#465a72" font-weight="400">设备管理端点</text>
+<line x1="153" y1="177" x2="153" y2="523" stroke="#7543a3" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line x1="927" y1="177" x2="927" y2="523" stroke="#1664aa" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="193" y="194" width="694" height="51" rx="7" fill="#e9f3fc" stroke="#1664aa" stroke-width="1.4"/>
+<text x="540" y="215" text-anchor="middle" font-size="18" fill="#1664aa" font-weight="700">① 协商共同能力和算法</text>
+<text x="540" y="236" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">确认双方可以使用的协议和机制</text>
+<line x1="153" y1="251" x2="927" y2="251" stroke="#1664aa" stroke-width="1.8" marker-end="url(#arrow-1664aa)" marker-start="url(#arrow-1664aa)"/>
+<rect x="193" y="273" width="694" height="51" rx="7" fill="#e7f7f1" stroke="#147d61" stroke-width="1.4"/>
+<text x="540" y="294" text-anchor="middle" font-size="18" fill="#147d61" font-weight="700">② 获得并验证身份材料</text>
+<text x="540" y="315" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">可信证书链与对身份的证明（证书认证例）</text>
+<line x1="153" y1="330" x2="927" y2="330" stroke="#147d61" stroke-width="1.8" marker-end="url(#arrow-147d61)" marker-start="url(#arrow-147d61)"/>
+<rect x="193" y="352" width="694" height="51" rx="7" fill="#fff4dc" stroke="#a6550f" stroke-width="1.4"/>
+<text x="540" y="373" text-anchor="middle" font-size="18" fill="#a6550f" font-weight="700">③ 按能力获取测量证据（可选）</text>
+<text x="540" y="394" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">根据已知参考和策略评价这些证据</text>
+<line x1="153" y1="409" x2="927" y2="409" stroke="#a6550f" stroke-width="1.8" marker-end="url(#arrow-a6550f)" marker-start="url(#arrow-a6550f)"/>
+<rect x="193" y="431" width="694" height="51" rx="7" fill="#f2eafa" stroke="#7543a3" stroke-width="1.4"/>
+<text x="540" y="452" text-anchor="middle" font-size="18" fill="#7543a3" font-weight="700">④ 按能力建立受保护会话（可选）</text>
+<text x="540" y="473" text-anchor="middle" font-size="14" fill="#465a72" font-weight="400">后续受保护消息取决于协商及平台机制</text>
+<line x1="153" y1="488" x2="927" y2="488" stroke="#7543a3" stroke-width="1.8" marker-end="url(#arrow-7543a3)" marker-start="url(#arrow-7543a3)"/>
+<rect x="26" y="526" width="1028" height="89" rx="7" fill="#ffffff" stroke="#a3353d" stroke-width="1.5"/>
+<text x="44" y="551" text-anchor="start" font-size="18" fill="#172b4d" font-weight="700">身份或测量证据还要交给平台策略判断。</text>
+<text x="44" y="575" text-anchor="start" font-size="17" fill="#a3353d" font-weight="700">“身份可信” ≠ “拥有某项操作权限” ≠ “设备当前温度、供电及业务状态正常”。</text>
+<text x="44" y="598" text-anchor="start" font-size="15" fill="#465a72" font-weight="400">受保护的通信也并不自动代表所有管理命令被允许执行。</text>
+</svg>
