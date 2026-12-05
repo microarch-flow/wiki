@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="661" viewBox="0 0 720 661" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">MESI 为什么加入 E 状态？</title><desc id="desc">从 A、B 均无有效副本、后备 x=0 开始，比较两种协议中 A 初次读后写的事务数量。MSI GetS 后安装 S，随后必须另发 Upgrade 获 GrantM，再写 1。MESI 确认没有其他有效副本后 GetS 可获得 E，因此 A 的 E 到 M 是本地状态转移，不再发起升级；若 B 请求读取或写入，A 必须协调降权或交权。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}
+</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="645" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360.0" y="43" class="title" text-anchor="middle">MESI 为什么加入 E 状态？</text>
+<text x="360.0" y="74" class="sub" text-anchor="middle">独享读入同一行后再写 · 假设没有其他访问或探查</text>
+<rect x="23" y="96" width="324" height="476" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="185" y="128" class="title" text-anchor="middle">MSI</text>
+<text x="185" y="155" class="small muted" text-anchor="middle">读入 S 后还需再次申请</text>
+<rect x="373" y="96" width="324" height="476" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="535" y="128" class="title" text-anchor="middle">MESI</text>
+<text x="535" y="155" class="small muted" text-anchor="middle">无其他有效副本时可读入 E</text>
+<rect x="49" y="170" width="272" height="64" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="185.0" y="195" class="note muted" text-anchor="middle">A · I　B · I</text>
+<text x="185.0" y="219" class="note muted" text-anchor="middle">后备 x=0</text>
+<line x1="185" y1="235" x2="185" y2="257" stroke="#627d98" stroke-width="2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<rect x="49" y="260" width="272" height="40" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="185.0" y="285" class="note blue" text-anchor="middle">GetS · 取回整行</text>
+<line x1="185" y1="300" x2="185" y2="322" stroke="#145b9c" stroke-width="2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<rect x="399" y="170" width="272" height="64" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="535.0" y="195" class="note muted" text-anchor="middle">A · I　B · I</text>
+<text x="535.0" y="219" class="note muted" text-anchor="middle">后备 x=0</text>
+<line x1="535" y1="235" x2="535" y2="257" stroke="#627d98" stroke-width="2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<rect x="399" y="260" width="272" height="40" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="535.0" y="285" class="note blue" text-anchor="middle">GetS · 取回整行</text>
+<line x1="535" y1="300" x2="535" y2="322" stroke="#145b9c" stroke-width="2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<rect x="49" y="325" width="272" height="64" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="185.0" y="350" class="note blue" text-anchor="middle">A · S · x=0</text>
+<text x="185.0" y="374" class="note blue" text-anchor="middle">仅有读权限</text>
+<rect x="399" y="325" width="272" height="64" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="535.0" y="350" class="note purple" text-anchor="middle">A · E · x=0</text>
+<text x="535.0" y="374" class="note purple" text-anchor="middle">独占干净副本</text>
+<line x1="185" y1="390" x2="185" y2="416" stroke="#6b3d9b" stroke-width="2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<rect x="49" y="419" width="272" height="40" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="185.0" y="444" class="note purple" text-anchor="middle">Upgrade → GrantM</text>
+<line x1="185" y1="459" x2="185" y2="479" stroke="#6b3d9b" stroke-width="2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<line x1="535" y1="390" x2="535" y2="416" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<rect x="399" y="419" width="272" height="40" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="535.0" y="444" class="note green" text-anchor="middle">本地 E → M，再写入</text>
+<line x1="535" y1="459" x2="535" y2="479" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<rect x="49" y="482" width="272" height="64" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="185.0" y="507" class="note green" text-anchor="middle">A · M · x=1</text>
+<text x="185.0" y="531" class="note green" text-anchor="middle">B · I，后备 x=0</text>
+<rect x="399" y="482" width="272" height="64" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="535.0" y="507" class="note green" text-anchor="middle">A · M · x=1</text>
+<text x="535.0" y="531" class="note green" text-anchor="middle">B · I，后备 x=0</text>
+<rect x="24" y="594" width="672" height="51" rx="7" fill="#fff0d4" stroke="#e2c081"/>
+<text x="360" y="615" class="note amber" text-anchor="middle">E 只有在确认无其他有效副本时才能授予。</text>
+<text x="360" y="636" class="note amber" text-anchor="middle">若 B 发起冲突访问，A 仍需按协议降权或交权。</text>
+</svg>

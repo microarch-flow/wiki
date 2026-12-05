@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="860" viewBox="0 0 720 860" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">脏独占副本怎样供给共享读取</title><desc id="desc">教学 MSI。B 读缺失时 A 占有含 x=1 的脏行。B 发 GetS，H 发 RecallS，A 停止写并将整行交付 H，保留至 H 接手。H 用新行更新后备内存，分别向 A、B 交付共享读权限，B 同时接收数据。两份读权限落实后各自返回 Done，H 才释放事务。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}
+</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="844" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360.0" y="43" class="title" text-anchor="middle">脏独占副本怎样供给共享读取</text>
+<text x="360.0" y="74" class="sub" text-anchor="middle">同一条缓存行 · x 的旧值仍在后备存储</text>
+<rect x="23" y="99" width="206" height="69" rx="7" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="126" y="126" class="actor" text-anchor="middle">缓存 A</text>
+<text x="126" y="152" class="state green" text-anchor="middle">M · x=1</text>
+<line x1="126" y1="168" x2="126" y2="733" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="257" y="99" width="206" height="69" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="126" class="actor" text-anchor="middle">归属节点 H</text>
+<text x="360" y="152" class="state muted" text-anchor="middle">后备 x=0</text>
+<line x1="360" y1="168" x2="360" y2="733" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="491" y="99" width="206" height="69" rx="7" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="594" y="126" class="actor" text-anchor="middle">缓存 B</text>
+<text x="594" y="152" class="state purple" text-anchor="middle">I</text>
+<line x1="594" y1="168" x2="594" y2="733" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="594" cy="197" r="3.2" fill="#145b9c"/>
+<line x1="594" y1="197" x2="365" y2="197" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="477.0" y="188" class="msg blue" text-anchor="middle">① GetS</text>
+<circle cx="360" cy="259" r="3.2" fill="#145b9c"/>
+<line x1="360" y1="259" x2="131" y2="259" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.0" y="250" class="msg blue" text-anchor="middle">② RecallS</text>
+<rect x="25.0" y="275" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="126" y="297" class="note amber" text-anchor="middle">停止写入</text>
+<text x="126" y="320" class="note amber" text-anchor="middle">交付前保留新行</text>
+<circle cx="126" cy="362" r="3.2" fill="#0b795c"/>
+<line x1="126" y1="362" x2="355" y2="362" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.0" y="353" class="msg green" text-anchor="middle">③ Data</text>
+<text x="243.0" y="386" class="small green" text-anchor="middle">64 B · x=1</text>
+<rect x="259.0" y="401" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="423" class="note green" text-anchor="middle">接手最新数据</text>
+<text x="360" y="446" class="note green" text-anchor="middle">更新后备 x=1</text>
+<circle cx="360" cy="496" r="3.2" fill="#6b3d9b"/>
+<line x1="360" y1="496" x2="131" y2="496" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="243.0" y="487" class="msg purple" text-anchor="middle">④ GrantS</text>
+<rect x="25.0" y="510" width="202" height="39" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="126" y="532" class="note blue" text-anchor="middle">安装 S · x=1</text>
+<circle cx="360" cy="574" r="3.2" fill="#0b795c"/>
+<line x1="360" y1="574" x2="589" y2="574" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="477.0" y="565" class="msg green" text-anchor="middle">⑤ Data + GrantS</text>
+<text x="477.0" y="598" class="small green" text-anchor="middle">64 B · x=1</text>
+<rect x="493.0" y="609" width="202" height="39" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="594" y="631" class="note blue" text-anchor="middle">安装 S · x=1</text>
+<circle cx="126" cy="675" r="3.2" fill="#627d98"/>
+<line x1="126" y1="675" x2="355" y2="675" stroke="#627d98" stroke-width="2.2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="243.0" y="666" class="msg muted" text-anchor="middle">⑥ Done</text>
+<circle cx="594" cy="733" r="3.2" fill="#627d98"/>
+<line x1="594" y1="733" x2="365" y2="733" stroke="#627d98" stroke-width="2.2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="477.0" y="724" class="msg muted" text-anchor="middle">⑦ Done</text>
+<line x1="24" y1="742" x2="696" y2="742" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="360.0" y="760" class="small muted" text-anchor="middle">本例两次 Done 收齐后释放事务；B 的供数来自 A 的最新行。</text>
+<rect x="23" y="775" width="206" height="69" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="126" y="802" class="actor" text-anchor="middle">缓存 A</text>
+<text x="126" y="828" class="state blue" text-anchor="middle">S · x=1</text>
+<rect x="257" y="775" width="206" height="69" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="802" class="actor" text-anchor="middle">归属节点 H</text>
+<text x="360" y="828" class="state muted" text-anchor="middle">后备 x=1</text>
+<rect x="491" y="775" width="206" height="69" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="594" y="802" class="actor" text-anchor="middle">缓存 B</text>
+<text x="594" y="828" class="state blue" text-anchor="middle">S · x=1</text>
+</svg>

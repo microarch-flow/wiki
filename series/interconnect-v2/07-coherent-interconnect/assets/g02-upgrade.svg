@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="775" viewBox="0 0 720 775" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">共享副本的写权限升级</title><desc id="desc">教学 MSI。初始 A、B 为 S，后备内存 x=0。A 申请升级，H 发 Inv，B 处理失效后返回 Ack，H 收到 Ack 才授权 A。A 收到写权限后进入 M 并将 x=1 写入本地，再通知 H 完成。H 到此释放同一行事务。没有整行数据传输。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}
+</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="759" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360.0" y="43" class="title" text-anchor="middle">共享副本的写权限升级</text>
+<text x="360.0" y="74" class="sub" text-anchor="middle">64 B 缓存行 0x1000–0x103F · x 位于 0x1008</text>
+<rect x="23" y="99" width="206" height="69" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="126" y="126" class="actor" text-anchor="middle">缓存 A</text>
+<text x="126" y="152" class="state blue" text-anchor="middle">S · x=0</text>
+<line x1="126" y1="168" x2="126" y2="645" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="257" y="99" width="206" height="69" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="126" class="actor" text-anchor="middle">归属节点 H</text>
+<text x="360" y="152" class="state muted" text-anchor="middle">后备 x=0</text>
+<line x1="360" y1="168" x2="360" y2="645" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="491" y="99" width="206" height="69" rx="7" fill="#e7f1fc" stroke="#cbd5e1"/>
+<text x="594" y="126" class="actor" text-anchor="middle">缓存 B</text>
+<text x="594" y="152" class="state blue" text-anchor="middle">S · x=0</text>
+<line x1="594" y1="168" x2="594" y2="645" stroke="#9fb0c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="126" cy="198" r="3.2" fill="#145b9c"/>
+<line x1="126" y1="198" x2="355" y2="198" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.0" y="189" class="msg blue" text-anchor="middle">① Upgrade</text>
+<rect x="259.0" y="210" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="232" class="note amber" text-anchor="middle">登记事务</text>
+<text x="360" y="255" class="note amber" text-anchor="middle">等待撤销 B 的读权</text>
+<circle cx="360" cy="308" r="3.2" fill="#145b9c"/>
+<line x1="360" y1="308" x2="589" y2="308" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="477.0" y="299" class="msg blue" text-anchor="middle">② Inv</text>
+<rect x="493.0" y="325" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="594" y="347" class="note purple" text-anchor="middle">S → I</text>
+<text x="594" y="370" class="note purple" text-anchor="middle">旧位不可供读</text>
+<circle cx="594" cy="415" r="3.2" fill="#6b3d9b"/>
+<line x1="594" y1="415" x2="365" y2="415" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="477.0" y="406" class="msg purple" text-anchor="middle">③ Ack</text>
+<rect x="259.0" y="429" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="451" class="note amber" text-anchor="middle">确认已收齐</text>
+<text x="360" y="474" class="note amber" text-anchor="middle">可发写权限</text>
+<circle cx="360" cy="530" r="3.2" fill="#6b3d9b"/>
+<line x1="360" y1="530" x2="131" y2="530" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="243.0" y="521" class="msg purple" text-anchor="middle">④ GrantM</text>
+<rect x="25.0" y="545" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="126" y="567" class="note green" text-anchor="middle">取得 M · x=0</text>
+<text x="126" y="590" class="note green" text-anchor="middle">随后本地写 x=1</text>
+<circle cx="126" cy="644" r="3.2" fill="#627d98"/>
+<line x1="126" y1="644" x2="355" y2="644" stroke="#627d98" stroke-width="2.2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<text x="243.0" y="635" class="msg muted" text-anchor="middle">⑤ Done</text>
+<line x1="24" y1="657" x2="696" y2="657" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="360.0" y="675" class="small muted" text-anchor="middle">H 收到 Done 后释放事务；升级没有搬运整条缓存行。</text>
+<rect x="23" y="690" width="206" height="69" rx="7" fill="#e5f5ed" stroke="#cbd5e1"/>
+<text x="126" y="717" class="actor" text-anchor="middle">缓存 A</text>
+<text x="126" y="743" class="state green" text-anchor="middle">M · x=1</text>
+<rect x="257" y="690" width="206" height="69" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="717" class="actor" text-anchor="middle">归属节点 H</text>
+<text x="360" y="743" class="state muted" text-anchor="middle">后备 x=0</text>
+<rect x="491" y="690" width="206" height="69" rx="7" fill="#f1e9fa" stroke="#cbd5e1"/>
+<text x="594" y="717" class="actor" text-anchor="middle">缓存 B</text>
+<text x="594" y="743" class="state purple" text-anchor="middle">I</text>
+</svg>
