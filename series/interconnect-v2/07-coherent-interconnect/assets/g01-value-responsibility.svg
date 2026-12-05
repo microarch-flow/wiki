@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1040" viewBox="0 0 720 1040" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">读到正确的值，还需要保证数据责任交接</title><desc id="desc">教学模型沿用 64 B 行 0x1000，4 B 字段 x 在 0x1008。A 持独占读写权限、x=1 且负责脏数据，B 无权限，原始位可能仍为 0，后备 L 为 0。B 在 A 写入后发起读取，A 停止写入。如果协调者 H 不去获取 A 的最新行，直接向 B 返回 L 的 0，那么即使没有第二个写者也违反数据值连续性。正确路径是 H 请求 A 的最新完整行，A 交付前保留它，H 接手数据责任并更新后备 L 为 1。本图选择 H 转交数据，然后为 A、B 授予只读权限，两者的数据均为 1。L 是后备层，不特指 DRAM。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="1024" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">读到正确的值，还需要保证数据责任交接</text>
+<text x="360" y="74" class="sub" text-anchor="middle">同一 64 B 行 0x1000 · x 位于 0x1008（4 B）</text>
+<rect x="23" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="126" y="120" class="actor" text-anchor="middle">缓存 A</text>
+<rect x="257" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="120" class="actor" text-anchor="middle">协调者 H</text>
+<rect x="491" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="594" y="120" class="actor" text-anchor="middle">缓存 B</text>
+<line x1="24" y1="142" x2="696" y2="142" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="166" class="actor" text-anchor="start">① 已完成写入：最新值仍在 A，后备层尚未更新</text>
+<rect x="25" y="180" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="126" y="204" class="state green" text-anchor="middle">独占读写 · x=1</text>
+<text x="126" y="227" class="small green" text-anchor="middle">脏数据责任在 A</text>
+<rect x="259" y="180" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="204" class="state amber" text-anchor="middle">L · x=0</text>
+<text x="360" y="227" class="small amber" text-anchor="middle">旧后备值</text>
+<rect x="493" y="180" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="594" y="204" class="state purple" text-anchor="middle">无可用权限</text>
+<text x="594" y="227" class="small purple" text-anchor="middle">原始位可能仍为 0</text>
+<circle cx="594" cy="274" r="3.2" fill="#145b9c"/>
+<line x1="594" y1="274" x2="365" y2="274" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="477.0" y="265" class="msg blue" text-anchor="middle">B 请求读取</text>
+<text x="360" y="302" class="note" text-anchor="middle">H 协调 A 停止写入；B 等待数据与读取权限。</text>
+<rect x="24" y="326" width="672" height="138" rx="8" fill="#fff0d4" stroke="#a05b10"/>
+<text x="39" y="355" class="actor amber" text-anchor="start">错误路径（反例）：H 按 L 的旧值直接供数</text>
+<circle cx="360" cy="399" r="3.2" fill="#a05b10"/>
+<line x1="360" y1="399" x2="589" y2="399" stroke="#a05b10" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#amber-end)"/>
+<text x="477.0" y="390" class="msg amber" text-anchor="middle">错误返回 x=0</text>
+<text x="360" y="437" class="note amber" text-anchor="middle">即使没有新的写者，返回旧值仍然破坏一致性。</text>
+<line x1="24" y1="486" x2="696" y2="486" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="510" class="actor" text-anchor="start">② 正确路径：取得并保留 A 的最新整行</text>
+<circle cx="360" cy="548" r="3.2" fill="#145b9c"/>
+<line x1="360" y1="548" x2="131" y2="548" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.0" y="539" class="msg blue" text-anchor="middle">请求最新数据</text>
+<text x="126" y="575" class="small amber" text-anchor="middle">交付前保留有效数据</text>
+<circle cx="126" cy="620" r="3.2" fill="#0b795c"/>
+<line x1="126" y1="620" x2="355" y2="620" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.0" y="611" class="msg green" text-anchor="middle">交付完整 64 B</text>
+<text x="243" y="646" class="small green" text-anchor="middle">其中 x=1</text>
+<rect x="25" y="674" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="126" y="698" class="state amber" text-anchor="middle">停止写入</text>
+<text x="126" y="721" class="small amber" text-anchor="middle">确认 H 接手后交责</text>
+<rect x="259" y="674" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="698" class="state green" text-anchor="middle">接手最新行</text>
+<text x="360" y="721" class="small green" text-anchor="middle">更新后备 L · x=1</text>
+<rect x="493" y="674" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="594" y="698" class="state amber" text-anchor="middle">等待读取</text>
+<text x="594" y="721" class="small amber" text-anchor="middle">不能使用原始位 0</text>
+<line x1="24" y1="756" x2="696" y2="756" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="780" class="actor" text-anchor="start">③ 后备层更新为 1；本图再给予共享读权限</text>
+<circle cx="360" cy="816" r="3.2" fill="#6b3d9b"/>
+<line x1="360" y1="816" x2="131" y2="816" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="243.0" y="807" class="msg purple" text-anchor="middle">授予读取权限</text>
+<circle cx="360" cy="858" r="3.2" fill="#0b795c"/>
+<line x1="360" y1="858" x2="589" y2="858" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="477.0" y="849" class="msg green" text-anchor="middle">数据 1 + 读取权限</text>
+<rect x="25" y="884" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="126" y="908" class="state blue" text-anchor="middle">只读 · x=1</text>
+<text x="126" y="931" class="small blue" text-anchor="middle">A 不再独占写入</text>
+<rect x="259" y="884" width="202" height="62" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360" y="908" class="state muted" text-anchor="middle">L · x=1</text>
+<text x="360" y="931" class="small muted" text-anchor="middle">后备层已更新</text>
+<rect x="493" y="884" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="594" y="908" class="state blue" text-anchor="middle">只读 · x=1</text>
+<text x="594" y="931" class="small blue" text-anchor="middle">B 安装最新值</text>
+<text x="360" y="974" class="note" text-anchor="middle">权限交接不能丢失最新数据；L 是后备层，不特指 DRAM。</text>
+<text x="360" y="999" class="small muted" text-anchor="middle">图示选择 H 中转及更新后备层，具体协议可以采用其他合法路径。</text>
+</svg>

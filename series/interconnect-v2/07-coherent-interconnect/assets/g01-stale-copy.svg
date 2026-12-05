@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="859" viewBox="0 0 720 859" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">没有副本协调，写入会留下有效旧副本</title><desc id="desc">初始 A、B 各有同一物理缓存行的有效只读副本，x=0；后备 L 中 x=0。反事实：A 未撤销 B 读权限、未获得独占写权限便直接把本地 x 改为 1。B 仍然持有有效旧副本，之后本地命中读取 0；L 中仍为 0。即使此错误方案再把 x=1 写穿到 L，B 仍然命中旧副本并读 0。两种分支均不是合法的一致性写入，说明更新后备存储不能代替协调缓存副本和读写权限。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:26px;font-weight:650}.head{font-size:22px;font-weight:650}.label{font-size:18px;font-weight:600}.sub{font-size:17px}.small{font-size:15px}.state{font-size:19px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.danger{fill:#b42318}</style>
+<marker id="blue-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="normal-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#243b53"/></marker>
+<marker id="danger-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b42318"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="843" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">没有副本协调，写入会留下有效旧副本</text>
+<text x="360" y="72" class="sub muted" text-anchor="middle">同一物理地址 x：0x1008 · 有效副本可在本地命中</text>
+<rect x="24" y="92" width="206" height="42" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="127.0" y="117" class="label muted" text-anchor="middle">缓存 A</text>
+<rect x="257" y="92" width="206" height="42" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360.0" y="117" class="label muted" text-anchor="middle">后备存储 L</text>
+<rect x="490" y="92" width="206" height="42" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="593.0" y="117" class="label muted" text-anchor="middle">缓存 B</text>
+<rect x="24" y="148" width="672" height="30" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="39" y="169" class="label muted" text-anchor="start">① 正常初始状态：两个有效只读副本</text>
+<rect x="24" y="188" width="206" height="76" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="127.0" y="213" class="state blue" text-anchor="middle">x=0</text>
+<text x="127.0" y="236" class="sub blue" text-anchor="middle">有效，可读</text>
+<rect x="257" y="188" width="206" height="76" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360.0" y="213" class="state muted" text-anchor="middle">x=0</text>
+<text x="360.0" y="236" class="sub muted" text-anchor="middle">后备存储</text>
+<rect x="490" y="188" width="206" height="76" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="593.0" y="213" class="state blue" text-anchor="middle">x=0</text>
+<text x="593.0" y="236" class="sub blue" text-anchor="middle">有效，可读</text>
+<rect x="24" y="282" width="672" height="71" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="360" y="311" class="head danger" text-anchor="middle">反事实：A 未取得写权限、未撤销 B 的读权限</text>
+<text x="360" y="335" class="sub danger" text-anchor="middle">下面两种情况都是错误假设，不是合法的一致性写入。</text>
+<rect x="24" y="370" width="672" height="30" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="39" y="391" class="label danger" text-anchor="start">② 错误假设一：只改本地副本，没有协调其他缓存</text>
+<rect x="24" y="411" width="206" height="79" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="127.0" y="436" class="label danger" text-anchor="middle">A 直接写 x=1</text>
+<text x="127.0" y="459" class="sub danger" text-anchor="middle">无合法写权限</text>
+<rect x="257" y="411" width="206" height="79" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360.0" y="436" class="label muted" text-anchor="middle">L 仍为 x=0</text>
+<text x="360.0" y="459" class="sub muted" text-anchor="middle">没有收到新数据</text>
+<rect x="490" y="411" width="206" height="79" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="593.0" y="436" class="label danger" text-anchor="middle">B 仍有 x=0</text>
+<text x="593.0" y="459" class="sub danger" text-anchor="middle">旧副本有效，可读</text>
+<rect x="490" y="509" width="206" height="66" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="593.0" y="534" class="label danger" text-anchor="middle">B 本地命中 → 0</text>
+<text x="593.0" y="557" class="sub danger" text-anchor="middle">未向 L 重新请求</text>
+<line x1="593" y1="490" x2="593" y2="504" stroke="#b42318" stroke-width="2" stroke-linecap="round" marker-end="url(#danger-end)"/>
+<text x="252" y="540" class="label danger" text-anchor="middle">A 已写 1，B 却仍能读旧值。</text>
+<rect x="24" y="596" width="672" height="30" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="39" y="617" class="label danger" text-anchor="start">③ 错误假设二：即使将 A 的更新直接写穿到 L</text>
+<rect x="24" y="635" width="206" height="78" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="127.0" y="660" class="label danger" text-anchor="middle">A 写 x=1</text>
+<text x="127.0" y="683" class="sub danger" text-anchor="middle">未协调其他副本</text>
+<rect x="490" y="635" width="206" height="78" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="593.0" y="660" class="label danger" text-anchor="middle">B 仍有 x=0</text>
+<text x="593.0" y="683" class="sub danger" text-anchor="middle">旧副本有效，可读</text>
+<line x1="127" y1="742" x2="355" y2="742" stroke="#b42318" stroke-width="2.2" stroke-linecap="round" marker-end="url(#danger-end)"/>
+<text x="243.5" y="733" class="label danger" text-anchor="middle">写穿 x=1</text>
+<rect x="257" y="757" width="206" height="49" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="360.0" y="782" class="label danger" text-anchor="middle">L 已为 x=1</text>
+<rect x="490" y="744" width="206" height="62" rx="6" fill="#fef2f2" stroke="#b42318"/>
+<text x="593.0" y="769" class="label danger" text-anchor="middle">B 命中 → 0</text>
+<text x="593.0" y="792" class="sub danger" text-anchor="middle">没有去 L 取数</text>
+<line x1="593" y1="713" x2="593" y2="738" stroke="#b42318" stroke-width="2" stroke-linecap="round" marker-end="url(#danger-end)"/>
+<text x="360" y="835" class="sub danger" text-anchor="middle">更新后备存储，不等于已经更新或失效所有缓存副本。</text>
+</svg>

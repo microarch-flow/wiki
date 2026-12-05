@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1005" viewBox="0 0 720 1005" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">同一个物理缓存行可以有多份本地副本</title><desc id="desc">x 为 4 B，物理字节地址是 0x1008 到 0x100B，所在 64 B 缓存行是 0x1000 到 0x103F；其余 60 B 保持不变。初始 A、B 没有有效副本，后备 L 中 x=0。A 首次读 x 未命中，经互连取得 64 B 缓存行并在自己的本地 SRAM 位置 a 安装副本，标签对应行 0x1000，x=0；B 随后独立填充到本地位置 b，标签也对应同一物理行。A、B 都取得共享只读权限，后续各自读取可本地命中并返回 0，不发出新的互连请求。图中省略具体互连和归属节点，事件先后不表示周期。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:26px;font-weight:650}.head{font-size:22px;font-weight:650}.label{font-size:18px;font-weight:600}.sub{font-size:17px}.small{font-size:15px}.state{font-size:19px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.danger{fill:#b42318}</style>
+<marker id="blue-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="normal-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#243b53"/></marker>
+<marker id="danger-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b42318"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="989" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">同一个物理缓存行可以有多份本地副本</text>
+<text x="360" y="72" class="sub muted" text-anchor="middle">x · 4 B 整数 · 同一物理地址 · 64 B 行</text>
+<rect x="24" y="97" width="84.0" height="48" rx="3" fill="#eef2f7" stroke="#cbd5e1"/>
+<rect x="108.0" y="97" width="42.0" height="48" rx="3" fill="#e7f1fc" stroke="#145b9c"/>
+<rect x="150.0" y="97" width="546.0" height="48" rx="3" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="66.0" y="126" class="small muted" text-anchor="middle">8 B</text>
+<text x="129.0" y="126" class="label blue" text-anchor="middle">x</text>
+<text x="423.0" y="126" class="sub muted" text-anchor="middle">52 B · 其他字节</text>
+<text x="24" y="166" class="small muted" text-anchor="start">0x1000</text>
+<text x="696" y="166" class="small muted" text-anchor="end">0x103F</text>
+<line x1="129.0" y1="145" x2="129.0" y2="174" stroke="#145b9c" stroke-width="1.4" stroke-linecap="round"/>
+<text x="129.0" y="192" class="small blue" text-anchor="middle">0x1008–0x100B</text>
+<text x="444" y="192" class="sub muted" text-anchor="middle">其余 60 B 不变</text>
+<rect x="24" y="214" width="672" height="30" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="39" y="235" class="label muted" text-anchor="start">① 初始状态：A 和 B 尚未缓存这一行</text>
+<rect x="24" y="255" width="206" height="69" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="127.0" y="280" class="label muted" text-anchor="middle">缓存 A</text>
+<text x="127.0" y="303" class="sub muted" text-anchor="middle">本地位置 a 空闲</text>
+<rect x="257" y="255" width="206" height="69" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360.0" y="280" class="label muted" text-anchor="middle">后备存储 L</text>
+<text x="360.0" y="303" class="sub muted" text-anchor="middle">x=0 · 完整 64 B</text>
+<rect x="490" y="255" width="206" height="69" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="593.0" y="280" class="label muted" text-anchor="middle">缓存 B</text>
+<text x="593.0" y="303" class="sub muted" text-anchor="middle">本地位置 b 空闲</text>
+<line x1="127" y1="324" x2="127" y2="776" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="360" y1="324" x2="360" y2="776" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="593" y1="324" x2="593" y2="776" stroke="#627d98" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="127" y1="373" x2="355" y2="373" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.5" y="364" class="label blue" text-anchor="middle">② A 首次读（未命中）</text>
+<line x1="360" y1="419" x2="132" y2="419" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.5" y="410" class="label green" text-anchor="middle">返回 64 B</text>
+<text x="243.5" y="439" class="small green" text-anchor="middle">x=0</text>
+<rect x="24" y="456" width="206" height="88" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="127.0" y="481" class="label blue" text-anchor="middle">A 本地 SRAM 位置 a</text>
+<text x="127.0" y="504" class="sub blue" text-anchor="middle">标签对应行 0x1000</text>
+<text x="127.0" y="525" class="sub blue" text-anchor="middle">有效，只读；x=0</text>
+<line x1="593" y1="573" x2="365" y2="573" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="476.5" y="564" class="label blue" text-anchor="middle">③ B 首次读（未命中）</text>
+<line x1="360" y1="619" x2="588" y2="619" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="476.5" y="610" class="label green" text-anchor="middle">返回 64 B</text>
+<text x="476.5" y="639" class="small green" text-anchor="middle">x=0</text>
+<rect x="490" y="656" width="206" height="88" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="593.0" y="681" class="label blue" text-anchor="middle">B 本地 SRAM 位置 b</text>
+<text x="593.0" y="704" class="sub blue" text-anchor="middle">标签对应行 0x1000</text>
+<text x="593.0" y="725" class="sub blue" text-anchor="middle">有效，只读；x=0</text>
+<rect x="24" y="772" width="672" height="30" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="39" y="793" class="label muted" text-anchor="start">④ 两个核心后续分别读 x：命中各自的缓存</text>
+<rect x="24" y="816" width="206" height="77" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="127.0" y="841" class="label green" text-anchor="middle">A 第二次读 x</text>
+<text x="127.0" y="864" class="sub green" text-anchor="middle">本地命中 → 0</text>
+<rect x="490" y="816" width="206" height="77" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="593.0" y="841" class="label green" text-anchor="middle">B 第二次读 x</text>
+<text x="593.0" y="864" class="sub green" text-anchor="middle">本地命中 → 0</text>
+<rect x="257" y="816" width="206" height="77" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360.0" y="841" class="label muted" text-anchor="middle">不需新互连请求</text>
+<text x="360.0" y="864" class="sub muted" text-anchor="middle">L 中仍为 x=0</text>
+<rect x="24" y="909" width="672" height="68" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="360" y="936" class="label blue" text-anchor="middle">行地址相同，数据来自两个不同的本地 SRAM 位置。</text>
+<text x="360" y="958" class="small muted" text-anchor="middle">互连和归属节点细节省略；先后事件不表示实际周期。</text>
+</svg>

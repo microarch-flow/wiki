@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="889" viewBox="0 0 720 889" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">写权限如何从多个读者手中收回？</title><desc id="desc">教学模型中 64 B 行从 0x1000 开始，x 位于 0x1008。初始 A、B 都有只读权限，数据与后备 L 都为 0。A 请求读写权限期间 B 仍可读。B 撤销读取权并返回确认，在确认尚未被协调者收到之前 A 不得写。协调者收齐必要确认后才给 A 独占读写权限，此时行内容仍是 0，B 虽可能有残留数据位，但无可用权限。随后 A 写入 1，后备 L 仍保存 0。多个读者可以共存；一个写者拥有可写权限时其他端点不能使用读写权限。事件没有固定周期数。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="873" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">写权限如何从多个读者手中收回？</text>
+<text x="360" y="74" class="sub" text-anchor="middle">同一 64 B 行 0x1000 · x 位于 0x1008（4 B）</text>
+<rect x="23" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="126" y="120" class="actor" text-anchor="middle">缓存 A</text>
+<rect x="257" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="120" class="actor" text-anchor="middle">缓存 B</text>
+<rect x="491" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="594" y="120" class="actor" text-anchor="middle">后备层 L</text>
+<line x1="24" y1="142" x2="696" y2="142" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="166" class="actor" text-anchor="start">① 初始：A、B 可同时拥有只读权限</text>
+<rect x="25" y="179" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="126" y="203" class="state blue" text-anchor="middle">只读 · x=0</text>
+<text x="126" y="226" class="small blue" text-anchor="middle">可以读取</text>
+<rect x="259" y="179" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="360" y="203" class="state blue" text-anchor="middle">只读 · x=0</text>
+<text x="360" y="226" class="small blue" text-anchor="middle">可以读取</text>
+<rect x="493" y="179" width="202" height="62" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="594" y="203" class="state muted" text-anchor="middle">x=0</text>
+<text x="594" y="226" class="small muted" text-anchor="middle">后备值</text>
+<line x1="24" y1="274" x2="696" y2="274" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="298" class="actor" text-anchor="start">② A 申请写权限，但 B 尚未撤销读取权</text>
+<rect x="25" y="311" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="126" y="335" class="state amber" text-anchor="middle">等待写权限</text>
+<text x="126" y="358" class="small amber" text-anchor="middle">本地 x=0，不可写</text>
+<rect x="259" y="311" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="360" y="335" class="state blue" text-anchor="middle">只读 · x=0</text>
+<text x="360" y="358" class="small blue" text-anchor="middle">此时仍可读取</text>
+<rect x="493" y="311" width="202" height="62" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="594" y="335" class="state muted" text-anchor="middle">x=0</text>
+<text x="594" y="358" class="small muted" text-anchor="middle">未改变</text>
+<line x1="24" y1="406" x2="696" y2="406" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="430" class="actor" text-anchor="start">③ B 撤销权限，撤销确认仍在途中</text>
+<rect x="25" y="443" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="126" y="467" class="state amber" text-anchor="middle">等待写权限</text>
+<text x="126" y="490" class="small amber" text-anchor="middle">还不能写</text>
+<rect x="259" y="443" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="360" y="467" class="state purple" text-anchor="middle">无可用权限</text>
+<text x="360" y="490" class="small purple" text-anchor="middle">可能仍残留原始位 0</text>
+<rect x="493" y="443" width="202" height="62" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="594" y="467" class="state muted" text-anchor="middle">x=0</text>
+<text x="594" y="490" class="small muted" text-anchor="middle">未改变</text>
+<line x1="24" y1="538" x2="696" y2="538" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="562" class="actor" text-anchor="start">④ 协调者收齐必要确认，A 获得独占读写权限</text>
+<rect x="25" y="575" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="126" y="599" class="state green" text-anchor="middle">独占读写 · x=0</text>
+<text x="126" y="622" class="small green" text-anchor="middle">可以读、写</text>
+<rect x="259" y="575" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="360" y="599" class="state purple" text-anchor="middle">无可用权限</text>
+<text x="360" y="622" class="small purple" text-anchor="middle">残留位不能用于读取</text>
+<rect x="493" y="575" width="202" height="62" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="594" y="599" class="state muted" text-anchor="middle">x=0</text>
+<text x="594" y="622" class="small muted" text-anchor="middle">未改变</text>
+<line x1="24" y1="670" x2="696" y2="670" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="27" y="694" class="actor" text-anchor="start">⑤ A 实际写入 x=1</text>
+<rect x="25" y="707" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="126" y="731" class="state green" text-anchor="middle">独占读写 · x=1</text>
+<text x="126" y="754" class="small green" text-anchor="middle">最新值在 A</text>
+<rect x="259" y="707" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="360" y="731" class="state purple" text-anchor="middle">无可用权限</text>
+<text x="360" y="754" class="small purple" text-anchor="middle">即使残留位仍是 0</text>
+<rect x="493" y="707" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="594" y="731" class="state amber" text-anchor="middle">x=0</text>
+<text x="594" y="754" class="small amber" text-anchor="middle">后备值可能滞后</text>
+<text x="360" y="269" class="note" text-anchor="middle">两个读者可以同时存在。</text>
+<text x="360" y="401" class="note" text-anchor="middle">发送撤销请求不等于已经撤销对方权限。</text>
+<text x="360" y="533" class="note" text-anchor="middle">B 已撤权，但 A 尚未获准写入；此时没有写者。</text>
+<text x="360" y="665" class="note" text-anchor="middle">取得写权限不等于已经执行写入。</text>
+<rect x="24" y="795" width="672" height="70" rx="8" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="820" class="note" text-anchor="middle">允许多个只读者；一旦独占写权限成立，就不允许其他读写者。</text>
+<text x="360" y="846" class="small muted" text-anchor="middle">图中为事件顺序示意，不代表固定时钟周期。</text>
+</svg>
