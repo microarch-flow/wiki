@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1069" viewBox="0 0 680 1069" role="img" aria-labelledby="title desc">
+<title id="title">多路径不保证按发送顺序到达</title><desc id="desc">教学模型中 A 一条 4 KiB 消息分为 4 个 1 KiB 数据单元，分别标记 P0–P3 和偏移 0、1、2、3 KiB。发送次序为 t0、t1、t2、t3；P0 和 P2 经 U，假设时延 2 个抽象单位，P1 和 P3 经 L，时延 4 个单位，因此到达时间 P0 t2、P1 t5、P2 t4、P3 t7。到达顺序 P0、P2、P1、P3；教学状态位按左到右 P0/P1/P2/P3，1000、1010、1110、1111。t7 已有完整的数据集合，但操作完成通知、内存可见性及消费需满足独立契约。不代表具体 UET 报头、时序或实现。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1049" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">分组按偏移放置，不必等待前一包先到</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">一条 A→B 的 4 KiB 消息 · 1 KiB/包 · 抽象时间单位</text>
+<rect x="28" y="94" width="624" height="378" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">两条路径具有不同的教学时延</text>
+<text x="48" y="151" text-anchor="start" class="small muted">U：+2 单位；L：+4 单位；各包独立计时。</text>
+<path d="M166.0 193V439" fill="none" stroke="#627d98" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="166.0" y="183" text-anchor="middle" class="tiny muted">t0</text>
+<path d="M229.28571428571428 193V439" fill="none" stroke="#627d98" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="229.28571428571428" y="183" text-anchor="middle" class="tiny muted">t1</text>
+<path d="M292.57142857142856 193V439" fill="none" stroke="#627d98" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="292.57142857142856" y="183" text-anchor="middle" class="tiny muted">t2</text>
+<path d="M355.8571428571429 193V439" fill="none" stroke="#627d98" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="355.8571428571429" y="183" text-anchor="middle" class="tiny muted">t3</text>
+<path d="M419.1428571428571 193V439" fill="none" stroke="#627d98" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="419.1428571428571" y="183" text-anchor="middle" class="tiny muted">t4</text>
+<path d="M482.42857142857144 193V439" fill="none" stroke="#627d98" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="482.42857142857144" y="183" text-anchor="middle" class="tiny muted">t5</text>
+<path d="M545.7142857142858 193V439" fill="none" stroke="#627d98" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="545.7142857142858" y="183" text-anchor="middle" class="tiny muted">t6</text>
+<path d="M609.0 193V439" fill="none" stroke="#627d98" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="609.0" y="183" text-anchor="middle" class="tiny muted">t7</text>
+<text x="48" y="226" text-anchor="start" class="label blue">P0 / U</text>
+<text x="48" y="246" text-anchor="start" class="tiny muted">偏移 0 KiB</text>
+<circle cx="166.0" cy="221" r="4" fill="#145b9c"/>
+<path d="M166.0 221H290.57142857142856" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="229.28571428571428" y="211" text-anchor="middle" class="tiny blue">+2</text>
+<text x="292.57142857142856" y="245" text-anchor="middle" class="tiny blue">到达</text>
+<text x="48" y="288" text-anchor="start" class="label purple">P1 / L</text>
+<text x="48" y="308" text-anchor="start" class="tiny muted">偏移 1 KiB</text>
+<circle cx="229.28571428571428" cy="283" r="4" fill="#6b3d9b"/>
+<path d="M229.28571428571428 283H480.42857142857144" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<text x="355.8571428571429" y="273" text-anchor="middle" class="tiny purple">+4</text>
+<text x="482.42857142857144" y="307" text-anchor="middle" class="tiny purple">到达</text>
+<text x="48" y="350" text-anchor="start" class="label blue">P2 / U</text>
+<text x="48" y="370" text-anchor="start" class="tiny muted">偏移 2 KiB</text>
+<circle cx="292.57142857142856" cy="345" r="4" fill="#145b9c"/>
+<path d="M292.57142857142856 345H417.1428571428571" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="355.85714285714283" y="335" text-anchor="middle" class="tiny blue">+2</text>
+<text x="419.1428571428571" y="369" text-anchor="middle" class="tiny blue">到达</text>
+<text x="48" y="412" text-anchor="start" class="label purple">P3 / L</text>
+<text x="48" y="432" text-anchor="start" class="tiny muted">偏移 3 KiB</text>
+<circle cx="355.8571428571429" cy="407" r="4" fill="#6b3d9b"/>
+<path d="M355.8571428571429 407H607.0" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<text x="482.42857142857144" y="397" text-anchor="middle" class="tiny purple">+4</text>
+<text x="609.0" y="431" text-anchor="middle" class="tiny purple">到达</text>
+<text x="340" y="458" text-anchor="middle" class="tiny muted">箭头仅表示到达时延，不代表链路的准确流水时序。</text>
+<rect x="28" y="490" width="624" height="462" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="48" y="521" text-anchor="start" class="label">B：按消息偏移放入目标区域</text>
+<text x="262.0" y="555" text-anchor="middle" class="small blue">P0</text>
+<text x="262.0" y="578" text-anchor="middle" class="tiny muted">0–1 KiB</text>
+<text x="362.0" y="555" text-anchor="middle" class="small blue">P1</text>
+<text x="362.0" y="578" text-anchor="middle" class="tiny muted">1–2 KiB</text>
+<text x="462.0" y="555" text-anchor="middle" class="small blue">P2</text>
+<text x="462.0" y="578" text-anchor="middle" class="tiny muted">2–3 KiB</text>
+<text x="562.0" y="555" text-anchor="middle" class="small blue">P3</text>
+<text x="562.0" y="578" text-anchor="middle" class="tiny muted">3–4 KiB</text>
+<text x="48" y="619" text-anchor="start" class="label">t2：P0</text>
+<text x="48" y="644" text-anchor="start" class="mono green">1000</text>
+<rect x="212" y="594" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="259.5" y="628.5" text-anchor="middle" class="label green">1</text>
+<text x="262.0" y="668" text-anchor="middle" class="tiny green">新放置</text>
+<rect x="312" y="594" width="95" height="55" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="359.5" y="628.5" text-anchor="middle" class="label neutral">0</text>
+<rect x="412" y="594" width="95" height="55" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="459.5" y="628.5" text-anchor="middle" class="label neutral">0</text>
+<rect x="512" y="594" width="95" height="55" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="559.5" y="628.5" text-anchor="middle" class="label neutral">0</text>
+<text x="48" y="701" text-anchor="start" class="label">t4：P2</text>
+<text x="48" y="726" text-anchor="start" class="mono green">1010</text>
+<rect x="212" y="676" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="259.5" y="710.5" text-anchor="middle" class="label green">1</text>
+<rect x="312" y="676" width="95" height="55" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="359.5" y="710.5" text-anchor="middle" class="label neutral">0</text>
+<rect x="412" y="676" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="459.5" y="710.5" text-anchor="middle" class="label green">1</text>
+<text x="462.0" y="750" text-anchor="middle" class="tiny green">新放置</text>
+<rect x="512" y="676" width="95" height="55" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="559.5" y="710.5" text-anchor="middle" class="label neutral">0</text>
+<text x="48" y="783" text-anchor="start" class="label">t5：P1</text>
+<text x="48" y="808" text-anchor="start" class="mono green">1110</text>
+<rect x="212" y="758" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="259.5" y="792.5" text-anchor="middle" class="label green">1</text>
+<rect x="312" y="758" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="359.5" y="792.5" text-anchor="middle" class="label green">1</text>
+<text x="362.0" y="832" text-anchor="middle" class="tiny green">新放置</text>
+<rect x="412" y="758" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="459.5" y="792.5" text-anchor="middle" class="label green">1</text>
+<rect x="512" y="758" width="95" height="55" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="559.5" y="792.5" text-anchor="middle" class="label neutral">0</text>
+<text x="48" y="865" text-anchor="start" class="label">t7：P3</text>
+<text x="48" y="890" text-anchor="start" class="mono green">1111</text>
+<rect x="212" y="840" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="259.5" y="874.5" text-anchor="middle" class="label green">1</text>
+<rect x="312" y="840" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="359.5" y="874.5" text-anchor="middle" class="label green">1</text>
+<rect x="412" y="840" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="459.5" y="874.5" text-anchor="middle" class="label green">1</text>
+<rect x="512" y="840" width="95" height="55" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="559.5" y="874.5" text-anchor="middle" class="label green">1</text>
+<text x="562.0" y="914" text-anchor="middle" class="tiny green">新放置</text>
+<text x="340" y="934" text-anchor="middle" class="tiny muted">状态位从左至右对应 P0 / P1 / P2 / P3，仅为教学记账。</text>
+<rect x="28" y="968" width="624" height="54" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="340" y="1001" text-anchor="middle" class="tiny amber">t7：载荷集合完整 ≠ 操作完成通知、内存可见性或消费已完成。</text>
+<text x="340" y="1047" text-anchor="middle" class="tiny muted">这是可靠无序放置的逻辑示例，不宣称具体 UET 实现采用这些时序。</text>
+</svg>

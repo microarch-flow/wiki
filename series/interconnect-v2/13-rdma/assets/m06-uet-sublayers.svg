@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1063" viewBox="0 0 680 1063" role="img" aria-labelledby="title desc">
+<title id="title">Ultra Ethernet Transport v1.0.2 的概念分工</title><desc id="desc">在历史 UET v1.0.2 语境中，上层通过 libfabric 语义接口表达操作；Semantic Sublayer SES 负责操作及分段、放置和完成相关语义；Packet Delivery Sublayer PDS 负责包交付上下文 PDC、PSN、ACK/NACK 和相应可靠恢复；Congestion Management Sublayer CMS 结合其拥塞上下文维护窗口、信用及路径反馈等，向 PDS 提供发送相关决策；Transport Security Sublayer TSS 是适用时支持的安全功能，并非每个 profile 无条件启用；底层经过 IP/Ethernet 网络传输。图为职责关系示意，不保证具体实现的物理模块、严格管线或所有 Profile 的能力。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1043" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">UET 怎样划分操作、交付和拥塞控制？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">历史规范 Ultra Ethernet Transport v1.0.2 · 逻辑职责</text>
+<rect x="48" y="94" width="584" height="72" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="124.5" text-anchor="middle" class="label purple">上层通信软件 / libfabric</text>
+<text x="340.0" y="149.5" text-anchor="middle" class="label purple">将应用通信需求表达为操作</text>
+<path d="M340 166V194" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="28" y="197" width="624" height="665" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="48" y="215" width="584" height="112" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="340.0" y="252.0" text-anchor="middle" class="small purple">SES · Semantic Sublayer</text>
+<text x="340.0" y="278.0" text-anchor="middle" class="small purple">操作语义；分段与数据放置；操作完成语义</text>
+<text x="340.0" y="304.0" text-anchor="middle" class="small purple">跟踪整个操作，而非单个包的成功发送</text>
+<path d="M185 327V357" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="48" y="360" width="358" height="241" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="227" y="391" text-anchor="middle" class="label blue">PDS</text>
+<text x="227" y="418" text-anchor="middle" class="small blue">Packet Delivery Sublayer</text>
+<text x="227" y="453" text-anchor="middle" class="small blue">包交付上下文 PDC</text>
+<text x="227" y="479" text-anchor="middle" class="small blue">包序号 PSN</text>
+<text x="227" y="505" text-anchor="middle" class="small blue">ACK / NACK</text>
+<text x="227" y="531" text-anchor="middle" class="small blue">按服务支持选择性恢复</text>
+<rect x="426" y="360" width="206" height="241" rx="9" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="529" y="391" text-anchor="middle" class="label amber">CMS</text>
+<text x="529" y="420" text-anchor="middle" class="tiny amber">Congestion</text>
+<text x="529" y="442" text-anchor="middle" class="tiny amber">Management</text>
+<text x="529" y="464" text-anchor="middle" class="tiny amber">Sublayer</text>
+<text x="529" y="507" text-anchor="middle" class="small amber">拥塞上下文</text>
+<text x="529" y="533" text-anchor="middle" class="small amber">窗口 / 信用</text>
+<text x="529" y="559" text-anchor="middle" class="small amber">路径相关反馈</text>
+<path d="M426 565H408" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#amber-arrow)"/>
+<path d="M406 588H424" fill="none" stroke="#a05b10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#amber-arrow)"/>
+<text x="340" y="630" text-anchor="middle" class="small muted">PDS / CMS 交换与注入调度及反馈有关的信息。</text>
+<rect x="48" y="648" width="584" height="118" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340" y="680" text-anchor="middle" class="label">TSS · Transport Security Sublayer（可选）</text>
+<text x="340" y="710" text-anchor="middle" class="small muted">在适用配置与能力下提供相应的身份验证、加密等安全机制。</text>
+<text x="340" y="735" text-anchor="middle" class="small muted">不表示所有 Profile 均固定启用、或存在同样安全语义。</text>
+<path d="M227 601V647" fill="none" stroke="#627d98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="340" y="800" text-anchor="middle" class="small muted">这些是协议职责，不是必须拥有独立硅片模块的清单。</text>
+<path d="M340 862V886" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="889" width="584" height="76" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="921.5" text-anchor="middle" class="label blue">IP / Ethernet 网络</text>
+<text x="340.0" y="946.5" text-anchor="middle" class="label blue">在基础网络上承载 UET 数据和控制流量</text>
+<text x="340" y="1002" text-anchor="middle" class="tiny muted">图仅描述 v1.0.2 的抽象职责关系，不代表固定的封装次序、</text>
+<text x="340" y="1025" text-anchor="middle" class="tiny muted">报头格式、每个 Profile 的能力或具体硬件流水线。</text>
+</svg>

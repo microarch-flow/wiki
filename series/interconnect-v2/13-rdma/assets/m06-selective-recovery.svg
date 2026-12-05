@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1067" viewBox="0 0 680 1067" role="img" aria-labelledby="title desc">
+<title id="title">有无乱序保留与选择性恢复的流量对照</title><desc id="desc">两次独立的 4 KiB 教学实验，第一次发送 P0–P3 共 4 KiB，P1 丢失，P0 正常接纳，P2/P3 在缺失 P1 时到达。经典有序接收且不保留乱序包的基线丢弃 P2/P3，恢复时重传 P1/P2/P3 共 3 KiB，首次和恢复合计注入 7 KiB。允许乱序保留和选择性恢复的教学路径将 P0、P2、P3 保留在适当位置，状态 1011，得到足够丢失证据后只重传 P1，变为 1111，注入合计 5 KiB。状态位不代表具体 UET 报头或 ACK 字段，缺一位尚不足以认定丢包。真实失败情形中的重传总量可能不同。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1047" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">乱序到达的后续分组，是否必须重新发送？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">独立丢包实验 · 1 KiB/包 · 只核算发送载荷</text>
+<rect x="28" y="94" width="624" height="171" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">首次注入：共 4 KiB，P1 未到达</text>
+<rect x="48" y="142" width="140" height="65" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="118.0" y="170.0" text-anchor="middle" class="small blue">P0</text>
+<text x="118.0" y="193.0" text-anchor="middle" class="small blue">到达</text>
+<rect x="196" y="142" width="140" height="65" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="266.0" y="170.0" text-anchor="middle" class="small amber">P1</text>
+<text x="266.0" y="193.0" text-anchor="middle" class="small amber">缺失</text>
+<rect x="344" y="142" width="140" height="65" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="414.0" y="170.0" text-anchor="middle" class="small blue">P2</text>
+<text x="414.0" y="193.0" text-anchor="middle" class="small blue">到达</text>
+<rect x="492" y="142" width="140" height="65" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="562.0" y="170.0" text-anchor="middle" class="small blue">P3</text>
+<text x="562.0" y="193.0" text-anchor="middle" class="small blue">到达</text>
+<text x="340" y="237" text-anchor="middle" class="tiny muted">不能仅凭暂时缺少 P1 就判定丢失，还需协议所需证据。</text>
+<path d="M340 265V288H180V308" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M340 288H500V308" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<rect x="28" y="311" width="304" height="596" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<rect x="348" y="311" width="304" height="596" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="180" y="343" text-anchor="middle" class="label blue">经典有序接收基线</text>
+<text x="500" y="343" text-anchor="middle" class="label green">乱序保留 + 选择恢复</text>
+<text x="180" y="373" text-anchor="middle" class="small muted">缺少 P1 时不保留</text>
+<text x="180" y="397" text-anchor="middle" class="small muted">已到达的 P2、P3</text>
+<text x="500" y="373" text-anchor="middle" class="small muted">保留到达的 P0、P2、P3，</text>
+<text x="500" y="397" text-anchor="middle" class="small muted">按相应位置记账</text>
+<rect x="50" y="430" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="80.0" y="452.0" text-anchor="middle" class="tiny green">P0</text>
+<text x="80.0" y="472.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="114" y="430" width="60" height="50" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="144.0" y="452.0" text-anchor="middle" class="tiny neutral">P1</text>
+<text x="144.0" y="472.0" text-anchor="middle" class="tiny neutral">0</text>
+<rect x="178" y="430" width="60" height="50" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="208.0" y="452.0" text-anchor="middle" class="tiny neutral">P2</text>
+<text x="208.0" y="472.0" text-anchor="middle" class="tiny neutral">0</text>
+<rect x="242" y="430" width="60" height="50" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="272.0" y="452.0" text-anchor="middle" class="tiny neutral">P3</text>
+<text x="272.0" y="472.0" text-anchor="middle" class="tiny neutral">0</text>
+<rect x="370" y="430" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="400.0" y="452.0" text-anchor="middle" class="tiny green">P0</text>
+<text x="400.0" y="472.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="434" y="430" width="60" height="50" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="464.0" y="452.0" text-anchor="middle" class="tiny neutral">P1</text>
+<text x="464.0" y="472.0" text-anchor="middle" class="tiny neutral">0</text>
+<rect x="498" y="430" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="528.0" y="452.0" text-anchor="middle" class="tiny green">P2</text>
+<text x="528.0" y="472.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="562" y="430" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="592.0" y="452.0" text-anchor="middle" class="tiny green">P3</text>
+<text x="592.0" y="472.0" text-anchor="middle" class="tiny green">1</text>
+<text x="180" y="508" text-anchor="middle" class="mono green">状态 1000</text>
+<text x="500" y="508" text-anchor="middle" class="mono green">状态 1011</text>
+<path d="M180 521V553" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M500 521V553" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<rect x="44" y="556" width="272" height="79" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="180.0" y="580.5" text-anchor="middle" class="small amber">确认恢复条件后</text>
+<text x="180.0" y="602.5" text-anchor="middle" class="small amber">重传 P1 / P2 / P3</text>
+<text x="180.0" y="624.5" text-anchor="middle" class="small amber">额外 3 KiB</text>
+<rect x="364" y="556" width="272" height="79" rx="8" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5" />
+<text x="500.0" y="580.5" text-anchor="middle" class="small amber">足够的丢失证据后</text>
+<text x="500.0" y="602.5" text-anchor="middle" class="small amber">选择重传 P1</text>
+<text x="500.0" y="624.5" text-anchor="middle" class="small amber">额外 1 KiB</text>
+<path d="M180 635V668" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M500 635V668" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="50" y="671" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="80.0" y="693.0" text-anchor="middle" class="tiny green">P0</text>
+<text x="80.0" y="713.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="114" y="671" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="144.0" y="693.0" text-anchor="middle" class="tiny green">P1</text>
+<text x="144.0" y="713.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="178" y="671" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="208.0" y="693.0" text-anchor="middle" class="tiny green">P2</text>
+<text x="208.0" y="713.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="242" y="671" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="272.0" y="693.0" text-anchor="middle" class="tiny green">P3</text>
+<text x="272.0" y="713.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="370" y="671" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="400.0" y="693.0" text-anchor="middle" class="tiny green">P0</text>
+<text x="400.0" y="713.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="434" y="671" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="464.0" y="693.0" text-anchor="middle" class="tiny green">P1</text>
+<text x="464.0" y="713.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="498" y="671" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="528.0" y="693.0" text-anchor="middle" class="tiny green">P2</text>
+<text x="528.0" y="713.0" text-anchor="middle" class="tiny green">1</text>
+<rect x="562" y="671" width="60" height="50" rx="4" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="592.0" y="693.0" text-anchor="middle" class="tiny green">P3</text>
+<text x="592.0" y="713.0" text-anchor="middle" class="tiny green">1</text>
+<text x="180" y="748" text-anchor="middle" class="mono green">状态 1111</text>
+<text x="500" y="748" text-anchor="middle" class="mono green">状态 1111</text>
+<rect x="44" y="780" width="272" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="180.0" y="810.5" text-anchor="middle" class="label green">首次 4 + 重传 3</text>
+<text x="180.0" y="835.5" text-anchor="middle" class="label green">= 7 KiB 注入载荷</text>
+<rect x="364" y="780" width="272" height="72" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="500.0" y="810.5" text-anchor="middle" class="label green">首次 4 + 重传 1</text>
+<text x="500.0" y="835.5" text-anchor="middle" class="label green">= 5 KiB 注入载荷</text>
+<text x="180" y="882" text-anchor="middle" class="tiny muted">不保留后续乱序包的基线</text>
+<text x="500" y="882" text-anchor="middle" class="tiny muted">支持保留并选择性恢复时</text>
+<rect x="28" y="925" width="624" height="82" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340" y="954" text-anchor="middle" class="small muted">状态位是教学记账，不是所绘协议的真实 ACK 或头部字段。</text>
+<text x="340" y="979" text-anchor="middle" class="small muted">是否重传和什么时候重传须满足相应协议条件。</text>
+<text x="340" y="1041" text-anchor="middle" class="tiny muted">真实失败、反馈与再次丢失可能增加重传量；不保证恰好为图中数值。</text>
+</svg>

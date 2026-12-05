@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1095" viewBox="0 0 680 1095" role="img" aria-labelledby="title desc">
+<title id="title">两条中间链路的负载与共同瓶颈</title><desc id="desc">主机 A 和 C 各有 4 KiB 消息，均经 S1、S2 到 B；S1 与 S2 间两条平行链路 U/L 各 100 Gb/s，最后 S2 到 B 也是共享的 100 Gb/s 链路。一次给定哈希的碰撞将两条流都放到 U，使 U 承载 8 KiB，L 为 0；只看中间链路载荷工作量，瓶颈需要 0.65536 微秒。理想分配将各消息的 P0/P2 放到 U，P1/P3 放到 L，各 4 KiB，局部工作量 0.32768 微秒。共同出口仍须传 8 KiB，工作量 0.65536 微秒，不能据此推出端到端完成时间减半。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.heading{font-size:25px;font-weight:650}.label{font-size:21px;font-weight:650}.small{font-size:19px}.tiny{font-size:17px}.mono{font-family:ui-monospace,monospace;font-size:19px}
+.panel{fill:#243b53}.host{fill:#243b53}.blue{fill:#145b9c}.green{fill:#0b795c}.purple{fill:#6b3d9b}.amber{fill:#a05b10}.muted{fill:#627d98}.neutral{fill:#243b53}
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1075" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="340.0" y="45" text-anchor="middle" class="heading">让流量分散到两条路径，实际收益在哪里？</text>
+<text x="340.0" y="75" text-anchor="middle" class="small muted">A / C 各发送 4 KiB（共 8 KiB）· 链路均为 100 Gb/s</text>
+<rect x="28" y="94" width="624" height="414" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="125" text-anchor="start" class="label">情形一：流级哈希刚好都选 U</text>
+<text x="48" y="152" text-anchor="start" class="tiny muted">A 的四包和 C 的四包在 U 上叠加；L 未使用。</text>
+<rect x="48" y="169" width="274" height="45" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="198.5" text-anchor="middle" class="small blue">A · 4 KiB</text>
+<rect x="358" y="169" width="274" height="45" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="495.0" y="198.5" text-anchor="middle" class="small purple">C · 4 KiB</text>
+<path d="M185 214V229H270V240" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M495 214V229H410V240" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<rect x="218" y="243" width="244" height="43" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="271.5" text-anchor="middle" class="small blue">S1</text>
+<path d="M280 286V364" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M400 286V364" fill="none" stroke="#627d98" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#muted-arrow)"/>
+<text x="265" y="307" text-anchor="end" class="tiny blue">U · 100 Gb/s</text>
+<text x="265" y="336" text-anchor="end" class="label green">8 KiB</text>
+<text x="416" y="307" text-anchor="start" class="tiny muted">L · 100 Gb/s</text>
+<text x="416" y="336" text-anchor="start" class="label muted">0 KiB</text>
+<rect x="218" y="367" width="244" height="43" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="395.5" text-anchor="middle" class="small blue">S2</text>
+<path d="M340 410V442" fill="none" stroke="#a05b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<text x="355" y="431" text-anchor="start" class="tiny amber">共同出口 100 Gb/s · 8 KiB</text>
+<rect x="218" y="445" width="244" height="42" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="473.0" text-anchor="middle" class="small blue">B</text>
+<rect x="48" y="514" width="584" height="45" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340" y="543" text-anchor="middle" class="tiny green">中间链路：8 KiB × 8 bit/B ÷ 100 Gb/s = 0.65536 μs</text>
+<rect x="28" y="576" width="624" height="414" rx="9" fill="#f1f5f9" stroke="#b7c6d4" stroke-width="1.5" />
+<text x="48" y="607" text-anchor="start" class="label">情形二：假设允许理想分组分配</text>
+<text x="48" y="634" text-anchor="start" class="tiny muted">每条消息的 P0/P2 → U，P1/P3 → L。</text>
+<rect x="48" y="651" width="274" height="45" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="185.0" y="680.5" text-anchor="middle" class="small blue">A · 4 KiB</text>
+<rect x="358" y="651" width="274" height="45" rx="8" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5" />
+<text x="495.0" y="680.5" text-anchor="middle" class="small purple">C · 4 KiB</text>
+<path d="M185 696V711H270V722" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M495 696V711H410V722" fill="none" stroke="#6b3d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<rect x="218" y="725" width="244" height="43" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="753.5" text-anchor="middle" class="small blue">S1</text>
+<path d="M280 768V846" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M400 768V846" fill="none" stroke="#6b3d9b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<text x="265" y="789" text-anchor="end" class="tiny blue">U · 100 Gb/s</text>
+<text x="265" y="818" text-anchor="end" class="label green">4 KiB</text>
+<text x="416" y="789" text-anchor="start" class="tiny purple">L · 100 Gb/s</text>
+<text x="416" y="818" text-anchor="start" class="label green">4 KiB</text>
+<rect x="218" y="849" width="244" height="43" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="877.5" text-anchor="middle" class="small blue">S2</text>
+<path d="M340 892V924" fill="none" stroke="#a05b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<text x="355" y="913" text-anchor="start" class="tiny amber">共同出口 100 Gb/s · 8 KiB</text>
+<rect x="218" y="927" width="244" height="42" rx="8" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5" />
+<text x="340.0" y="955.0" text-anchor="middle" class="small blue">B</text>
+<rect x="48" y="996" width="584" height="45" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5" />
+<text x="340" y="1025" text-anchor="middle" class="tiny green">中间链路：4 KiB × 8 bit/B ÷ 100 Gb/s = 0.32768 μs</text>
+<text x="340" y="1066" text-anchor="middle" class="tiny muted">B 的共同出口工作量仍为 0.65536 μs（只计载荷）；非端到端翻倍。</text>
+</svg>
