@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="866" viewBox="0 0 1040 866" role="img" aria-labelledby="title desc">
+<title id="title">写事务如何封包并由目标产生一个 B 响应</title><desc id="desc">C 向0x4000_0140写两个32位数50、51；NI S按AW次序关联W，封成头+数据两flit请求；T恢复本地AW和W；M返回B，T组带(tag7)的写回复，S恢复BID0，等待上游B握手。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="846" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">写事务如何封包并由目标产生一个 B 响应</text>
+<text x="520" y="75" class="sub" text-anchor="middle">32 位对齐 INCR · 独立写实验 · 成功响应来自最终目标（不提前应答）</text>
+<rect x="30" y="97" width="390" height="195" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="225" y="124" class="label blue" text-anchor="middle">C：原 AXI 写事务 W0</text>
+<text x="48" y="155" class="signal blue" text-anchor="start">AWADDR = 0x4000_0140</text>
+<text x="48" y="183" class="small" text-anchor="start">AWID=0 · LEN=1 · SIZE=2 · INCR</text>
+<rect x="48" y="198" width="84" height="31" rx="0" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1"/>
+<text x="90.0" y="219.5" class="tiny" text-anchor="middle">W 拍</text>
+<rect x="132" y="198" width="84" height="31" rx="0" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1"/>
+<text x="174.0" y="219.5" class="tiny" text-anchor="middle">数据</text>
+<rect x="216" y="198" width="87" height="31" rx="0" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1"/>
+<text x="259.5" y="219.5" class="tiny" text-anchor="middle">WSTRB</text>
+<rect x="303" y="198" width="98" height="31" rx="0" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1"/>
+<text x="352.0" y="219.5" class="tiny" text-anchor="middle">WLAST</text>
+<rect x="48" y="229" width="84" height="27" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+<text x="90.0" y="248.5" class="small" text-anchor="middle">0</text>
+<rect x="132" y="229" width="84" height="27" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+<text x="174.0" y="248.5" class="small" text-anchor="middle">50</text>
+<rect x="216" y="229" width="87" height="27" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+<text x="259.5" y="248.5" class="small" text-anchor="middle">1111</text>
+<rect x="303" y="229" width="98" height="27" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+<text x="352.0" y="248.5" class="small" text-anchor="middle">0</text>
+<rect x="48" y="256" width="84" height="27" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+<text x="90.0" y="275.5" class="small" text-anchor="middle">1</text>
+<rect x="132" y="256" width="84" height="27" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+<text x="174.0" y="275.5" class="small" text-anchor="middle">51</text>
+<rect x="216" y="256" width="87" height="27" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+<text x="259.5" y="275.5" class="small" text-anchor="middle">1111</text>
+<rect x="303" y="256" width="98" height="27" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+<text x="352.0" y="275.5" class="small" text-anchor="middle">1</text>
+<path d="M423 194L472 194" fill="none" stroke="#145b9c" stroke-width="2.5" marker-end="url(#blue-arrow)" stroke-linecap="round"/>
+<rect x="478" y="97" width="532" height="195" rx="9" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="744" y="124" class="label purple" text-anchor="middle">源 NI S：接纳并关联 AW/W</text>
+<text x="744" y="154" class="small purple" text-anchor="middle">AW / W 独立握手，分别暂存</text>
+<text x="744" y="181" class="small purple" text-anchor="middle">写数据没有 WID，按对应 AW 顺序归属</text>
+<text x="744" y="208" class="small purple" text-anchor="middle">地址映射 M / offset=0x140；分配 tag7</text>
+<text x="744" y="235" class="small purple" text-anchor="middle">本例收齐两拍后再组包</text>
+<path d="M744 296L744 327" fill="none" stroke="#145b9c" stroke-width="2.5" marker-end="url(#blue-arrow)" stroke-linecap="round"/>
+<rect x="30" y="334" width="980" height="120" rx="10" fill="white" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="360" class="label blue" text-anchor="start">网络写请求：去程 2 Flit（32 B）</text>
+<rect x="48" y="374" width="414" height="59" rx="6" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="255" y="396" class="small blue" text-anchor="middle">头 Flit / 16 B</text>
+<text x="255" y="419" class="small blue" text-anchor="middle">目的 M · 返回 S · tag7 · 写描述</text>
+<rect x="475" y="374" width="250" height="59" rx="6" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="600" y="396" class="small blue" text-anchor="middle">50、51 / 8 B 有效数据</text>
+<text x="600" y="419" class="small blue" text-anchor="middle">保留字节选通语义</text>
+<rect x="725" y="374" width="267" height="59" rx="6" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="858" y="407" class="small muted" text-anchor="middle">填充 8 B</text>
+<text x="48" y="447" class="tiny muted" text-anchor="start">数据 Flit 共 16 B；网络两 Flit 不等于两个 AXI 事务。</text>
+<path d="M520 457L520 483" fill="none" stroke="#145b9c" stroke-width="2.5" marker-end="url(#blue-arrow)" stroke-linecap="round"/>
+<rect x="30" y="491" width="464" height="124" rx="8" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="262" y="518" class="label purple" text-anchor="middle">T：恢复本地 AXI 写入</text>
+<text x="262" y="548" class="small purple" text-anchor="middle">本地 AW：目标偏移与两拍访问要求</text>
+<text x="262" y="571" class="small purple" text-anchor="middle">本地 W：50 → 51，末拍 WLAST=1</text>
+<text x="262" y="594" class="small purple" text-anchor="middle">须分别遵守 AW / W 的握手</text>
+<path d="M498 553L546 553" fill="none" stroke="#145b9c" stroke-width="2.5" marker-end="url(#blue-arrow)" stroke-linecap="round"/>
+<rect x="552" y="491" width="458" height="124" rx="8" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="781" y="518" class="label green" text-anchor="middle">M：处理写访问并响应</text>
+<text x="781" y="548" class="small green" text-anchor="middle">接纳 AW 和完整 W Burst</text>
+<text x="781" y="571" class="small green" text-anchor="middle">处理后给出 B：OKAY</text>
+<text x="781" y="594" class="small green" text-anchor="middle">T 接纳本地 B 后组写响应包</text>
+<path d="M781 618L781 646" fill="none" stroke="#0b795c" stroke-width="2.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<rect x="30" y="652" width="980" height="111" rx="9" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="48" y="678" class="label green" text-anchor="start">回程写响应：1 Flit（16 B）</text>
+<rect x="48" y="690" width="288" height="56" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="192" y="712" class="small green" text-anchor="middle">T：目的 S / tag7</text>
+<text x="192" y="733" class="small green" text-anchor="middle">状态 OKAY</text>
+<path d="M339 718L386 718" fill="none" stroke="#0b795c" stroke-width="2.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<rect x="391" y="690" width="262" height="56" rx="6" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="522" y="712" class="small purple" text-anchor="middle">S：查 tag7</text>
+<text x="522" y="733" class="small purple" text-anchor="middle">恢复原 BID=0</text>
+<path d="M657 718L703 718" fill="none" stroke="#0b795c" stroke-width="2.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<rect x="708" y="690" width="284" height="56" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="850" y="712" class="small green" text-anchor="middle">C：BVALID &amp;&amp; BREADY</text>
+<text x="850" y="733" class="small green" text-anchor="middle">完成原 AXI 写响应</text>
+<rect x="30" y="782" width="980" height="58" rx="8" fill="#eff4f8" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="806" class="small muted" text-anchor="start">请求 / 响应可以采用独立队列及网络资源；本图仅给出一种封包与回复方式。</text>
+<text x="48" y="829" class="small muted" text-anchor="start">如果响应被上游反压，S 仍需保留有效响应及事务上下文。</text>
+</svg>

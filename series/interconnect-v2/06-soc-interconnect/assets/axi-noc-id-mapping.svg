@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="854" viewBox="0 0 1040 854" role="img" aria-labelledby="title desc">
+<title id="title">分离 AXI ID、网络 tag 与目标定位</title><desc id="desc">源 S 的两个请求分配 tag7、tag8；源 U 可以复用 tag7。目标 T 将本地 ID2/ID3 映射到 (S,7)/(U,7)。RID2 恢复 S 的 RID0；同 ID 返回仍须遵循发出顺序。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="834" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">分离 AXI ID、网络 tag 与目标定位</text>
+<text x="520" y="75" class="sub" text-anchor="middle">ID 只在相应接口或标识空间中有意义 · 表中数值仅为教学分配</text>
+<text x="30" y="110" class="label purple" text-anchor="start">① 源 NI：在途记录（原 AXI ID + 网络 tag）</text>
+<rect x="30" y="123" width="105" height="38" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82.5" y="148.0" class="small" text-anchor="middle">发起端</text>
+<rect x="135" y="123" width="118" height="38" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194.0" y="148.0" class="small" text-anchor="middle">ARID</text>
+<rect x="253" y="123" width="128" height="38" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="317.0" y="148.0" class="small" text-anchor="middle">网络 tag</text>
+<rect x="381" y="123" width="320" height="38" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="541.0" y="148.0" class="small" text-anchor="middle">访问目标及偏移</text>
+<rect x="701" y="123" width="309" height="38" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="855.5" y="148.0" class="small" text-anchor="middle">目标值（示意）</text>
+<rect x="30" y="161" width="105" height="44" rx="0" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82.5" y="189.0" class="small" text-anchor="middle">C / S</text>
+<rect x="135" y="161" width="118" height="44" rx="0" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194.0" y="189.0" class="small" text-anchor="middle">0</text>
+<rect x="253" y="161" width="128" height="44" rx="0" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="317.0" y="189.0" class="small" text-anchor="middle">7</text>
+<rect x="381" y="161" width="320" height="44" rx="0" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="541.0" y="189.0" class="small" text-anchor="middle">M / 0x120</text>
+<rect x="701" y="161" width="309" height="44" rx="0" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="855.5" y="189.0" class="small" text-anchor="middle">42</text>
+<rect x="30" y="205" width="105" height="44" rx="0" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82.5" y="233.0" class="small" text-anchor="middle">C / S</text>
+<rect x="135" y="205" width="118" height="44" rx="0" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194.0" y="233.0" class="small" text-anchor="middle">1</text>
+<rect x="253" y="205" width="128" height="44" rx="0" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="317.0" y="233.0" class="small" text-anchor="middle">8</text>
+<rect x="381" y="205" width="320" height="44" rx="0" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="541.0" y="233.0" class="small" text-anchor="middle">N / 0x120</text>
+<rect x="701" y="205" width="309" height="44" rx="0" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="855.5" y="233.0" class="small" text-anchor="middle">99</text>
+<rect x="30" y="249" width="105" height="44" rx="0" fill="#fff3da" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82.5" y="277.0" class="small" text-anchor="middle">D / U</text>
+<rect x="135" y="249" width="118" height="44" rx="0" fill="#fff3da" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194.0" y="277.0" class="small" text-anchor="middle">0</text>
+<rect x="253" y="249" width="128" height="44" rx="0" fill="#fff3da" stroke="#cbd5e1" stroke-width="1"/>
+<text x="317.0" y="277.0" class="small" text-anchor="middle">7</text>
+<rect x="381" y="249" width="320" height="44" rx="0" fill="#fff3da" stroke="#cbd5e1" stroke-width="1"/>
+<text x="541.0" y="277.0" class="small" text-anchor="middle">M / 0x124</text>
+<rect x="701" y="249" width="309" height="44" rx="0" fill="#fff3da" stroke="#cbd5e1" stroke-width="1"/>
+<text x="855.5" y="277.0" class="small" text-anchor="middle">43</text>
+<text x="30" y="317" class="label purple" text-anchor="start">② 目标 NI T：本地读 ID 关联归来路径</text>
+<rect x="30" y="330" width="175" height="37" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="117.5" y="354.5" class="small" text-anchor="middle">本地 ARID</text>
+<rect x="205" y="330" width="270" height="37" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340.0" y="354.5" class="small" text-anchor="middle">来源与网络 tag</text>
+<rect x="475" y="330" width="265" height="37" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="607.5" y="354.5" class="small" text-anchor="middle">偏移</text>
+<rect x="740" y="330" width="270" height="37" rx="0" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="875.0" y="354.5" class="small" text-anchor="middle">M 的本地 RID</text>
+<rect x="30" y="367" width="175" height="42" rx="0" fill="#f1eafb" stroke="#cbd5e1" stroke-width="1"/>
+<text x="117.5" y="394.0" class="small" text-anchor="middle">2</text>
+<rect x="205" y="367" width="270" height="42" rx="0" fill="#f1eafb" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340.0" y="394.0" class="small" text-anchor="middle">(S, 7)</text>
+<rect x="475" y="367" width="265" height="42" rx="0" fill="#f1eafb" stroke="#cbd5e1" stroke-width="1"/>
+<text x="607.5" y="394.0" class="small" text-anchor="middle">0x120</text>
+<rect x="740" y="367" width="270" height="42" rx="0" fill="#f1eafb" stroke="#cbd5e1" stroke-width="1"/>
+<text x="875.0" y="394.0" class="small" text-anchor="middle">2</text>
+<rect x="30" y="409" width="175" height="42" rx="0" fill="#f1eafb" stroke="#cbd5e1" stroke-width="1"/>
+<text x="117.5" y="436.0" class="small" text-anchor="middle">3</text>
+<rect x="205" y="409" width="270" height="42" rx="0" fill="#f1eafb" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340.0" y="436.0" class="small" text-anchor="middle">(U, 7)</text>
+<rect x="475" y="409" width="265" height="42" rx="0" fill="#f1eafb" stroke="#cbd5e1" stroke-width="1"/>
+<text x="607.5" y="436.0" class="small" text-anchor="middle">0x124</text>
+<rect x="740" y="409" width="270" height="42" rx="0" fill="#f1eafb" stroke="#cbd5e1" stroke-width="1"/>
+<text x="875.0" y="436.0" class="small" text-anchor="middle">3</text>
+<rect x="30" y="476" width="275" height="88" rx="8" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="167" y="500" class="small green" text-anchor="middle">M → T：本地响应</text>
+<text x="167" y="523" class="small green" text-anchor="middle">RID=2 · 42 · OKAY</text>
+<text x="167" y="546" class="small green" text-anchor="middle">T 查到 (S, 7)</text>
+<path d="M308 520L375 520" fill="none" stroke="#0b795c" stroke-width="2.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<rect x="380" y="476" width="278" height="88" rx="8" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="519" y="500" class="small green" text-anchor="middle">网络响应包</text>
+<text x="519" y="523" class="small green" text-anchor="middle">目的 NI S · tag7</text>
+<text x="519" y="546" class="small green" text-anchor="middle">携带数据与状态</text>
+<path d="M660 520L723 520" fill="none" stroke="#0b795c" stroke-width="2.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<rect x="728" y="476" width="282" height="88" rx="8" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="869" y="500" class="small green" text-anchor="middle">S → C：原始响应</text>
+<text x="869" y="523" class="small green" text-anchor="middle">RID=0 · 42 · OKAY</text>
+<text x="869" y="546" class="small green" text-anchor="middle">最终握手后结束原事务</text>
+<text x="30" y="600" class="label purple" text-anchor="start">③ 原始 ID 决定 AXI 的返回顺序约束</text>
+<rect x="30" y="616" width="470" height="144" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="265" y="642" class="label blue" text-anchor="middle">两笔原 ID 不同：0、1</text>
+<text x="265" y="670" class="small blue" text-anchor="middle">若 tag8 的 99 先返回，S 可先交 RID=1</text>
+<text x="265" y="694" class="small blue" text-anchor="middle">随后交 tag7 的 42（RID=0）</text>
+<text x="265" y="718" class="small blue" text-anchor="middle">网络内部仍按各自 tag 归属</text>
+<rect x="520" y="616" width="490" height="144" rx="9" fill="#fff3da" stroke="#e8c473" stroke-width="1.2"/>
+<text x="765" y="642" class="label amber" text-anchor="middle">若两笔原 ID 都为 0</text>
+<text x="765" y="670" class="small amber" text-anchor="middle">同 ID 顺序队列：tag7 → tag8</text>
+<text x="765" y="694" class="small amber" text-anchor="middle">99 提前到 S 也必须等待 42 的响应交付</text>
+<text x="765" y="718" class="small amber" text-anchor="middle">可通过重排缓冲或限制下发实现</text>
+<rect x="30" y="778" width="980" height="49" rx="8" fill="#eff4f8" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="808" class="small" text-anchor="middle">AXI ID：接口响应匹配 / 排序　·　网络 tag：源 NI 请求关联　·　目的坐标：路由选择</text>
+</svg>

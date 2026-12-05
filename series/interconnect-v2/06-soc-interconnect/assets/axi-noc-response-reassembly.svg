@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="864" viewBox="0 0 1040 864" role="img" aria-labelledby="title desc">
+<title id="title">64 B 读响应如何分包、乱序到达并恢复 AXI 数据拍</title><desc id="desc">单笔 ARID0 ARLEN15 ARSIZE2 读取64 B；返回 P0 offset0 length32 和 P1 offset32 length32，各3 flit。P1先到时填后半区，P0到达后依接口拍序输出16拍，最后一拍RLAST=1。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="844" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">64 B 读响应如何分包、乱序到达并恢复 AXI 数据拍</text>
+<text x="520" y="75" class="sub" text-anchor="middle">32 位 AXI · 16 B Flit · 教学每个响应包最多 32 B 数据</text>
+<rect x="30" y="97" width="980" height="65" rx="9" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="48" y="123" class="signal blue" text-anchor="start">原始 AR：M 0x4000_0120 · ARID=0 · ARLEN=15 · ARSIZE=2 · INCR</text>
+<text x="48" y="148" class="small" text-anchor="start">64 B = 16 × 4 B；S 保存 tag7 与原事务上下文。</text>
+<text x="30" y="194" class="label purple" text-anchor="start">T 形成两个响应包，每包 3 个 Flit</text>
+<text x="32" y="223" class="small purple" text-anchor="start">P0 · tag7 · offset=0 · length=32 B</text>
+<rect x="30" y="233" width="148" height="70" rx="7" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="104" y="259" class="small purple" text-anchor="middle">Hdr</text>
+<text x="104" y="282" class="small purple" text-anchor="middle">16 B</text>
+<rect x="186" y="233" width="148" height="70" rx="7" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="260" y="259" class="small green" text-anchor="middle">byte 0–15</text>
+<text x="260" y="282" class="small green" text-anchor="middle">16 B</text>
+<rect x="342" y="233" width="148" height="70" rx="7" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="416" y="259" class="small green" text-anchor="middle">byte 16–31</text>
+<text x="416" y="282" class="small green" text-anchor="middle">16 B</text>
+<text x="532" y="223" class="small purple" text-anchor="start">P1 · tag7 · offset=32 · length=32 B</text>
+<rect x="530" y="233" width="148" height="70" rx="7" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="604" y="259" class="small purple" text-anchor="middle">Hdr</text>
+<text x="604" y="282" class="small purple" text-anchor="middle">16 B</text>
+<rect x="686" y="233" width="148" height="70" rx="7" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="760" y="259" class="small green" text-anchor="middle">byte 32–47</text>
+<text x="760" y="282" class="small green" text-anchor="middle">16 B</text>
+<rect x="842" y="233" width="148" height="70" rx="7" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="916" y="259" class="small green" text-anchor="middle">byte 48–63</text>
+<text x="916" y="282" class="small green" text-anchor="middle">16 B</text>
+<text x="30" y="333" class="label amber" text-anchor="start">S：假设 P1 先返回；不能把后半区当成原始首拍交付</text>
+<rect x="30" y="350" width="204" height="70" rx="8" fill="#fff3da" stroke="#e8c473" stroke-width="1.2"/>
+<text x="132" y="377" class="small amber" text-anchor="middle">先收到 P1</text>
+<text x="132" y="399" class="small amber" text-anchor="middle">offset=32</text>
+<path d="M237 385L292 385" fill="none" stroke="#a05b10" stroke-width="2.5" marker-end="url(#amber-arrow)" stroke-linecap="round"/>
+<rect x="300" y="350" width="348" height="70" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="474" y="377" class="small muted" text-anchor="middle">offset 0–31</text>
+<text x="474" y="400" class="small muted" text-anchor="middle">尚缺 P0</text>
+<rect x="654" y="350" width="348" height="70" rx="7" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="828" y="377" class="small green" text-anchor="middle">offset 32–63</text>
+<text x="828" y="400" class="small green" text-anchor="middle">P1 数据已存</text>
+<rect x="30" y="439" width="204" height="70" rx="8" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="132" y="466" class="small green" text-anchor="middle">再收到 P0</text>
+<text x="132" y="488" class="small green" text-anchor="middle">offset=0</text>
+<path d="M237 474L292 474" fill="none" stroke="#0b795c" stroke-width="2.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<rect x="300" y="439" width="348" height="70" rx="7" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="474" y="466" class="small green" text-anchor="middle">offset 0–31</text>
+<text x="474" y="489" class="small green" text-anchor="middle">P0 数据已存</text>
+<rect x="654" y="439" width="348" height="70" rx="7" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="828" y="466" class="small green" text-anchor="middle">offset 32–63</text>
+<text x="828" y="489" class="small green" text-anchor="middle">P1 数据已存</text>
+<text x="30" y="539" class="small muted" text-anchor="start">S 还需记录各数据范围的响应状态；按地址顺序向 C 恢复数据拍。</text>
+<path d="M520 551L520 578" fill="none" stroke="#0b795c" stroke-width="2.2" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<rect x="30" y="589" width="980" height="206" rx="10" fill="white" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="615" class="label green" text-anchor="start">上游 R 通道：原 RID=0，1 次握手 = 1 个 32 位数据拍</text>
+<rect x="45" y="630" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="100.5" y="652" class="signal green" text-anchor="middle">R[0]</text>
+<text x="100.5" y="674" class="tiny" text-anchor="middle">byte 0–3</text>
+<rect x="164" y="630" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="219.5" y="652" class="signal green" text-anchor="middle">R[1]</text>
+<text x="219.5" y="674" class="tiny" text-anchor="middle">byte 4–7</text>
+<rect x="283" y="630" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="338.5" y="652" class="signal green" text-anchor="middle">R[2]</text>
+<text x="338.5" y="674" class="tiny" text-anchor="middle">byte 8–11</text>
+<rect x="402" y="630" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="457.5" y="652" class="signal green" text-anchor="middle">R[3]</text>
+<text x="457.5" y="674" class="tiny" text-anchor="middle">byte 12–15</text>
+<rect x="521" y="630" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="576.5" y="652" class="signal green" text-anchor="middle">R[4]</text>
+<text x="576.5" y="674" class="tiny" text-anchor="middle">byte 16–19</text>
+<rect x="640" y="630" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="695.5" y="652" class="signal green" text-anchor="middle">R[5]</text>
+<text x="695.5" y="674" class="tiny" text-anchor="middle">byte 20–23</text>
+<rect x="759" y="630" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="814.5" y="652" class="signal green" text-anchor="middle">R[6]</text>
+<text x="814.5" y="674" class="tiny" text-anchor="middle">byte 24–27</text>
+<rect x="878" y="630" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="933.5" y="652" class="signal green" text-anchor="middle">R[7]</text>
+<text x="933.5" y="674" class="tiny" text-anchor="middle">byte 28–31</text>
+<rect x="45" y="698" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="100.5" y="720" class="signal green" text-anchor="middle">R[8]</text>
+<text x="100.5" y="742" class="tiny" text-anchor="middle">byte 32–35</text>
+<rect x="164" y="698" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="219.5" y="720" class="signal green" text-anchor="middle">R[9]</text>
+<text x="219.5" y="742" class="tiny" text-anchor="middle">byte 36–39</text>
+<rect x="283" y="698" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="338.5" y="720" class="signal green" text-anchor="middle">R[10]</text>
+<text x="338.5" y="742" class="tiny" text-anchor="middle">byte 40–43</text>
+<rect x="402" y="698" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="457.5" y="720" class="signal green" text-anchor="middle">R[11]</text>
+<text x="457.5" y="742" class="tiny" text-anchor="middle">byte 44–47</text>
+<rect x="521" y="698" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="576.5" y="720" class="signal green" text-anchor="middle">R[12]</text>
+<text x="576.5" y="742" class="tiny" text-anchor="middle">byte 48–51</text>
+<rect x="640" y="698" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="695.5" y="720" class="signal green" text-anchor="middle">R[13]</text>
+<text x="695.5" y="742" class="tiny" text-anchor="middle">byte 52–55</text>
+<rect x="759" y="698" width="111" height="61" rx="6" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="814.5" y="720" class="signal green" text-anchor="middle">R[14]</text>
+<text x="814.5" y="742" class="tiny" text-anchor="middle">byte 56–59</text>
+<rect x="878" y="698" width="111" height="61" rx="6" fill="#f1eafb" stroke="#c9b1e5" stroke-width="1.2"/>
+<text x="933.5" y="720" class="signal purple" text-anchor="middle">R[15]</text>
+<text x="933.5" y="742" class="tiny" text-anchor="middle">byte 60–63</text>
+<text x="520" y="781" class="small" text-anchor="middle">R[0]～R[14] 的 RLAST=0；R[15] 的 RLAST=1。</text>
+<text x="520" y="826" class="small muted" text-anchor="middle">P1 先到仅为内部调度允许的教学情形；不代表固定 XY 路径必然乱序。</text>
+</svg>

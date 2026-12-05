@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="796" viewBox="0 0 1040 796" role="img" aria-labelledby="title desc">
+<title id="title">一笔 AXI 读取如何穿过 Mesh 并返回</title><desc id="desc">C 的 NI S 将 0x4000_0120 映射为 M 和偏移 0x120，并分配 tag7。去程 XY 经 R0→R1→R2→R6，回程 XY 经 R6→R5→R4→R0。请求包 1 flit，回复包 2 flit；两端 AXI 接口各自握手。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:18px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="776" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="43" class="heading" text-anchor="middle">一笔 AXI 读取如何穿过 Mesh 并返回</text>
+<text x="520" y="75" class="sub" text-anchor="middle">4 × 4 Mesh · X 向东、Y 向南 · 16 B / Flit · 教学包格式</text>
+<rect x="30" y="98" width="610" height="425" rx="10" fill="white" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="42" y="125" class="small muted" text-anchor="start">路由器坐标与附接端点</text>
+<path d="M153 169L201 169" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M303 169L351 169" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M453 169L501 169" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M153 269L201 269" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M303 269L351 269" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M453 269L501 269" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M153 369L201 369" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M303 369L351 369" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M453 369L501 369" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M153 469L201 469" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M303 469L351 469" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M453 469L501 469" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M102 198L102 240" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M102 298L102 340" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M102 398L102 440" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M252 198L252 240" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M252 298L252 340" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M252 398L252 440" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M402 198L402 240" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M402 298L402 340" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M402 398L402 440" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M552 198L552 240" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M552 298L552 340" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M552 398L552 440" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M153 169L198 169" fill="none" stroke="#145b9c" stroke-width="3.5" marker-end="url(#blue-arrow)" stroke-linecap="round"/>
+<path d="M303 169L348 169" fill="none" stroke="#145b9c" stroke-width="3.5" marker-end="url(#blue-arrow)" stroke-linecap="round"/>
+<path d="M402 198L402 237" fill="none" stroke="#145b9c" stroke-width="3.5" marker-end="url(#blue-arrow)" stroke-linecap="round"/>
+<path d="M351 269L306 269" fill="none" stroke="#0b795c" stroke-width="3.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<path d="M201 269L156 269" fill="none" stroke="#0b795c" stroke-width="3.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<path d="M102 240L102 201" fill="none" stroke="#0b795c" stroke-width="3.5" marker-end="url(#green-arrow)" stroke-linecap="round"/>
+<rect x="51" y="140" width="102" height="58" rx="7" fill="#f0f5fa" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="102" y="165" class="edge" text-anchor="middle">R0</text>
+<text x="102" y="187" class="small purple" text-anchor="middle">C / NI S</text>
+<rect x="201" y="140" width="102" height="58" rx="7" fill="#f0f5fa" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="252" y="165" class="edge" text-anchor="middle">R1</text>
+<text x="252" y="187" class="small purple" text-anchor="middle">D</text>
+<rect x="351" y="140" width="102" height="58" rx="7" fill="#f0f5fa" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="402" y="175" class="edge" text-anchor="middle">R2</text>
+<rect x="501" y="140" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="552" y="175" class="edge" text-anchor="middle">R3</text>
+<rect x="51" y="240" width="102" height="58" rx="7" fill="#f0f5fa" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="102" y="275" class="edge" text-anchor="middle">R4</text>
+<rect x="201" y="240" width="102" height="58" rx="7" fill="#f0f5fa" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="252" y="275" class="edge" text-anchor="middle">R5</text>
+<rect x="351" y="240" width="102" height="58" rx="7" fill="#f0f5fa" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="402" y="265" class="edge" text-anchor="middle">R6</text>
+<text x="402" y="287" class="small purple" text-anchor="middle">M / NI T</text>
+<rect x="501" y="240" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="552" y="265" class="edge" text-anchor="middle">R7</text>
+<text x="552" y="287" class="small purple" text-anchor="middle">N</text>
+<rect x="51" y="340" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="102" y="375" class="edge" text-anchor="middle">R8</text>
+<rect x="201" y="340" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="252" y="375" class="edge" text-anchor="middle">R9</text>
+<rect x="351" y="340" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="402" y="375" class="edge" text-anchor="middle">R10</text>
+<rect x="501" y="340" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="552" y="375" class="edge" text-anchor="middle">R11</text>
+<rect x="51" y="440" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="102" y="475" class="edge" text-anchor="middle">R12</text>
+<rect x="201" y="440" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="252" y="475" class="edge" text-anchor="middle">R13</text>
+<rect x="351" y="440" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="402" y="475" class="edge" text-anchor="middle">R14</text>
+<rect x="501" y="440" width="102" height="58" rx="7" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="552" y="475" class="edge" text-anchor="middle">R15</text>
+<rect x="659" y="98" width="351" height="425" rx="10" fill="white" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="675" y="125" class="label purple" text-anchor="start">源 NI S：地址译码与封包</text>
+<text x="675" y="152" class="small" text-anchor="start">AXI ARADDR = 0x4000_0120</text>
+<text x="675" y="175" class="small" text-anchor="start">ARID=0 / SIZE=2 / LEN=0</text>
+<text x="675" y="198" class="small" text-anchor="start">INCR，读取 4 B</text>
+<path d="M827 214L827 237" fill="none" stroke="#6b3d9b" stroke-width="2" marker-end="url(#purple-arrow)" stroke-linecap="round"/>
+<rect x="675" y="244" width="319" height="77" rx="7" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="835" y="265" class="small blue" text-anchor="middle">去程请求包：1 Flit = 16 B</text>
+<text x="835" y="286" class="small blue" text-anchor="middle">目的 M · 偏移 0x120</text>
+<text x="835" y="307" class="small blue" text-anchor="middle">返回端 S · tag7 · 读要求</text>
+<rect x="675" y="334" width="319" height="83" rx="7" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="835" y="355" class="small green" text-anchor="middle">回程头 Flit：16 B</text>
+<text x="835" y="376" class="small green" text-anchor="middle">目的 S · tag7 · OKAY</text>
+<text x="835" y="397" class="small green" text-anchor="middle">携带响应描述</text>
+<rect x="675" y="430" width="94" height="54" rx="5" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<rect x="769" y="430" width="225" height="54" rx="5" fill="#e8edf3" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="722" y="453" class="num green" text-anchor="middle">42</text>
+<text x="722" y="473" class="small green" text-anchor="middle">4 B</text>
+<text x="882" y="461" class="small muted" text-anchor="middle">填充 12 B</text>
+<text x="835" y="505" class="small green" text-anchor="middle">回程数据 Flit：16 B</text>
+<rect x="30" y="540" width="980" height="107" rx="10" fill="#e7f1fc" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="48" y="567" class="label blue" text-anchor="start">去程：原 AXI 地址交付不等于目标已接纳地址</text>
+<text x="48" y="597" class="small blue" text-anchor="start">C → S（AXI AR 握手）→ R0 → R1 → R2 → R6 → T → M（本地 AXI AR 握手）</text>
+<text x="48" y="625" class="small muted" text-anchor="start">3 个路由器间跳；S 从地址窗口找到目标 M 并保存原始 ID。</text>
+<rect x="30" y="662" width="980" height="104" rx="10" fill="#e5f5ed" stroke="#99d5c4" stroke-width="1.2"/>
+<text x="48" y="689" class="label green" text-anchor="start">回程：复原原始 AXI 读响应，而不是逆向复制去程路线</text>
+<text x="48" y="719" class="small green" text-anchor="start">M → T（本地 AXI R 握手）→ R6 → R5 → R4 → R0 → S → C（原 AXI R 握手）</text>
+<text x="48" y="746" class="small muted" text-anchor="start">3 个路由器间跳；统一 XY 仍先走 X 方向，再走 Y 方向。</text>
+</svg>
