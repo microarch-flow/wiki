@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="860" viewBox="0 0 980 860" role="img" aria-labelledby="title desc">
+<title id="title">归约入口和累加状态之间的循环等待</title><desc id="desc">本模型 R2 的 L/S/E 各一个数据 Flit 槽，每周期至多提交一个贡献，同一沿不可消费新输入。时钟沿 E0 空，E1 从 E 接纳 A/T7=100，E2 A 槽0提交 100，E3 从 S 接纳 A/T6=10，E4 提交 110，E5 从 L 接纳 B/T2=1000。单累加槽方案在 E6 时，A 持有槽等待 A/T2，A/T2 等待 L 释放，B 持有 L 等待累加槽，假定没有旁路、驱逐、取消或恢复，构成持续循环等待，输出未阻塞。双累加槽方案 E6 B 提交 1000 释放 L，E7 L 接纳 A/T2=1，E8 A 完整 111，E9、E10 B/T6 接纳与提交到 3000，E11、E12 B/T7 接纳与提交到 6000。单槽也可采用源端准入控制，不允许未获得状态资源的 B 提前占据 L。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}.note{font-size:19px}.medium{font-size:20px}.small{font-size:18px}.tiny{font-size:16px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.purple{fill:#74429b}.gray{fill:#627d98}.red{fill:#a33b33}</style>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#985510"/></marker>
+<marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker>
+<marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+<marker id="red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a33b33"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="840" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="45" class="title" text-anchor="middle">入口能接纳，并不代表累加资源足够</text>
+<text x="490" y="74" class="note" text-anchor="middle">每个输入只有 1 个数据 Flit 槽；每周期至多提交 1 份贡献</text>
+<text x="490" y="104" class="small" text-anchor="middle">从 E0 沿后空状态出发，两个方案采用相同的 E1—E5 输入次序</text>
+<rect x="36" y="122" width="164" height="86" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="118.0" y="146.0" class="label" text-anchor="middle">E1</text>
+<text x="118.0" y="171.0" class="small" text-anchor="middle">E 接纳</text>
+<text x="118.0" y="196.0" class="small blue" text-anchor="middle">A / T7 = 100</text>
+<path d="M200 165 H219" stroke="#627d98" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="222" y="122" width="164" height="86" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="304.0" y="146.0" class="label" text-anchor="middle">E2</text>
+<text x="304.0" y="171.0" class="small" text-anchor="middle">A 提交首项</text>
+<text x="304.0" y="196.0" class="small blue" text-anchor="middle">槽0 = 100</text>
+<path d="M386 165 H405" stroke="#627d98" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="408" y="122" width="164" height="86" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="490.0" y="146.0" class="label" text-anchor="middle">E3</text>
+<text x="490.0" y="171.0" class="small" text-anchor="middle">S 接纳</text>
+<text x="490.0" y="196.0" class="small blue" text-anchor="middle">A / T6 = 10</text>
+<path d="M572 165 H591" stroke="#627d98" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="594" y="122" width="164" height="86" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="676.0" y="146.0" class="label" text-anchor="middle">E4</text>
+<text x="676.0" y="171.0" class="small" text-anchor="middle">A 提交累加</text>
+<text x="676.0" y="196.0" class="small blue" text-anchor="middle">槽0 = 110</text>
+<path d="M758 165 H777" stroke="#627d98" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="780" y="122" width="164" height="86" rx="8" fill="#f1eafa" stroke="#b4a0ce" stroke-width="1.4"/>
+<text x="862.0" y="146.0" class="label" text-anchor="middle">E5</text>
+<text x="862.0" y="171.0" class="small" text-anchor="middle">L 接纳</text>
+<text x="862.0" y="196.0" class="small purple" text-anchor="middle">B / T2 = 1000</text>
+<line x1="34" y1="227" x2="946" y2="227" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="34" y="246" width="445" height="442" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="500" y="246" width="446" height="442" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="256.5" y="277" class="label red" text-anchor="middle">1 槽：E6 后循环等待</text>
+<text x="723" y="277" class="label green" text-anchor="middle">2 槽：E6 起逐步完成</text>
+<rect x="119" y="302" width="287" height="61" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="262.5" y="326.0" class="medium blue" text-anchor="middle">A 持有累加槽0</text>
+<text x="262.5" y="351.0" class="small" text-anchor="middle">110；等待 A / T2</text>
+<path d="M262 363 V410" stroke="#a33b33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<text x="280" y="387" class="tiny red" text-anchor="start">等待贡献</text>
+<rect x="119" y="411" width="287" height="61" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="262.5" y="435.0" class="medium blue" text-anchor="middle">A / T2 等待进入 L</text>
+<text x="262.5" y="460.0" class="small" text-anchor="middle">贡献 1 尚在上游</text>
+<path d="M262 472 V519" stroke="#a33b33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<text x="280" y="496" class="tiny red" text-anchor="start">等待 L 空</text>
+<rect x="119" y="520" width="287" height="61" rx="8" fill="#f1eafa" stroke="#b4a0ce" stroke-width="1.4"/>
+<text x="262.5" y="544.0" class="medium purple" text-anchor="middle">B 持有 L 输入槽</text>
+<text x="262.5" y="569.0" class="small" text-anchor="middle">1000 尚未提交</text>
+<path d="M119 548 H76 V332 H116" stroke="#a33b33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<text x="85" y="391" class="tiny red" text-anchor="start">B</text>
+<text x="85" y="415" class="tiny red" text-anchor="start">等</text>
+<text x="85" y="439" class="tiny red" text-anchor="start">待</text>
+<text x="85" y="463" class="tiny red" text-anchor="start">槽</text>
+<text x="256.5" y="616" class="small red" text-anchor="middle">无旁路、抢占、取消或恢复时</text>
+<text x="256.5" y="641" class="small" text-anchor="middle">三者互等，空闲输出也无助于推进。</text>
+<text x="256.5" y="666" class="tiny gray" text-anchor="middle">E6：没有提交，也没有释放 L。</text>
+<rect x="515" y="301" width="416" height="57" rx="7" fill="#f1eafa" stroke="#b4a0ce" stroke-width="1.4"/>
+<text x="579" y="334" class="small" text-anchor="middle">E6</text>
+<text x="642" y="324" class="small purple" text-anchor="start">B 提交 → 槽1 = 1000</text>
+<text x="642" y="346" class="tiny" text-anchor="start">L 释放，槽0 仍为 110</text>
+<rect x="515" y="366" width="416" height="57" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="579" y="399" class="small" text-anchor="middle">E7</text>
+<text x="642" y="389" class="small blue" text-anchor="start">L 接纳 A / T2 = 1</text>
+<text x="642" y="411" class="tiny" text-anchor="start">保留 A 与 B 的独立状态</text>
+<rect x="515" y="431" width="416" height="57" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="579" y="464" class="small" text-anchor="middle">E8</text>
+<text x="642" y="454" class="small green" text-anchor="start">A 提交 → 111</text>
+<text x="642" y="476" class="tiny" text-anchor="start">A 的本块完整</text>
+<rect x="515" y="496" width="416" height="57" rx="7" fill="#f1eafa" stroke="#b4a0ce" stroke-width="1.4"/>
+<text x="579" y="529" class="small" text-anchor="middle">E9 / E10</text>
+<text x="642" y="519" class="small purple" text-anchor="start">B / T6 = 2000 接纳、提交</text>
+<text x="642" y="541" class="tiny" text-anchor="start">槽1 = 3000；仍需 T7</text>
+<rect x="515" y="561" width="416" height="57" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="579" y="594" class="small" text-anchor="middle">E11 / E12</text>
+<text x="642" y="584" class="small green" text-anchor="start">B / T7 = 3000 接纳、提交</text>
+<text x="642" y="606" class="tiny" text-anchor="start">槽1 = 6000；B 本块完整</text>
+<text x="723" y="649" class="small gray" text-anchor="middle">两条目分开保存；完整不等于资源已释放。</text>
+<text x="723" y="672" class="tiny gray" text-anchor="middle">E8、E12 是本块算术完成，不是结果到达。</text>
+<rect x="34" y="711" width="912" height="106" rx="10" fill="#f9edda" stroke="#d5aa73" stroke-width="1.4"/>
+<text x="52" y="740" class="label orange" text-anchor="start">另一种方法：只有 1 槽时，先在源端做准入</text>
+<text x="52" y="768" class="small" text-anchor="start">A 已占用槽0 → B 暂不注入 → A / T2 可进入 L 并补齐 A 的最后贡献。</text>
+<text x="52" y="796" class="small" text-anchor="start">A 的资源安全释放后才允许 B 注入；不让未获累加资源的 B 占住 A 的入口。</text>
+<text x="490" y="843" class="tiny gray" text-anchor="middle">图示为教学资源模型和时钟沿之后的状态；E0 全空，无额外输出争用。</text>
+</svg>

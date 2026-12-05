@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="768" viewBox="0 0 980 768" role="img" aria-labelledby="title desc">
+<title id="title">同一物理归约树上的两个任务如何区分</title><desc id="desc">T2 从 L、T6 经 R6 从 S、T7 经 R7 和 R3 从 E 向 R2 发送；R2 从 W 经 R1、R0 向 T0 发送结果。A 与 B 同组且都是第零块，但拥有不同的作业、操作和世代键。A 已计入 T6 与 T7，首元素部分和 110。若按块偏移和分支错误匹配，B 的 T2=1000 会混入 A 并将其标成 1110 已齐；正确隔离后 A 仍为 110 待 T2，B 在另一条目仅计入 T2=1000，随后分别完成 111 与 6000。每条目保存 16 B 向量及贡献位图。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}.note{font-size:19px}.medium{font-size:20px}.small{font-size:18px}.tiny{font-size:16px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.purple{fill:#74429b}.gray{fill:#627d98}.red{fill:#a33b33}</style>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#985510"/></marker>
+<marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker>
+<marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+<marker id="red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a33b33"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="748" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="45" class="title" text-anchor="middle">同一棵归约树，不等于同一次归约</text>
+<text x="490" y="74" class="note" text-anchor="middle">任务 A、B 使用相同物理路径，均在处理第 0 块</text>
+<rect x="48" y="170" width="75" height="45" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="85.5" y="198.5" class="small green" text-anchor="middle">T0</text>
+<rect x="169" y="170" width="74" height="45" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="206.0" y="198.5" class="small blue" text-anchor="middle">R0</text>
+<rect x="289" y="170" width="74" height="45" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="326.0" y="198.5" class="small blue" text-anchor="middle">R1</text>
+<rect x="428" y="158" width="124" height="69" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="490.0" y="186.5" class="label blue" text-anchor="middle">R2</text>
+<text x="490.0" y="210.5" class="tiny" text-anchor="middle">归约节点</text>
+<rect x="450" y="99" width="80" height="37" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="490.0" y="123.5" class="small" text-anchor="middle">T2</text>
+<rect x="450" y="247" width="80" height="37" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="490.0" y="271.5" class="small blue" text-anchor="middle">R6</text>
+<rect x="450" y="302" width="80" height="37" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="490.0" y="326.5" class="small" text-anchor="middle">T6</text>
+<rect x="611" y="170" width="74" height="45" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="648.0" y="198.5" class="small blue" text-anchor="middle">R3</text>
+<rect x="731" y="170" width="74" height="45" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="768.0" y="198.5" class="small blue" text-anchor="middle">R7</text>
+<rect x="851" y="170" width="80" height="45" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="891.0" y="198.5" class="small" text-anchor="middle">T7</text>
+<path d="M428 192.5 H366" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M289 192.5 H246" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M169 192.5 H126" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M611 192.5 H555" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M731 192.5 H688" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M851 192.5 H808" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M490 136 V155" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M490 247 V230" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M490 302 V287" stroke="#145b9c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="397" y="180" class="small blue" text-anchor="middle">W</text>
+<text x="579" y="180" class="small blue" text-anchor="middle">E</text>
+<text x="514" y="151" class="small blue" text-anchor="middle">L</text>
+<text x="514" y="244" class="small blue" text-anchor="middle">S</text>
+<text x="194" y="239" class="tiny gray" text-anchor="middle">结果沿逆向树向西交付</text>
+<text x="742" y="239" class="tiny gray" text-anchor="middle">T7 经 R7、R3 进入 E</text>
+<line x1="34" y1="352" x2="946" y2="352" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="490" y="379" class="small" text-anchor="middle">两者块偏移相同，但必须匹配完整身份：作业 · 操作 · 世代 · 块偏移</text>
+<text x="490" y="404" class="tiny gray" text-anchor="middle">下面为累加向量的第一个整数；位图顺序为 T2、T6、T7（1 表示已计入）</text>
+<rect x="34" y="422" width="445" height="286" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="256.5" y="452" class="label red" text-anchor="middle">错误：只按块偏移与分支匹配</text>
+<rect x="53" y="468" width="407" height="69" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="256.5" y="496.0" class="medium blue" text-anchor="middle">A 槽：110，已计入 011</text>
+<text x="256.5" y="521.0" class="tiny" text-anchor="middle">T7 + T6 = 100 + 10，等待 T2</text>
+<path d="M257 536 V555" stroke="#a33b33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<rect x="75" y="554" width="364" height="50" rx="8" fill="#fbeee9" stroke="#c98980" stroke-width="1.4"/>
+<text x="257.0" y="585.0" class="small red" text-anchor="middle">B / T2 的 1000 被错误加入 A</text>
+<path d="M257 604 V621" stroke="#a33b33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<rect x="53" y="622" width="407" height="70" rx="8" fill="#fbeee9" stroke="#c98980" stroke-width="1.4"/>
+<text x="256.5" y="650.5" class="medium red" text-anchor="middle">A 槽：1110，位图 111</text>
+<text x="256.5" y="675.5" class="tiny red" text-anchor="middle">位图虽齐全，却不是 A 的正确结果</text>
+<rect x="500" y="422" width="446" height="286" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="723" y="452" class="label green" text-anchor="middle">正确：完整身份分别匹配</text>
+<rect x="518" y="468" width="410" height="57" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="723.0" y="490.0" class="medium blue" text-anchor="middle">A 槽0：110，位图 011</text>
+<text x="723.0" y="515.0" class="tiny" text-anchor="middle">仍等待真正的 A / T2：1</text>
+<rect x="518" y="537" width="410" height="57" rx="8" fill="#f1eafa" stroke="#b4a0ce" stroke-width="1.4"/>
+<text x="723.0" y="559.0" class="medium purple" text-anchor="middle">B 槽1：1000，位图 100</text>
+<text x="723.0" y="584.0" class="tiny" text-anchor="middle">B / T2 已提交；等待 B / T6、T7</text>
+<path d="M722 594 V612" stroke="#087759" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="518" y="614" width="410" height="78" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="723.0" y="636.0" class="medium green" text-anchor="middle">A：110 + 1 = 111</text>
+<text x="723.0" y="659.0" class="medium green" text-anchor="middle">B：1000 + 2000 + 3000 = 6000</text>
+<text x="723.0" y="682.0" class="tiny" text-anchor="middle">两者分别完整，位图各为 111</text>
+<text x="490" y="740" class="small gray" text-anchor="middle">每个累加条目：16 B 向量（4 个 INT32）＋贡献位图；独立保存身份与进度。</text>
+</svg>

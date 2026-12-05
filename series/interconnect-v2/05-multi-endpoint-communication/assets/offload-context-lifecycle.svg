@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="922" viewBox="0 0 980 922" role="img" aria-labelledby="title desc">
+<title id="title">归约上下文的生命周期与旧操作隔离</title><desc id="desc">正常状态包括 FREE、RESERVED、ACTIVE、FINAL、RETIRING，再安全返回 FREE。异常可以来自尚未回收的 RESERVED、ACTIVE、FINAL、RETIRING；进入 ABORTING，禁止旧操作继续接纳、通报失败、关闭注入，清理必须保证在途读写及输出责任安全结束或隔离，之后才能回收。如果同一槽下一轮用于任务 A 的 epoch8，旧 epoch7 的延迟消息应在接纳时被拒绝，旧 epoch7 已进入流水线但尚未提交的写入应由排空或提交侧代际检查阻止，不让旧事务更新新槽；回收还需满足旧代际不被误用的约束，不能只清空位图，也不能由图推断确定时延。</desc>
+<defs>
+<style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}.red{fill:#a0363a}</style>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker>
+<marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker>
+<marker id="red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a0363a"/></marker>
+<marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="960" height="902" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="46" class="title" text-anchor="middle">归约槽的安全回收与代际隔离</text>
+<text x="490" y="77" class="note" text-anchor="middle">教学状态机；局部结果完成不等于所有输出责任已经结束</text>
+<rect x="26" y="97" width="928" height="236" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="45" y="130" class="label">① 正常路径：从预留到安全复用</text>
+<!-- state positions and transition arrows -->
+<g>
+<rect x="44" y="151" width="151" height="80" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.5"/>
+<text x="119.5" y="176" class="small gray" font-weight="700" text-anchor="middle">FREE</text>
+<text x="119.5" y="201" class="small" text-anchor="middle">空闲</text>
+<text x="119.5" y="221" class="tiny gray" text-anchor="middle">可申请</text>
+<rect x="228" y="151" width="151" height="80" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="303.5" y="176" class="small blue" font-weight="700" text-anchor="middle">RESERVED</text>
+<text x="303.5" y="201" class="small" text-anchor="middle">预留</text>
+<text x="303.5" y="221" class="tiny gray" text-anchor="middle">身份、预期贡献组</text>
+<rect x="412" y="151" width="151" height="80" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.5"/>
+<text x="487.5" y="176" class="small blue" font-weight="700" text-anchor="middle">ACTIVE</text>
+<text x="487.5" y="201" class="small" text-anchor="middle">活动</text>
+<text x="487.5" y="221" class="tiny gray" text-anchor="middle">累加、位图更新</text>
+<rect x="596" y="151" width="151" height="80" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="671.5" y="176" class="small green" font-weight="700" text-anchor="middle">FINAL</text>
+<text x="671.5" y="201" class="small" text-anchor="middle">算术完成</text>
+<text x="671.5" y="221" class="tiny gray" text-anchor="middle">预期贡献均已提交</text>
+<rect x="780" y="151" width="151" height="80" rx="8" fill="#fff4e2" stroke="#d9a76a" stroke-width="1.5"/>
+<text x="855.5" y="176" class="small orange" font-weight="700" text-anchor="middle">RETIRING</text>
+<text x="855.5" y="201" class="small" text-anchor="middle">退役中</text>
+<text x="855.5" y="221" class="tiny gray" text-anchor="middle">交接、确认或排空</text>
+<path d="M198 190 L223 190" stroke="#627d98" stroke-width="2" fill="none" marker-end="url(#gray)"/>
+<path d="M382 190 L407 190" stroke="#627d98" stroke-width="2" fill="none" marker-end="url(#gray)"/>
+<path d="M566 190 L591 190" stroke="#627d98" stroke-width="2" fill="none" marker-end="url(#gray)"/>
+<path d="M750 190 L775 190" stroke="#627d98" stroke-width="2" fill="none" marker-end="url(#gray)"/>
+<path d="M856 234 L856 315 L120 315 L120 237" stroke="#087759" stroke-width="2.7" fill="none" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="488" y="275" class="note green" text-anchor="middle">所有仍引用该槽的责任结束，才释放</text>
+<text x="488" y="299" class="tiny gray" text-anchor="middle">确认、重放或输出副本的具体约束由协议确定</text>
+</g>
+<rect x="26" y="345" width="928" height="195" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="45" y="377" class="label red">② 异常路径：停止接纳旧操作，不将失败误报为成功</text>
+<rect x="44" y="398" width="270" height="88" rx="8" fill="#fce8e9" stroke="#ca8587" stroke-width="1.4"/>
+<text x="179" y="423" class="small red" font-weight="700" text-anchor="middle">ABORTING</text>
+<text x="179" y="448" class="small" text-anchor="middle">标记失败、关闭旧操作准入</text>
+<text x="179" y="473" class="tiny gray" text-anchor="middle">按约定通知参与者</text>
+<path d="M317 441 L351 441" stroke="#a0363a" stroke-width="2.5" fill="none" marker-end="url(#red)"/>
+<rect x="356" y="398" width="370" height="88" rx="8" fill="#fff4e2" stroke="#d9a76a" stroke-width="1.4"/>
+<text x="541" y="423" class="small orange" font-weight="700" text-anchor="middle">安全清理</text>
+<text x="541" y="448" class="small" text-anchor="middle">结束或隔离仍在途的读写</text>
+<text x="541" y="473" class="tiny gray" text-anchor="middle">保证迟到提交、输出及重放责任不污染新槽</text>
+<path d="M729 441 L764 441" stroke="#087759" stroke-width="2.5" fill="none" marker-end="url(#green)"/>
+<rect x="769" y="398" width="162" height="88" rx="8" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.4"/>
+<text x="850" y="423" class="small gray" font-weight="700" text-anchor="middle">FREE</text>
+<text x="850" y="448" class="small" text-anchor="middle">安全回收</text>
+<text x="850" y="473" class="tiny gray" text-anchor="middle">允许新一轮</text>
+<text x="490" y="520" class="small gray" text-anchor="middle">尚未回收的 RESERVED、ACTIVE、FINAL、RETIRING 遇到异常，均可进入异常路径。</text>
+<rect x="26" y="552" width="928" height="302" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="45" y="583" class="label">③ 同一物理槽被复用后，如何挡住旧代际？</text>
+<text x="490" y="611" class="note" text-anchor="middle">旧操作 A / epoch 7 已取消；新操作 A / epoch 8 已获准占用该槽</text>
+<rect x="44" y="638" width="227" height="62" rx="8" fill="#fce8e9" stroke="#ca8587" stroke-width="1.4"/>
+<text x="157" y="662" class="small red" font-weight="650" text-anchor="middle">旧 A / epoch 7</text>
+<text x="157" y="687" class="tiny gray" text-anchor="middle">延迟到达的贡献</text>
+<path d="M275 669 L342 669" stroke="#a0363a" stroke-width="2.5" fill="none" marker-end="url(#red)"/>
+<rect x="347" y="638" width="329" height="62" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="511" y="662" class="small blue" font-weight="650" text-anchor="middle">入口匹配</text>
+<text x="511" y="687" class="tiny gray" text-anchor="middle">身份或代际不符，不接纳到新上下文</text>
+<path d="M680 669 L714 669" stroke="#a0363a" stroke-width="2.5" fill="none"/>
+<path d="M711 660 L729 678 M729 660 L711 678" stroke="#a0363a" stroke-width="3" stroke-linecap="round"/>
+<rect x="44" y="716" width="227" height="62" rx="8" fill="#fce8e9" stroke="#ca8587" stroke-width="1.4"/>
+<text x="157" y="740" class="small red" font-weight="650" text-anchor="middle">旧 A / epoch 7</text>
+<text x="157" y="765" class="tiny gray" text-anchor="middle">已接纳、延迟提交的写入</text>
+<path d="M275 747 L342 747" stroke="#a0363a" stroke-width="2.5" fill="none" marker-end="url(#red)"/>
+<rect x="347" y="716" width="329" height="62" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.4"/>
+<text x="511" y="740" class="small blue" font-weight="650" text-anchor="middle">排空旧流水，或提交时再检查</text>
+<text x="511" y="765" class="tiny gray" text-anchor="middle">任何旧写入都不得更新新槽</text>
+<path d="M680 747 L714 747" stroke="#a0363a" stroke-width="2.5" fill="none"/>
+<path d="M711 738 L729 756 M729 738 L711 756" stroke="#a0363a" stroke-width="3" stroke-linecap="round"/>
+<rect x="742" y="638" width="189" height="140" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.6"/>
+<text x="836.5" y="678" class="small green" font-weight="650" text-anchor="middle">新 A / epoch 8</text>
+<text x="836.5" y="707" class="small" text-anchor="middle">新部分和</text>
+<text x="836.5" y="735" class="small" text-anchor="middle">新贡献位图</text>
+<text x="836.5" y="760" class="tiny green" text-anchor="middle">不接受旧更新</text>
+<text x="490" y="825" class="small gray" text-anchor="middle">只有确保旧代际的残留责任不再污染新操作，才允许重新分配；不能只清空位图。</text>
+<path d="M34 867 L946 867" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="490" y="896" class="small gray" text-anchor="middle">保留必要的旧代际拒绝记录；编号回绕前确保旧消息不再出现，避免身份混淆。</text>
+</svg>
