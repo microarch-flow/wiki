@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690" role="img" aria-labelledby="title desc"><title id="title">本例只改变路径：总工作量不变，最忙链路负载下降</title><desc id="desc">同一 4×4 Mesh、相同两笔流量。左图 C 走 R0 R1 R2 R6，D R1 R2 R3 R7；右图 C 改走 R0 R4 R5 R6，D 不变，返回均沿原路径反向。两图累计 4608 B·hop，峰值有向链路 1024 B 对比 512 B，相应下界 64 ns 对比 32 ns。隔开第 1 和第 2 列（从 0 编号）的一个割包括四条全双工链路，每方向总容量 64 B/ns。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:22px;font-weight:650}.body{font-size:20px}.note{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#7953a8}
+</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#829ab1"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7953a8"/></marker></defs>
+<rect x="10" y="10" width="1100" height="670" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="560.0" y="47" text-anchor="middle" class="title">本例只改变路径：总工作量不变，最忙链路负载下降</text>
+<text x="560" y="80" text-anchor="middle" class="note gray">两路各累计请求 256 B、响应 512 B · 任何一条有向链路为 16 B/ns</text>
+<text x="560" y="111" text-anchor="middle" class="note amber">竖向橙带：网格第 1、2 列之间的一个割（列从 0 编号）</text>
+<rect x="20" y="126" width="535" height="430" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="287" y="153" text-anchor="middle" class="label amber">原路径：两路共用 R1—R2</text>
+<rect x="251.5" y="166" width="24" height="338" rx="7" fill="#fff1da" stroke="#d6af7b" stroke-dasharray="4 4"/>
+<path d="M104 190L165 190" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M70 215L70 257" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M104 282L165 282" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M70 307L70 349" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M104 374L165 374" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M70 399L70 441" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M104 466L165 466" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M233 190L294 190" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M199 215L199 257" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M233 282L294 282" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M199 307L199 349" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M233 374L294 374" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M199 399L199 441" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M233 466L294 466" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M362 190L423 190" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M328 215L328 257" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M362 282L423 282" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M328 307L328 349" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M362 374L423 374" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M328 399L328 441" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M362 466L423 466" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M457 215L457 257" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M457 307L457 349" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M457 399L457 441" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M105 182L164 182" fill="none" stroke="#145b9c" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#blue)"/>
+<path d="M164 198L105 198" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#blue)"/>
+<path d="M234 182L293 182" fill="none" stroke="#b66a18" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#amber)"/>
+<path d="M293 198L234 198" fill="none" stroke="#b66a18" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#amber)"/>
+<path d="M320 216L320 255" fill="none" stroke="#145b9c" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#blue)"/>
+<path d="M336 256L336 217" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#blue)"/>
+<path d="M363 182L422 182" fill="none" stroke="#087759" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#green)"/>
+<path d="M422 198L363 198" fill="none" stroke="#087759" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#green)"/>
+<path d="M449 216L449 255" fill="none" stroke="#087759" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#green)"/>
+<path d="M465 256L465 217" fill="none" stroke="#087759" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#green)"/>
+<rect x="36.0" y="165.0" width="68" height="50" rx="8" fill="#e7f1fc" stroke="#8fb8df"/>
+<text x="70" y="186" text-anchor="middle" class="label blue">R0</text>
+<text x="70" y="208" text-anchor="middle" class="small blue">C</text>
+<rect x="165.0" y="165.0" width="68" height="50" rx="8" fill="#e7f6ef" stroke="#8cbcab"/>
+<text x="199" y="186" text-anchor="middle" class="label green">R1</text>
+<text x="199" y="208" text-anchor="middle" class="small green">D</text>
+<rect x="294.0" y="165.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="328" y="197" text-anchor="middle" class="label ">R2</text>
+<rect x="423.0" y="165.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="457" y="197" text-anchor="middle" class="label ">R3</text>
+<rect x="36.0" y="257.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="70" y="289" text-anchor="middle" class="label ">R4</text>
+<rect x="165.0" y="257.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="199" y="289" text-anchor="middle" class="label ">R5</text>
+<rect x="294.0" y="257.0" width="68" height="50" rx="8" fill="#e7f1fc" stroke="#8fb8df"/>
+<text x="328" y="278" text-anchor="middle" class="label blue">R6</text>
+<text x="328" y="300" text-anchor="middle" class="small blue">M</text>
+<rect x="423.0" y="257.0" width="68" height="50" rx="8" fill="#e7f6ef" stroke="#8cbcab"/>
+<text x="457" y="278" text-anchor="middle" class="label green">R7</text>
+<text x="457" y="300" text-anchor="middle" class="small green">N</text>
+<rect x="36.0" y="349.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="70" y="381" text-anchor="middle" class="label ">R8</text>
+<rect x="165.0" y="349.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="199" y="381" text-anchor="middle" class="label ">R9</text>
+<rect x="294.0" y="349.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="328" y="381" text-anchor="middle" class="label ">R10</text>
+<rect x="423.0" y="349.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="457" y="381" text-anchor="middle" class="label ">R11</text>
+<rect x="36.0" y="441.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="70" y="473" text-anchor="middle" class="label ">R12</text>
+<rect x="165.0" y="441.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="199" y="473" text-anchor="middle" class="label ">R13</text>
+<rect x="294.0" y="441.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="328" y="473" text-anchor="middle" class="label ">R14</text>
+<rect x="423.0" y="441.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="457" y="473" text-anchor="middle" class="label ">R15</text>
+<text x="287" y="521" text-anchor="middle" class="label amber">最忙有向链路：1,024 B</text>
+<text x="287" y="544" text-anchor="middle" class="body amber">1,024 ÷ 16 = 64 ns 下界</text>
+<rect x="572" y="126" width="535" height="430" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="839" y="153" text-anchor="middle" class="label green">C 绕开共用段，D 路径不变</text>
+<rect x="803.5" y="166" width="24" height="338" rx="7" fill="#fff1da" stroke="#d6af7b" stroke-dasharray="4 4"/>
+<path d="M656 190L717 190" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M622 215L622 257" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M656 282L717 282" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M622 307L622 349" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M656 374L717 374" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M622 399L622 441" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M656 466L717 466" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M785 190L846 190" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M751 215L751 257" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M785 282L846 282" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M751 307L751 349" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M785 374L846 374" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M751 399L751 441" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M785 466L846 466" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M914 190L975 190" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M880 215L880 257" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M914 282L975 282" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M880 307L880 349" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M914 374L975 374" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M880 399L880 441" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M914 466L975 466" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M1009 215L1009 257" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M1009 307L1009 349" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M1009 399L1009 441" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+<path d="M614 216L614 255" fill="none" stroke="#145b9c" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#blue)"/>
+<path d="M630 256L630 217" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#blue)"/>
+<path d="M657 274L716 274" fill="none" stroke="#145b9c" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#blue)"/>
+<path d="M716 290L657 290" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#blue)"/>
+<path d="M786 274L845 274" fill="none" stroke="#145b9c" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#blue)"/>
+<path d="M845 290L786 290" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#blue)"/>
+<path d="M786 182L845 182" fill="none" stroke="#087759" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#green)"/>
+<path d="M845 198L786 198" fill="none" stroke="#087759" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#green)"/>
+<path d="M915 182L974 182" fill="none" stroke="#087759" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#green)"/>
+<path d="M974 198L915 198" fill="none" stroke="#087759" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#green)"/>
+<path d="M1001 216L1001 255" fill="none" stroke="#087759" stroke-width="3.1" stroke-linecap="round"  marker-end="url(#green)"/>
+<path d="M1017 256L1017 217" fill="none" stroke="#087759" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#green)"/>
+<rect x="588.0" y="165.0" width="68" height="50" rx="8" fill="#e7f1fc" stroke="#8fb8df"/>
+<text x="622" y="186" text-anchor="middle" class="label blue">R0</text>
+<text x="622" y="208" text-anchor="middle" class="small blue">C</text>
+<rect x="717.0" y="165.0" width="68" height="50" rx="8" fill="#e7f6ef" stroke="#8cbcab"/>
+<text x="751" y="186" text-anchor="middle" class="label green">R1</text>
+<text x="751" y="208" text-anchor="middle" class="small green">D</text>
+<rect x="846.0" y="165.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="880" y="197" text-anchor="middle" class="label ">R2</text>
+<rect x="975.0" y="165.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="1009" y="197" text-anchor="middle" class="label ">R3</text>
+<rect x="588.0" y="257.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="622" y="289" text-anchor="middle" class="label ">R4</text>
+<rect x="717.0" y="257.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="751" y="289" text-anchor="middle" class="label ">R5</text>
+<rect x="846.0" y="257.0" width="68" height="50" rx="8" fill="#e7f1fc" stroke="#8fb8df"/>
+<text x="880" y="278" text-anchor="middle" class="label blue">R6</text>
+<text x="880" y="300" text-anchor="middle" class="small blue">M</text>
+<rect x="975.0" y="257.0" width="68" height="50" rx="8" fill="#e7f6ef" stroke="#8cbcab"/>
+<text x="1009" y="278" text-anchor="middle" class="label green">R7</text>
+<text x="1009" y="300" text-anchor="middle" class="small green">N</text>
+<rect x="588.0" y="349.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="622" y="381" text-anchor="middle" class="label ">R8</text>
+<rect x="717.0" y="349.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="751" y="381" text-anchor="middle" class="label ">R9</text>
+<rect x="846.0" y="349.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="880" y="381" text-anchor="middle" class="label ">R10</text>
+<rect x="975.0" y="349.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="1009" y="381" text-anchor="middle" class="label ">R11</text>
+<rect x="588.0" y="441.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="622" y="473" text-anchor="middle" class="label ">R12</text>
+<rect x="717.0" y="441.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="751" y="473" text-anchor="middle" class="label ">R13</text>
+<rect x="846.0" y="441.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="880" y="473" text-anchor="middle" class="label ">R14</text>
+<rect x="975.0" y="441.0" width="68" height="50" rx="8" fill="#ffffff" stroke="#a9bed0"/>
+<text x="1009" y="473" text-anchor="middle" class="label ">R15</text>
+<text x="839" y="521" text-anchor="middle" class="label green">最忙有向链路：512 B</text>
+<text x="839" y="544" text-anchor="middle" class="body green">512 ÷ 16 = 32 ns 下界</text>
+<text x="560" y="580" text-anchor="middle" class="note">蓝：C 与 M　绿：D 与 N　橙色箭头：共享　实线：请求　虚线：响应</text>
+<rect x="30" y="595" width="1060" height="73" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="560" y="620" text-anchor="middle" class="label">两种映射的总链路工作量相同：2 × 3 × (256 + 512) = 4,608 B·hop</text>
+<text x="560" y="649" text-anchor="middle" class="note gray">该割每方向容量 = 4 × 16 = 64 B/ns；路径分布不保证用满该容量。</text>
+</svg>

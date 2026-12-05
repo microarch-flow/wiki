@@ -292,7 +292,7 @@ BookSim 的原始论文及用户手册以负载、接纳吞吐和时延来观察
 
 本文已经能够将一条已知链路的容量换算为任务吞吐上界，并考虑端到端事务窗口与逐跳反馈窗口。
 
-接下来，要分析更大的网络，就需要把端点的通信需求转换成每条有向物理链路的实际工作量。多播复制、请求响应与归约不能只根据端点逻辑数据量计算。这将在本专题的下一篇展开。
+接下来，要分析更大的网络，就需要把端点的通信需求转换成每条有向物理链路的实际工作量。多播复制、请求响应与归约不能只根据端点逻辑数据量计算。这将在[一次通信任务的流量究竟压在哪些链路上？](r02-traffic-matrix-and-capacity-bounds.md)中展开。
 
 - [返回互连性能分析、建模与设计权衡](README.md) · [新版系列导读](../README.md)
 - 相邻知识：[存储服务、并行性与带宽](../../storage-v2/12-performance/l01-memory-service-and-bandwidth.md)、[任务时间与性能瓶颈](../../microarchitecture-v2/08-performance/h01-task-time-and-bottlenecks.md)、[性能指标与观察边界](../../compiler-runtime/11-performance/k01-performance-metrics.md)。
