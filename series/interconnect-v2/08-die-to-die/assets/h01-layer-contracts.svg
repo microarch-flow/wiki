@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" role="img" aria-labelledby="title desc">
+<title id="title">把物理连接变成可以承载事务的接口</title><desc id="desc">示意 UCIe 传统三层：Protocol Layer、Die-to-Die Adapter、PHY。两颗 Die 各自具有上下层接口；上层协议与 Adapter 之间的 FDI，以及 Adapter 与 PHY 的 RDI 是本地接口；只有 PHY 经过封装通道连接另一端。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="640" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">把物理连接变成可以承载事务的接口</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">参照 UCIe 传统三层的职责划分；网关的内部实现与协议映射另行定义</text>
+<rect x="35" y="100" width="424" height="494" rx="12" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<rect x="581" y="100" width="424" height="494" rx="12" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="247" y="131" class="label blue" text-anchor="middle">计算 Die · A 侧</text>
+<text x="793" y="131" class="label green" text-anchor="middle">I/O Die · B 侧</text>
+<rect x="75" y="150" width="344" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="247" y="179" class="label" text-anchor="middle">计算单元 C 与片上互连</text>
+<rect x="621" y="150" width="344" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="793" y="179" class="label" text-anchor="middle">片上互连与 SRAM 控制器 M</text>
+<rect x="74" y="226" width="346" height="95" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="247" y="251" class="label" text-anchor="middle">协议层</text>
+<text x="247" y="274" class="small muted" text-anchor="middle">Protocol Layer</text>
+<text x="247" y="302" class="small" text-anchor="middle">读取、响应及事务语义</text>
+<rect x="620" y="226" width="346" height="95" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="793" y="251" class="label" text-anchor="middle">协议层</text>
+<text x="793" y="274" class="small muted" text-anchor="middle">Protocol Layer</text>
+<text x="793" y="302" class="small" text-anchor="middle">读取、响应及事务语义</text>
+<rect x="74" y="353" width="346" height="95" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="247" y="378" class="label" text-anchor="middle">适配层</text>
+<text x="247" y="401" class="small muted" text-anchor="middle">Die-to-Die Adapter</text>
+<text x="247" y="429" class="small" text-anchor="middle">传输格式及适用的可靠交付服务</text>
+<rect x="620" y="353" width="346" height="95" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="793" y="378" class="label" text-anchor="middle">适配层</text>
+<text x="793" y="401" class="small muted" text-anchor="middle">Die-to-Die Adapter</text>
+<text x="793" y="429" class="small" text-anchor="middle">传输格式及适用的可靠交付服务</text>
+<rect x="74" y="480" width="346" height="95" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="247" y="505" class="label" text-anchor="middle">物理层</text>
+<text x="247" y="528" class="small muted" text-anchor="middle">PHY</text>
+<text x="247" y="556" class="small" text-anchor="middle">收发信号、时序与物理链路</text>
+<rect x="620" y="480" width="346" height="95" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="793" y="505" class="label" text-anchor="middle">物理层</text>
+<text x="793" y="528" class="small muted" text-anchor="middle">PHY</text>
+<text x="793" y="556" class="small" text-anchor="middle">收发信号、时序与物理链路</text>
+<path d="M218 199 V224" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M276 224 V199" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M218 323 V351" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M276 351 V323" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M218 450 V478" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M276 478 V450" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="290" y="342" class="tiny purple" text-anchor="start">FDI</text>
+<text x="290" y="469" class="tiny purple" text-anchor="start">RDI</text>
+<path d="M764 224 V199" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M822 199 V224" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M764 351 V323" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M822 323 V351" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M764 478 V450" fill="none" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M822 450 V478" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="836" y="342" class="tiny purple" text-anchor="start">FDI</text>
+<text x="836" y="469" class="tiny purple" text-anchor="start">RDI</text>
+<path d="M424 273 H616" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="481" y="245" width="78" height="56" rx="5" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="520" y="269" class="small muted" text-anchor="middle">事务</text>
+<text x="520" y="290" class="small muted" text-anchor="middle">契约</text>
+<path d="M424 400 H616" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="481" y="372" width="78" height="56" rx="5" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="520" y="396" class="small muted" text-anchor="middle">链路交付</text>
+<text x="520" y="417" class="small muted" text-anchor="middle">契约</text>
+<rect x="461" y="498" width="118" height="65" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="520" y="517" class="small purple" text-anchor="middle">封装通道</text>
+<path d="M424 532 H616" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M616 550 H424" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="618" class="small muted" text-anchor="middle">虚线连接表示对等层需要共同遵守的语义，不是另外一条物理导线。</text>
+<text x="520" y="643" class="small" text-anchor="middle">蓝：请求的实际流动方向   ·   绿：响应的实际流动方向</text>
+</svg>

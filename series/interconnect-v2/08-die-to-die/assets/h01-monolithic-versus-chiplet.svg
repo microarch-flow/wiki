@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="676" viewBox="0 0 1040 676" role="img" aria-labelledby="title desc">
+<title id="title">同一笔读取：从一颗裸片内，到两颗裸片之间</title><desc id="desc">一颗裸片内 C 读取 M 中 0x4000_0120 地址的 4 B 整数 42。拆成计算 Die 和 I/O Die 后，A、B 网关与封装连接插入原路径，读请求从左至右，读响应从右至左。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="656" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">同一笔读取：从一颗裸片内，到两颗裸片之间</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">目标地址与返回结果不变；改变的是事务必须经过的通信路径</text>
+<rect x="34" y="95" width="972" height="220" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="54" y="127" class="label" text-anchor="start">① 单颗裸片（Die）</text>
+<rect x="58" y="144" width="924" height="143" rx="12" fill="#f0f5fa" stroke="#627d98" stroke-width="1.2"/>
+<rect x="86" y="169" width="190" height="84" rx="9" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="181" y="202" class="label blue" text-anchor="middle">计算单元 C</text>
+<text x="181" y="228" class="small" text-anchor="middle">想取得 4 B 数据</text>
+<rect x="764" y="169" width="190" height="84" rx="9" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="859" y="202" class="label green" text-anchor="middle">SRAM 控制器 M</text>
+<text x="859" y="228" class="small" text-anchor="middle">目标 SRAM：42</text>
+<path d="M280 198 H758" fill="none" stroke="#145b9c" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M760 226 H282" fill="none" stroke="#0b795c" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="184" class="signal blue" text-anchor="middle">读 0x4000_0120 · 4 B</text>
+<text x="520" y="250" class="label green" text-anchor="middle">返回 42</text>
+<text x="520" y="278" class="small muted" text-anchor="middle">片上互连（简化路径）</text>
+<rect x="34" y="335" width="972" height="282" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="54" y="367" class="label" text-anchor="start">② 同一个封装（Package）内的两颗裸片</text>
+<rect x="58" y="382" width="924" height="212" rx="12" fill="#f8fafc" stroke="#627d98" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="76" y="400" width="396" height="165" rx="9" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<rect x="568" y="400" width="396" height="165" rx="9" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="274" y="426" class="label blue" text-anchor="middle">计算 Die A</text>
+<text x="766" y="426" class="label green" text-anchor="middle">I/O Die B</text>
+<rect x="88" y="442" width="143" height="92" rx="9" fill="#ffffff" stroke="#145b9c" stroke-width="1.2"/>
+<text x="159.5" y="475" class="label blue" text-anchor="middle">计算单元 C</text>
+<text x="159.5" y="505" class="small" text-anchor="middle">读 4 B</text>
+<rect x="364" y="442" width="98" height="92" rx="9" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="413" y="476" class="label amber" text-anchor="middle">A 侧网关</text>
+<text x="413" y="502" class="small" text-anchor="middle">D2D 接口</text>
+<rect x="578" y="442" width="98" height="92" rx="9" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="627" y="476" class="label amber" text-anchor="middle">B 侧网关</text>
+<text x="627" y="502" class="small" text-anchor="middle">D2D 接口</text>
+<rect x="809" y="442" width="143" height="92" rx="9" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="880.5" y="475" class="label green" text-anchor="middle">控制器 M</text>
+<text x="880.5" y="505" class="small" text-anchor="middle">数据值 42</text>
+<path d="M233 468 H360" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M360 510 H233" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M464 468 H574" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M574 510 H464" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M678 468 H805" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M805 510 H678" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="295" y="455" class="small blue" text-anchor="middle">请求</text>
+<text x="295" y="535" class="small green" text-anchor="middle">返回</text>
+<text x="744" y="455" class="small blue" text-anchor="middle">请求</text>
+<text x="744" y="535" class="small green" text-anchor="middle">返回</text>
+<text x="520" y="448" class="small purple" text-anchor="middle">跨 Die</text>
+<path d="M520 534 V556" fill="none" stroke="#6b3d9b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="582" class="small purple" text-anchor="middle">封装内物理连接</text>
+<text x="58" y="645" class="small blue" text-anchor="start">蓝：读取要求（地址 0x4000_0120，4 B）</text>
+<text x="982" y="645" class="small green" text-anchor="end">绿：4 B 的正确响应（值 42）</text>
+</svg>

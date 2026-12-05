@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" role="img" aria-labelledby="title desc">
+<title id="title">跨过封装连接，不等于读事务完成</title><desc id="desc">时间向下。A 接纳 C 的请求；A 发出后 B 收到；B 将访问交给 M；M 返回 42 给 B；B 发出响应后 A 收到；A 将完整成功响应交给 C。线段斜率只示顺序，不是时间比例。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="740" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">跨过封装连接，不等于读事务完成</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">时间向下 · 事件为教学顺序 · 连线斜率与行距不表示实际延迟</text>
+<rect x="34" y="95" width="972" height="595" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="116" y="111" width="360" height="560" rx="8" fill="#e5f0fa" stroke="none" stroke-width="1.2"/>
+<rect x="564" y="111" width="360" height="560" rx="8" fill="#e3f3ed" stroke="none" stroke-width="1.2"/>
+<text x="296" y="138" class="label blue" text-anchor="middle">计算 Die A</text>
+<text x="744" y="138" class="label green" text-anchor="middle">I/O Die B</text>
+<rect x="115" y="152" width="150" height="43" rx="7" fill="#ffffff" stroke="#145b9c" stroke-width="1.2"/>
+<text x="190" y="180" class="label blue" text-anchor="middle">计算单元 C</text>
+<path d="M190 198 V655" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<rect x="331" y="152" width="150" height="43" rx="7" fill="#ffffff" stroke="#a05b10" stroke-width="1.2"/>
+<text x="406" y="180" class="label amber" text-anchor="middle">A 侧网关</text>
+<path d="M406 198 V655" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<rect x="559" y="152" width="150" height="43" rx="7" fill="#ffffff" stroke="#a05b10" stroke-width="1.2"/>
+<text x="634" y="180" class="label amber" text-anchor="middle">B 侧网关</text>
+<path d="M634 198 V655" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<rect x="775" y="152" width="150" height="43" rx="7" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="850" y="180" class="label green" text-anchor="middle">控制器 M</text>
+<path d="M850 198 V655" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<path d="M520 150 V656" fill="none" stroke="#6b3d9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="520" y="140" class="tiny purple" text-anchor="middle">Die 边界</text>
+<path d="M190 231 H402" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<text x="298" y="217" class="small blue" text-anchor="middle">读取请求被 A 接纳</text>
+<circle cx="190" cy="231" r="5" fill="#145b9c" stroke="none" stroke-width="1"/>
+<circle cx="406" cy="231" r="5" fill="#145b9c" stroke="none" stroke-width="1"/>
+<path d="M406 282 L630 320" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<circle cx="406" cy="282" r="5" fill="#145b9c" stroke="none" stroke-width="1"/>
+<circle cx="634" cy="320" r="5" fill="#145b9c" stroke="none" stroke-width="1"/>
+<text x="420" y="270" class="small blue" text-anchor="start">A 发出</text>
+<text x="646" y="340" class="small blue" text-anchor="start">B 接收</text>
+<text x="520" y="291" class="tiny purple" text-anchor="middle">跨 Die 传输</text>
+<path d="M634 374 H846" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<circle cx="634" cy="374" r="5" fill="#145b9c" stroke="none" stroke-width="1"/>
+<circle cx="850" cy="374" r="5" fill="#145b9c" stroke="none" stroke-width="1"/>
+<text x="742" y="360" class="small blue" text-anchor="middle">请求交给 M</text>
+<path d="M850 382 V426" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="862" y="409" class="small green" text-anchor="start">M 读取 42</text>
+<path d="M850 437 H638" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<circle cx="850" cy="437" r="5" fill="#0b795c" stroke="none" stroke-width="1"/>
+<circle cx="634" cy="437" r="5" fill="#0b795c" stroke="none" stroke-width="1"/>
+<text x="742" y="427" class="small green" text-anchor="middle">M 的响应交给 B</text>
+<path d="M634 478 L410 516" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<circle cx="634" cy="478" r="5" fill="#0b795c" stroke="none" stroke-width="1"/>
+<circle cx="406" cy="516" r="5" fill="#0b795c" stroke="none" stroke-width="1"/>
+<text x="648" y="472" class="small green" text-anchor="start">B 发出</text>
+<text x="394" y="538" class="small green" text-anchor="end">A 接收</text>
+<text x="520" y="486" class="tiny purple" text-anchor="middle">跨 Die 传输</text>
+<path d="M406 579 H194" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<circle cx="406" cy="579" r="5" fill="#0b795c" stroke="none" stroke-width="1"/>
+<circle cx="190" cy="579" r="6" fill="#0b795c" stroke="none" stroke-width="1"/>
+<text x="298" y="564" class="small green" text-anchor="middle">完整成功响应被 C 接纳</text>
+<rect x="135" y="603" width="330" height="44" rx="7" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="300" y="630" class="label green" text-anchor="middle">C 的这笔读取完成</text>
+<path d="M76 231 H101 M88 231 V579 M76 579 H101" fill="none" stroke="#a05b10" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="400" class="small amber" text-anchor="middle">C</text>
+<text x="60" y="422" class="small amber" text-anchor="middle">等</text>
+<text x="60" y="444" class="small amber" text-anchor="middle">待</text>
+<text x="520" y="720" class="small muted" text-anchor="middle">B 接收请求、A 接收响应均是局部边界；它们不能代替 C 最终接纳响应。</text>
+</svg>

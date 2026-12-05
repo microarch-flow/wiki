@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="674" viewBox="0 0 1040 674" role="img" aria-labelledby="title desc">
+<title id="title">封装内连接的四种剖面示意</title><desc id="desc">二维封装两颗裸片经基板布线连接；二维半封装经覆盖两颗裸片的中介层或局部硅桥连线；三维封装裸片堆叠经垂直互连。图是简化示意，非实际比例。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="654" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">封装内连接的四种剖面示意</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">紫色线：示意一条芯粒间的电连接；未按实际尺寸或工艺比例绘制</text>
+<rect x="31" y="94" width="478" height="243" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="49" y="124" class="label" text-anchor="start">2D · 封装基板走线</text>
+<text x="49" y="150" class="small muted" text-anchor="start">两颗裸片并排，经基板内导线相连</text>
+<rect x="68" y="170" width="166" height="58" rx="4" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="151.0" y="205.0" class="label blue" text-anchor="middle">计算 Die A</text>
+<rect x="306" y="170" width="166" height="58" rx="4" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="389.0" y="205.0" class="label green" text-anchor="middle">I/O Die B</text>
+<circle cx="80" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="109" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="138" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="167" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="196" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="225" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="318" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="347" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="376" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="405" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="434" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="463" cy="235" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<rect x="56" y="244" width="428" height="33" rx="3" fill="#dde6ef" stroke="#94a3b8" stroke-width="1.2"/>
+<circle cx="77" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="112" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="147" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="182" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="217" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="252" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="287" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="322" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="357" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="392" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="427" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="462" cy="284" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<path d="M225 222 V261 H318 V222" fill="none" stroke="#6b3d9b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="307" class="small" text-anchor="middle">封装基板 · 导线嵌在层间</text>
+<rect x="531" y="94" width="478" height="243" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="549" y="124" class="label" text-anchor="start">2.5D · 全尺寸中介层</text>
+<text x="549" y="150" class="small muted" text-anchor="start">细密布线的中介层跨过两颗裸片</text>
+<rect x="568" y="168" width="166" height="48" rx="4" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="651.0" y="198.0" class="label blue" text-anchor="middle">计算 Die A</text>
+<rect x="806" y="168" width="166" height="48" rx="4" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="889.0" y="198.0" class="label green" text-anchor="middle">I/O Die B</text>
+<circle cx="580" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="609" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="638" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="667" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="696" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="725" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="818" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="847" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="876" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="905" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="934" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="963" cy="222" r="4" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<rect x="556" y="230" width="428" height="18" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<path d="M725 211 V239 H818 V211" fill="none" stroke="#6b3d9b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="556" y="261" width="428" height="33" rx="3" fill="#dde6ef" stroke="#94a3b8" stroke-width="1.2"/>
+<circle cx="577" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="612" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="647" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="682" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="717" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="752" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="787" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="822" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="857" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="892" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="927" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="962" cy="301" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="568" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="603" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="638" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="673" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="708" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="743" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="778" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="813" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="848" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="883" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="918" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="953" cy="254" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<text x="770" y="327" class="small" text-anchor="middle">中介层在基板之上（可采用硅等材料）</text>
+<rect x="31" y="350" width="478" height="243" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="49" y="380" class="label" text-anchor="start">2.5D · 局部硅桥</text>
+<text x="49" y="406" class="small muted" text-anchor="start">仅在相邻 Die 的连接区域使用高密度布线</text>
+<rect x="68" y="427" width="166" height="57" rx="4" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="151.0" y="461.5" class="label blue" text-anchor="middle">计算 Die A</text>
+<rect x="306" y="427" width="166" height="57" rx="4" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="389.0" y="461.5" class="label green" text-anchor="middle">I/O Die B</text>
+<circle cx="80" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="109" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="138" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="167" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="196" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="225" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="318" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="347" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="376" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="405" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="434" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="463" cy="491" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<rect x="56" y="500" width="428" height="33" rx="3" fill="#dde6ef" stroke="#94a3b8" stroke-width="1.2"/>
+<circle cx="77" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="112" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="147" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="182" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="217" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="252" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="287" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="322" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="357" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="392" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="427" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="462" cy="540" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<rect x="196" y="500" width="148" height="23" rx="2" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<path d="M225 478 V510 H318 V478" fill="none" stroke="#6b3d9b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="563" class="small" text-anchor="middle">紫色窄区域：嵌入基板的局部桥</text>
+<rect x="531" y="350" width="478" height="243" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="549" y="380" class="label" text-anchor="start">3D · 裸片堆叠</text>
+<text x="549" y="406" class="small muted" text-anchor="start">跨层连接不再局限于并排裸片边缘</text>
+<rect x="627" y="421" width="286" height="35" rx="4" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="770.0" y="444.5" class="label blue" text-anchor="middle">计算 Die A</text>
+<rect x="627" y="457" width="286" height="9" rx="1" fill="#eae7f5" stroke="#6b3d9b" stroke-width="0.8"/>
+<rect x="644" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="674" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="704" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="734" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="764" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="794" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="824" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="854" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="884" y="457" width="6" height="9" rx="0" fill="#ad94c4" stroke="none" stroke-width="1.2"/>
+<rect x="627" y="467" width="286" height="36" rx="4" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="770.0" y="491.0" class="label green" text-anchor="middle">I/O Die B</text>
+<path d="M890 451 V472" fill="none" stroke="#6b3d9b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M890 461 H942 V433" fill="none" stroke="#6b3d9b" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="948" y="429" class="tiny purple" text-anchor="middle">层间</text>
+<text x="948" y="445" class="tiny purple" text-anchor="middle">接合</text>
+<circle cx="642" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="671" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="700" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="729" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="758" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="787" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="816" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="845" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="874" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<circle cx="903" cy="510" r="5" fill="#b6c5d6" stroke="#869bb3" stroke-width="1"/>
+<rect x="556" y="519" width="428" height="33" rx="3" fill="#dde6ef" stroke="#94a3b8" stroke-width="1.2"/>
+<circle cx="577" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="612" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="647" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="682" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="717" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="752" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="787" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="822" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="857" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="892" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="927" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<circle cx="962" cy="559" r="5" fill="#9eafc1" stroke="#7b91a9" stroke-width="0.8"/>
+<text x="770" y="583" class="small" text-anchor="middle">微凸点或混合键合等方式，依具体工艺而定</text>
+<text x="520" y="634" class="small muted" text-anchor="middle">各图只展示芯粒间连接的一种路径；供电、散热、外部 I/O 等结构省略。</text>
+</svg>
