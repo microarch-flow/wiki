@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="908" viewBox="0 0 1040 908" role="img" aria-labelledby="title desc">
+<title id="title">先收数据也可以：地址和写响应各自等待</title><desc id="desc">独立直连接口示例。AWVALID E0至E2为1，AWREADY E2为1。WVALID WREADY E0为1。E0目标暂存数据，E2接纳地址，E3执行CMD变忙，BVALID E4 E5为1，BREADY仅E5为1，E4保持响应，E5收B。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;fill:#243b53;font-size:19px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="888" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">先收数据也可以：地址和写响应各自等待</text>
+<text x="520.0" y="73" class="sub" text-anchor="middle">重新从 E0 计时 · H 与 C 的直连 AXI4 局部接口</text>
+<text x="520.0" y="101" class="small muted" text-anchor="middle">格内数字是上升沿采样值；橙色为有效但等待，VALID = READY = 1 时握手。</text>
+<text x="271.25" y="136" class="edge" text-anchor="middle">E0</text>
+<text x="403.75" y="136" class="edge" text-anchor="middle">E1</text>
+<text x="536.25" y="136" class="edge" text-anchor="middle">E2</text>
+<text x="668.75" y="136" class="edge" text-anchor="middle">E3</text>
+<text x="801.25" y="136" class="edge" text-anchor="middle">E4</text>
+<text x="933.75" y="136" class="edge" text-anchor="middle">E5</text>
+<rect x="32" y="149" width="968" height="132" rx="9" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="47" y="178" class="signal blue" text-anchor="start">AWVALID</text>
+<text x="47" y="222" class="signal blue" text-anchor="start">AWREADY</text>
+<text x="47" y="266" class="label blue" text-anchor="start">AW 握手</text>
+<rect x="208.0" y="152" width="126.5" height="38" rx="5" fill="#fff0d4"/>
+<text x="271.25" y="178" class="num amber" text-anchor="middle">1</text>
+<rect x="208.0" y="196" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="271.25" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="208.0" y="240" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="271.25" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="340.5" y="152" width="126.5" height="38" rx="5" fill="#fff0d4"/>
+<text x="403.75" y="178" class="num amber" text-anchor="middle">1</text>
+<rect x="340.5" y="196" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="403.75" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="340.5" y="240" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="403.75" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="473.0" y="152" width="126.5" height="38" rx="5" fill="#e7f1fc"/>
+<text x="536.25" y="178" class="num blue" text-anchor="middle">1</text>
+<rect x="473.0" y="196" width="126.5" height="38" rx="5" fill="#e7f1fc"/>
+<text x="536.25" y="222" class="num blue" text-anchor="middle">1</text>
+<rect x="473.0" y="240" width="126.5" height="38" rx="5" fill="#145b9c"/>
+<text x="536.25" y="266" class="label white" text-anchor="middle">收下</text>
+<rect x="605.5" y="152" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="668.75" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="196" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="668.75" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="240" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="668.75" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="738.0" y="152" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="801.25" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="738.0" y="196" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="801.25" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="738.0" y="240" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="801.25" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="870.5" y="152" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="933.75" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="870.5" y="196" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="933.75" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="870.5" y="240" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="933.75" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="32" y="293" width="968" height="132" rx="9" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="47" y="322" class="signal blue" text-anchor="start">WVALID</text>
+<text x="47" y="366" class="signal blue" text-anchor="start">WREADY</text>
+<text x="47" y="410" class="label blue" text-anchor="start">W 握手</text>
+<rect x="208.0" y="296" width="126.5" height="38" rx="5" fill="#e7f1fc"/>
+<text x="271.25" y="322" class="num blue" text-anchor="middle">1</text>
+<rect x="208.0" y="340" width="126.5" height="38" rx="5" fill="#e7f1fc"/>
+<text x="271.25" y="366" class="num blue" text-anchor="middle">1</text>
+<rect x="208.0" y="384" width="126.5" height="38" rx="5" fill="#145b9c"/>
+<text x="271.25" y="410" class="label white" text-anchor="middle">收下</text>
+<rect x="340.5" y="296" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="403.75" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="340.5" y="340" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="403.75" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="340.5" y="384" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="403.75" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="473.0" y="296" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="536.25" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="473.0" y="340" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="536.25" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="473.0" y="384" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="536.25" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="605.5" y="296" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="668.75" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="340" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="668.75" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="384" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="668.75" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="738.0" y="296" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="801.25" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="738.0" y="340" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="801.25" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="738.0" y="384" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="801.25" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="870.5" y="296" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="933.75" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="870.5" y="340" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="933.75" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="870.5" y="384" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="933.75" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="32" y="437" width="968" height="132" rx="9" fill="#e5f5ed" stroke="#cbd5e1" stroke-width="1"/>
+<text x="47" y="466" class="signal green" text-anchor="start">BVALID</text>
+<text x="47" y="510" class="signal green" text-anchor="start">BREADY</text>
+<text x="47" y="554" class="label green" text-anchor="start">B 握手</text>
+<rect x="208.0" y="440" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="271.25" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="208.0" y="484" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="271.25" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="208.0" y="528" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="271.25" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="340.5" y="440" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="403.75" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="340.5" y="484" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="403.75" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="340.5" y="528" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="403.75" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="473.0" y="440" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="536.25" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="473.0" y="484" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="536.25" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="473.0" y="528" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="536.25" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="605.5" y="440" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="668.75" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="484" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="668.75" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="528" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="668.75" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="738.0" y="440" width="126.5" height="38" rx="5" fill="#fff0d4"/>
+<text x="801.25" y="466" class="num amber" text-anchor="middle">1</text>
+<rect x="738.0" y="484" width="126.5" height="38" rx="5" fill="#f1f5f9"/>
+<text x="801.25" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="738.0" y="528" width="126.5" height="38" rx="5" fill="#ffffff"/>
+<text x="801.25" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="870.5" y="440" width="126.5" height="38" rx="5" fill="#e5f5ed"/>
+<text x="933.75" y="466" class="num green" text-anchor="middle">1</text>
+<rect x="870.5" y="484" width="126.5" height="38" rx="5" fill="#e5f5ed"/>
+<text x="933.75" y="510" class="num green" text-anchor="middle">1</text>
+<rect x="870.5" y="528" width="126.5" height="38" rx="5" fill="#0b795c"/>
+<text x="933.75" y="554" class="label white" text-anchor="middle">收下</text>
+<rect x="32" y="587" width="968" height="28" rx="5" fill="#e7f1fc"/>
+<text x="45" y="607" class="small blue" text-anchor="start">AWVALID=1 时：AWADDR=0x6000_0000；WVALID=1 时：WDATA=1，WSTRB=1111，WLAST=1</text>
+<rect x="32" y="619" width="968" height="28" rx="5" fill="#e5f5ed"/>
+<text x="45" y="639" class="small green" text-anchor="start">BVALID=1 时：BRESP=OKAY</text>
+<text x="32" y="668" class="label" text-anchor="start">目标处理与响应边界</text>
+<rect x="32" y="677" width="478" height="46" rx="7" fill="#e7f1fc"/>
+<text x="44" y="706" class="small blue" text-anchor="start">E0 · C 暂存数据，不能执行 CMD</text>
+<rect x="522" y="677" width="478" height="46" rx="7" fill="#e7f1fc"/>
+<text x="534" y="706" class="small blue" text-anchor="start">E2 · C 接纳地址，信息收齐</text>
+<rect x="32" y="732" width="478" height="46" rx="7" fill="#f2eafb"/>
+<text x="44" y="761" class="small purple" text-anchor="start">E3 · C 执行 CMD，STATUS=1</text>
+<rect x="522" y="732" width="478" height="46" rx="7" fill="#fff0d4"/>
+<text x="534" y="761" class="small amber" text-anchor="start">E4 · C 呈现成功响应，尚未交付</text>
+<rect x="32" y="787" width="968" height="46" rx="7" fill="#e5f5ed"/>
+<text x="44" y="816" class="small green" text-anchor="start">E5 · H 收下 B，接口写事务完成</text>
+<text x="520.0" y="858" class="small muted" text-anchor="middle">教学假设：C 能缓存先到的数据；该时序不要求所有 AXI4 目标都支持提前接纳 W。</text>
+</svg>

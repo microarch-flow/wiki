@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="644" viewBox="0 0 1040 644" role="img" aria-labelledby="title desc">
+<title id="title">同一 AXI4 接口上的五条逻辑通道</title><desc id="desc">CPU H 是发起端，互连入口为目标侧。AR、AW、W 的载荷和 VALID 由 H 指向入口，R、B 的载荷和 VALID 由入口指向 H；各自的 READY 由接收方反向提供。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;fill:#243b53;font-size:19px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="624" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">同一 AXI4 接口上的五条逻辑通道</text>
+<text x="520.0" y="75" class="sub" text-anchor="middle">三条去程通道、两条回程通道；每条通道有独立 VALID / READY</text>
+<rect x="30" y="105" width="172" height="456" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="838" y="105" width="172" height="456" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="116" y="312" class="heading" text-anchor="middle">CPU H</text>
+<text x="116" y="341" class="label" text-anchor="middle">发起端</text>
+<text x="116" y="370" class="small muted" text-anchor="middle">Manager</text>
+<text x="924" y="312" class="heading" text-anchor="middle">互连入口</text>
+<text x="924" y="341" class="label" text-anchor="middle">目标侧</text>
+<text x="924" y="370" class="small muted" text-anchor="middle">Subordinate</text>
+<rect x="218" y="105" width="604" height="87" rx="10" fill="#e7f1fc"/>
+<text x="232" y="129" class="label blue" text-anchor="start">AR · 读地址</text>
+<text x="807" y="129" class="small blue" text-anchor="end">ARADDR / ARLEN / ARSIZE … + ARVALID</text>
+<path d="M231 144H809" fill="none" stroke="#145b9c" stroke-width="2.7" marker-end="url(#blue-arrow)"/>
+<path d="M809 172H231" fill="none" stroke="#627d98" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#muted-arrow)"/>
+<rect x="458" y="157" width="124" height="28" rx="6" fill="#f8fafc"/>
+<text x="520" y="177" class="signal muted" text-anchor="middle">ARREADY</text>
+<rect x="218" y="197" width="604" height="87" rx="10" fill="#e5f5ed"/>
+<text x="232" y="221" class="label green" text-anchor="start">R · 读数据和状态</text>
+<text x="807" y="221" class="small green" text-anchor="end">RDATA / RRESP / RLAST … + RVALID</text>
+<path d="M809 236H231" fill="none" stroke="#0b795c" stroke-width="2.7" marker-end="url(#green-arrow)"/>
+<path d="M231 264H809" fill="none" stroke="#627d98" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#muted-arrow)"/>
+<rect x="458" y="249" width="124" height="28" rx="6" fill="#f8fafc"/>
+<text x="520" y="269" class="signal muted" text-anchor="middle">RREADY</text>
+<rect x="218" y="289" width="604" height="87" rx="10" fill="#e7f1fc"/>
+<text x="232" y="313" class="label blue" text-anchor="start">AW · 写地址</text>
+<text x="807" y="313" class="small blue" text-anchor="end">AWADDR / AWLEN / AWSIZE … + AWVALID</text>
+<path d="M231 328H809" fill="none" stroke="#145b9c" stroke-width="2.7" marker-end="url(#blue-arrow)"/>
+<path d="M809 356H231" fill="none" stroke="#627d98" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#muted-arrow)"/>
+<rect x="458" y="341" width="124" height="28" rx="6" fill="#f8fafc"/>
+<text x="520" y="361" class="signal muted" text-anchor="middle">AWREADY</text>
+<rect x="218" y="381" width="604" height="87" rx="10" fill="#e7f1fc"/>
+<text x="232" y="405" class="label blue" text-anchor="start">W · 写数据</text>
+<text x="807" y="405" class="small blue" text-anchor="end">WDATA / WSTRB / WLAST + WVALID</text>
+<path d="M231 420H809" fill="none" stroke="#145b9c" stroke-width="2.7" marker-end="url(#blue-arrow)"/>
+<path d="M809 448H231" fill="none" stroke="#627d98" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#muted-arrow)"/>
+<rect x="458" y="433" width="124" height="28" rx="6" fill="#f8fafc"/>
+<text x="520" y="453" class="signal muted" text-anchor="middle">WREADY</text>
+<rect x="218" y="473" width="604" height="87" rx="10" fill="#e5f5ed"/>
+<text x="232" y="497" class="label green" text-anchor="start">B · 写响应</text>
+<text x="807" y="497" class="small green" text-anchor="end">BRESP … + BVALID</text>
+<path d="M809 512H231" fill="none" stroke="#0b795c" stroke-width="2.7" marker-end="url(#green-arrow)"/>
+<path d="M231 540H809" fill="none" stroke="#627d98" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#muted-arrow)"/>
+<rect x="458" y="525" width="124" height="28" rx="6" fill="#f8fafc"/>
+<text x="520" y="545" class="signal muted" text-anchor="middle">BREADY</text>
+<text x="520.0" y="590" class="small" text-anchor="middle">实线：有效信息与 VALID 的方向    虚线：对应 READY 的反向反馈</text>
+<text x="520.0" y="617" class="small muted" text-anchor="middle">只画 H 侧接口的逻辑信号关系，不表示五条独立物理链路。</text>
+</svg>

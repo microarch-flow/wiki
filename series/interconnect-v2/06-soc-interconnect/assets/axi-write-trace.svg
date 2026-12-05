@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="849" viewBox="0 0 1040 849" role="img" aria-labelledby="title desc">
+<title id="title">写 CMD=1：H 侧的三次握手</title><desc id="desc">H侧 E0至E7 采样沿。AWVALID E0、E1 为1，AWREADY E1为1；WVALID E0至E2为1，WREADY E2为1；BVALID BREADY E6为1。AW E1、W E2、B E6分别握手。E3 C已接纳AW与W、E4 C执行CMD STATUS=1、E5 C交付B回程、E12设备 RESULT=43 STATUS=2。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;fill:#243b53;font-size:19px}
+.heading{font-size:25px;font-weight:650}.sub{font-size:18px}.label{font-size:20px;font-weight:620}.signal{font-family:monospace;font-size:18px;font-weight:620}.small{font-size:16px}.num{font-size:22px;font-weight:620}.edge{font-size:20px;font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}.white{fill:#ffffff}
+</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="829" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">写 CMD=1：H 侧的三次握手</text>
+<text x="520.0" y="73" class="sub" text-anchor="middle">32 位数据总线 · AXI4 单拍写入 · 观察点：CPU H 与互连入口之间</text>
+<text x="520.0" y="101" class="small muted" text-anchor="middle">格内数字是上升沿采样值；橙色为有效但等待，VALID = READY = 1 时握手。</text>
+<text x="254.6875" y="136" class="edge" text-anchor="middle">E0</text>
+<text x="354.0625" y="136" class="edge" text-anchor="middle">E1</text>
+<text x="453.4375" y="136" class="edge" text-anchor="middle">E2</text>
+<text x="552.8125" y="136" class="edge" text-anchor="middle">E3</text>
+<text x="652.1875" y="136" class="edge" text-anchor="middle">E4</text>
+<text x="751.5625" y="136" class="edge" text-anchor="middle">E5</text>
+<text x="850.9375" y="136" class="edge" text-anchor="middle">E6</text>
+<text x="950.3125" y="136" class="edge" text-anchor="middle">E7</text>
+<rect x="32" y="149" width="968" height="132" rx="9" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="47" y="178" class="signal blue" text-anchor="start">AWVALID</text>
+<text x="47" y="222" class="signal blue" text-anchor="start">AWREADY</text>
+<text x="47" y="266" class="label blue" text-anchor="start">AW 握手</text>
+<rect x="208.0" y="152" width="93.375" height="38" rx="5" fill="#fff0d4"/>
+<text x="254.6875" y="178" class="num amber" text-anchor="middle">1</text>
+<rect x="208.0" y="196" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="254.6875" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="208.0" y="240" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="254.6875" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="307.375" y="152" width="93.375" height="38" rx="5" fill="#e7f1fc"/>
+<text x="354.0625" y="178" class="num blue" text-anchor="middle">1</text>
+<rect x="307.375" y="196" width="93.375" height="38" rx="5" fill="#e7f1fc"/>
+<text x="354.0625" y="222" class="num blue" text-anchor="middle">1</text>
+<rect x="307.375" y="240" width="93.375" height="38" rx="5" fill="#145b9c"/>
+<text x="354.0625" y="266" class="label white" text-anchor="middle">收下</text>
+<rect x="406.75" y="152" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="453.4375" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="406.75" y="196" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="453.4375" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="406.75" y="240" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="453.4375" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="506.125" y="152" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="552.8125" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="506.125" y="196" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="552.8125" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="506.125" y="240" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="552.8125" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="605.5" y="152" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="652.1875" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="196" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="652.1875" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="240" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="652.1875" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="704.875" y="152" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="751.5625" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="704.875" y="196" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="751.5625" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="704.875" y="240" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="751.5625" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="804.25" y="152" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="850.9375" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="804.25" y="196" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="850.9375" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="804.25" y="240" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="850.9375" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="903.625" y="152" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="950.3125" y="178" class="num muted" text-anchor="middle">0</text>
+<rect x="903.625" y="196" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="950.3125" y="222" class="num muted" text-anchor="middle">0</text>
+<rect x="903.625" y="240" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="950.3125" y="266" class="label muted" text-anchor="middle">—</text>
+<rect x="32" y="293" width="968" height="132" rx="9" fill="#e7f1fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="47" y="322" class="signal blue" text-anchor="start">WVALID</text>
+<text x="47" y="366" class="signal blue" text-anchor="start">WREADY</text>
+<text x="47" y="410" class="label blue" text-anchor="start">W 握手</text>
+<rect x="208.0" y="296" width="93.375" height="38" rx="5" fill="#fff0d4"/>
+<text x="254.6875" y="322" class="num amber" text-anchor="middle">1</text>
+<rect x="208.0" y="340" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="254.6875" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="208.0" y="384" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="254.6875" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="307.375" y="296" width="93.375" height="38" rx="5" fill="#fff0d4"/>
+<text x="354.0625" y="322" class="num amber" text-anchor="middle">1</text>
+<rect x="307.375" y="340" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="354.0625" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="307.375" y="384" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="354.0625" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="406.75" y="296" width="93.375" height="38" rx="5" fill="#e7f1fc"/>
+<text x="453.4375" y="322" class="num blue" text-anchor="middle">1</text>
+<rect x="406.75" y="340" width="93.375" height="38" rx="5" fill="#e7f1fc"/>
+<text x="453.4375" y="366" class="num blue" text-anchor="middle">1</text>
+<rect x="406.75" y="384" width="93.375" height="38" rx="5" fill="#145b9c"/>
+<text x="453.4375" y="410" class="label white" text-anchor="middle">收下</text>
+<rect x="506.125" y="296" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="552.8125" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="506.125" y="340" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="552.8125" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="506.125" y="384" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="552.8125" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="605.5" y="296" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="652.1875" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="340" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="652.1875" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="384" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="652.1875" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="704.875" y="296" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="751.5625" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="704.875" y="340" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="751.5625" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="704.875" y="384" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="751.5625" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="804.25" y="296" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="850.9375" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="804.25" y="340" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="850.9375" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="804.25" y="384" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="850.9375" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="903.625" y="296" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="950.3125" y="322" class="num muted" text-anchor="middle">0</text>
+<rect x="903.625" y="340" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="950.3125" y="366" class="num muted" text-anchor="middle">0</text>
+<rect x="903.625" y="384" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="950.3125" y="410" class="label muted" text-anchor="middle">—</text>
+<rect x="32" y="437" width="968" height="132" rx="9" fill="#e5f5ed" stroke="#cbd5e1" stroke-width="1"/>
+<text x="47" y="466" class="signal green" text-anchor="start">BVALID</text>
+<text x="47" y="510" class="signal green" text-anchor="start">BREADY</text>
+<text x="47" y="554" class="label green" text-anchor="start">B 握手</text>
+<rect x="208.0" y="440" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="254.6875" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="208.0" y="484" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="254.6875" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="208.0" y="528" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="254.6875" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="307.375" y="440" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="354.0625" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="307.375" y="484" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="354.0625" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="307.375" y="528" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="354.0625" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="406.75" y="440" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="453.4375" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="406.75" y="484" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="453.4375" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="406.75" y="528" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="453.4375" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="506.125" y="440" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="552.8125" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="506.125" y="484" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="552.8125" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="506.125" y="528" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="552.8125" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="605.5" y="440" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="652.1875" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="484" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="652.1875" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="605.5" y="528" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="652.1875" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="704.875" y="440" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="751.5625" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="704.875" y="484" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="751.5625" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="704.875" y="528" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="751.5625" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="804.25" y="440" width="93.375" height="38" rx="5" fill="#e5f5ed"/>
+<text x="850.9375" y="466" class="num green" text-anchor="middle">1</text>
+<rect x="804.25" y="484" width="93.375" height="38" rx="5" fill="#e5f5ed"/>
+<text x="850.9375" y="510" class="num green" text-anchor="middle">1</text>
+<rect x="804.25" y="528" width="93.375" height="38" rx="5" fill="#0b795c"/>
+<text x="850.9375" y="554" class="label white" text-anchor="middle">收下</text>
+<rect x="903.625" y="440" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="950.3125" y="466" class="num muted" text-anchor="middle">0</text>
+<rect x="903.625" y="484" width="93.375" height="38" rx="5" fill="#f1f5f9"/>
+<text x="950.3125" y="510" class="num muted" text-anchor="middle">0</text>
+<rect x="903.625" y="528" width="93.375" height="38" rx="5" fill="#ffffff"/>
+<text x="950.3125" y="554" class="label muted" text-anchor="middle">—</text>
+<rect x="32" y="587" width="968" height="28" rx="5" fill="#e7f1fc"/>
+<text x="45" y="607" class="small blue" text-anchor="start">AWVALID=1 时：AWADDR=0x6000_0000，AWLEN=0，AWSIZE=2，AWBURST=INCR</text>
+<rect x="32" y="619" width="968" height="28" rx="5" fill="#e7f1fc"/>
+<text x="45" y="639" class="small blue" text-anchor="start">WVALID=1 时：WDATA=1，WSTRB=1111，WLAST=1</text>
+<rect x="32" y="651" width="968" height="28" rx="5" fill="#e5f5ed"/>
+<text x="45" y="671" class="small green" text-anchor="start">BVALID=1 时：BRESP=OKAY</text>
+<text x="32" y="700" class="label" text-anchor="start">其它观察位置的事件</text>
+<rect x="32" y="709" width="478" height="46" rx="7" fill="#e7f1fc"/>
+<text x="44" y="738" class="small blue" text-anchor="start">E3 · C 侧已接纳 AW 和 W</text>
+<rect x="522" y="709" width="478" height="46" rx="7" fill="#f2eafb"/>
+<text x="534" y="738" class="small purple" text-anchor="start">E4 · C 执行 CMD，STATUS=1</text>
+<rect x="32" y="764" width="478" height="46" rx="7" fill="#e5f5ed"/>
+<text x="44" y="793" class="small green" text-anchor="start">E5 · C 侧交付 B 到回程</text>
+<rect x="522" y="764" width="478" height="46" rx="7" fill="#f2eafb"/>
+<text x="534" y="793" class="small purple" text-anchor="start">E12 · 设备 RESULT=43，STATUS=2（任务完成）</text>
+</svg>
