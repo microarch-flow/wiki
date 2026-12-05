@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" role="img" aria-labelledby="title desc">
+  <title id="title">恢复的连续判决序列，也要重新组织成并行字</title>
+  <desc id="desc">W0=0xB2000000，MSB先发，已知32位字边界，判决序列首8位10110010、随后24零；理想单向NRZ符号间隔100ps，传播500ps，采样在各UI中心。W0第0个样本550ps，第31个样本3650ps；W1首样本3750ps。只待收齐32位即可按顺序组字，下一字每3.2ns到达；输出32bit/3.2ns为平均数据节奏，不意味着具体并行时钟边沿或固定解串电路延迟。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="440" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">恢复的连续判决序列，也要重新组织成并行字</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">边界已知，MSB 先发；每 100 ps 产生一个正确判决（含理想传播延迟）</text>
+  <text x="34" y="126" class="small" text-anchor="start" style="">组成的位置</text>
+  <text x="151.1" y="128" class="tiny" text-anchor="middle" style="fill:#627d98;">31</text>
+  <text x="306.5" y="128" class="tiny" text-anchor="middle" style="fill:#627d98;">24</text>
+  <text x="484.09999999999997" y="128" class="tiny" text-anchor="middle" style="fill:#627d98;">16</text>
+  <text x="661.6999999999999" y="128" class="tiny" text-anchor="middle" style="fill:#627d98;">8</text>
+  <text x="839.3" y="128" class="tiny" text-anchor="middle" style="fill:#627d98;">0</text>
+  <text x="861.5" y="128" class="tiny" text-anchor="middle" style="fill:#145b9c;">31</text>
+  <text x="861.5" y="98" class="tiny" text-anchor="middle" style="fill:#145b9c;">W1 首位</text>
+  <text x="34" y="172" class="label" text-anchor="start" style="">正确判决</text>
+  <rect x="140.0" y="145" width="22.2" height="44" rx="0" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="151.1" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="162.2" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="173.29999999999998" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="184.4" y="145" width="22.2" height="44" rx="0" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="195.5" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="206.6" y="145" width="22.2" height="44" rx="0" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="217.7" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="228.8" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="239.9" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="251.0" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="262.1" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="273.2" y="145" width="22.2" height="44" rx="0" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="284.3" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="295.4" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="306.5" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="317.6" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="328.70000000000005" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="339.79999999999995" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="350.9" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="362.0" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="373.1" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="384.2" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="395.3" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="406.4" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="417.5" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="428.59999999999997" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="439.7" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="450.8" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="461.90000000000003" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="473.0" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="484.1" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="495.2" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="506.3" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="517.4" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="528.5" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="539.5999999999999" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="550.6999999999999" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="561.8" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="572.9" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="584.0" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="595.1" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="606.2" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="617.3000000000001" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="628.4" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="639.5" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="650.5999999999999" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="661.6999999999999" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="672.8" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="683.9" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="695.0" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="706.1" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="717.1999999999999" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="728.3" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="739.4" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="750.5" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="761.6" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="772.7" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="783.8" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="794.9" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="806.0" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="817.1" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="828.1999999999999" y="145" width="22.2" height="44" rx="0" fill="#f4f7f9" stroke="#a9bed0"/>
+  <text x="839.3" y="174" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="850.4" y="145" width="22.2" height="44" rx="0" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="861.5" y="174" class="small mono" text-anchor="middle" style="fill:#145b9c;">1</text>
+  <path d="M850.4 138L850.4 206" stroke="#145b9c" stroke-width="2.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="151.1" y="218" class="small" text-anchor="middle" style="">550 ps</text>
+  <path d="M151.1 189L151.1 202" stroke="#627d98" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+  <path d="M839.3 189L839.3 229" stroke="#627d98" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+  <text x="836.3" y="248" class="small" text-anchor="end" style="fill:#627d98;">3650 ps</text>
+  <path d="M861.5 189L861.5 204" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+  <text x="861.5" y="220" class="small" text-anchor="middle" style="fill:#145b9c;">3750 ps</text>
+  <path d="M140 105L850.4 105" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+  <path d="M140 100L140 110" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M850.4 100L850.4 110" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="495.2" y="98" class="label" text-anchor="middle" style="fill:#0b795c;">W0：共 32 位</text>
+  <path d="M32 265L886 265" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <rect x="38" y="285" width="346" height="109" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="211" y="314" class="label" text-anchor="middle" style="fill:#0b795c;">按约定 MSB 先发组织 32 位</text>
+  <text x="211" y="344" class="small mono" text-anchor="middle" style="fill:#0b795c;">10110010 00000000</text>
+  <text x="211" y="365" class="small mono" text-anchor="middle" style="fill:#0b795c;">00000000 00000000</text>
+  <path d="M384 340L489 340" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <rect x="489" y="285" width="394" height="109" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="686" y="314" class="label" text-anchor="middle" style="fill:#145b9c;">W0 完整</text>
+  <text x="686" y="352" class="heading mono" text-anchor="middle" style="fill:#145b9c;">0xB2000000</text>
+  <text x="686" y="378" class="small" text-anchor="middle" style="fill:#145b9c;">32 bit / 3.2 ns（平均节奏）</text>
+  <text x="460" y="437" class="small" text-anchor="middle" style="">已知边界才可这样组字；具体并行输出时钟及处理延迟取决于实际设计</text>
+  </svg>

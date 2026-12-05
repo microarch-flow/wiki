@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="628" viewBox="0 0 920 628" role="img" aria-labelledby="title desc">
+  <title id="title">一次错误判决会改变下一位的反馈修正</title>
+  <desc id="desc">独立扰动演算，沿用固定相位两抽头通道及DFE系数。k=1真实−1，r=−.5，额外+.8，前一判决+1，z=−.5+.8−.2=+.1，错误判+1。k=2真实+1，r=+.5；无新扰动时用错误历史+1得z=+.3，仍正确；如叠加−.35，错误历史+1得到−.05，继续错；如历史正确−1则+.35，会正确。若发生上述第二次误判，k=3真实+1、r=+.9、上次错判−1，得到+1.1，仍正确，错误在这一步终止。仅为演算示例，不是实测误码统计。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="608" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">一次错误判决会改变下一位的反馈修正</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立扰动演算；z[k] = r[k] + n[k] − 0.2â[k−1]（非实测）</text>
+  <rect x="122" y="94" width="676" height="129" rx="10" fill="#fcecee" stroke="#cbd5e1"/>
+  <text x="460" y="124" class="label" text-anchor="middle" style="fill:#b2373e;">k = 1：真 −1，r = −0.5；前判 +1，扰动 +0.8</text>
+  <text x="460" y="154" class="heading" text-anchor="middle" style="fill:#b2373e;">z[1] = −0.5 + 0.8 − 0.2 = +0.1</text>
+  <text x="460" y="185" class="label" text-anchor="middle" style="fill:#b2373e;">判为 +1（错误）</text>
+  <text x="460" y="208" class="small" text-anchor="middle" style="fill:#b2373e;">错误历史会进入下一次反馈</text>
+  <path d="M460 223V245H214V270" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M460 245H659V270" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="35" y="270" width="358" height="147" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="214" y="297" class="label" text-anchor="middle" style="">k = 2：真 +1，r = +0.5</text>
+  <text x="214" y="325" class="small" text-anchor="middle" style="">无新扰动；错历史 +1</text>
+  <text x="214" y="354" class="label" text-anchor="middle" style="fill:#0b795c;">z[2] = +0.5 − 0.2</text>
+  <text x="214" y="377" class="label" text-anchor="middle" style="fill:#0b795c;">= +0.3，仍判对</text>
+  <text x="214" y="401" class="small" text-anchor="middle" style="fill:#0b795c;">未传播到这一位</text>
+  <rect x="426" y="270" width="458" height="147" rx="10" fill="#fcecee" stroke="#cbd5e1"/>
+  <text x="655" y="297" class="label" text-anchor="middle" style="fill:#b2373e;">k = 2：真 +1，r = +0.5</text>
+  <text x="655" y="322" class="small" text-anchor="middle" style="fill:#b2373e;">新扰动 −0.35；错历史 +1</text>
+  <text x="655" y="351" class="label" text-anchor="middle" style="fill:#b2373e;">z[2] = +0.5 − 0.35 − 0.2 = −0.05</text>
+  <text x="655" y="376" class="label" text-anchor="middle" style="fill:#b2373e;">判为 −1（错误继续）</text>
+  <text x="655" y="400" class="small" text-anchor="middle" style="fill:#0b795c;">若历史正确 −1：z[2] = +0.35，会判对</text>
+  <path d="M655 417V447" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="426" y="447" width="458" height="124" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="655" y="475" class="label" text-anchor="middle" style="">k = 3：真 +1，r = +0.9</text>
+  <text x="655" y="501" class="small" text-anchor="middle" style="">无新扰动；上一位错判 −1</text>
+  <text x="655" y="529" class="label" text-anchor="middle" style="fill:#0b795c;">z[3] = +0.9 + 0.2 = +1.1</text>
+  <text x="655" y="555" class="label" text-anchor="middle" style="fill:#0b795c;">判对，错误传播在此结束</text>
+  <text x="214" y="458" class="small" text-anchor="middle" style="">没有新扰动时，</text>
+  <text x="214" y="485" class="small" text-anchor="middle" style="">虽然修正量错误，</text>
+  <text x="214" y="512" class="small" text-anchor="middle" style="">也不一定越过门限。</text>
+  <text x="460" y="607" class="small" text-anchor="middle" style="">错误传播是条件性结果，并非一次错误必然导致后面连续出错</text>
+  </svg>

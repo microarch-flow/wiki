@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="653" viewBox="0 0 920 653" role="img" aria-labelledby="title desc">
+  <title id="title">接收均衡：相对提高衰减较多的高频分量</title>
+  <desc id="desc">沿P02独立频响教学模型。2.5GHz通道幅度比0.8，5GHz幅度比0.5；假设CTLE相对增益分别为1和1.6，两频点级联幅度比都为0.8。这只是两点振幅演算，不代表完整频响。源极退化电路简化小信号示意，源极连接并联退化电阻R和电容C到交流参考点：低频C阻抗较高，R引入较强局部负反馈；高频C阻抗下降，退化阻抗下降，负反馈相对减少，提高相对增益。省略偏置、负载及器件寄生；实际幅度、噪声、带宽受电路限制。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="633" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">接收均衡：相对提高衰减较多的高频分量</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">沿用独立通道的两频点幅度比；假设 CTLE 的相对增益</text>
+  <text x="40" y="113" class="heading" text-anchor="start" style="">只做两个频点的幅度演算</text>
+  <text x="140" y="146" class="label" text-anchor="middle" style="">频率</text>
+  <text x="351" y="146" class="label" text-anchor="middle" style="">通道幅度比</text>
+  <text x="553" y="146" class="label" text-anchor="middle" style="">CTLE 相对增益</text>
+  <text x="767" y="146" class="label" text-anchor="middle" style="">级联幅度比</text>
+  <rect x="33" y="163" width="854" height="48" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="140" y="193" class="label" text-anchor="middle" style="fill:#0b795c;">2.5 GHz</text>
+  <text x="351" y="193" class="label" text-anchor="middle" style="fill:#0b795c;">0.8</text>
+  <text x="553" y="193" class="label" text-anchor="middle" style="fill:#0b795c;">× 1</text>
+  <text x="767" y="193" class="label" text-anchor="middle" style="fill:#0b795c;">0.8</text>
+  <rect x="33" y="220" width="854" height="48" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="140" y="250" class="label" text-anchor="middle" style="fill:#145b9c;">5 GHz</text>
+  <text x="351" y="250" class="label" text-anchor="middle" style="fill:#145b9c;">0.5</text>
+  <text x="553" y="250" class="label" text-anchor="middle" style="fill:#145b9c;">× 1.6</text>
+  <text x="767" y="250" class="label" text-anchor="middle" style="fill:#145b9c;">0.8</text>
+  <text x="460" y="286" class="small" text-anchor="middle" style="">幅度级联：Hchannel × GCTLE；不是两频点之间的完整连续响应</text>
+  <path d="M33 307L886 307" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="339" class="heading" text-anchor="start" style="">一种机制：源极退化 R ∥ C（小信号，简化示意）</text>
+  <rect x="33" y="355" width="419" height="258" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="50" y="382" class="heading" text-anchor="start" style="fill:#627d98;">低频</text>
+  <text x="50" y="407" class="small" text-anchor="start" style="fill:#627d98;">C 支路阻抗较高</text>
+  <rect x="149" y="421" width="158" height="42" rx="6" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="228" y="447" class="tiny" text-anchor="middle" style="fill:#0b795c;">增益级（省略其他端口）</text>
+  <path d="M228 463L228 477" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <circle cx="228" cy="477" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="237" y="474" class="tiny" text-anchor="start" style="">源极节点</text>
+  <path d="M166 477L290 477" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M166 477L166 488" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M166 488l-8 7 16 8 -16 8 16 8 -8 7" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" fill="none"/>
+  <path d="M166 526L166 550" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="149" y="518" class="label" text-anchor="end" style="fill:#627d98;">R</text>
+  <path d="M290 477L290 503" stroke="#a9bed0" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+  <path d="M275 503L305 503" stroke="#a9bed0" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M275 515L305 515" stroke="#a9bed0" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M290 515L290 550" stroke="#a9bed0" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+  <text x="311" y="516" class="label" text-anchor="start" style="fill:#a9bed0;">C</text>
+  <path d="M166 550L290 550" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <circle cx="228" cy="550" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M228 550L228 558" stroke="#627d98" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+  <path d="M216 558L240 558" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+  <path d="M220 562L236 562" stroke="#627d98" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+  <text x="50" y="594" class="label" text-anchor="start" style="fill:#627d98;">较强负反馈 → 相对增益低</text>
+  <rect x="468" y="355" width="419" height="258" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="485" y="382" class="heading" text-anchor="start" style="fill:#145b9c;">高频</text>
+  <text x="485" y="407" class="small" text-anchor="start" style="fill:#145b9c;">C 支路阻抗降低</text>
+  <rect x="584" y="421" width="158" height="42" rx="6" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="663" y="447" class="tiny" text-anchor="middle" style="fill:#0b795c;">增益级（省略其他端口）</text>
+  <path d="M663 463L663 477" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <circle cx="663" cy="477" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="672" y="474" class="tiny" text-anchor="start" style="">源极节点</text>
+  <path d="M601 477L725 477" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M601 477L601 488" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M601 488l-8 7 16 8 -16 8 16 8 -8 7" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" fill="none"/>
+  <path d="M601 526L601 550" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="584" y="518" class="label" text-anchor="end" style="fill:#627d98;">R</text>
+  <path d="M725 477L725 503" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+  <path d="M710 503L740 503" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M710 515L740 515" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M725 515L725 550" stroke="#145b9c" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+  <text x="746" y="516" class="label" text-anchor="start" style="fill:#145b9c;">C</text>
+  <path d="M601 550L725 550" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <circle cx="663" cy="550" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M663 550L663 558" stroke="#627d98" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+  <path d="M651 558L675 558" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+  <path d="M655 562L671 562" stroke="#627d98" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+  <text x="485" y="594" class="label" text-anchor="start" style="fill:#145b9c;">较弱负反馈 → 相对增益高</text>
+  <text x="460" y="639" class="small" text-anchor="middle" style="">图为局部退化网络，不代表具体 CTLE 模拟电路规格或任意频率的增益</text>
+  </svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="658" viewBox="0 0 920 658" role="img" aria-labelledby="title desc">
+  <title id="title">DFE 利用历史判决，抵消前一位造成的采样偏移</title>
+  <desc id="desc">沿用W0前8位10110010，初始上一位0，a取±1。TX FFE及CTLE旁路，固定采样相位。r=[+0.5,−0.5,+0.5,+0.9,−0.5,−0.9,+0.5,−0.5]。历史判决正确时，z[k]=r[k]−0.2â[k−1]为正负0.7。在k=2额外叠加−0.6时，无DFE的r为−0.1，会判0；正确历史â[k−1]=−1时经DFE校正z为+0.1，判1。图只展示离散采样值，不是连续波形，也不意味着DFE消除全部噪声。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="638" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">DFE 利用历史判决，抵消前一位造成的采样偏移</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">CTLE / TX FFE 旁路，固定采样相位；前一位 0；z[k] = r[k] − 0.2â[k−1]</text>
+  <text x="39" y="114" class="small" text-anchor="start" style="">序号 k</text>
+  <text x="244" y="114" class="small" text-anchor="middle" style="">0</text>
+  <text x="329" y="114" class="small" text-anchor="middle" style="">1</text>
+  <text x="414" y="114" class="small" text-anchor="middle" style="">2</text>
+  <text x="499" y="114" class="small" text-anchor="middle" style="">3</text>
+  <text x="584" y="114" class="small" text-anchor="middle" style="">4</text>
+  <text x="669" y="114" class="small" text-anchor="middle" style="">5</text>
+  <text x="754" y="114" class="small" text-anchor="middle" style="">6</text>
+  <text x="839" y="114" class="small" text-anchor="middle" style="">7</text>
+  <text x="39" y="150" class="label" text-anchor="start" style="">发送位</text>
+  <rect x="218" y="126" width="52" height="34" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="244" y="150" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="303" y="126" width="52" height="34" rx="4" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="329" y="150" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="388" y="126" width="52" height="34" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="414" y="150" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="473" y="126" width="52" height="34" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="499" y="150" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="558" y="126" width="52" height="34" rx="4" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="584" y="150" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="643" y="126" width="52" height="34" rx="4" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="669" y="150" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="728" y="126" width="52" height="34" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="754" y="150" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="813" y="126" width="52" height="34" rx="4" fill="#eef3f8" stroke="#a9bed0"/>
+  <text x="839" y="150" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="32" y="171" width="855" height="51" rx="5" fill="#eaf1fa" stroke="none"/>
+  <text x="41" y="201" class="label" text-anchor="start" style="fill:#627d98;">通道样本 r[k]</text>
+  <text x="244" y="201" class="label" text-anchor="middle" style="fill:#627d98;">+0.5</text>
+  <text x="329" y="201" class="label" text-anchor="middle" style="fill:#627d98;">-0.5</text>
+  <text x="414" y="201" class="label" text-anchor="middle" style="fill:#627d98;">+0.5</text>
+  <text x="499" y="201" class="label" text-anchor="middle" style="fill:#627d98;">+0.9</text>
+  <text x="584" y="201" class="label" text-anchor="middle" style="fill:#627d98;">-0.5</text>
+  <text x="669" y="201" class="label" text-anchor="middle" style="fill:#627d98;">-0.9</text>
+  <text x="754" y="201" class="label" text-anchor="middle" style="fill:#627d98;">+0.5</text>
+  <text x="839" y="201" class="label" text-anchor="middle" style="fill:#627d98;">-0.5</text>
+  <text x="41" y="257" class="label" text-anchor="start" style="fill:#a05b10;">前一判决 â[k−1]</text>
+  <text x="244" y="257" class="label" text-anchor="middle" style="fill:#a05b10;">-1</text>
+  <text x="329" y="257" class="label" text-anchor="middle" style="fill:#a05b10;">+1</text>
+  <text x="414" y="257" class="label" text-anchor="middle" style="fill:#a05b10;">-1</text>
+  <text x="499" y="257" class="label" text-anchor="middle" style="fill:#a05b10;">+1</text>
+  <text x="584" y="257" class="label" text-anchor="middle" style="fill:#a05b10;">+1</text>
+  <text x="669" y="257" class="label" text-anchor="middle" style="fill:#a05b10;">-1</text>
+  <text x="754" y="257" class="label" text-anchor="middle" style="fill:#a05b10;">-1</text>
+  <text x="839" y="257" class="label" text-anchor="middle" style="fill:#a05b10;">+1</text>
+  <rect x="32" y="283" width="855" height="51" rx="5" fill="#e7f6ef" stroke="none"/>
+  <text x="41" y="313" class="label" text-anchor="start" style="fill:#a05b10;">抵消 −0.2â[k−1]</text>
+  <text x="244" y="313" class="label" text-anchor="middle" style="fill:#a05b10;">+0.2</text>
+  <text x="329" y="313" class="label" text-anchor="middle" style="fill:#a05b10;">-0.2</text>
+  <text x="414" y="313" class="label" text-anchor="middle" style="fill:#a05b10;">+0.2</text>
+  <text x="499" y="313" class="label" text-anchor="middle" style="fill:#a05b10;">-0.2</text>
+  <text x="584" y="313" class="label" text-anchor="middle" style="fill:#a05b10;">-0.2</text>
+  <text x="669" y="313" class="label" text-anchor="middle" style="fill:#a05b10;">+0.2</text>
+  <text x="754" y="313" class="label" text-anchor="middle" style="fill:#a05b10;">+0.2</text>
+  <text x="839" y="313" class="label" text-anchor="middle" style="fill:#a05b10;">-0.2</text>
+  <text x="41" y="369" class="label" text-anchor="start" style="fill:#0b795c;">修正样本 z[k]</text>
+  <text x="244" y="369" class="label" text-anchor="middle" style="fill:#0b795c;">+0.7</text>
+  <text x="329" y="369" class="label" text-anchor="middle" style="fill:#0b795c;">-0.7</text>
+  <text x="414" y="369" class="label" text-anchor="middle" style="fill:#0b795c;">+0.7</text>
+  <text x="499" y="369" class="label" text-anchor="middle" style="fill:#0b795c;">+0.7</text>
+  <text x="584" y="369" class="label" text-anchor="middle" style="fill:#0b795c;">-0.7</text>
+  <text x="669" y="369" class="label" text-anchor="middle" style="fill:#0b795c;">-0.7</text>
+  <text x="754" y="369" class="label" text-anchor="middle" style="fill:#0b795c;">+0.7</text>
+  <text x="839" y="369" class="label" text-anchor="middle" style="fill:#0b795c;">-0.7</text>
+  <path d="M33 401L886 401" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="429" class="heading" text-anchor="start" style="">例：k=2 对应的 UI 额外受到 −0.6 的扰动</text>
+  <rect x="43" y="442" width="225" height="66" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="155.5" y="466" class="label" text-anchor="middle" style="fill:#627d98;">r = +0.5 − 0.6</text>
+  <text x="155.5" y="490" class="small" text-anchor="middle" style="fill:#627d98;">= −0.1</text>
+  <rect x="338" y="442" width="246" height="66" rx="10" fill="#fcecee" stroke="#cbd5e1"/>
+  <text x="461.0" y="466" class="label" text-anchor="middle" style="fill:#b2373e;">没有 DFE 修正</text>
+  <text x="461.0" y="490" class="small" text-anchor="middle" style="fill:#b2373e;">−0.1，判为 0（错）</text>
+  <rect x="338" y="521" width="246" height="66" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="461.0" y="545" class="label" text-anchor="middle" style="fill:#0b795c;">正确历史判决</text>
+  <text x="461.0" y="569" class="small" text-anchor="middle" style="fill:#0b795c;">â[1] = −1</text>
+  <rect x="642" y="521" width="230" height="66" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="757.0" y="545" class="label" text-anchor="middle" style="fill:#0b795c;">再加 +0.2</text>
+  <text x="757.0" y="569" class="small" text-anchor="middle" style="fill:#0b795c;">+0.1，判为 1（对）</text>
+  <path d="M268 475L338 475" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M302 475V554H338" stroke="#a05b10" stroke-width="2.3" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M584 554L642 554" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="613" y="543" class="tiny" text-anchor="middle" style="fill:#0b795c;">抵消</text>
+  <text x="460" y="624" class="small" text-anchor="middle" style="">此例只展示离散采样及判决；DFE 抵消的是估计出的历史干扰，不是所有噪声</text>
+  </svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="584" viewBox="0 0 920 584" role="img" aria-labelledby="title desc">
+  <title id="title">从数据跳变跟踪边沿，再把采样时刻移向符号中部</title>
+  <desc id="desc">沿用W0前四位1011，前一位0，理想传播延迟500ps。理想接收数据在500、600、700ps发生跳变，800ps前后均为1，没有跳变。接收器本地预测边界490、590、690、790、890ps，对应本地当前采样时刻540、640、740、840ps。相对理想符号中点550、650、750、850ps，各早10ps。观察到边沿比预测晚，需要将本地节奏的相位向后移；没有跳变的UI继续按已有时序推进。不示意环路一次就完成全部校正。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="564" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">从数据跳变跟踪边沿，再把采样时刻移向符号中部</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">前四位 1011，前一位 0；理想接收端时轴（传播延迟 500 ps）</text>
+  <path d="M245.6 110L245.6 440" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="245.6" y="104" class="small" text-anchor="middle" style="">500</text>
+  <path d="M403.6 110L403.6 440" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="403.6" y="104" class="small" text-anchor="middle" style="">600</text>
+  <path d="M561.6 110L561.6 440" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="561.6" y="104" class="small" text-anchor="middle" style="">700</text>
+  <path d="M719.6 110L719.6 440" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="719.6" y="104" class="small" text-anchor="middle" style="">800</text>
+  <path d="M877.6 110L877.6 440" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="877.6" y="104" class="small" text-anchor="middle" style="">900 ps</text>
+  <text x="36" y="145" class="label" text-anchor="start" style="fill:#0b795c;">到达数据</text>
+  <text x="36" y="171" class="small" text-anchor="start" style="fill:#0b795c;">NRZ</text>
+  <path d="M214.0 183H245.6V137H403.6V183H561.6V137H877.6" stroke="#0b795c" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+  <text x="324.6" y="126" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="482.6" y="126" class="small mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <text x="640.6" y="126" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="798.6" y="126" class="small mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <text x="719.6" y="197" class="tiny" text-anchor="middle" style="fill:#a05b10;">无跳变</text>
+  <path d="M719.6 135L719.6 185" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="4 3"/>
+  <text x="36" y="243" class="label" text-anchor="start" style="fill:#627d98;">预测边界</text>
+  <text x="36" y="269" class="small" text-anchor="start" style="fill:#627d98;">本地节奏</text>
+  <path d="M214.0 246L877.6 246" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M229.8 231L229.8 260" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="229.8" y="225" class="small" text-anchor="middle" style="fill:#627d98;">490</text>
+  <path d="M387.8 231L387.8 260" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="387.8" y="225" class="small" text-anchor="middle" style="fill:#627d98;">590</text>
+  <path d="M545.8 231L545.8 260" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="545.8" y="225" class="small" text-anchor="middle" style="fill:#627d98;">690</text>
+  <path d="M703.8 231L703.8 260" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="703.8" y="225" class="small" text-anchor="middle" style="fill:#627d98;">790</text>
+  <path d="M861.8000000000001 231L861.8000000000001 260" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="861.8000000000001" y="225" class="small" text-anchor="middle" style="fill:#627d98;">890</text>
+  <text x="36" y="331" class="label" text-anchor="start" style="fill:#145b9c;">当前采样</text>
+  <text x="36" y="355" class="small" text-anchor="start" style="fill:#145b9c;">早 10 ps</text>
+  <path d="M214.0 326L877.6 326" stroke="#145b9c" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+  <circle cx="308.8" cy="326" r="6" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="308.8" y="313" class="small" text-anchor="middle" style="fill:#145b9c;">540</text>
+  <circle cx="466.8" cy="326" r="6" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="466.8" y="313" class="small" text-anchor="middle" style="fill:#145b9c;">640</text>
+  <circle cx="624.8" cy="326" r="6" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="624.8" y="313" class="small" text-anchor="middle" style="fill:#145b9c;">740</text>
+  <circle cx="782.8000000000001" cy="326" r="6" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="782.8000000000001" y="313" class="small" text-anchor="middle" style="fill:#145b9c;">840</text>
+  <text x="36" y="408" class="label" text-anchor="start" style="fill:#a05b10;">校正目标</text>
+  <text x="36" y="430" class="small" text-anchor="start" style="fill:#a05b10;">理想中点</text>
+  <path d="M214.0 411L877.6 411" stroke="#a05b10" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+  <circle cx="324.6" cy="411" r="6" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="324.6" y="399" class="small" text-anchor="middle" style="fill:#a05b10;">550</text>
+  <path d="M308.8 348V366H324.6V390" stroke="#145b9c" stroke-width="1.7" stroke-linejoin="round" fill="none" stroke-dasharray="4 3" marker-end="url(#blue)"/>
+  <circle cx="482.6" cy="411" r="6" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="482.6" y="399" class="small" text-anchor="middle" style="fill:#a05b10;">650</text>
+  <path d="M466.8 348V366H482.6V390" stroke="#145b9c" stroke-width="1.7" stroke-linejoin="round" fill="none" stroke-dasharray="4 3" marker-end="url(#blue)"/>
+  <circle cx="640.6" cy="411" r="6" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="640.6" y="399" class="small" text-anchor="middle" style="fill:#a05b10;">750</text>
+  <path d="M624.8 348V366H640.6V390" stroke="#145b9c" stroke-width="1.7" stroke-linejoin="round" fill="none" stroke-dasharray="4 3" marker-end="url(#blue)"/>
+  <circle cx="798.6" cy="411" r="6" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="798.6" y="399" class="small" text-anchor="middle" style="fill:#a05b10;">850</text>
+  <path d="M782.8000000000001 348V366H798.6V390" stroke="#145b9c" stroke-width="1.7" stroke-linejoin="round" fill="none" stroke-dasharray="4 3" marker-end="url(#blue)"/>
+  <path d="M33 455L886 455" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="488" class="heading" text-anchor="start" style="">局部比较：实际边沿比本地预测晚 10 ps</text>
+  <path d="M75 528L247 528" stroke="#627d98" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+  <path d="M151 513L151 544" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="151" y="565" class="small" text-anchor="middle" style="fill:#627d98;">490 ps</text>
+  <path d="M218 513L218 544" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="218" y="565" class="small" text-anchor="middle" style="fill:#0b795c;">500 ps</text>
+  <path d="M158 505L211 505" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="328" y="519" class="label" text-anchor="start" style="fill:#145b9c;">本地相位应后移；反馈需持续跟踪</text>
+  <text x="328" y="546" class="small" text-anchor="start" style="">800 ps 无转换时，仍沿已有时序继续采样</text>
+  </svg>

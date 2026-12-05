@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="552" viewBox="0 0 920 552" role="img" aria-labelledby="title desc">
+  <title id="title">接收器不仅判决幅度，还要找到正确的采样时刻</title>
+  <desc id="desc">差分连续波形通过模拟前端和CTLE等功能进入采样及判决功能；恢复的数字序列经解串和边界已知的组织输出并行字。DFE利用过去的符号判决补偿当前采样的历史干扰；CDR从到达波形或样本取得时序信息，调整采样时钟和相位。图只表示功能关系、数据与反馈方向，不规定具体电路模块顺序、采样架构或物理实现。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="532" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">接收器不仅判决幅度，还要找到正确的采样时刻</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">实线：数据路径；橙虚线：历史判决反馈；蓝虚线：时序信息及采样相位</text>
+  <text x="110" y="117" class="label" text-anchor="middle" style="fill:#0b795c;">差分连续波形</text>
+  <text x="110" y="142" class="small" text-anchor="middle" style="fill:#0b795c;">VD(t)</text>
+  <path d="M40 187H68L86 154H112L135 212H159L182 179" stroke="#0b795c" stroke-width="3.3" stroke-linejoin="round" fill="none"/>
+  <rect x="211" y="174" width="150" height="84" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="286.0" y="203" class="label" text-anchor="middle" style="fill:#0b795c;">模拟前端</text>
+  <text x="286.0" y="229" class="small" text-anchor="middle" style="fill:#0b795c;">CTLE 等</text>
+  <rect x="405" y="174" width="150" height="84" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="480.0" y="203" class="label" text-anchor="middle" style="fill:#0b795c;">采样 / 判决</text>
+  <text x="480.0" y="229" class="small" text-anchor="middle" style="fill:#0b795c;">判决序列</text>
+  <rect x="603" y="174" width="113" height="84" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="659.5" y="203" class="label" text-anchor="middle" style="fill:#145b9c;">解串</text>
+  <text x="659.5" y="229" class="small" text-anchor="middle" style="fill:#145b9c;">边界已知</text>
+  <rect x="758" y="174" width="125" height="84" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="820.5" y="203" class="label" text-anchor="middle" style="fill:#145b9c;">并行字</text>
+  <text x="820.5" y="229" class="small" text-anchor="middle" style="fill:#145b9c;">数字数据</text>
+  <path d="M182 216L211 216" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M361 216L405 216" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M555 216L603 216" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M716 216L758 216" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <rect x="430" y="96" width="207" height="52" rx="10" fill="#fbf0e0" stroke="#cbd5e1"/>
+  <text x="533.5" y="118" class="label" text-anchor="middle" style="fill:#a05b10;">DFE：历史判决</text>
+  <text x="533.5" y="137" class="tiny" text-anchor="middle" style="fill:#a05b10;">补偿当前采样</text>
+  <circle cx="579" cy="216" r="4.2" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M579 216V148" stroke="#a05b10" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <path d="M430 122H388V175H405" stroke="#a05b10" stroke-width="2.3" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <rect x="274" y="326" width="364" height="100" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="456" y="357" class="heading" text-anchor="middle" style="fill:#145b9c;">CDR：从接收信息跟踪时序</text>
+  <text x="456" y="383" class="small" text-anchor="middle" style="fill:#145b9c;">估计相位 / 频率的偏差</text>
+  <text x="456" y="408" class="small" text-anchor="middle" style="fill:#145b9c;">调整采样节奏与位置</text>
+  <circle cx="383" cy="216" r="4.4" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M383 216V296H364V326" stroke="#145b9c" stroke-width="2.3" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+  <text x="372" y="282" class="small" text-anchor="end" style="fill:#145b9c;">波形</text>
+  <circle cx="515" cy="258" r="3.6" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M515 258V303H553V326" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+  <text x="561" y="302" class="small" text-anchor="start" style="fill:#145b9c;">或样本相关信息</text>
+  <path d="M459 326V258" stroke="#145b9c" stroke-width="2.3" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+  <text x="450" y="312" class="tiny" text-anchor="end" style="fill:#145b9c;">采样时钟</text>
+  <path d="M33 452L886 452" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="460" y="481" class="small" text-anchor="middle" style="">DFE 与 CDR 协同影响判决；时钟恢复并不从并行字中简单取出一个时钟位</text>
+  <text x="460" y="524" class="small" text-anchor="middle" style="">本图仅表示功能关系，不是固定电路顺序；不同 PHY 可能合并、并行或重新组织这些功能</text>
+  </svg>

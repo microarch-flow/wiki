@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="561" viewBox="0 0 920 561" role="img" aria-labelledby="title desc">
+  <title id="title">相同最外电平：PAM4 要区分更多电平</title>
+  <desc id="desc">同样最外差分电平±200mV，理想NRZ为−200和+200mV，单门限0mV，相邻电平间距400mV，电平到最近门限距离200mV。PAM4使用−200、−66.7、+66.7、+200mV，映射00、01、11、10，三个理想中点门限−133.3、0、+133.3mV；电平到最近门限的理想距离约66.7mV，只是NRZ的三分之一。数值取理想等间距四舍五入，不代表某标准电压、实际眼高或实际接收裕量。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="541" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">相同最外电平：PAM4 要区分更多电平</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">两者外摆幅均为 400 mV；仅比较理想差分电平与判决门限</text>
+  <rect x="33" y="96" width="419" height="419" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="242" y="127" class="heading" text-anchor="middle" style="">NRZ：两个理想电平</text>
+  <path d="M130 460.0L130 161.0" stroke="#627d98" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M130 465.0L345 465.0" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="130" cy="465.0" r="5" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="122" y="471.0" class="tiny" text-anchor="end" style="fill:#0b795c;">-200 mV</text>
+  <rect x="353" y="448.0" width="47" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="376.5" y="470.0" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <path d="M130 177.0L345 177.0" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="130" cy="177.0" r="5" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="122" y="183.0" class="tiny" text-anchor="end" style="fill:#0b795c;">+200 mV</text>
+  <rect x="353" y="160.0" width="47" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="376.5" y="182.0" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <path d="M130 321.0L400 321.0" stroke="#a05b10" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="138" y="314.0" class="tiny" text-anchor="start" style="fill:#a05b10;">0 mV 门限</text>
+  <path d="M293 177.0L293 321.0" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M287 177.0L299 177.0" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M287 321.0L299 321.0" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <rect x="240" y="235.0" width="106" height="27" rx="4" fill="#eaf1fa" stroke="none"/>
+  <text x="293" y="254.0" class="small" text-anchor="middle" style="fill:#145b9c;">200 mV</text>
+  <text x="242" y="493" class="small" text-anchor="middle" style="fill:#145b9c;">最小理想电平至门限距离：200 mV</text>
+  <rect x="468" y="96" width="419" height="419" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="677" y="127" class="heading" text-anchor="middle" style="">PAM4：四个理想电平</text>
+  <path d="M565 460.0L565 161.0" stroke="#627d98" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M565 465.0L780 465.0" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="565" cy="465.0" r="5" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="557" y="471.0" class="tiny" text-anchor="end" style="fill:#0b795c;">-200 mV</text>
+  <rect x="788" y="448.0" width="47" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="811.5" y="470.0" class="label mono" text-anchor="middle" style="fill:#0b795c;">00</text>
+  <path d="M565 369.000024L780 369.000024" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="565" cy="369.000024" r="5" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="557" y="375.000024" class="tiny" text-anchor="end" style="fill:#0b795c;">-66.7 mV</text>
+  <rect x="788" y="352.000024" width="47" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="811.5" y="374.000024" class="label mono" text-anchor="middle" style="fill:#0b795c;">01</text>
+  <path d="M565 272.999976L780 272.999976" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="565" cy="272.999976" r="5" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="557" y="278.999976" class="tiny" text-anchor="end" style="fill:#0b795c;">+66.7 mV</text>
+  <rect x="788" y="255.999976" width="47" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="811.5" y="277.999976" class="label mono" text-anchor="middle" style="fill:#0b795c;">11</text>
+  <path d="M565 177.0L780 177.0" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="565" cy="177.0" r="5" fill="#0b795c" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="557" y="183.0" class="tiny" text-anchor="end" style="fill:#0b795c;">+200 mV</text>
+  <rect x="788" y="160.0" width="47" height="33" rx="4" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="811.5" y="182.0" class="label mono" text-anchor="middle" style="fill:#0b795c;">10</text>
+  <path d="M565 416.999976L835 416.999976" stroke="#a05b10" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="573" y="409.999976" class="tiny" text-anchor="start" style="fill:#a05b10;">-133.3 mV 门限</text>
+  <path d="M565 321.0L835 321.0" stroke="#a05b10" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="573" y="314.0" class="tiny" text-anchor="start" style="fill:#a05b10;">0 mV 门限</text>
+  <path d="M565 225.000024L835 225.000024" stroke="#a05b10" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="573" y="218.000024" class="tiny" text-anchor="start" style="fill:#a05b10;">+133.3 mV 门限</text>
+  <path d="M728 177.0L728 225.000024" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M722 177.0L734 177.0" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M722 225.000024L734 225.000024" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <rect x="675" y="187.000012" width="106" height="27" rx="4" fill="#eaf1fa" stroke="none"/>
+  <text x="728" y="206.000012" class="small" text-anchor="middle" style="fill:#145b9c;">≈66.7 mV</text>
+  <text x="677" y="493" class="small" text-anchor="middle" style="fill:#145b9c;">最小理想电平至门限距离：≈ 66.7 mV</text>
+  <text x="460" y="543" class="small" text-anchor="middle" style="">差分幅度为示意值；阈值取理想中点，数值四舍五入；不等于实际噪声裕量或眼高</text>
+  </svg>
