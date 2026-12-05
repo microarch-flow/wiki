@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc"><title id="title">共享返程与分离返程：结构资源和流量热点怎样变化？</title><desc id="desc">仅为返程需求配置的有向物理子网。C和D各16个32B响应，每源512B。共享C走R6 R2 R1 R0，D走R7 R3 R2 R1，6路由节点5条有向链路，R2到R1累计1024B，其余512B。共享候选A每边1槽，B共享边2槽其余1槽，C每边2槽。分离C走R6 R5 R4 R0，D同上，8路由节点6有向边，每边512B；候选D每边1槽、E每边2槽。若完整Mesh已安装，只改变路由并不意味着新增面积。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.body{font-size:20px}.note{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#7953a8}.teal{fill:#177e95}.white{fill:#ffffff}
+</style><marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#829ab1"/></marker><marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7953a8"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#177e95"/></marker></defs>
+<rect x="10" y="10" width="1100" height="630" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="560.0" y="47" text-anchor="middle" class="title">共享返程与分离返程：结构资源和流量热点怎样变化？</text>
+<text x="560.0" y="78" text-anchor="middle" class="note gray">返程专用配置的教学比较 · 发往 C、D 的响应各 16 份 × 32 B = 512 B · 仅画已配置的方向</text>
+<rect x="18" y="101" width="535" height="458" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+<text x="286" y="133" text-anchor="middle" class="label amber">共享返程：6 节点，5 有向边</text>
+<path d="M338 293L338 218" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-blue)" />
+<text x="350" y="260.0" text-anchor="start" class="small blue">512 B</text>
+<path d="M301 190L243 190" fill="none" stroke="#b66a18" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-amber)" />
+<text x="272.0" y="177" text-anchor="middle" class="small amber">1,024 B</text>
+<path d="M169 190L111 190" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-blue)" />
+<text x="140.0" y="177" text-anchor="middle" class="small blue">512 B</text>
+<path d="M470 293L470 218" fill="none" stroke="#087759" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-green)" />
+<text x="482" y="260.0" text-anchor="start" class="small green">512 B</text>
+<path d="M433 190L375 190" fill="none" stroke="#087759" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-green)" />
+<text x="404.0" y="177" text-anchor="middle" class="small green">512 B</text>
+<rect x="39" y="164" width="70" height="52" rx="8" fill="#e7f1fc" stroke="#145b9c" />
+<text x="74" y="189" text-anchor="middle" class="body bold blue">R0</text>
+<text x="74" y="207" text-anchor="middle" class="small blue">C</text>
+<rect x="171" y="164" width="70" height="52" rx="8" fill="#e7f6ef" stroke="#087759" />
+<text x="206" y="189" text-anchor="middle" class="body bold green">R1</text>
+<text x="206" y="207" text-anchor="middle" class="small green">D</text>
+<rect x="303" y="164" width="70" height="52" rx="8" fill="#ffffff" stroke="#a9bed0" />
+<text x="338" y="197" text-anchor="middle" class="body bold">R2</text>
+<rect x="435" y="164" width="70" height="52" rx="8" fill="#ffffff" stroke="#a9bed0" />
+<text x="470" y="197" text-anchor="middle" class="body bold">R3</text>
+<rect x="303" y="294" width="70" height="52" rx="8" fill="#e7f1fc" stroke="#145b9c" />
+<text x="338" y="319" text-anchor="middle" class="body bold blue">R6</text>
+<text x="338" y="337" text-anchor="middle" class="small blue">M</text>
+<rect x="435" y="294" width="70" height="52" rx="8" fill="#e7f6ef" stroke="#087759" />
+<text x="470" y="319" text-anchor="middle" class="body bold green">R7</text>
+<text x="470" y="337" text-anchor="middle" class="small green">N</text>
+<text x="286" y="376" text-anchor="middle" class="label amber">热点 R2 → R1：1,024 B</text>
+<path d="M38 389L534 389" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"  />
+<text x="286" y="413" text-anchor="middle" class="note gray">每有向边的接收槽配置</text>
+<rect x="41" y="429" width="486" height="31" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="60" y="451" text-anchor="start" class="body bold">A</text>
+<text x="99" y="451" text-anchor="start" class="note">全边 1 槽</text>
+<rect x="41" y="467" width="486" height="31" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="60" y="489" text-anchor="start" class="body bold">B</text>
+<text x="99" y="489" text-anchor="start" class="note">共享边 2 槽，其余 1 槽</text>
+<rect x="41" y="505" width="486" height="31" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="60" y="527" text-anchor="start" class="body bold">C</text>
+<text x="99" y="527" text-anchor="start" class="note">全边 2 槽</text>
+<rect x="571" y="101" width="535" height="458" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+<text x="839" y="133" text-anchor="middle" class="label green">分离返程：8 节点，6 有向边</text>
+<path d="M854 320L796 320" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-blue)" />
+<text x="825.0" y="307" text-anchor="middle" class="small blue">512 B</text>
+<path d="M722 320L664 320" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-blue)" />
+<text x="693.0" y="307" text-anchor="middle" class="small blue">512 B</text>
+<path d="M627 293L627 218" fill="none" stroke="#145b9c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-blue)" />
+<text x="639" y="260.0" text-anchor="start" class="small blue">512 B</text>
+<path d="M1023 293L1023 218" fill="none" stroke="#087759" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-green)" />
+<text x="1035" y="260.0" text-anchor="start" class="small green">512 B</text>
+<path d="M986 190L928 190" fill="none" stroke="#087759" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-green)" />
+<text x="957.0" y="177" text-anchor="middle" class="small green">512 B</text>
+<path d="M854 190L796 190" fill="none" stroke="#087759" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow-green)" />
+<text x="825.0" y="177" text-anchor="middle" class="small green">512 B</text>
+<rect x="592" y="164" width="70" height="52" rx="8" fill="#e7f1fc" stroke="#145b9c" />
+<text x="627" y="189" text-anchor="middle" class="body bold blue">R0</text>
+<text x="627" y="207" text-anchor="middle" class="small blue">C</text>
+<rect x="724" y="164" width="70" height="52" rx="8" fill="#e7f6ef" stroke="#087759" />
+<text x="759" y="189" text-anchor="middle" class="body bold green">R1</text>
+<text x="759" y="207" text-anchor="middle" class="small green">D</text>
+<rect x="856" y="164" width="70" height="52" rx="8" fill="#ffffff" stroke="#a9bed0" />
+<text x="891" y="197" text-anchor="middle" class="body bold">R2</text>
+<rect x="988" y="164" width="70" height="52" rx="8" fill="#ffffff" stroke="#a9bed0" />
+<text x="1023" y="197" text-anchor="middle" class="body bold">R3</text>
+<rect x="592" y="294" width="70" height="52" rx="8" fill="#ffffff" stroke="#a9bed0" />
+<text x="627" y="327" text-anchor="middle" class="body bold">R4</text>
+<rect x="724" y="294" width="70" height="52" rx="8" fill="#ffffff" stroke="#a9bed0" />
+<text x="759" y="327" text-anchor="middle" class="body bold">R5</text>
+<rect x="856" y="294" width="70" height="52" rx="8" fill="#e7f1fc" stroke="#145b9c" />
+<text x="891" y="319" text-anchor="middle" class="body bold blue">R6</text>
+<text x="891" y="337" text-anchor="middle" class="small blue">M</text>
+<rect x="988" y="294" width="70" height="52" rx="8" fill="#e7f6ef" stroke="#087759" />
+<text x="1023" y="319" text-anchor="middle" class="body bold green">R7</text>
+<text x="1023" y="337" text-anchor="middle" class="small green">N</text>
+<text x="839" y="376" text-anchor="middle" class="label green">各活跃有向边：512 B</text>
+<path d="M591 389L1087 389" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"  />
+<text x="839" y="413" text-anchor="middle" class="note gray">每有向边的接收槽配置</text>
+<rect x="594" y="429" width="486" height="31" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="613" y="451" text-anchor="start" class="body bold">D</text>
+<text x="652" y="451" text-anchor="start" class="note">全边 1 槽</text>
+<rect x="594" y="467" width="486" height="31" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="613" y="489" text-anchor="start" class="body bold">E</text>
+<text x="652" y="489" text-anchor="start" class="note">全边 2 槽</text>
+<text x="560" y="589" text-anchor="middle" class="note">蓝：C 返程　绿：D 返程　橙：共享热点（包头也计入链路字节）</text>
+<text x="560" y="622" text-anchor="middle" class="label gray">如果原来已经铺设完整 Mesh，仅改变路径并不意味着新增节点或链路面积。</text>
+</svg>

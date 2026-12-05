@@ -465,7 +465,7 @@ BookSim 2 的[原始论文](https://crd.lbl.gov/assets/pubs_presos/booksimispass
 
 但在设计一套互连时，能正确执行还不够。我们还需要知道，为了增加端口、缓冲、并行路径或网内处理能力，需要付出多少硬件代价，以及哪些候选实际上满足系统要求。
 
-下一篇将从负载和约束出发，将验证过的模型用于架构设计及多目标权衡。
+[下一篇：性能相近的两套互连架构怎样比较设计代价？](r06-interconnect-design-space-exploration.md)将从负载和约束出发，将验证过的模型用于架构设计及多目标权衡。
 
 - [上一篇：怎样将互连的执行机制变成可执行模型？](r04-event-and-cycle-network-models.md)
 - [返回互连性能分析、建模与设计权衡](README.md) · [新版系列导读](../README.md)

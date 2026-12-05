@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="850" viewBox="0 0 970 850" role="img" aria-labelledby="title desc"><title id="title">从系统需求出发，经过模型筛选，再让硬件结果回到模型</title><desc id="desc">首先获得真实工作负载及要求；生成合法的拓扑、资源和协议候选，检查物理布局等约束；用静态下界筛选明显不可行候选；使用已验证动态模型获取任务执行和资源活动；估算面积、功耗、能量和成本，硬约束过滤并进行Pareto比较；通过RTL、FPGA、综合布局布线或硅片测量取得参考；依据测量修正配置及参数，使用独立数据验证并回流。抽象和实现验证可逐次迭代，不假定每个候选均流片。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.body{font-size:20px}.note{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#7953a8}.teal{fill:#177e95}.white{fill:#ffffff}
+</style><marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#829ab1"/></marker><marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7953a8"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#177e95"/></marker></defs>
+<rect x="10" y="10" width="950" height="830" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="485.0" y="47" text-anchor="middle" class="title">从系统需求出发，经过模型筛选，再让硬件结果回到模型</text>
+<text x="485.0" y="78" text-anchor="middle" class="note gray">这是设计权衡的可迭代工作流程，不是仅凭一个模拟结果选择架构</text>
+<rect x="34" y="102" width="787" height="83" rx="9" fill="#e7f1fc" stroke="#145b9c" />
+<circle cx="69" cy="143" r="19" fill="#145b9c"/>
+<text x="69" y="150" text-anchor="middle" class="label white">1</text>
+<text x="104" y="132" text-anchor="start" class="label blue">实际工作负载与系统要求</text>
+<text x="104" y="161" text-anchor="start" class="note">真实通信、计算依赖，吞吐/延迟、功耗、面积与成本目标。</text>
+<path d="M428 186L428 204" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  marker-end="url(#arrow-gray)" />
+<rect x="34" y="205" width="787" height="83" rx="9" fill="#e7f1fc" stroke="#145b9c" />
+<circle cx="69" cy="246" r="19" fill="#145b9c"/>
+<text x="69" y="253" text-anchor="middle" class="label white">2</text>
+<text x="104" y="235" text-anchor="start" class="label blue">生成合法候选配置</text>
+<text x="104" y="264" text-anchor="start" class="note">拓扑、端口、路由、缓冲、协议及布局物理约束。</text>
+<path d="M428 289L428 307" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  marker-end="url(#arrow-gray)" />
+<rect x="34" y="308" width="787" height="83" rx="9" fill="#f1eafa" stroke="#7953a8" />
+<circle cx="69" cy="349" r="19" fill="#7953a8"/>
+<text x="69" y="356" text-anchor="middle" class="label white">3</text>
+<text x="104" y="338" text-anchor="start" class="label purple">静态下界与容量筛选</text>
+<text x="104" y="367" text-anchor="start" class="note">定向链路、割、端点资源、正确性约束，淘汰明显不可能者。</text>
+<path d="M428 392L428 410" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  marker-end="url(#arrow-gray)" />
+<rect x="34" y="411" width="787" height="83" rx="9" fill="#f1eafa" stroke="#7953a8" />
+<circle cx="69" cy="452" r="19" fill="#7953a8"/>
+<text x="69" y="459" text-anchor="middle" class="label white">4</text>
+<text x="104" y="441" text-anchor="start" class="label purple">运行已验证的动态执行模型</text>
+<text x="104" y="470" text-anchor="start" class="note">获得完成时间、争用、在途状态、端口及缓冲活动量。</text>
+<path d="M428 495L428 513" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  marker-end="url(#arrow-gray)" />
+<rect x="34" y="514" width="787" height="83" rx="9" fill="#fff1da" stroke="#b66a18" />
+<circle cx="69" cy="555" r="19" fill="#b66a18"/>
+<text x="69" y="562" text-anchor="middle" class="label white">5</text>
+<text x="104" y="544" text-anchor="start" class="label amber">面积／功耗／成本估算，比较可行性与 Pareto</text>
+<text x="104" y="573" text-anchor="start" class="note">使用一致口径估算，不满足硬约束的剔除，仅保留有价值候选。</text>
+<path d="M428 598L428 616" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  marker-end="url(#arrow-gray)" />
+<rect x="34" y="617" width="787" height="83" rx="9" fill="#e7f6ef" stroke="#087759" />
+<circle cx="69" cy="658" r="19" fill="#087759"/>
+<text x="69" y="665" text-anchor="middle" class="label white">6</text>
+<text x="104" y="647" text-anchor="start" class="label green">以不同层级的硬件数据检验候选</text>
+<text x="104" y="676" text-anchor="start" class="note">RTL / FPGA / 综合与布局布线 / 硅片实测，各有可观察边界。</text>
+<path d="M428 701L428 719" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  marker-end="url(#arrow-gray)" />
+<rect x="34" y="720" width="787" height="83" rx="9" fill="#e7f6ef" stroke="#087759" />
+<circle cx="69" cy="761" r="19" fill="#087759"/>
+<text x="69" y="768" text-anchor="middle" class="label white">7</text>
+<text x="104" y="750" text-anchor="start" class="label green">校准与独立验证，回流设计和模型</text>
+<text x="104" y="779" text-anchor="start" class="note">对照首个偏差，修正参数、抽象及候选；保留独立验证数据。</text>
+<path d="M824 762H898V247H825" fill="none" stroke="#829ab1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-gray)"/>
+<path d="M898 452L825 452" fill="none" stroke="#829ab1" stroke-width="2.4" stroke-linecap="round"  marker-end="url(#arrow-gray)" />
+<rect x="838" y="525" width="109" height="125" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+<text x="892" y="554" text-anchor="middle" class="note gray">测量回流</text>
+<text x="892" y="579" text-anchor="middle" class="note gray">修正候选</text>
+<text x="892" y="604" text-anchor="middle" class="note gray">或模型</text>
+<text x="892" y="629" text-anchor="middle" class="note gray">再次验证</text>
+<text x="485" y="827" text-anchor="middle" class="small gray">候选筛选不等于硬件实现已经完成；始终记录模型范围、代价假设与验证证据。</text>
+</svg>

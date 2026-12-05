@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="740" viewBox="0 0 1120 740" role="img" aria-labelledby="title desc"><title id="title">先检查硬约束，再比较候选的 Pareto 权衡</title><desc id="desc">面积为教学代理单位，完成时间为教学模型输出，能量为教学估算值。A面积18.25完成224ns能量3605.85pJ；B18.5、116、3152.7；C19.5、114、3167.1；D23.5、116、3293.1；E25、62、3015.0。三目标面积、时间、能量同时最小化时，A B C E均未被其他候选支配；D被B支配。附加硬约束面积小于等于20且时间小于等于120ns，仅B和C符合。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.body{font-size:20px}.note{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#7953a8}.teal{fill:#177e95}.white{fill:#ffffff}
+</style><marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#829ab1"/></marker><marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7953a8"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#177e95"/></marker></defs>
+<rect x="10" y="10" width="1100" height="720" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="560.0" y="47" text-anchor="middle" class="title">先检查硬约束，再比较候选的 Pareto 权衡</text>
+<text x="560.0" y="78" text-anchor="middle" class="note gray">面积：资源代理值（非 mm²） · 时间：教学动态模型输出 · 能量：教学估算（非硅片实测）</text>
+<rect x="24" y="100" width="1072" height="399" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+<rect x="116" y="338.7368421052632" width="274.11764705882354" height="132.26315789473682" fill="#dff3e9" stroke="none"/>
+<path d="M116 452.10526315789474L1048 452.10526315789474" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="103" y="458.10526315789474" text-anchor="end" class="small gray">60</text>
+<path d="M116 395.42105263157896L1048 395.42105263157896" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="103" y="401.42105263157896" text-anchor="end" class="small gray">90</text>
+<path d="M116 338.7368421052632L1048 338.7368421052632" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="103" y="344.7368421052632" text-anchor="end" class="small gray">120</text>
+<path d="M116 282.0526315789474L1048 282.0526315789474" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="103" y="288.0526315789474" text-anchor="end" class="small gray">150</text>
+<path d="M116 225.36842105263156L1048 225.36842105263156" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="103" y="231.36842105263156" text-anchor="end" class="small gray">180</text>
+<path d="M116 168.68421052631578L1048 168.68421052631578" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="103" y="174.68421052631578" text-anchor="end" class="small gray">210</text>
+<path d="M116 112.0L1048 112.0" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="103" y="118.0" text-anchor="end" class="small gray">240</text>
+<path d="M170.8235294117647 112L170.8235294117647 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="170.8235294117647" y="489" text-anchor="middle" class="tiny gray">18</text>
+<path d="M280.47058823529414 112L280.47058823529414 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="280.47058823529414" y="489" text-anchor="middle" class="tiny gray">19</text>
+<path d="M390.11764705882354 112L390.11764705882354 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="390.11764705882354" y="489" text-anchor="middle" class="tiny gray">20</text>
+<path d="M499.7647058823529 112L499.7647058823529 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="499.7647058823529" y="489" text-anchor="middle" class="tiny gray">21</text>
+<path d="M609.4117647058824 112L609.4117647058824 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="609.4117647058824" y="489" text-anchor="middle" class="tiny gray">22</text>
+<path d="M719.0588235294118 112L719.0588235294118 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="719.0588235294118" y="489" text-anchor="middle" class="tiny gray">23</text>
+<path d="M828.7058823529411 112L828.7058823529411 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="828.7058823529411" y="489" text-anchor="middle" class="tiny gray">24</text>
+<path d="M938.3529411764706 112L938.3529411764706 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="938.3529411764706" y="489" text-anchor="middle" class="tiny gray">25</text>
+<path d="M1048.0 112L1048.0 471" fill="none" stroke="#dce5ed" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"  />
+<text x="1048.0" y="489" text-anchor="middle" class="tiny gray">26</text>
+<path d="M116 112L116 471" fill="none" stroke="#829ab1" stroke-width="1.7" stroke-linecap="round"  />
+<path d="M116 471L1048 471" fill="none" stroke="#829ab1" stroke-width="1.7" stroke-linecap="round"  />
+<text x="35" y="116" text-anchor="start" class="small gray">ns</text>
+<text x="1048" y="108" text-anchor="end" class="tiny gray">面积代理值 →</text>
+<path d="M390.11764705882354 112L390.11764705882354 471" fill="none" stroke="#087759" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 5"  />
+<path d="M116 338.7368421052632L1048 338.7368421052632" fill="none" stroke="#087759" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 5"  />
+<text x="401.11764705882354" y="130" text-anchor="start" class="small green">面积上限 20</text>
+<text x="1040" y="330.7368421052632" text-anchor="end" class="small green">时间上限 120 ns</text>
+<text x="253.05882352941177" y="427.5421052631579" text-anchor="middle" class="label green">可行区：B / C</text>
+<circle cx="198.23529411764707" cy="142.23157894736846" r="8" fill="#145b9c" stroke="#ffffff" stroke-width="2"/>
+<text x="211.23529411764707" y="148.23157894736846" text-anchor="start" class="label blue">A</text>
+<circle cx="225.6470588235294" cy="346.29473684210524" r="8" fill="#087759" stroke="#ffffff" stroke-width="2"/>
+<text x="213.6470588235294" y="335.29473684210524" text-anchor="end" class="label green">B</text>
+<circle cx="335.2941176470588" cy="350.0736842105263" r="8" fill="#087759" stroke="#ffffff" stroke-width="2"/>
+<text x="347.2941176470588" y="339.0736842105263" text-anchor="start" class="label green">C</text>
+<circle cx="773.8823529411765" cy="346.29473684210524" r="9" fill="#ffffff" stroke="#829ab1" stroke-width="2"/>
+<path d="M769.8823529411765 342.29473684210524L777.8823529411765 350.29473684210524" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  />
+<path d="M769.8823529411765 350.29473684210524L777.8823529411765 342.29473684210524" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  />
+<text x="773.8823529411765" y="373.29473684210524" text-anchor="middle" class="body gray">D（被 B 支配）</text>
+<circle cx="938.3529411764706" cy="448.3263157894737" r="8" fill="#145b9c" stroke="#ffffff" stroke-width="2"/>
+<text x="926.3529411764706" y="438.3263157894737" text-anchor="end" class="label blue">E</text>
+<text x="540" y="515" text-anchor="middle" class="label">三目标（面积、完成时间、能量）同时最小化：非支配 A / B / C / E；D 被 B 支配。</text>
+<rect x="24" y="532" width="1072" height="150" rx="9" fill="#ffffff" stroke="#cbd5e1" />
+<text x="277" y="556" text-anchor="middle" class="label blue">A</text>
+<text x="462" y="556" text-anchor="middle" class="label green">B</text>
+<rect x="377" y="563" width="170" height="105" fill="#e7f6ef" opacity=".55"/>
+<text x="647" y="556" text-anchor="middle" class="label green">C</text>
+<rect x="562" y="563" width="170" height="105" fill="#e7f6ef" opacity=".55"/>
+<text x="832" y="556" text-anchor="middle" class="label gray">D</text>
+<text x="1017" y="556" text-anchor="middle" class="label blue">E</text>
+<text x="46" y="590" text-anchor="start" class="note gray">面积代理值</text>
+<text x="277" y="590" text-anchor="middle" class="body">18.25</text>
+<text x="462" y="590" text-anchor="middle" class="body">18.5</text>
+<text x="647" y="590" text-anchor="middle" class="body">19.5</text>
+<text x="832" y="590" text-anchor="middle" class="body">23.5</text>
+<text x="1017" y="590" text-anchor="middle" class="body">25</text>
+<path d="M38 601L1080 601" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="46" y="625" text-anchor="start" class="note gray">批次完成 / ns</text>
+<text x="277" y="625" text-anchor="middle" class="body">224</text>
+<text x="462" y="625" text-anchor="middle" class="body">116</text>
+<text x="647" y="625" text-anchor="middle" class="body">114</text>
+<text x="832" y="625" text-anchor="middle" class="body">116</text>
+<text x="1017" y="625" text-anchor="middle" class="body">62</text>
+<path d="M38 636L1080 636" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="46" y="660" text-anchor="start" class="note gray">总能量 / pJ</text>
+<text x="277" y="660" text-anchor="middle" class="body">3605.85</text>
+<text x="462" y="660" text-anchor="middle" class="body">3152.7</text>
+<text x="647" y="660" text-anchor="middle" class="body">3167.1</text>
+<text x="832" y="660" text-anchor="middle" class="body">3293.1</text>
+<text x="1017" y="660" text-anchor="middle" class="body">3015.0</text>
+<text x="560" y="716" text-anchor="middle" class="note gray">满足两项硬约束的仅 B、C；哪一个更合适还取决于面积、性能、能量的取舍。</text>
+</svg>

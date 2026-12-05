@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc"><title id="title">能量与平均功率不是同一个目标：观察窗口也要明确</title><desc id="desc">教学能量估算。各候选共同的动态能量3072 B-hop乘0.8 pJ/(B-hop)加96次信用反馈乘2 pJ，等于2649.6pJ。背景能量A=956.25、B=503.1、C=517.5、D=643.5、E=365.4pJ。总能量A3605.85、B3152.7、C3167.1、D3293.1、E3015.0pJ。按排空统计窗口A225、B117、C115、D117、E63ns计算平均功率16.03、26.95、27.54、28.15、47.86mW。所有系数为教学假设，并非功耗实测；批次完成与全部资源排空不可混用。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.body{font-size:20px}.note{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#7953a8}.teal{fill:#177e95}.white{fill:#ffffff}
+</style><marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#829ab1"/></marker><marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7953a8"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#177e95"/></marker></defs>
+<rect x="10" y="10" width="1100" height="630" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="560.0" y="47" text-anchor="middle" class="title">能量与平均功率不是同一个目标：观察窗口也要明确</text>
+<text x="560.0" y="78" text-anchor="middle" class="note gray">教学假设系数：数据 0.8 pJ/(B·hop)，信用 2 pJ/次；相同活动下动态能量一致</text>
+<rect x="24" y="99" width="1072" height="68" rx="9" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="560" y="127" text-anchor="middle" class="label blue">共同动态能量 = 3,072 B·hop × 0.8 + 96 × 2 = 2,649.6 pJ</text>
+<text x="560" y="152" text-anchor="middle" class="note gray">总能量 = 动态能量 + 背景能量；平均功率 = 总能量 / 排空观察窗口</text>
+<rect x="24" y="184" width="651" height="377" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+<rect x="690" y="184" width="406" height="377" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+<text x="350" y="213" text-anchor="middle" class="label">总能量（pJ）</text>
+<text x="890" y="213" text-anchor="middle" class="label">排空期间平均功率（mW）</text>
+<rect x="44" y="229" width="24" height="15" rx="2" fill="#145b9c" stroke="none" />
+<text x="76" y="242" text-anchor="start" class="small blue">动态（共同）</text>
+<rect x="206" y="229" width="24" height="15" rx="2" fill="#b66a18" stroke="none" />
+<text x="238" y="242" text-anchor="start" class="small amber">背景（可变）</text>
+<text x="702" y="241" text-anchor="start" class="small gray">排空时间 / ns</text>
+<text x="1090" y="241" text-anchor="end" class="small gray">平均功率</text>
+<text x="48" y="283" text-anchor="start" class="label">A</text>
+<rect x="95" y="262" width="325.9008" height="28" rx="3" fill="#145b9c" stroke="none" />
+<rect x="420.9008" y="262" width="117.61874999999999" height="28" rx="3" fill="#b66a18" stroke="none" />
+<text x="257.9504" y="282" text-anchor="middle" class="small white bold">2649.6</text>
+<text x="479.710175" y="282" text-anchor="middle" class="tiny white bold">956.25</text>
+<text x="547.51955" y="282" text-anchor="start" class="small bold">3605.85</text>
+<path d="M40 303L659 303" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="747" y="282" text-anchor="middle" class="body gray">225</text>
+<rect x="800" y="264" width="68.1275" height="24" rx="4" fill="#7953a8" stroke="none" />
+<text x="877.1275" y="282" text-anchor="start" class="small purple bold">16.03</text>
+<path d="M704 303L1080 303" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="48" y="338" text-anchor="start" class="label">B</text>
+<rect x="95" y="317" width="325.9008" height="28" rx="3" fill="#145b9c" stroke="none" />
+<rect x="420.9008" y="317" width="61.8813" height="28" rx="3" fill="#b66a18" stroke="none" />
+<text x="257.9504" y="337" text-anchor="middle" class="small white bold">2649.6</text>
+<text x="451.84145" y="337" text-anchor="middle" class="tiny white bold">503.1</text>
+<text x="491.7821" y="337" text-anchor="start" class="small bold">3152.7</text>
+<path d="M40 358L659 358" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="747" y="337" text-anchor="middle" class="body gray">117</text>
+<rect x="800" y="319" width="114.5375" height="24" rx="4" fill="#7953a8" stroke="none" />
+<text x="923.5375" y="337" text-anchor="start" class="small purple bold">26.95</text>
+<path d="M704 358L1080 358" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="48" y="393" text-anchor="start" class="label">C</text>
+<rect x="95" y="372" width="325.9008" height="28" rx="3" fill="#145b9c" stroke="none" />
+<rect x="420.9008" y="372" width="63.652499999999996" height="28" rx="3" fill="#b66a18" stroke="none" />
+<text x="257.9504" y="392" text-anchor="middle" class="small white bold">2649.6</text>
+<text x="452.72705" y="392" text-anchor="middle" class="tiny white bold">517.5</text>
+<text x="493.5533" y="392" text-anchor="start" class="small bold">3167.1</text>
+<path d="M40 413L659 413" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="747" y="392" text-anchor="middle" class="body gray">115</text>
+<rect x="800" y="374" width="117.045" height="24" rx="4" fill="#7953a8" stroke="none" />
+<text x="926.045" y="392" text-anchor="start" class="small purple bold">27.54</text>
+<path d="M704 413L1080 413" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="48" y="448" text-anchor="start" class="label">D</text>
+<rect x="95" y="427" width="325.9008" height="28" rx="3" fill="#145b9c" stroke="none" />
+<rect x="420.9008" y="427" width="79.1505" height="28" rx="3" fill="#b66a18" stroke="none" />
+<text x="257.9504" y="447" text-anchor="middle" class="small white bold">2649.6</text>
+<text x="460.47605" y="447" text-anchor="middle" class="tiny white bold">643.5</text>
+<text x="509.05129999999997" y="447" text-anchor="start" class="small bold">3293.1</text>
+<path d="M40 468L659 468" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="747" y="447" text-anchor="middle" class="body gray">117</text>
+<rect x="800" y="429" width="119.63749999999999" height="24" rx="4" fill="#7953a8" stroke="none" />
+<text x="928.6375" y="447" text-anchor="start" class="small purple bold">28.15</text>
+<path d="M704 468L1080 468" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="48" y="503" text-anchor="start" class="label">E</text>
+<rect x="95" y="482" width="325.9008" height="28" rx="3" fill="#145b9c" stroke="none" />
+<rect x="420.9008" y="482" width="44.944199999999995" height="28" rx="3" fill="#b66a18" stroke="none" />
+<text x="257.9504" y="502" text-anchor="middle" class="small white bold">2649.6</text>
+<text x="443.3729" y="502" text-anchor="middle" class="tiny white bold">365.4</text>
+<text x="474.845" y="502" text-anchor="start" class="small bold">3015.0</text>
+<text x="747" y="502" text-anchor="middle" class="body gray">63</text>
+<rect x="800" y="484" width="203.405" height="24" rx="4" fill="#7953a8" stroke="none" />
+<text x="1012.405" y="502" text-anchor="start" class="small purple bold">47.86</text>
+<rect x="24" y="579" width="1072" height="48" rx="8" fill="#fff1da" stroke="#d6af7b" />
+<text x="560" y="608" text-anchor="middle" class="label amber">E 在本例总能量最低，却有最高平均功率；必须沿同一排空边界比较。</text>
+</svg>
