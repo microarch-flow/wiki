@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1075" viewBox="0 0 680 1075" role="img" aria-labelledby="title desc">
+<title id="title">1024 B 怎样从主机 A 到达主机 B？</title><desc id="desc">同一 IPv4 子网 192.0.2.0/24，两台主机通过普通二层以太网交换机相连。A 应用的 1024 B 数据经过内核协议栈和发送网卡，跨越两段链路，由 B 网卡收到，DMA 写入 B 内存，经过内核协议栈交付 B 应用。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:21px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="dark-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1055" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340.0" y="43" class="heading" text-anchor="middle">1024 B 怎样从主机 A 到达主机 B？</text>
+<text x="340" y="75" class="small muted" text-anchor="middle">已知邻接和转发信息 · IPv4 / UDP · 同一 /24</text>
+<rect x="34" y="94" width="612" height="328" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="52" y="124" class="label" text-anchor="start">主机 A</text>
+<text x="628" y="124" class="mono" text-anchor="end">192.0.2.10/24</text>
+<rect x="168" y="139" width="344" height="68" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="340.0" y="170" class="label green" text-anchor="middle">应用程序</text>
+<text x="340.0" y="196" class="small green" text-anchor="middle">UDP 源端口 40000 · 1024 B</text>
+<path d="M340 207V237" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="168" y="239" width="344" height="69" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="340.0" y="270" class="label purple" text-anchor="middle">内核协议栈 + 驱动</text>
+<text x="340.0" y="296" class="small purple" text-anchor="middle">封装并交接发送缓冲区</text>
+<path d="M340 308V338" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="353" y="330" class="small green" text-anchor="start">DMA 读</text>
+<rect x="158" y="340" width="364" height="65" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340.0" y="371" class="label blue" text-anchor="middle">发送 NIC</text>
+<text x="340.0" y="397" class="small blue" text-anchor="middle">MAC 02:00:00:00:00:0a</text>
+<path d="M340 422V460" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="352" y="449" class="small blue" text-anchor="start">链路 1：Ethernet 帧</text>
+<rect x="168" y="463" width="344" height="76" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340.0" y="494" class="label blue" text-anchor="middle">二层交换机</text>
+<text x="340.0" y="520" class="small blue" text-anchor="middle">入口端口 → 出口端口</text>
+<path d="M340 539V587" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="352" y="567" class="small blue" text-anchor="start">链路 2：Ethernet 帧</text>
+<rect x="34" y="590" width="612" height="346" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="52" y="620" class="label" text-anchor="start">主机 B</text>
+<text x="628" y="620" class="mono" text-anchor="end">192.0.2.20/24</text>
+<rect x="158" y="637" width="364" height="65" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="340.0" y="668" class="label blue" text-anchor="middle">接收 NIC</text>
+<text x="340.0" y="694" class="small blue" text-anchor="middle">MAC 02:00:00:00:00:0b</text>
+<path d="M340 702V739" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="353" y="727" class="small green" text-anchor="start">DMA 写</text>
+<rect x="168" y="741" width="344" height="69" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="340.0" y="772" class="label purple" text-anchor="middle">内核驱动 + 协议栈</text>
+<text x="340.0" y="798" class="small purple" text-anchor="middle">检查与解封装 · 分发给 Socket</text>
+<path d="M340 810V845" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="168" y="847" width="344" height="68" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="340.0" y="878" class="label green" text-anchor="middle">应用程序</text>
+<text x="340.0" y="904" class="small green" text-anchor="middle">UDP 目的端口 9000 · 1024 B</text>
+<text x="340" y="974" class="small green" text-anchor="middle">绿色：有效数据在主机内的交接</text>
+<text x="340" y="1004" class="small blue" text-anchor="middle">蓝色：帧在网卡与网络端口之间的传输</text>
+<text x="340" y="1039" class="tiny muted" text-anchor="middle">箭头表示本例数据方向，不表示总线或时序约束。</text>
+</svg>

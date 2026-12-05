@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="925" viewBox="0 0 680 925" role="img" aria-labelledby="title desc">
+<title id="title">“发送成功”在哪个边界发生？</title><desc id="desc">普通复制式 UDP 发送成功返回表示本地系统已接受数据，不表示远端收到。发送网卡取得本地发送数据后，发送工作与资源回收按设备契约推进，不规定二者固定先后，B 网卡成功接收帧后还要 DMA 写入缓冲并报告完成；驱动同步后，内核成功把数据交给 socket 接收队列，应用调用 recv 才取得 1024 B。图中不规定跨设备事件的全序。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:21px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="dark-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="905" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340.0" y="43" class="heading" text-anchor="middle">“发送成功”在哪个边界发生？</text>
+<text x="340" y="75" class="small muted" text-anchor="middle">以下为成功交付的一条因果路径，不是全局时序图。</text>
+<rect x="30" y="102" width="326" height="74" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="193.0" y="133" class="label purple" text-anchor="middle">A：内核接纳数据</text>
+<text x="193.0" y="159" class="small purple" text-anchor="middle">取得待发送的本地副本</text>
+<rect x="387" y="102" width="263" height="74" rx="9" fill="#f5f8fb" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="519" y="131" class="small num" text-anchor="middle">send 成功返回</text>
+<text x="519" y="157" class="small muted" text-anchor="middle">源应用可复用缓冲</text>
+<path d="M356 139H384" fill="none" stroke="#627d98" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#muted-arrow)"/>
+<path d="M193 176V212" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="30" y="214" width="326" height="74" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="193.0" y="245" class="label green" text-anchor="middle">A：NIC 读取数据</text>
+<text x="193.0" y="271" class="small green" text-anchor="middle">取得待发送数据</text>
+<path d="M193 288V324" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="326" width="326" height="74" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="193.0" y="357" class="label blue" text-anchor="middle">A：NIC 发出帧</text>
+<text x="193.0" y="383" class="small blue" text-anchor="middle">帧进入第一段链路</text>
+<rect x="387" y="255" width="263" height="118" rx="9" fill="#f5f8fb" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="519" y="283" class="small num" text-anchor="middle">本地 TX 完成</text>
+<text x="519" y="310" class="small muted" text-anchor="middle">按 NIC 接口条件</text>
+<text x="519" y="337" class="small muted" text-anchor="middle">驱动回收发送资源</text>
+<text x="519" y="360" class="tiny muted" text-anchor="middle">不是远端确认</text>
+<path d="M356 251H371V312H384" fill="none" stroke="#627d98" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#muted-arrow)"/>
+<path d="M193 400V436" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="30" y="438" width="326" height="74" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="193.0" y="469" class="label blue" text-anchor="middle">B：NIC 收到有效帧</text>
+<text x="193.0" y="495" class="small blue" text-anchor="middle">网络路径成功</text>
+<path d="M193 512V548" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="30" y="550" width="326" height="74" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="193.0" y="581" class="label green" text-anchor="middle">B：RX 完成可见</text>
+<text x="193.0" y="607" class="small green" text-anchor="middle">驱动同步后可访问数据</text>
+<path d="M193 624V660" fill="none" stroke="#6b3d9b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-arrow)"/>
+<rect x="30" y="662" width="326" height="74" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="193.0" y="693" class="label purple" text-anchor="middle">B：接收队列就绪</text>
+<text x="193.0" y="719" class="small purple" text-anchor="middle">内核协议栈已接纳</text>
+<path d="M193 736V772" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<rect x="30" y="774" width="326" height="74" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="193.0" y="805" class="label green" text-anchor="middle">B：recv 取得数据</text>
+<text x="193.0" y="831" class="small green" text-anchor="middle">应用取得 1024 B</text>
+<rect x="387" y="425" width="263" height="236" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="519" y="455" class="label" text-anchor="middle">这几个事件</text>
+<text x="519" y="485" class="small muted" text-anchor="middle">可能跨设备重叠；</text>
+<text x="519" y="520" class="small muted" text-anchor="middle">send 返回与 TX</text>
+<text x="519" y="550" class="small muted" text-anchor="middle">回收不保证固定</text>
+<text x="519" y="580" class="small muted" text-anchor="middle">先后；B 的接收</text>
+<text x="519" y="610" class="small muted" text-anchor="middle">也不向 A 提供</text>
+<text x="519" y="640" class="small muted" text-anchor="middle">UDP 可靠交付确认。</text>
+<text x="340" y="880" class="small" text-anchor="middle">实线：成功数据路径的因果关系。</text>
+<text x="340" y="907" class="tiny muted" text-anchor="middle">虚线：独立的本地事件；不规定与其他节点的先后。</text>
+</svg>

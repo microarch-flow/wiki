@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1160" viewBox="0 0 680 1160" role="img" aria-labelledby="title desc">
+<title id="title">队列怎样把内存数据交给网卡？</title><desc id="desc">主机 A 驱动准备发送描述符，向网卡交接，网卡读取描述符与数据，并在本地报告完成后回收缓冲。主机 B 驱动提前准备接收描述符和空缓冲，网卡收到数据后 DMA 写入并通知驱动；驱动观察完成、同步缓冲区后处理，再补充缓冲。虚线表示控制和本地状态交接，绿色箭头表示数据搬运方向。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:23px}
+.heading{font-size:27px;font-weight:650}.label{font-size:24px;font-weight:650}.small{font-size:20px}.tiny{font-size:18px}.mono{font-family:ui-monospace,monospace;font-size:21px}.num{font-weight:650}
+.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}
+
+</style>
+<marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="dark-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+</defs>
+<rect x="10" y="10" width="660" height="1140" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340.0" y="43" class="heading" text-anchor="middle">队列怎样把内存数据交给网卡？</text>
+<text x="340" y="75" class="small muted" text-anchor="middle">描述符写的是地址、长度和状态，不是完整报文。</text>
+<rect x="26" y="96" width="628" height="469" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="44" y="128" class="label blue" text-anchor="start">发送端 A：交出一块已准备好的数据</text>
+<rect x="43" y="149" width="356" height="256" rx="9" fill="#f5f8fb" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="221" y="179" class="label" text-anchor="middle">主机内存 / 驱动</text>
+<rect x="62" y="195" width="318" height="65" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="221.0" y="226" class="label purple" text-anchor="middle">① TX 描述符</text>
+<text x="221.0" y="252" class="small purple" text-anchor="middle">缓冲地址、长度、状态等</text>
+<rect x="62" y="304" width="318" height="76" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="221.0" y="335" class="label green" text-anchor="middle">发送缓冲区</text>
+<text x="221.0" y="361" class="small green" text-anchor="middle">待发送数据</text>
+<rect x="473" y="149" width="161" height="256" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="554" y="179" class="label blue" text-anchor="middle">网卡 NIC</text>
+<text x="554" y="222" class="small blue" text-anchor="middle">读取</text>
+<text x="554" y="251" class="small blue" text-anchor="middle">描述符</text>
+<text x="554" y="329" class="small green" text-anchor="middle">DMA 读</text>
+<text x="554" y="359" class="small green" text-anchor="middle">数据</text>
+<path d="M380 218H470" fill="none" stroke="#6b3d9b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M473 242H383" fill="none" stroke="#6b3d9b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M380 340H470" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<path d="M554 405V435" fill="none" stroke="#145b9c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<text x="570" y="429" class="tiny blue" text-anchor="start">发往链路</text>
+<text x="44" y="449" class="small purple" text-anchor="start">① 驱动填写描述符，同步内存，通知网卡。</text>
+<text x="44" y="483" class="small green" text-anchor="start">② NIC 取描述符，DMA 读数据并发送。</text>
+<text x="44" y="517" class="small purple" text-anchor="start">③ 驱动确认本地完成，安全回收相关资源。</text>
+<text x="44" y="544" class="tiny muted" text-anchor="start">本地完成的精确条件由具体 NIC 接口规定。</text>
+<rect x="26" y="584" width="628" height="478" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="44" y="617" class="label blue" text-anchor="start">接收端 B：事先准备可以写入的空缓冲</text>
+<rect x="43" y="640" width="356" height="256" rx="9" fill="#f5f8fb" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="221" y="670" class="label" text-anchor="middle">主机内存 / 驱动</text>
+<rect x="62" y="686" width="318" height="65" rx="9" fill="#f2ecfb" stroke="#bca4df" stroke-width="1.5"/>
+<text x="221.0" y="717" class="label purple" text-anchor="middle">① RX 描述符</text>
+<text x="221.0" y="743" class="small purple" text-anchor="middle">可写缓冲地址、状态等</text>
+<rect x="62" y="795" width="318" height="76" rx="9" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+<text x="221.0" y="826" class="label green" text-anchor="middle">接收缓冲区</text>
+<text x="221.0" y="852" class="small green" text-anchor="middle">收到的报文数据</text>
+<rect x="473" y="640" width="161" height="256" rx="9" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+<text x="554" y="670" class="label blue" text-anchor="middle">网卡 NIC</text>
+<text x="554" y="713" class="small blue" text-anchor="middle">读取</text>
+<text x="554" y="742" class="small blue" text-anchor="middle">描述符</text>
+<text x="554" y="820" class="small green" text-anchor="middle">DMA 写</text>
+<text x="554" y="850" class="small green" text-anchor="middle">数据</text>
+<path d="M380 709H470" fill="none" stroke="#6b3d9b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M473 733H383" fill="none" stroke="#6b3d9b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<path d="M473 831H383" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="554" y="782" class="tiny blue" text-anchor="middle">收到帧</text>
+<text x="44" y="935" class="small purple" text-anchor="start">① 驱动公布可写缓冲区的描述符。</text>
+<text x="44" y="969" class="small green" text-anchor="start">② NIC 收到帧，DMA 写数据并报告完成。</text>
+<text x="44" y="1003" class="small purple" text-anchor="start">③ 驱动观察完成，同步后处理，并补充缓冲。</text>
+<text x="44" y="1037" class="tiny muted" text-anchor="start">数据完成通知可以轮询、也可以由中断提示。</text>
+<path d="M56 1100H110" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="124" y="1107" class="small" text-anchor="start">数据搬运方向</text>
+<path d="M354 1100H408" fill="none" stroke="#6b3d9b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#purple-arrow)"/>
+<text x="422" y="1107" class="small" text-anchor="start">描述符及状态</text>
+<text x="340" y="1138" class="tiny muted" text-anchor="middle">示意逻辑流程，省略总线请求、状态队列及并行流水。</text>
+</svg>
