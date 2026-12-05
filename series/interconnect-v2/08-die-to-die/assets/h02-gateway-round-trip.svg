@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="758" viewBox="0 0 1040 758" role="img" aria-labelledby="title desc">
+<title id="title">一笔读取经过哪些转换？</title><desc id="desc">C 提出本地 AXI 读 0x4000_0120 的4 B 数据，A侧协议逻辑保存原 ARID0 并为跨 Die 请求分配 Tag7；两端 Adapter/PHY 通过封装通道送达 B。B 分配本地 ARID2 向 M 读取，返回数据42后依次转换并将原 RID0交还C。教学包格式不是 UCIe 位布局。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="738" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">一笔读取经过哪些转换？</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">R0：0x4000_0120 · 4 B · 值 42；箭头表示信息经过的层次而非周期</text>
+<rect x="34" y="98" width="426" height="574" rx="12" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<rect x="580" y="98" width="426" height="574" rx="12" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="247" y="128" class="label blue" text-anchor="middle">计算 Die A</text>
+<text x="793" y="128" class="label green" text-anchor="middle">I/O Die B</text>
+<rect x="58" y="146" width="378" height="111" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="247" y="173" class="label" text-anchor="middle">计算单元 C 的 AXI 接口</text>
+<text x="247" y="205" class="signal blue" text-anchor="middle">ARID=0 · 4 B · 0x4000_0120</text>
+<text x="247" y="230" class="signal green" text-anchor="middle">RID=0 · 42 · OKAY · RLAST=1</text>
+<rect x="604" y="146" width="378" height="111" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="793" y="173" class="label" text-anchor="middle">SRAM 控制器 M 的 AXI 接口</text>
+<text x="793" y="205" class="signal blue" text-anchor="middle">ARID=2 · 4 B · 0x4000_0120</text>
+<text x="793" y="230" class="signal green" text-anchor="middle">RID=2 · 42 · OKAY · RLAST=1</text>
+<rect x="58" y="282" width="378" height="230" rx="9" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="247" y="309" class="label amber" text-anchor="middle">A 侧网关</text>
+<rect x="73" y="325" width="348" height="89" rx="9" fill="#ffffff" stroke="#a05b10" stroke-width="1.2"/>
+<text x="247" y="349" class="label" text-anchor="middle">协议逻辑（事务映射）</text>
+<text x="247" y="375" class="small blue" text-anchor="middle">请求：ARID0 → (A, Tag7)</text>
+<text x="247" y="400" class="small green" text-anchor="middle">响应：(A, Tag7) → RID0</text>
+<rect x="73" y="436" width="348" height="62" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="247" y="460" class="label" text-anchor="middle">Adapter · 适用的传输服务</text>
+<text x="247" y="483" class="small muted" text-anchor="middle">传输对象的接纳、交付与流控</text>
+<rect x="73" y="544" width="348" height="84" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="247" y="573" class="label" text-anchor="middle">PHY · 物理收发</text>
+<text x="247" y="600" class="small muted" text-anchor="middle">数字信息与通道上的信号转换</text>
+<path d="M214 259 V281" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M280 281 V259" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M214 416 V434" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M280 434 V416" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M214 513 V542" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M280 542 V513" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<rect x="604" y="282" width="378" height="230" rx="9" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="793" y="309" class="label amber" text-anchor="middle">B 侧网关</text>
+<rect x="619" y="325" width="348" height="89" rx="9" fill="#ffffff" stroke="#a05b10" stroke-width="1.2"/>
+<text x="793" y="349" class="label" text-anchor="middle">协议逻辑（事务映射）</text>
+<text x="793" y="375" class="small blue" text-anchor="middle">请求：(A, Tag7) → ARID2</text>
+<text x="793" y="400" class="small green" text-anchor="middle">响应：RID2 → (A, Tag7)</text>
+<rect x="619" y="436" width="348" height="62" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="793" y="460" class="label" text-anchor="middle">Adapter · 适用的传输服务</text>
+<text x="793" y="483" class="small muted" text-anchor="middle">传输对象的接纳、交付与流控</text>
+<rect x="619" y="544" width="348" height="84" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="793" y="573" class="label" text-anchor="middle">PHY · 物理收发</text>
+<text x="793" y="600" class="small muted" text-anchor="middle">数字信息与通道上的信号转换</text>
+<path d="M760 281 V259" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M826 259 V281" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M760 434 V416" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M826 416 V434" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M760 542 V513" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M826 513 V542" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M422 371 H618" fill="none" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="471" y="345" width="98" height="56" rx="4" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="520" y="369" class="small muted" text-anchor="middle">同一笔</text>
+<text x="520" y="390" class="small muted" text-anchor="middle">读取语义</text>
+<rect x="462" y="552" width="116" height="68" rx="9" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="520" y="574" class="small purple" text-anchor="middle">封装通道</text>
+<path d="M424 585 H616" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M616 608 H424" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="247" y="653" class="small amber" text-anchor="middle">保留原请求与响应关联</text>
+<text x="793" y="653" class="small amber" text-anchor="middle">保留本地 ID 与返回端关联</text>
+<rect x="34" y="687" width="972" height="49" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="708" class="small" text-anchor="middle">教学消息：去程目的 M、偏移 0x120、Tag7（16 B）；回程 Tag7、响应状态及值 42（32 B）</text>
+<text x="520" y="729" class="small muted" text-anchor="middle">蓝：请求方向 · 绿：响应方向 · 紫：实际封装内通道；不表示 UCIe 的真实位布局</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="618" viewBox="0 0 1040 618" role="img" aria-labelledby="title desc">
+<title id="title">同一笔 4 B 读取，链路为什么还要传更多信息？</title><desc id="desc">这里只定义教学对象格式，每个Flit为16 B。请求携带读操作类型、目的M、窗口内偏移0x120及长度4 B、源端A与Tag7等必要属性占一个16B Flit。响应头16B加数据Flit16B，后者含4B有效值42及12B填充。发送1Flit/ns理想原始单向带宽16GB/s；请求连续占线1ns，响应连续占线2ns，回程有效载荷4/32=12.5%，满载理想有效2GB/s，不计其他开销和停顿。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="598" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">同一笔 4 B 读取，链路为什么还要传更多信息？</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">教学承载格式：16 B / Flit；不是 UCIe 实际帧或 Flit 的位布局</text>
+<rect x="36" y="96" width="968" height="157" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="53" y="126" class="label blue" text-anchor="start">去程 A → B：一份 16 B 请求 Flit</text>
+<rect x="61" y="143" width="436" height="78" rx="9" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="279" y="168" class="signal blue" text-anchor="middle">Read · 目的 M · 偏移 0x120 · 4 B</text>
+<text x="279" y="194" class="small" text-anchor="middle">返回端 A · Tag7 · 必要访问属性</text>
+<text x="527" y="167" class="small" text-anchor="start">A 已将原地址 0x4000_0120 译码。</text>
+<text x="527" y="198" class="small blue" text-anchor="start">假设每 1 ns 传一个 Flit，占线 1 ns。</text>
+<text x="279" y="240" class="signal blue" text-anchor="middle">16 B</text>
+<rect x="36" y="269" width="968" height="201" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="53" y="299" class="label green" text-anchor="start">回程 B → A：16 B 的响应头 + 16 B 数据 Flit</text>
+<rect x="61" y="318" width="436" height="76" rx="3" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<rect x="497" y="318" width="109" height="76" rx="0" fill="#b7e8d5" stroke="#0b795c" stroke-width="1.2"/>
+<rect x="606" y="318" width="327" height="76" rx="0" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="279" y="345" class="label green" text-anchor="middle">响应头 Flit · 16 B</text>
+<text x="279" y="370" class="small" text-anchor="middle">目的 A · Tag7 · 状态等</text>
+<text x="551.5" y="346" class="small green" text-anchor="middle">有效 4 B</text>
+<text x="551.5" y="372" class="signal green" text-anchor="middle">值 42</text>
+<text x="769.5" y="349" class="label muted" text-anchor="middle">填充 12 B</text>
+<text x="769.5" y="373" class="small muted" text-anchor="middle">不增加有效读取量</text>
+<text x="279" y="417" class="signal green" text-anchor="middle">1 ns</text>
+<text x="715" y="417" class="signal green" text-anchor="middle">1 ns</text>
+<path d="M61 435 H931" fill="none" stroke="#0b795c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="496" y="458" class="small green" text-anchor="middle">连续满速发送整个 32 B 响应，占线 2 ns</text>
+<rect x="36" y="484" width="968" height="91" rx="9" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="515" class="label" text-anchor="middle">原始单向带宽 = 16 B / 1 ns = 16 GB/s</text>
+<text x="520" y="543" class="small" text-anchor="middle">回程有效载荷比例 4 / 32 = 12.5%；若连续满载且无其他开销，理想有效吞吐 2 GB/s。</text>
+<text x="520" y="597" class="small muted" text-anchor="middle">只估算所选方向的占线时间；完整事务还涉及接纳、排队、传播和目标服务等。</text>
+</svg>

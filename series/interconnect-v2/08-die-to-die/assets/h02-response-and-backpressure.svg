@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="826" viewBox="0 0 1040 826" role="img" aria-labelledby="title desc">
+<title id="title">响应能跨 Die 到达，但 C 仍可能没有接纳</title><desc id="desc">A 为两个在途事务预留各自响应存储。C的RREADY为0时，R1响应先经A链路接收缓冲移动到Tag8的保留存储，之后R0进入Tag7存储，所以A接收缓冲可释放而原事务尚未完成；没有第三个在途槽，A不能接纳新的C请求。C接纳R1后可释放对应原事务槽。若A链路接收槽及其下游不足，反压才会通过返回路径传至B及M。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="806" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">响应能跨 Die 到达，但 C 仍可能没有接纳</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">两条 A 侧在途记录各预留一份完整响应存储；本图只看返回方向</text>
+<rect x="32" y="96" width="976" height="162" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="56" y="125" width="215" height="108" rx="9" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="163.5" y="154" class="label blue" text-anchor="middle">C 的 AXI R 接口</text>
+<text x="163.5" y="183" class="signal amber" text-anchor="middle">RREADY=0</text>
+<text x="163.5" y="209" class="small" text-anchor="middle">响应暂未接纳</text>
+<rect x="307" y="125" width="337" height="108" rx="9" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="475.5" y="154" class="label amber" text-anchor="middle">A 侧接收路径</text>
+<rect x="327" y="165" width="130" height="49" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="494" y="165" width="130" height="49" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="392" y="186" class="small" text-anchor="middle">预留响应</text>
+<text x="392" y="204" class="small" text-anchor="middle">存储</text>
+<text x="559" y="186" class="small" text-anchor="middle">链路 RX</text>
+<text x="559" y="204" class="small" text-anchor="middle">32 B 槽</text>
+<path d="M492 190 H460" fill="none" stroke="#0b795c" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M325 190 H280" fill="none" stroke="#a05b10" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M280 179 V201" fill="none" stroke="#a05b10" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="303" y="176" class="tiny amber" text-anchor="middle">等待</text>
+<rect x="774" y="125" width="208" height="108" rx="9" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="878" y="154" class="label green" text-anchor="middle">B 侧响应路径</text>
+<text x="878" y="182" class="small" text-anchor="middle">M 返回数据</text>
+<text x="878" y="210" class="signal green" text-anchor="middle">Tag8，随后 Tag7</text>
+<path d="M770 190 H648" fill="none" stroke="#0b795c" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="709" y="179" class="small purple" text-anchor="middle">跨 Die</text>
+<rect x="32" y="274" width="976" height="343" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="53" y="304" class="label" text-anchor="start">② A 预留存储的状态变化</text>
+<text x="153" y="337" class="small" text-anchor="middle">初始：两笔在途</text>
+<rect x="48" y="350" width="212" height="221" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="395" y="337" class="small" text-anchor="middle">R1 到达 A 后</text>
+<rect x="290" y="350" width="212" height="221" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="637" y="337" class="small" text-anchor="middle">R0 也到达 A 后</text>
+<rect x="532" y="350" width="212" height="221" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="879" y="337" class="small" text-anchor="middle">C 接纳 R1 后</text>
+<rect x="774" y="350" width="212" height="221" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="60" y="363" width="188" height="53" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="154" y="395" class="small amber" text-anchor="middle">Tag7 · 待返回</text>
+<rect x="60" y="428" width="188" height="53" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="154" y="460" class="small amber" text-anchor="middle">Tag8 · 待返回</text>
+<text x="154" y="510" class="signal amber" text-anchor="middle">RREADY=0</text>
+<text x="154" y="541" class="small muted" text-anchor="middle">两个槽已预留</text>
+<path d="M262 427 H287" fill="none" stroke="#627d98" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted-arrow)"/>
+<rect x="302" y="363" width="188" height="53" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="396" y="395" class="small amber" text-anchor="middle">Tag7 · 待返回</text>
+<rect x="302" y="428" width="188" height="53" rx="6" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="396" y="460" class="small green" text-anchor="middle">Tag8 · 43 已保存</text>
+<text x="396" y="510" class="signal amber" text-anchor="middle">RREADY=0</text>
+<text x="396" y="541" class="small muted" text-anchor="middle">RX 缓冲已移交</text>
+<path d="M504 427 H529" fill="none" stroke="#627d98" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted-arrow)"/>
+<rect x="544" y="363" width="188" height="53" rx="6" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="638" y="395" class="small green" text-anchor="middle">Tag7 · 42 已保存</text>
+<rect x="544" y="428" width="188" height="53" rx="6" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="638" y="460" class="small green" text-anchor="middle">Tag8 · 43 已保存</text>
+<text x="638" y="510" class="signal amber" text-anchor="middle">RREADY=0</text>
+<text x="638" y="541" class="small muted" text-anchor="middle">两个槽仍占用</text>
+<path d="M746 427 H771" fill="none" stroke="#627d98" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted-arrow)"/>
+<rect x="786" y="363" width="188" height="53" rx="6" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="880" y="395" class="small green" text-anchor="middle">Tag7 · 42 已保存</text>
+<rect x="786" y="428" width="188" height="53" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="880" y="460" class="small muted" text-anchor="middle">Tag8 · 已释放</text>
+<text x="880" y="510" class="signal green" text-anchor="middle">RID1 握手</text>
+<text x="880" y="541" class="small muted" text-anchor="middle">对应在途槽可复用</text>
+<text x="520" y="595" class="small amber" text-anchor="middle">两槽都被占用时，C 的第三笔请求不能仅凭链路空闲而被 A 接纳。</text>
+<rect x="32" y="632" width="976" height="141" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="661" class="label" text-anchor="start">③ 其他实现：共享缓冲无法腾出空间时，返回方向可以进一步反压</text>
+<rect x="50" y="677" width="274" height="66" rx="9" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="187" y="702" class="label amber" text-anchor="middle">A 的 RX 无空位</text>
+<text x="187" y="726" class="small" text-anchor="middle">无法继续接收</text>
+<rect x="383" y="677" width="274" height="66" rx="9" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="520" y="702" class="label amber" text-anchor="middle">B 的返回资源占满</text>
+<text x="520" y="726" class="small" text-anchor="middle">无法继续发送</text>
+<rect x="716" y="677" width="274" height="66" rx="9" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="853" y="702" class="label amber" text-anchor="middle">M 的 R 通道等待</text>
+<text x="853" y="726" class="small" text-anchor="middle">B 暂不接纳</text>
+<path d="M327 710 H379" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<path d="M660 710 H712" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<text x="520" y="800" class="small muted" text-anchor="middle">③ 并非上面的两项预留算例：C 停收本身不妨碍转存。信用归还与事务完成相互独立。</text>
+</svg>

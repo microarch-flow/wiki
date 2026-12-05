@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="730" viewBox="0 0 1040 730" role="img" aria-labelledby="title desc">
+<title id="title">返回顺序变了，身份却不能改变</title><desc id="desc">两个独立读取 R0 与 R1：C 的 ARID0、ARID1 分别对应 A 侧 Tag7、Tag8、B 侧本地 ARID2、ARID3，地址为0x4000_0120、0x4000_0124，对应数据42、43。M先返回RID3，再返回RID2，B映射回Tag8和Tag7，A恢复RID1和RID0。C成功握手后才结束该接口上的事务。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="710" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">返回顺序变了，身份却不能改变</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">R0 和 R1 使用不同 AXI ID；本例允许 R1 先返回</text>
+<rect x="32" y="96" width="976" height="278" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="51" y="125" class="label" text-anchor="start">① 去程：两个网关保存不同接口中的身份关联</text>
+<rect x="48" y="148" width="206" height="47" rx="5" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="151" y="169" class="label" text-anchor="middle">C 的原事务</text>
+<text x="151" y="189" class="tiny muted" text-anchor="middle">AXI ID 与地址</text>
+<rect x="294" y="148" width="206" height="47" rx="5" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="397" y="169" class="label" text-anchor="middle">A 侧事务表</text>
+<text x="397" y="189" class="tiny muted" text-anchor="middle">2 条记录 · 跨 Die 身份</text>
+<rect x="540" y="148" width="206" height="47" rx="5" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="643" y="169" class="label" text-anchor="middle">B 侧事务表</text>
+<text x="643" y="189" class="tiny muted" text-anchor="middle">2 条记录 · 本地 AXI ID</text>
+<rect x="786" y="148" width="206" height="47" rx="5" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="889" y="169" class="label" text-anchor="middle">M 局部存储</text>
+<text x="889" y="189" class="tiny muted" text-anchor="middle">返回值</text>
+<rect x="48" y="207" width="206" height="67" rx="5" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="151" y="233" class="signal blue" text-anchor="middle">R0 · ARID=0</text>
+<text x="151" y="258" class="small" text-anchor="middle">0x4000_0120</text>
+<rect x="294" y="207" width="206" height="67" rx="5" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="397" y="233" class="signal blue" text-anchor="middle">R0 · Tag7</text>
+<text x="397" y="258" class="small" text-anchor="middle">ARID0 ↔ Tag7</text>
+<rect x="540" y="207" width="206" height="67" rx="5" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="643" y="233" class="signal blue" text-anchor="middle">R0 · ARID=2</text>
+<text x="643" y="258" class="small" text-anchor="middle">(A, Tag7) ↔ 2</text>
+<rect x="786" y="207" width="206" height="67" rx="5" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="889" y="233" class="signal blue" text-anchor="middle">R0 · 42</text>
+<text x="889" y="258" class="small" text-anchor="middle">地址偏移 0x120</text>
+<path d="M256 240 H290" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M502 240 H536" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M748 240 H782" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<rect x="48" y="280" width="206" height="67" rx="5" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="151" y="306" class="signal blue" text-anchor="middle">R1 · ARID=1</text>
+<text x="151" y="331" class="small" text-anchor="middle">0x4000_0124</text>
+<rect x="294" y="280" width="206" height="67" rx="5" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="397" y="306" class="signal blue" text-anchor="middle">R1 · Tag8</text>
+<text x="397" y="331" class="small" text-anchor="middle">ARID1 ↔ Tag8</text>
+<rect x="540" y="280" width="206" height="67" rx="5" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="643" y="306" class="signal blue" text-anchor="middle">R1 · ARID=3</text>
+<text x="643" y="331" class="small" text-anchor="middle">(A, Tag8) ↔ 3</text>
+<rect x="786" y="280" width="206" height="67" rx="5" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="889" y="306" class="signal blue" text-anchor="middle">R1 · 43</text>
+<text x="889" y="331" class="small" text-anchor="middle">地址偏移 0x124</text>
+<path d="M256 313 H290" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M502 313 H536" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M748 313 H782" fill="none" stroke="#145b9c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<text x="520" y="368" class="small muted" text-anchor="middle">Tag 属于 A 的分配空间；本地 ID 属于 B→M 的 AXI 接口。</text>
+<rect x="32" y="391" width="976" height="257" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="51" y="420" class="label" text-anchor="start">② 回程：M 先返回 R1，B 和 A 各自查表再恢复原 ID</text>
+<rect x="48" y="446" width="206" height="64" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="151" y="472" class="label green" text-anchor="middle">C 收到 RID=1</text>
+<text x="151" y="495" class="small" text-anchor="middle">43 · R1</text>
+<rect x="294" y="446" width="206" height="64" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="397" y="472" class="label green" text-anchor="middle">A 查 Tag8</text>
+<text x="397" y="495" class="small" text-anchor="middle">恢复原 ID 1</text>
+<rect x="540" y="446" width="206" height="64" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="643" y="472" class="label green" text-anchor="middle">B 查 RID=3</text>
+<text x="643" y="495" class="small" text-anchor="middle">形成 (A, Tag8)</text>
+<rect x="786" y="446" width="206" height="64" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="889" y="472" class="label green" text-anchor="middle">M 返回 RID=3</text>
+<text x="889" y="495" class="small" text-anchor="middle">43 · OKAY</text>
+<path d="M292 478 H258" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M538 478 H504" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M784 478 H750" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="441" class="tiny green" text-anchor="middle">先返回</text>
+<rect x="48" y="535" width="206" height="64" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="151" y="561" class="label green" text-anchor="middle">C 收到 RID=0</text>
+<text x="151" y="584" class="small" text-anchor="middle">42 · R0</text>
+<rect x="294" y="535" width="206" height="64" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="397" y="561" class="label green" text-anchor="middle">A 查 Tag7</text>
+<text x="397" y="584" class="small" text-anchor="middle">恢复原 ID 0</text>
+<rect x="540" y="535" width="206" height="64" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="643" y="561" class="label green" text-anchor="middle">B 查 RID=2</text>
+<text x="643" y="584" class="small" text-anchor="middle">形成 (A, Tag7)</text>
+<rect x="786" y="535" width="206" height="64" rx="5" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="889" y="561" class="label green" text-anchor="middle">M 返回 RID=2</text>
+<text x="889" y="584" class="small" text-anchor="middle">42 · OKAY</text>
+<path d="M292 567 H258" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M538 567 H504" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M784 567 H750" fill="none" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="530" class="tiny green" text-anchor="middle">后返回</text>
+<text x="520" y="635" class="small green" text-anchor="middle">C：相应 RVALID=1、RREADY=1 的采样沿才接纳完整成功响应。</text>
+<text x="520" y="679" class="small muted" text-anchor="middle">若两个原请求使用同一 AXI ID，则仍须维护该 ID 的返回次序；内部 Tag 不取消原协议排序规则。</text>
+</svg>

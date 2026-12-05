@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="833" viewBox="0 0 1040 833" role="img" aria-labelledby="title desc">
+<title id="title">一个请求接收槽，为什么需要信用记账？</title><desc id="desc">A至B方向有一个请求接收槽。初始A可用信用1；A发送R0时扣信用，转为前向在途预留1；B接收后变为占用1；B向M完成本地AR交接并将请求信息安全移交后释放接收槽，同时信用返回在途；A收到信用后再次可发送R1。四种量之和一直等于1。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="813" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">一个请求接收槽，为什么需要信用记账？</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">独立教学方向：A → B 的请求接收缓冲只有 1 个槽</text>
+<rect x="33" y="95" width="974" height="155" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="58" y="125" width="240" height="93" rx="9" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="178" y="153" class="label blue" text-anchor="middle">A 侧发送逻辑</text>
+<text x="178" y="181" class="small" text-anchor="middle">持有可用信用</text>
+<text x="178" y="203" class="small" text-anchor="middle">1 个信用许可发 1 个请求</text>
+<rect x="742" y="125" width="240" height="93" rx="9" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="862" y="153" class="label green" text-anchor="middle">B 侧请求接收槽</text>
+<text x="862" y="181" class="small" text-anchor="middle">容量 1</text>
+<text x="862" y="203" class="small" text-anchor="middle">本例保留至本地 AR 交付</text>
+<path d="M302 154 H738" fill="none" stroke="#145b9c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<text x="520" y="141" class="small blue" text-anchor="middle">请求 Flit：使用一个接收名额</text>
+<path d="M738 200 H302" fill="none" stroke="#a05b10" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<text x="520" y="191" class="small amber" text-anchor="middle">槽释放后返回信用</text>
+<text x="520" y="234" class="tiny muted" text-anchor="middle">蓝：携带请求的前向传输 · 橙：表示接收容量的反向反馈</text>
+<rect x="33" y="264" width="974" height="507" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="293" class="label" text-anchor="start">② 七个先后状态（非固定周期）</text>
+<text x="52" y="326" class="small muted" text-anchor="start">事件</text>
+<text x="455.0" y="326" class="small muted" text-anchor="middle">U 可用信用</text>
+<text x="590.0" y="326" class="small muted" text-anchor="middle">F 前向预留</text>
+<text x="725.0" y="326" class="small muted" text-anchor="middle">Q B 槽占用</text>
+<text x="860.0" y="326" class="small muted" text-anchor="middle">K 返回在途</text>
+<text x="957.0" y="326" class="small muted" text-anchor="middle">合计</text>
+<rect x="48" y="338" width="944" height="49" rx="4" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="60" y="369" class="small" text-anchor="start">初始：B 槽空，A 有一次发送许可</text>
+<rect x="425" y="344" width="60" height="37" rx="6" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.5"/>
+<text x="455" y="369" class="signal blue" text-anchor="middle">1</text>
+<rect x="560" y="344" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="590" y="369" class="signal muted" text-anchor="middle">0</text>
+<rect x="695" y="344" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="725" y="369" class="signal muted" text-anchor="middle">0</text>
+<rect x="830" y="344" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="860" y="369" class="signal muted" text-anchor="middle">0</text>
+<text x="957" y="369" class="signal purple" text-anchor="middle">1</text>
+<rect x="48" y="393" width="944" height="49" rx="4" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="60" y="424" class="small" text-anchor="start">A 发 R0：许可转为前向在途的预留</text>
+<rect x="425" y="399" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="455" y="424" class="signal muted" text-anchor="middle">0</text>
+<rect x="560" y="399" width="60" height="37" rx="6" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.5"/>
+<text x="590" y="424" class="signal blue" text-anchor="middle">1</text>
+<rect x="695" y="399" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="725" y="424" class="signal muted" text-anchor="middle">0</text>
+<rect x="830" y="399" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="860" y="424" class="signal muted" text-anchor="middle">0</text>
+<text x="957" y="424" class="signal purple" text-anchor="middle">1</text>
+<rect x="48" y="448" width="944" height="49" rx="4" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="60" y="479" class="small" text-anchor="start">R0 到达 B：接收槽被占用</text>
+<rect x="425" y="454" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="455" y="479" class="signal muted" text-anchor="middle">0</text>
+<rect x="560" y="454" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="590" y="479" class="signal muted" text-anchor="middle">0</text>
+<rect x="695" y="454" width="60" height="37" rx="6" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.5"/>
+<text x="725" y="479" class="signal green" text-anchor="middle">1</text>
+<rect x="830" y="454" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="860" y="479" class="signal muted" text-anchor="middle">0</text>
+<text x="957" y="479" class="signal purple" text-anchor="middle">1</text>
+<rect x="48" y="503" width="944" height="49" rx="4" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="60" y="534" class="small" text-anchor="start">M 暂停接纳：R1 仍在 A 等待</text>
+<rect x="425" y="509" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="455" y="534" class="signal muted" text-anchor="middle">0</text>
+<rect x="560" y="509" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="590" y="534" class="signal muted" text-anchor="middle">0</text>
+<rect x="695" y="509" width="60" height="37" rx="6" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.5"/>
+<text x="725" y="534" class="signal green" text-anchor="middle">1</text>
+<rect x="830" y="509" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="860" y="534" class="signal muted" text-anchor="middle">0</text>
+<text x="957" y="534" class="signal purple" text-anchor="middle">1</text>
+<rect x="48" y="558" width="944" height="49" rx="4" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="60" y="589" class="small" text-anchor="start">B 的本地 AR 已被 M 接纳；槽释放</text>
+<rect x="425" y="564" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="455" y="589" class="signal muted" text-anchor="middle">0</text>
+<rect x="560" y="564" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="590" y="589" class="signal muted" text-anchor="middle">0</text>
+<rect x="695" y="564" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="725" y="589" class="signal muted" text-anchor="middle">0</text>
+<rect x="830" y="564" width="60" height="37" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.5"/>
+<text x="860" y="589" class="signal amber" text-anchor="middle">1</text>
+<text x="957" y="589" class="signal purple" text-anchor="middle">1</text>
+<rect x="48" y="613" width="944" height="49" rx="4" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="60" y="644" class="small" text-anchor="start">A 收到归还信用：重新获得发送许可</text>
+<rect x="425" y="619" width="60" height="37" rx="6" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.5"/>
+<text x="455" y="644" class="signal blue" text-anchor="middle">1</text>
+<rect x="560" y="619" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="590" y="644" class="signal muted" text-anchor="middle">0</text>
+<rect x="695" y="619" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="725" y="644" class="signal muted" text-anchor="middle">0</text>
+<rect x="830" y="619" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="860" y="644" class="signal muted" text-anchor="middle">0</text>
+<text x="957" y="644" class="signal purple" text-anchor="middle">1</text>
+<rect x="48" y="668" width="944" height="49" rx="4" fill="#f8fafc" stroke="none" stroke-width="1.2"/>
+<text x="60" y="699" class="small" text-anchor="start">A 发 R1：再次预留接收槽</text>
+<rect x="425" y="674" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="455" y="699" class="signal muted" text-anchor="middle">0</text>
+<rect x="560" y="674" width="60" height="37" rx="6" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.5"/>
+<text x="590" y="699" class="signal blue" text-anchor="middle">1</text>
+<rect x="695" y="674" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="725" y="699" class="signal muted" text-anchor="middle">0</text>
+<rect x="830" y="674" width="60" height="37" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="860" y="699" class="signal muted" text-anchor="middle">0</text>
+<text x="957" y="699" class="signal purple" text-anchor="middle">1</text>
+<text x="520" y="746" class="label purple" text-anchor="middle">U + F + Q + K = 1</text>
+<text x="520" y="798" class="small muted" text-anchor="middle">信用只跟踪 B 的接收容量；本地 AR 接纳时 M 尚未返回结果，原请求仍在途。</text>
+</svg>
