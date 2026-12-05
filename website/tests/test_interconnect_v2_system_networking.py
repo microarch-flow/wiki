@@ -172,8 +172,10 @@ class SystemNetworkingTests(unittest.TestCase):
         guides.InterconnectV2GuideTests.check_article(
             self, route, "Ethernet 与通用系统网络", slug,
             "网络可能丢包，TCP 为什么还能交付连续字节流？",
-            figures, ("l01-host-nic-data-path", "l03-ip-routing"),
+            figures, ("l03-ip-routing",),
         )
+        article = (guides.SOURCE / route / (slug + ".md")).read_text(encoding="utf-8")
+        self.assertIn("(l01-host-nic-data-path.md#completion)", article)
         for name in figures:
             root = ET.parse(guides.SOURCE / route / "assets" / name).getroot()
             self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
