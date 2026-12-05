@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="752" viewBox="0 0 1040 752" role="img" aria-labelledby="title desc">
+  <title id="title">端点 A 作为 Requester 的主机内存 DMA 读写方向对照</title>
+  <desc id="desc">Gen4 Non-Flit 示例，RP 到 USP 是 x16，DSP A 到 EP A 是 x8。H2D：A 发一个采用 3DW 请求头的 512B MRd（Requester ID 0x0300、Tag 0x21、IOVA 0x3000_0000），主机映射到 PA0x1000 后返回四个 128B CplD，每个基本 TLP 共 140B，匹配 Tag 后写本地 SRAM 0x4000_0200。沿每条外部链路，MRd 12B，CplD 总560B，合计两跳1144 B·hop。D2H：A 从本地 SRAM 取回同样数据，发四个 MWr，每个 128B，目的 DMA 地址分别为 0x3000_1000、0x3000_1080、0x3000_1100、0x3000_1180，映射到主机 PA0x6000；合计每条链路560B，两跳1120 B·hop，不等待普通成功 Completion。字节核算只含基本 TLP 头和数据，不含控制事务与链路开销。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:18px;font-weight:600}
+    </style>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="732" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" class="title" text-anchor="middle">都是 EP A 主动发起：读主机与写主机方向不同</text>
+  <text x="520" y="74" class="small muted" text-anchor="middle">PCIe Gen4 · Non-Flit · MPS=128 B，MRRS=512 B · 只画一张卡的两个外部 Link</text>
+  <!-- read panel -->
+  <rect x="30" y="93" width="480" height="601" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="124" class="heading green">H2D：主机内存 → 设备本地</text>
+  <rect x="50" y="142" width="440" height="76" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="270" y="169" text-anchor="middle" class="label blue">主机内存 / RC / RP 00:01.0</text>
+  <text x="270" y="195" text-anchor="middle" class="small blue">源 PA 0x1000，512 B</text>
+  <!-- parallel arrows on x16 -->
+  <path d="M210 293V218" stroke="#a45f0a" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M330 218V293" stroke="#0b795c" stroke-width="6" marker-end="url(#g)"/>
+  <text x="197" y="243" class="small amber" text-anchor="end">MRd</text>
+  <text x="197" y="268" class="num amber" text-anchor="end">12 B</text>
+  <text x="343" y="243" class="small green">4 × CplD</text>
+  <text x="343" y="268" class="num green">560 B</text>
+  <text x="270" y="257" text-anchor="middle" class="small muted">x16</text>
+  <rect x="50" y="293" width="440" height="75" rx="9" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="270" y="320" text-anchor="middle" class="label">Switch · U 与 A</text>
+  <text x="270" y="346" text-anchor="middle" class="small muted">USP 01:00.0 / DSP A 02:01.0</text>
+  <path d="M210 443V368" stroke="#a45f0a" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M330 368V443" stroke="#0b795c" stroke-width="6" marker-end="url(#g)"/>
+  <text x="197" y="394" class="small amber" text-anchor="end">MRd</text>
+  <text x="197" y="419" class="num amber" text-anchor="end">12 B</text>
+  <text x="343" y="394" class="small green">4 × CplD</text>
+  <text x="343" y="419" class="num green">560 B</text>
+  <text x="270" y="408" text-anchor="middle" class="small muted">x8</text>
+  <rect x="50" y="443" width="440" height="132" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="270" y="471" text-anchor="middle" class="label green">EP A（Requester ID 0x0300）</text>
+  <text x="270" y="499" text-anchor="middle" class="small">MRd: IOVA 0x3000_0000，512 B</text>
+  <text x="270" y="525" text-anchor="middle" class="small">Tag 0x21 · 收四个同 Tag 的 CplD</text>
+  <text x="270" y="551" text-anchor="middle" class="small green">本地写入 0x4000_0200～0x4000_03FF</text>
+  <rect x="50" y="590" width="440" height="87" rx="9" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="65" y="616" class="small">基本 TLP：1 × 12 + 4 × (12 + 128)</text>
+  <text x="65" y="642" class="num green">= 572 B / Link；1144 B·hop</text>
+  <text x="65" y="665" class="small muted">每一跳：小请求上行，数据返回下行。</text>
+  <!-- write panel -->
+  <rect x="530" y="93" width="480" height="601" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="550" y="124" class="heading green">D2H：设备本地 → 主机内存</text>
+  <rect x="550" y="142" width="440" height="76" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="770" y="169" text-anchor="middle" class="label blue">主机内存 / RC / RP 00:01.0</text>
+  <text x="770" y="195" text-anchor="middle" class="small blue">目标 PA 0x6000，512 B</text>
+  <path d="M770 293V218" stroke="#0b795c" stroke-width="6" marker-end="url(#g)"/>
+  <text x="754" y="257" text-anchor="end" class="small muted">x16</text>
+  <text x="785" y="243" class="small green">4 × MWr</text>
+  <text x="785" y="268" class="num green">560 B</text>
+  <rect x="550" y="293" width="440" height="75" rx="9" fill="#ffffff" stroke="#a9bed0"/>
+  <text x="770" y="320" text-anchor="middle" class="label">Switch · A 与 U</text>
+  <text x="770" y="346" text-anchor="middle" class="small muted">DSP A 02:01.0 / USP 01:00.0</text>
+  <path d="M770 443V368" stroke="#0b795c" stroke-width="6" marker-end="url(#g)"/>
+  <text x="754" y="408" text-anchor="end" class="small muted">x8</text>
+  <text x="785" y="394" class="small green">4 × MWr</text>
+  <text x="785" y="419" class="num green">560 B</text>
+  <rect x="550" y="443" width="440" height="132" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="770" y="471" class="label green" text-anchor="middle">EP A（Requester ID 0x0300）</text>
+  <text x="770" y="499" class="small" text-anchor="middle">本地读出 0x4000_0200～0x4000_03FF</text>
+  <text x="770" y="525" class="small" text-anchor="middle">目标 IOVA：0x3000_1000 / 0x3000_1080</text>
+  <text x="770" y="551" class="small green" text-anchor="middle">0x3000_1100 / 0x3000_1180（各 128 B）</text>
+  <rect x="550" y="590" width="440" height="87" rx="9" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="565" y="616" class="small">基本 TLP：4 × (12 + 128)</text>
+  <text x="565" y="642" class="num green">= 560 B / Link；1120 B·hop</text>
+  <text x="565" y="665" class="small muted">Posted MWr 没有普通成功 Completion。</text>
+  <text x="520" y="724" text-anchor="middle" class="small muted">计数仅含 3DW 基本 TLP 头与载荷；不含命令、通知、链路控制或其他开销。</text>
+</svg>

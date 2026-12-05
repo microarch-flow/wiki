@@ -340,8 +340,51 @@ class InterconnectV2GuideTests(unittest.TestCase):
             ("pcie-switch-forwarding-pipeline.svg", "pcie-switch-routing-cases.svg",
              "pcie-switch-parallel-paths.svg", "pcie-switch-hol-queues.svg",
              "pcie-switch-buffer-credit-lifecycle.svg", "pcie-switch-capacity-and-bottleneck.svg"),
-            ("i05-pcie-link-lifecycle-and-reliability",),
+            ("i05-pcie-link-lifecycle-and-reliability", "i07-pcie-device-dma-and-p2p"),
         )
+
+    def test_pcie_device_dma_and_p2p_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "09-pcie", "主机与设备 I/O 互连（PCIe）",
+            "i07-pcie-device-dma-and-p2p", "PCIe 设备怎样在主机内存和其他设备之间搬运数据？",
+            ("pcie-dma-address-views.svg", "pcie-dma-submission-lifecycle.svg",
+             "pcie-dma-host-read-write.svg", "pcie-dma-completion-boundaries.svg",
+             "pcie-p2p-push-pull.svg", "pcie-p2p-direct-vs-staged.svg"),
+            ("i06-pcie-switch-architecture",),
+        )
+
+    def test_pcie_device_dma_and_p2p_worked_example(self):
+        # CPU and DMA address views share the same physical storage.
+        source, dest, peer_a, peer_b = 0x30000000, 0x30001000, 0x80000200, 0x80100200
+        length, mps, hdr = 512, 128, 12
+        host = {source: 0x1000, dest: 0x6000, 0x31001000: 0x6000}
+        self.assertEqual(host[dest], host[0x31001000])
+        for addr in (source, dest, peer_a, peer_b):
+            self.assertLess(addr + length - 1, 2**32)
+            self.assertEqual(addr % mps, 0)
+            self.assertEqual(addr >> 12, (addr + length - 1) >> 12)
+        self.assertEqual(0x80000000 + 0x108, 0x80000108)
+        self.assertEqual(0x480000000 + 0x108, 0x480000108)
+        count = length // mps
+        self.assertEqual(count, 4)
+        self.assertEqual(length // 4, 128)
+        self.assertEqual([length - idx * mps for idx in range(count)], [512,384,256,128])
+        self.assertEqual([(source + idx*mps) & 0x7F for idx in range(count)], [0]*4)
+        self.assertEqual([dest + idx*mps for idx in range(count)],
+                         [0x30001000,0x30001080,0x30001100,0x30001180])
+        self.assertEqual([peer_b+idx*mps for idx in range(count)],
+                         [0x80100200,0x80100280,0x80100300,0x80100380])
+        self.assertEqual((count, count*(mps//16)), (4,32))
+        rid_a, rid_b = (3 << 8), (4 << 8)
+        self.assertEqual((rid_a,rid_b), (0x0300,0x0400))
+        writes = count * (hdr + mps)
+        read = hdr + writes
+        self.assertEqual((writes,read), (560,572))
+        self.assertEqual((2*writes,2*read), (1120,1144))
+        self.assertEqual((2*length,4*length), (1024,2048))
+        self.assertEqual(2*writes+2*read, 2264)
+        self.assertEqual((writes+hdr,writes), (572,560))  # RP--USP upstream/downstream.
+        self.assertEqual(12.8e9 * 1e-6 / length, 25)
 
     def test_pcie_switch_forwarding_queues_and_capacity_example(self):
         # Independent eligible transfers; two grants can share a full-duplex

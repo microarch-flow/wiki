@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="795" viewBox="0 0 1040 795" role="img" aria-labelledby="title desc">
+  <title id="title">同一份数据的 PCIe 路径成本</title>
+  <desc id="desc">示例 512B 从 A 到 B，直接 push 四个128B MWr，每笔140B基本TLP，经过两条下行Link，载荷1024B·hop，基本TLP1120B·hop，上行链路无流量。主机中转：A先写主机缓冲，4个128B MWr经A与U link；完成及所有权交接后B发512B MRd经B及U，主机返回四个128B CplD。有效载荷2048 B·hop，基本TLP 2264 B·hop；U上行4×140+12=572B，下行4×140=560B。假设请求地址小于4GiB、3DW、MPS128B、MRRS512B、四个128B返回片段，不含描述符、链路开销、通知等，不表示性能比。</desc>
+  <defs>
+    <style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:21px;font-weight:650}.label{font-size:19px;font-weight:600}.small{font-size:17px}.tiny{font-size:16px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}</style>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+    <marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+    <marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+    <marker id="ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#243b53"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="775" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="47" text-anchor="middle" class="title">路径成本：直接交换 vs 经主机内存中转</text>
+  <text x="520" y="76" text-anchor="middle" class="small muted">同样把 A 的 512 B 搬到 B · 比较所选的 P2P push 与显式 Host staging 方案</text>
+  <rect x="30" y="93" width="480" height="515" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="124" class="heading green">直接 P2P push</text>
+  <rect x="125" y="143" width="290" height="79" rx="8" fill="#f5f8fb" stroke="#cbd5e1"/>
+  <text x="270" y="167" text-anchor="middle" class="label muted">主机 / RP</text>
+  <text x="270" y="191" text-anchor="middle" class="small muted">不转运载荷</text>
+  <text x="270" y="212" text-anchor="middle" class="tiny muted">上行未使用</text>
+  <rect x="50" y="291" width="440" height="90" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="270" y="319" text-anchor="middle" class="label">PCIe Switch</text>
+  <text x="70" y="360" class="small">DSP A</text>
+  <text x="390" y="360" class="small">DSP B</text>
+  <rect x="70" y="441" width="156" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <rect x="314" y="441" width="156" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="148" y="466" text-anchor="middle" class="label">EP A</text>
+  <text x="148" y="489" text-anchor="middle" class="small green">源 SRAM</text>
+  <text x="392" y="466" text-anchor="middle" class="label">EP B</text>
+  <text x="392" y="489" text-anchor="middle" class="small green">目标 SRAM</text>
+  <path d="M270 222V291" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <text x="284" y="258" class="small muted">x16：0 B</text>
+  <path d="M148 441V381" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" marker-end="url(#green)"/>
+  <path d="M162 342H378" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" marker-end="url(#green)"/>
+  <path d="M392 381V439" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" marker-end="url(#green)"/>
+  <text x="270" y="367" text-anchor="middle" class="small green">4 × MWr</text>
+  <text x="163" y="411" class="tiny green">x8</text>
+  <text x="163" y="430" class="tiny green">560 B</text>
+  <text x="407" y="411" class="tiny green">x8</text>
+  <text x="407" y="430" class="tiny green">560 B</text>
+  <text x="50" y="537" class="label green">载荷：512 × 2 = 1024 B·hop</text>
+  <text x="50" y="562" class="small">基本 TLP：4 × 140 × 2 = 1120 B·hop</text>
+  <text x="50" y="587" class="small muted">RP–USP 不经过本次传输。</text>
+  <rect x="530" y="93" width="480" height="515" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="550" y="124" class="heading amber">主机中转（两次 DMA）</text>
+  <rect x="625" y="143" width="290" height="79" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="770" y="167" text-anchor="middle" class="label amber">主机 / RP</text>
+  <text x="770" y="191" text-anchor="middle" class="small">授权共享缓冲 · 512 B</text>
+  <text x="770" y="212" text-anchor="middle" class="tiny amber">完成与所有权交接</text>
+  <rect x="550" y="291" width="440" height="90" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="770" y="319" text-anchor="middle" class="label">PCIe Switch</text>
+  <text x="570" y="360" class="small">DSP A</text>
+  <text x="890" y="360" class="small">DSP B</text>
+  <rect x="570" y="441" width="156" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <rect x="814" y="441" width="156" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="648" y="466" text-anchor="middle" class="label">EP A</text>
+  <text x="648" y="489" text-anchor="middle" class="small green">源 SRAM</text>
+  <text x="892" y="466" text-anchor="middle" class="label">EP B</text>
+  <text x="892" y="489" text-anchor="middle" class="small green">目标 SRAM</text>
+  <path d="M757 291V224" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" marker-end="url(#amber)"/>
+  <path d="M783 222V289" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" marker-end="url(#green)"/>
+  <text x="645" y="246" class="tiny amber">上行 x16</text>
+  <text x="645" y="268" class="num amber">560 + 12 B</text>
+  <text x="800" y="246" class="tiny green">下行 x16</text>
+  <text x="800" y="268" class="num green">560 B</text>
+  <path d="M648 441V381" fill="none" stroke="#a45f0a" stroke-width="4" stroke-linejoin="round" marker-end="url(#amber)"/>
+  <path d="M648 341H757V323" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+  <path d="M882 441V381" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+  <path d="M882 341H792V323" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+  <path d="M783 323V363H902" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" marker-end="url(#green)"/>
+  <path d="M902 381V439" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" marker-end="url(#green)"/>
+  <text x="664" y="411" class="tiny amber">x8</text>
+  <text x="664" y="430" class="tiny amber">560 B</text>
+  <text x="916" y="411" class="tiny muted">x8</text>
+  <text x="916" y="430" class="tiny muted">12 / 560 B</text>
+  <text x="550" y="537" class="label amber">载荷：512 × 4 = 2048 B·hop</text>
+  <text x="550" y="562" class="small">基本 TLP：1120 + 1144 = 2264 B·hop</text>
+  <text x="550" y="587" class="small muted">A 先写 host；B 再读 host。</text>
+  <rect x="30" y="625" width="980" height="72" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+  <path d="M50 652H105" fill="none" stroke="#a45f0a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#amber)"/>
+  <text x="120" y="657" class="small amber">A → 主机：4 × MWr（每笔 140 B）</text>
+  <path d="M550 652H605" fill="none" stroke="#145b9c" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+  <text x="620" y="657" class="small blue">B → 主机：1 × MRd（12 B）</text>
+  <path d="M50 677H105" fill="none" stroke="#0b795c" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#green)"/>
+  <text x="120" y="682" class="small green">主机 → B：4 × CplD（每笔 140 B）</text>
+  <text x="620" y="682" class="small muted">上图为基本 TLP 字节，不是线速</text>
+  <rect x="30" y="714" width="980" height="58" rx="8" fill="#f5f8fb" stroke="#cbd5e1"/>
+  <text x="50" y="738" class="tiny muted">假定 32 位请求地址、MPS 128 B、MRRS 512 B、4 个 128 B CplD；未计控制/通知及链路开销。</text>
+  <text x="50" y="760" class="tiny muted">B·hop 衡量路径流量；链路全双工、流水、资源竞争都会影响性能，不能据此声称 P2P 必然快 2 倍。</text>
+</svg>
