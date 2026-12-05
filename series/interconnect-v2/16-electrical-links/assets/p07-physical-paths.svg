@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="650" viewBox="0 0 920 650" role="img" aria-labelledby="title desc">
+  <title id="title">不同物理路径，带来不同连线资源与通道条件</title>
+  <desc id="desc">三个不同物理路径教学示意，不限定唯一信号方式。封装内部两裸片之间用多根短并行数据导体和单独转发时钟，经封装互连层传播，有参考或回流结构。PCB上的芯片封装间示意高速串行差分对及接收时钟恢复CDR，参考或回流平面在下。铜线缆连接经过板端连接器、铜介质及另一端连接器；线缆有相应导体、参考或回流结构。示意图不按几何比例，不保证回流方向或实际走线，不意味着所有短路径均并行或所有较长链路均串行。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="630" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">不同物理路径，带来不同连线资源与通道条件</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">看信号经过哪些材料与界面；以下接口与时钟方式只是常见设计示例</text>
+  <rect x="32" y="97" width="855" height="164" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <rect x="32" y="276" width="855" height="164" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <rect x="32" y="455" width="855" height="164" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="50" y="125" class="heading" text-anchor="start" style="">封装内 · 短距宽并行 + 转发时钟</text>
+  <rect x="185" y="154" width="670" height="88" rx="10" fill="#e7eef4" stroke="#a9bed0"/>
+  <rect x="200" y="161" width="143" height="67" rx="5" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="271.5" y="188" class="label" text-anchor="middle" style="fill:#145b9c;">裸片 A</text>
+  <rect x="695" y="161" width="143" height="67" rx="5" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="766.5" y="188" class="label" text-anchor="middle" style="fill:#145b9c;">裸片 B</text>
+  <path d="M343 174L695 174" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M343 184L695 184" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M343 194L695 194" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M343 204L695 204" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M343 217L695 217" stroke="#a05b10" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="414" y="155" width="210" height="20" rx="3" fill="#f8fafc" stroke="none"/>
+  <text x="519" y="170" class="tiny" text-anchor="middle" style="fill:#0b795c;">并行数据路径（示意）</text>
+  <text x="519" y="237" class="tiny" text-anchor="middle" style="fill:#a05b10;">转发时钟</text>
+  <text x="47" y="218" class="small" text-anchor="start" style="">封装互连层</text>
+  <path d="M198 251L841 251" stroke="#627d98" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+  <text x="841" y="248" class="tiny" text-anchor="end" style="fill:#627d98;">参考 / 回流结构</text>
+  <text x="50" y="304" class="heading" text-anchor="start" style="">PCB · 串行差分 + 接收 CDR</text>
+  <rect x="185" y="334" width="670" height="81" rx="10" fill="#e7eef4" stroke="#a9bed0"/>
+  <rect x="200" y="341" width="143" height="62" rx="5" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="271.5" y="366" class="label" text-anchor="middle" style="fill:#145b9c;">TX 封装</text>
+  <rect x="695" y="341" width="143" height="62" rx="5" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="766.5" y="366" class="label" text-anchor="middle" style="fill:#145b9c;">RX 封装</text>
+  <text x="766.5" y="389" class="small" text-anchor="middle" style="fill:#145b9c;">CDR</text>
+  <path d="M343 354H444L496 371H592L625 354H695" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M343 369H444L496 386H592L625 369H695" stroke="#6b3d9b" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="423" y="348" class="tiny" text-anchor="start" style="fill:#0b795c;">P</text>
+  <text x="423" y="386" class="tiny" text-anchor="start" style="fill:#6b3d9b;">N</text>
+  <text x="48" y="394" class="small" text-anchor="start" style="">板上走线</text>
+  <path d="M197 425L841 425" stroke="#627d98" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+  <text x="519" y="422" class="tiny" text-anchor="middle" style="fill:#627d98;">参考 / 回流平面（示意）</text>
+  <text x="50" y="483" class="heading" text-anchor="start" style="">铜线缆 · 板端连接器 + 铜介质</text>
+  <rect x="200" y="527" width="143" height="69" rx="5" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="271.5" y="556" class="label" text-anchor="middle" style="fill:#145b9c;">板端 A</text>
+  <rect x="695" y="527" width="143" height="69" rx="5" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="766.5" y="556" class="label" text-anchor="middle" style="fill:#145b9c;">板端 B</text>
+  <rect x="355" y="519" width="32" height="86" rx="4" fill="#fbf0e0" stroke="#a9bed0"/>
+  <rect x="657" y="519" width="32" height="86" rx="4" fill="#fbf0e0" stroke="#a9bed0"/>
+  <text x="370" y="514" class="tiny" text-anchor="middle" style="fill:#a05b10;">连接器</text>
+  <text x="673" y="514" class="tiny" text-anchor="middle" style="fill:#a05b10;">连接器</text>
+  <rect x="387" y="529" width="270" height="64" rx="19" fill="#e7eef4" stroke="#627d98"/>
+  <path d="M343 548L695 548" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M343 572L695 572" stroke="#6b3d9b" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="519" y="544" class="tiny" text-anchor="middle" style="fill:#0b795c;">铜导体（差分例）</text>
+  <text x="519" y="588" class="tiny" text-anchor="middle" style="fill:#627d98;">线缆参考 / 回流结构（示意）</text>
+  <text x="48" y="575" class="small" text-anchor="start" style="">电缆组件</text>
+  <text x="460" y="638" class="small" text-anchor="middle" style="">真实接口的导体、参考结构和媒介形式须查具体设计；图不按比例，不互斥</text>
+  </svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="575" viewBox="0 0 920 575" role="img" aria-labelledby="title desc">
+  <title id="title">信道损耗预算：先在同一频点做可复算的筛选</title>
+  <desc id="desc">独立10GBd NRZ教学案例，在5GHz频点，假设同一模式允许正向插入损耗不超过10dB。采用各段匹配良好、级联近似可将dB损耗相加的简化模型，路径A TX封装0.8dB、PCB走线4dB、连接器1.4dB、RX封装0.8dB，总7dB，余量3dB。路径B追加5dB铜线缆和1dB连接器，总13dB，余量−3dB。仅单频快速筛选，不评估完整S参数、反射、串扰、噪声、时域眼图、IBIS-AMI或协议合规。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="555" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">信道损耗预算：先在同一频点做可复算的筛选</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立 10 GBd NRZ；5 GHz；假设同一模式的正损耗上限 = 10 dB</text>
+  <rect x="48" y="96" width="18" height="18" rx="3" fill="#145b9c" stroke="none"/>
+  <text x="75" y="111" class="small" text-anchor="start" style="fill:#145b9c;">TX 封装 0.8 dB</text>
+  <rect x="333" y="96" width="18" height="18" rx="3" fill="#0b795c" stroke="none"/>
+  <text x="360" y="111" class="small" text-anchor="start" style="fill:#0b795c;">PCB 4 dB</text>
+  <rect x="618" y="96" width="18" height="18" rx="3" fill="#a05b10" stroke="none"/>
+  <text x="645" y="111" class="small" text-anchor="start" style="fill:#a05b10;">连接器 1.4 dB</text>
+  <rect x="48" y="134" width="18" height="18" rx="3" fill="#6b3d9b" stroke="none"/>
+  <text x="75" y="149" class="small" text-anchor="start" style="fill:#6b3d9b;">RX 封装 0.8 dB</text>
+  <rect x="333" y="134" width="18" height="18" rx="3" fill="#608cad" stroke="none"/>
+  <text x="360" y="149" class="small" text-anchor="start" style="fill:#608cad;">追加线缆 5 dB</text>
+  <rect x="618" y="134" width="18" height="18" rx="3" fill="#ca8553" stroke="none"/>
+  <text x="645" y="149" class="small" text-anchor="start" style="fill:#ca8553;">追加连接器 1 dB</text>
+  <path d="M209.0 184L209.0 430" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="209.0" y="447" class="small" text-anchor="middle" style="">0</text>
+  <path d="M300.6 184L300.6 430" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="300.6" y="447" class="small" text-anchor="middle" style="">2</text>
+  <path d="M392.2 184L392.2 430" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="392.2" y="447" class="small" text-anchor="middle" style="">4</text>
+  <path d="M483.79999999999995 184L483.79999999999995 430" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="483.79999999999995" y="447" class="small" text-anchor="middle" style="">6</text>
+  <path d="M575.4 184L575.4 430" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="575.4" y="447" class="small" text-anchor="middle" style="">8</text>
+  <path d="M667.0 184L667.0 430" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="667.0" y="447" class="small" text-anchor="middle" style="">10</text>
+  <path d="M758.5999999999999 184L758.5999999999999 430" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="758.5999999999999" y="447" class="small" text-anchor="middle" style="">12</text>
+  <path d="M850.1999999999999 184L850.1999999999999 430" stroke="#dce5ee" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="850.1999999999999" y="447" class="small" text-anchor="middle" style="">14 dB</text>
+  <path d="M667.0 176L667.0 430" stroke="#b2373e" stroke-width="2.8" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="667.0" y="173" class="small" text-anchor="middle" style="fill:#b2373e;">上限 10 dB</text>
+  <text x="42" y="244" class="label" text-anchor="start" style="">路径 A</text>
+  <text x="42" y="268" class="small" text-anchor="start" style="">损耗 7 dB</text>
+  <rect x="209.0" y="215" width="36.64" height="52" rx="0" fill="#145b9c" stroke="#f8fafc"/>
+  <rect x="245.64" y="215" width="183.2" height="52" rx="0" fill="#0b795c" stroke="#f8fafc"/>
+  <text x="337.24" y="247" class="small" text-anchor="middle" style="fill:#ffffff;">4</text>
+  <rect x="428.84" y="215" width="64.11999999999999" height="52" rx="0" fill="#a05b10" stroke="#f8fafc"/>
+  <text x="460.9" y="247" class="small" text-anchor="middle" style="fill:#ffffff;">1.4</text>
+  <rect x="492.9599999999999" y="215" width="36.64" height="52" rx="0" fill="#6b3d9b" stroke="#f8fafc"/>
+  <path d="M529.5999999999999 286L667.0 286" stroke="#0b795c" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M529.5999999999999 280L529.5999999999999 292" stroke="#0b795c" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M667.0 280L667.0 292" stroke="#0b795c" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <text x="598.3" y="307" class="small" text-anchor="middle" style="fill:#0b795c;">余 +3 dB</text>
+  <text x="529.5999999999999" y="207" class="label" text-anchor="middle" style="fill:#0b795c;">7 dB</text>
+  <text x="42" y="349" class="label" text-anchor="start" style="">路径 B</text>
+  <text x="42" y="373" class="small" text-anchor="start" style="">损耗 13 dB</text>
+  <rect x="209.0" y="320" width="36.64" height="52" rx="0" fill="#145b9c" stroke="#f8fafc"/>
+  <rect x="245.64" y="320" width="183.2" height="52" rx="0" fill="#0b795c" stroke="#f8fafc"/>
+  <text x="337.24" y="352" class="small" text-anchor="middle" style="fill:#ffffff;">4</text>
+  <rect x="428.84" y="320" width="64.11999999999999" height="52" rx="0" fill="#a05b10" stroke="#f8fafc"/>
+  <text x="460.9" y="352" class="small" text-anchor="middle" style="fill:#ffffff;">1.4</text>
+  <rect x="492.9599999999999" y="320" width="229.0" height="52" rx="0" fill="#608cad" stroke="#f8fafc"/>
+  <text x="607.4599999999999" y="352" class="small" text-anchor="middle" style="fill:#ffffff;">5</text>
+  <rect x="721.9599999999999" y="320" width="45.8" height="52" rx="0" fill="#ca8553" stroke="#f8fafc"/>
+  <rect x="767.7599999999999" y="320" width="36.64" height="52" rx="0" fill="#6b3d9b" stroke="#f8fafc"/>
+  <path d="M667.0 391L804.4 391" stroke="#b2373e" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M667.0 385L667.0 397" stroke="#b2373e" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M804.4 385L804.4 397" stroke="#b2373e" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <text x="735.7" y="412" class="small" text-anchor="middle" style="fill:#b2373e;">余 −3 dB</text>
+  <text x="804.4" y="312" class="label" text-anchor="middle" style="fill:#b2373e;">13 dB</text>
+  <path d="M33 468L886 468" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="460" y="494" class="detail" text-anchor="middle" style="">各段匹配良好时近似相加：路径 A = 7 dB；追加 5 + 1 dB 后 = 13 dB</text>
+  <text x="460" y="526" class="small" text-anchor="middle" style="">上限减实际估算损耗得到余量；实际反射及多段相互作用会偏离简单求和</text>
+  <text x="460" y="553" class="small" text-anchor="middle" style="">这只是单频初筛，不能替代完整信道预算、IBIS-AMI 评估或规范合规测试</text>
+  </svg>

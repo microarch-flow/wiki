@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="649" viewBox="0 0 920 649" role="img" aria-labelledby="title desc">
+  <title id="title">Redriver 处理模拟波形，Retimer 恢复判决后重新发送</title>
+  <desc id="desc">独立13dB被动端到端通道@5GHz示例，同一模式假设允许损耗10dB。Redriver提供假定6dB模拟增益，则简单同频匹配模型中净损耗13−6=7dB，但不保证接收性能；作为模拟转发，不重新恢复数据判决与发送时钟。Retimer包含RX恢复时钟和判决、重新发送TX，按额外连接后两个独立段损耗7dB和6dB，各自与10dB门槛比较；不能把两个段的余量简单合并为端到端物理指标。Retimer若已判错且不含纠错，就会重新发出错判数据。功能示意，不规定所有产品的内部架构或支持模式。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="629" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">Redriver 处理模拟波形，Retimer 恢复判决后重新发送</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立示例：同一 10 GBd NRZ 模式；5 GHz；教学损耗上限 10 dB</text>
+  <text x="40" y="114" class="heading" text-anchor="start" style="">方案 A：模拟 Redriver，改变波形幅度 / 频响</text>
+  <rect x="32" y="131" width="855" height="194" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <rect x="50" y="164" width="132" height="82" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="116.0" y="192" class="label" text-anchor="middle" style="fill:#0b795c;">TX</text>
+  <text x="116.0" y="216" class="small" text-anchor="middle" style="fill:#0b795c;">发出符号</text>
+  <rect x="365" y="164" width="170" height="82" rx="10" fill="#fbf0e0" stroke="#cbd5e1"/>
+  <text x="450.0" y="192" class="label" text-anchor="middle" style="fill:#a05b10;">Redriver</text>
+  <text x="450.0" y="216" class="small" text-anchor="middle" style="fill:#a05b10;">模拟增益 +6 dB</text>
+  <rect x="737" y="164" width="132" height="82" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="803.0" y="192" class="label" text-anchor="middle" style="fill:#145b9c;">RX</text>
+  <text x="803.0" y="216" class="small" text-anchor="middle" style="fill:#145b9c;">直接判决</text>
+  <path d="M182 205L365 205" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M535 205L737 205" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="273" y="192" class="tiny" text-anchor="middle" style="">被动通道之一</text>
+  <text x="635" y="192" class="tiny" text-anchor="middle" style="">被动通道之二</text>
+  <path d="M184 263L736 263" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M184 257L184 269" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M736 257L736 269" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <text x="460" y="283" class="small" text-anchor="middle" style="">两段被动损耗合计 13 dB；理想同频净损耗 13 − 6 = 7 dB</text>
+  <text x="460" y="307" class="small" text-anchor="middle" style="fill:#a05b10;">不能确保眼图 / BER；没有重新恢复判决与发送时钟</text>
+  <text x="40" y="366" class="heading" text-anchor="start" style="">方案 B：Retimer，接收判决后重新产生发送信号</text>
+  <rect x="32" y="383" width="855" height="206" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <rect x="50" y="429" width="132" height="78" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="116.0" y="457" class="label" text-anchor="middle" style="fill:#0b795c;">TX</text>
+  <text x="116.0" y="481" class="small" text-anchor="middle" style="fill:#0b795c;">发出符号</text>
+  <rect x="348" y="407" width="204" height="117" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="450" y="434" class="heading" text-anchor="middle" style="fill:#145b9c;">Retimer</text>
+  <rect x="360" y="450" width="84" height="47" rx="5" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="402" y="471" class="tiny" text-anchor="middle" style="fill:#0b795c;">RX 恢复</text>
+  <text x="402" y="488" class="tiny" text-anchor="middle" style="fill:#0b795c;">判决 / CDR</text>
+  <rect x="457" y="450" width="84" height="47" rx="5" fill="#f0eaf7" stroke="#a9bed0"/>
+  <text x="499" y="471" class="small" text-anchor="middle" style="fill:#6b3d9b;">新 TX</text>
+  <text x="499" y="488" class="tiny" text-anchor="middle" style="fill:#6b3d9b;">再发送</text>
+  <path d="M444 474L457 474" stroke="#627d98" stroke-width="1.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="737" y="429" width="132" height="78" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="803.0" y="457" class="label" text-anchor="middle" style="fill:#145b9c;">RX</text>
+  <text x="803.0" y="481" class="small" text-anchor="middle" style="fill:#145b9c;">恢复新波形</text>
+  <path d="M182 468L348 468" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M552 468L737 468" stroke="#6b3d9b" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="264" y="451" class="label" text-anchor="middle" style="fill:#0b795c;">段 1：7 dB</text>
+  <text x="264" y="488" class="small" text-anchor="middle" style="fill:#0b795c;">余量 3 dB</text>
+  <text x="644" y="451" class="label" text-anchor="middle" style="fill:#6b3d9b;">段 2：6 dB</text>
+  <text x="644" y="488" class="small" text-anchor="middle" style="fill:#6b3d9b;">余量 4 dB</text>
+  <text x="460" y="549" class="small" text-anchor="middle" style="">分别满足假设的单频上限；每段含各自额外连接，参数须独立核对</text>
+  <text x="460" y="571" class="small" text-anchor="middle" style="fill:#b2373e;">若没有纠错，前段判错的数据仍会被后段重新发送</text>
+  <text x="460" y="624" class="small" text-anchor="middle" style="">功能示意；不是具体器件规格、完整信道分析或实际兼容性保证</text>
+  </svg>

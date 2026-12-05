@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc">
+  <title id="title">比较每比特能量时，功耗和比特数必须采用同一边界</title>
+  <desc id="desc">两个教学方案具有相同单向原始线路容量10Gb/s，假设两者连续使用8b/10b线路编码且无其他开销，编码前数据率8Gb/s。定义两端相关模块总功耗的相同边界：A 2条5Gb/s lane，每lane 20mW，加共享10mW，共50mW；B 1条10Gb/s lane，45mW，加共享10mW，共55mW。因此A每线路bit能量5pJ，每编码前数据bit 6.25pJ；B每线路bit 5.5pJ，每编码前数据bit 6.875pJ。教学功耗数字并非产品测量，不外推所有系统；若额外协议开销、空闲或利用率不同，能耗口径需调整。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="546" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">比较每比特能量时，功耗和比特数必须采用同一边界</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">假设两方案的原始单向均为 10 Gb/s；8b/10b 连续传输，编码前数据率 8 Gb/s</text>
+  <text x="41" y="114" class="heading" text-anchor="start" style="">相同功耗统计边界：两端的相关收发模块与共享电路</text>
+  <text x="40" y="169" class="label" text-anchor="start" style="">A · 2 × 5 Gb/s</text>
+  <text x="40" y="195" class="small" text-anchor="start" style="">lane：20 + 20 mW</text>
+  <rect x="302.0" y="146" width="177.60000000000002" height="51" rx="3" fill="#0b795c" stroke="#f8fafc"/>
+  <text x="390.8" y="178" class="small" text-anchor="middle" style="fill:#ffffff;">20 mW</text>
+  <rect x="479.6" y="146" width="177.60000000000002" height="51" rx="3" fill="#145b9c" stroke="#f8fafc"/>
+  <text x="568.4000000000001" y="178" class="small" text-anchor="middle" style="fill:#ffffff;">20 mW</text>
+  <rect x="657.2" y="146" width="88.80000000000001" height="51" rx="3" fill="#a05b10" stroke="#f8fafc"/>
+  <text x="701.6" y="178" class="small" text-anchor="middle" style="fill:#ffffff;">10 mW</text>
+  <text x="751.0" y="178" class="label" text-anchor="start" style="fill:#145b9c;">50 mW</text>
+  <text x="40" y="280" class="label" text-anchor="start" style="">B · 1 × 10 Gb/s</text>
+  <text x="40" y="306" class="small" text-anchor="start" style="">lane：45 mW</text>
+  <rect x="302.0" y="257" width="399.6" height="51" rx="3" fill="#6b3d9b" stroke="#f8fafc"/>
+  <text x="501.8" y="289" class="small" text-anchor="middle" style="fill:#ffffff;">45 mW</text>
+  <rect x="701.6" y="257" width="88.80000000000001" height="51" rx="3" fill="#a05b10" stroke="#f8fafc"/>
+  <text x="746.0" y="289" class="small" text-anchor="middle" style="fill:#ffffff;">10 mW</text>
+  <text x="795.4000000000001" y="289" class="label" text-anchor="start" style="fill:#145b9c;">55 mW</text>
+  <text x="460" y="358" class="small" text-anchor="middle" style="">橙色：共享 10 mW；其他颜色表示各 lane 的功耗（教学假设）</text>
+  <path d="M33 376L886 376" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="131" y="405" class="label" text-anchor="middle" style="">方案</text>
+  <text x="371" y="405" class="label" text-anchor="middle" style="">总功耗 P</text>
+  <text x="625" y="405" class="label" text-anchor="middle" style="">P / 10 Gb/s</text>
+  <text x="814" y="405" class="label" text-anchor="middle" style="">P / 8 Gb/s</text>
+  <rect x="33" y="420" width="854" height="45" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="131" y="449" class="small" text-anchor="middle" style="fill:#0b795c;">A</text>
+  <text x="371" y="449" class="small" text-anchor="middle" style="fill:#0b795c;">50 mW</text>
+  <text x="625" y="449" class="small" text-anchor="middle" style="fill:#0b795c;">5 pJ/线路 bit</text>
+  <text x="814" y="449" class="small" text-anchor="middle" style="fill:#0b795c;">6.25 pJ/数据 bit</text>
+  <rect x="33" y="473" width="854" height="45" rx="10" fill="#f0eaf7" stroke="#cbd5e1"/>
+  <text x="131" y="502" class="small" text-anchor="middle" style="fill:#6b3d9b;">B</text>
+  <text x="371" y="502" class="small" text-anchor="middle" style="fill:#6b3d9b;">55 mW</text>
+  <text x="625" y="502" class="small" text-anchor="middle" style="fill:#6b3d9b;">5.5 pJ/线路 bit</text>
+  <text x="814" y="502" class="small" text-anchor="middle" style="fill:#6b3d9b;">6.875 pJ/数据 bit</text>
+  <text x="460" y="544" class="small" text-anchor="middle" style="">教学数值不是实际产品数据；空闲、利用率或其他协议开销变化时，需重新计算</text>
+  </svg>

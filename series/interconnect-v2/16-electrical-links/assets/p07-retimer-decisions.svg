@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" role="img" aria-labelledby="title desc">
+  <title id="title">Retimer 可以重新形成波形，但不一定恢复原始正确比特</title>
+  <desc id="desc">沿用P02的k=2采样，1归一化单位对应200mV，无干扰时采样+0.5即+100mV，零门限正确判1，理想Retimer重新发送+200mV目标差分电平。若该采样额外叠加−0.6即−120mV，采样−0.1即−20mV，越过零门限误判0，则在无纠错假设下理想Retimer重新发送−200mV。输出电平是重新形成的目标电压，不是把原始波形放大；不意味着真实输出没有抖动。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="480" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">Retimer 可以重新形成波形，但不一定恢复原始正确比特</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">沿用 k = 2；1 归一化单位对应 200 mV；独立零门限判决、无纠错</text>
+  <rect x="32" y="98" width="855" height="151" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="48" y="128" class="heading" text-anchor="start" style="fill:#0b795c;">无新扰动</text>
+  <text x="48" y="155" class="small" text-anchor="start" style="">已有样本 +100 mV</text>
+  <text x="48" y="179" class="small" text-anchor="start" style="">额外 0 mV</text>
+  <text x="48" y="208" class="label" text-anchor="start" style="fill:#0b795c;">最终 +100 mV</text>
+  <rect x="324" y="141" width="173" height="79" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="410.5" y="169" class="label" text-anchor="middle" style="fill:#0b795c;">Retimer RX</text>
+  <text x="410.5" y="193" class="small" text-anchor="middle" style="fill:#0b795c;">判为 1（正确）</text>
+  <rect x="613" y="141" width="258" height="79" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="742.0" y="169" class="label" text-anchor="middle" style="fill:#0b795c;">新 TX</text>
+  <text x="742.0" y="193" class="small" text-anchor="middle" style="fill:#0b795c;">目标差分电平 +200 mV</text>
+  <path d="M264 180L324 180" stroke="#0b795c" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M497 180L613 180" stroke="#0b795c" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="555" y="167" class="tiny" text-anchor="middle" style="fill:#0b795c;">数字判决</text>
+  <rect x="32" y="265" width="855" height="151" rx="10" fill="#fcecee" stroke="#cbd5e1"/>
+  <text x="48" y="295" class="heading" text-anchor="start" style="fill:#b2373e;">加额外扰动</text>
+  <text x="48" y="322" class="small" text-anchor="start" style="">已有样本 +100 mV</text>
+  <text x="48" y="346" class="small" text-anchor="start" style="">额外 −120 mV</text>
+  <text x="48" y="375" class="label" text-anchor="start" style="fill:#b2373e;">最终 −20 mV</text>
+  <rect x="324" y="308" width="173" height="79" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="410.5" y="336" class="label" text-anchor="middle" style="fill:#b2373e;">Retimer RX</text>
+  <text x="410.5" y="360" class="small" text-anchor="middle" style="fill:#b2373e;">判为 0（错误）</text>
+  <rect x="613" y="308" width="258" height="79" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="742.0" y="336" class="label" text-anchor="middle" style="fill:#b2373e;">新 TX</text>
+  <text x="742.0" y="360" class="small" text-anchor="middle" style="fill:#b2373e;">目标差分电平 −200 mV</text>
+  <path d="M264 347L324 347" stroke="#b2373e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M497 347L613 347" stroke="#b2373e" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="555" y="334" class="tiny" text-anchor="middle" style="fill:#b2373e;">数字判决</text>
+  <text x="460" y="455" class="detail" text-anchor="middle" style="">重新发出的信号由接收判决决定；无纠错时，较好的新波形也可能承载错误数据</text>
+  <text x="460" y="483" class="small" text-anchor="middle" style="">理想重发电平为教学目标值，不是原波形的放大，也不保证实际输出无抖动</text>
+  </svg>
