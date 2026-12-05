@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="768" viewBox="0 0 1040 768" role="img" aria-labelledby="title desc">
+  <title id="title">Memory 地址经过桥窗口和 Endpoint BAR 逐级匹配</title>
+  <desc id="desc">Root Port 和 Switch Upstream Port 的非预取 Memory 窗口均为 0x8000_0000 至 0x801F_FFFF。DSP A 的窗口为 0x8000_0000 至 0x800F_FFFF，DSP B 为 0x8010_0000 至 0x801F_FFFF。Endpoint A 的 BAR0 为 0x8000_0000 至 0x8000_FFFF，B 为 0x8010_0000 至 0x8010_FFFF。Memory Read 目的地址 0x8000_0100 选择分支 A，B 分支不匹配。桥的较大窗口中不一定都有设备资源。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}
+      .blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}.request{fill:none;stroke:#145b9c;stroke-width:3.5;marker-end:url(#req)}
+    </style>
+    <marker id="req" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="748" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">用 Memory 地址逐级选择下游分支</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">假定桥与 Endpoint 相应 Memory 译码已使能；以下范围均含首尾</text>
+  <rect x="200" y="95" width="640" height="54" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="520" y="128" text-anchor="middle" class="num blue">Memory Read · 0x8000_0100</text>
+  <path d="M520 149V174" class="request"/>
+  <rect x="200" y="176" width="640" height="73" rx="10" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="520" y="201" text-anchor="middle" class="label">Root Port · 00:01.0</text>
+  <text x="520" y="229" text-anchor="middle" class="num blue">0x8000_0000 – 0x801F_FFFF · 2 MiB</text>
+  <path d="M520 249V284" class="request"/>
+  <text x="533" y="272" class="small blue">命中 · 外部 Link</text>
+  <!-- PCIe switch -->
+  <rect x="34" y="285" width="972" height="243" rx="12" fill="#edf2f7" stroke="#627d98" stroke-width="1.5"/>
+  <text x="48" y="309" class="small muted">Switch</text>
+  <rect x="200" y="301" width="640" height="69" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="520" y="326" text-anchor="middle" class="label">USP · 01:00.0</text>
+  <text x="520" y="353" text-anchor="middle" class="num blue">0x8000_0000 – 0x801F_FFFF · 2 MiB</text>
+  <path d="M520 370V390H274V409" class="request"/>
+  <path d="M520 370V390H766V408" fill="none" stroke="#a9bed0" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="534" y="384" class="small muted">内部转发</text>
+  <rect x="53" y="410" width="442" height="101" rx="10" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="274" y="436" text-anchor="middle" class="label blue">DSP A · 02:01.0</text>
+  <text x="274" y="463" text-anchor="middle" class="num">0x8000_0000 – 0x800F_FFFF</text>
+  <text x="274" y="488" text-anchor="middle" class="small blue">1 MiB · 命中目标地址</text>
+  <rect x="545" y="410" width="442" height="101" rx="10" fill="#f5f8fb" stroke="#cbd5e1"/>
+  <text x="766" y="436" text-anchor="middle" class="label muted">DSP B · 02:02.0</text>
+  <text x="766" y="463" text-anchor="middle" class="num muted">0x8010_0000 – 0x801F_FFFF</text>
+  <text x="766" y="488" text-anchor="middle" class="small muted">1 MiB · 不匹配</text>
+  <!-- physical links -->
+  <path d="M274 528V567" class="request"/>
+  <text x="287" y="551" class="small blue">外部 Link</text>
+  <path d="M766 528V567" fill="none" stroke="#a9bed0" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <!-- BAR0 windows -->
+  <rect x="53" y="568" width="442" height="119" rx="11" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="274" y="594" text-anchor="middle" class="label">EP A · 03:00.0 · BAR0</text>
+  <text x="274" y="621" text-anchor="middle" class="num green">0x8000_0000 – 0x8000_FFFF</text>
+  <text x="274" y="647" text-anchor="middle" class="small green">64 KiB · 命中，窗口内偏移 0x100</text>
+  <rect x="545" y="568" width="442" height="119" rx="11" fill="#f5f8fb" stroke="#cbd5e1"/>
+  <text x="766" y="594" text-anchor="middle" class="label muted">EP B · 04:00.0 · BAR0</text>
+  <text x="766" y="621" text-anchor="middle" class="num muted">0x8010_0000 – 0x8010_FFFF</text>
+  <text x="766" y="647" text-anchor="middle" class="small muted">64 KiB · 本次事务未到达</text>
+  <text x="520" y="724" text-anchor="middle" class="small muted">桥窗口仅决定转发范围，窗口中并非所有地址都由 Endpoint BAR 覆盖。</text>
+</svg>

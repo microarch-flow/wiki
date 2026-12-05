@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="890" viewBox="0 0 1040 890" role="img" aria-labelledby="title desc">
+  <title id="title">CPU 读取加速卡 A 版本寄存器的地址转换与请求响应路径</title>
+  <desc id="desc">CPU 使用已经正确映射的虚拟地址 V_A + 0x100，经主机地址转换得到物理地址 0x4_8000_0100。示例平台的 RC outbound 映射将主机资源基址 0x4_8000_0000 转到 PCIe 总线基址 0x8000_0000。RC 形成 Memory Read TLP，目标地址 0x8000_0100，Switch 依桥窗口选择 A，下游 Endpoint A BAR0 命中，得到偏移 0x100，示例内部地址译为 0x4000_0100，内部版本寄存器返回值 0x0001_0002；成功响应沿 PCIe 路径返回。本图不描述具体完成字段及时序。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:21px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}
+      .request{fill:none;stroke:#145b9c;stroke-width:3.5;marker-end:url(#req)}.response{fill:none;stroke:#0b795c;stroke-width:3.5;marker-end:url(#resp)}
+    </style>
+    <marker id="req" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="resp" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="870" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">从 CPU 虚拟地址到设备内部寄存器</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">一次对加速卡 A 版本寄存器的成功 4 B 读取</text>
+  <!-- CPU / host -->
+  <rect x="32" y="95" width="976" height="182" rx="12" fill="#edf2f7" stroke="#627d98" stroke-width="1.5"/>
+  <text x="50" y="122" class="heading">主机地址空间</text>
+  <rect x="53" y="139" width="276" height="105" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="191" y="164" text-anchor="middle" class="label">CPU 虚拟地址</text>
+  <text x="191" y="197" text-anchor="middle" class="num blue">V_A + 0x100</text>
+  <text x="191" y="224" text-anchor="middle" class="small">已建立的 I/O 映射</text>
+  <path d="M329 190H378" class="request"/>
+  <rect x="380" y="139" width="280" height="105" rx="9" fill="#f5f8fb" stroke="#a9bed0"/>
+  <text x="520" y="164" text-anchor="middle" class="label">主机物理地址</text>
+  <text x="520" y="197" text-anchor="middle" class="num">0x4_8000_0100</text>
+  <text x="520" y="224" text-anchor="middle" class="small">地址翻译后的访问</text>
+  <path d="M660 190H709" class="request"/>
+  <rect x="711" y="139" width="276" height="105" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="849" y="164" text-anchor="middle" class="label blue">RC / Root Port</text>
+  <text x="849" y="197" text-anchor="middle" class="num blue">0x8000_0100</text>
+  <text x="849" y="224" text-anchor="middle" class="small">Outbound 转换后形成 TLP</text>
+  <text x="520" y="266" text-anchor="middle" class="small muted">本例假定 Outbound 窗口将 Host PA 基址 0x4_8000_0000 映射为 PCIe 基址 0x8000_0000。</text>
+  <path d="M818 277V328H500V355" class="request"/>
+  <path d="M555 355V341H880V279" class="response"/>
+  <text x="405" y="320" text-anchor="end" class="small blue">Memory Read TLP</text>
+  <text x="416" y="342" text-anchor="end" class="num blue">0x8000_0100</text>
+  <text x="897" y="318" class="small green">成功响应</text>
+  <text x="533" y="316" class="small muted">外部 Link</text>
+  <!-- switch -->
+  <rect x="205" y="356" width="630" height="98" rx="11" fill="#edf2f7" stroke="#627d98" stroke-width="1.5"/>
+  <text x="520" y="386" text-anchor="middle" class="heading">PCIe Switch</text>
+  <text x="520" y="415" text-anchor="middle" class="label">USP → DSP A，经 Memory 窗口选择</text>
+  <text x="520" y="440" text-anchor="middle" class="small muted">去程地址仍为 0x8000_0100</text>
+  <path d="M500 454V518" class="request"/>
+  <path d="M555 518V456" class="response"/>
+  <text x="487" y="484" text-anchor="end" class="small blue">Memory Read</text>
+  <text x="568" y="484" class="small green">带数据的 Completion</text>
+  <text x="487" y="508" text-anchor="end" class="small muted">外部 Link</text>
+  <!-- Endpoint -->
+  <rect x="32" y="519" width="976" height="268" rx="12" fill="#edf2f7" stroke="#627d98" stroke-width="1.5"/>
+  <text x="50" y="547" class="heading">Endpoint A · 03:00.0</text>
+  <rect x="205" y="561" width="630" height="76" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="520" y="587" text-anchor="middle" class="label blue">BAR0 译码</text>
+  <text x="520" y="615" text-anchor="middle" class="num">0x8000_0100 − 0x8000_0000 = 0x100</text>
+  <path d="M500 637V660" class="request"/>
+  <path d="M555 660V639" class="response"/>
+  <rect x="205" y="662" width="630" height="104" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="520" y="688" text-anchor="middle" class="label">示例设备内部地址转换</text>
+  <text x="520" y="716" text-anchor="middle" class="num">0x4000_0000 + 0x100 = 0x4000_0100</text>
+  <text x="520" y="746" text-anchor="middle" class="num green">版本寄存器返回 0x0001_0002</text>
+  <!-- legend -->
+  <path d="M42 818H85" class="request"/><text x="96" y="824" class="small blue">请求去程</text>
+  <path d="M252 818H209" class="response"/><text x="264" y="824" class="small green">数据回程</text>
+  <text x="998" y="824" text-anchor="end" class="small muted">只表示地址语义与路径，不代表时序或内部实现。</text>
+  <text x="520" y="854" text-anchor="middle" class="small muted">设备内部地址和版本值属于教学假设，PCIe 规范并不限定 Endpoint 的内部总线布局。</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="617" viewBox="0 0 1040 617" role="img" aria-labelledby="title desc">
+  <title id="title">配置读取与 Memory Read 选择不同的地址空间</title>
+  <desc id="desc">同一 Endpoint A（BDF 0000:03:00.0）包含配置空间和设备内部 MMIO 资源。Configuration Read 指定 BDF 和配置偏移 0x10，读取 BAR0 中记录的基址属性。Memory Read 指定 PCIe 总线地址 0x8000_0100，不使用 BDF 寻找去程目标，经桥窗口和 BAR0 译码定位到窗口内偏移 0x100 的设备版本寄存器。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}
+    </style>
+    <marker id="req" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="ref" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="597" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="46" text-anchor="middle" class="title">同一 Function，两种访问入口</text>
+  <text x="520" y="75" text-anchor="middle" class="small muted">配置空间中记录窗口位置；实际设备资源位于 BAR 窗口内</text>
+  <!-- Two transactions -->
+  <rect x="34" y="96" width="477" height="108" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="272" y="126" text-anchor="middle" class="heading blue">Configuration Read</text>
+  <text x="272" y="157" text-anchor="middle" class="num blue">0000:03:00.0 + 0x10</text>
+  <text x="272" y="183" text-anchor="middle" class="small">按 BDF 与配置偏移定位</text>
+  <rect x="529" y="96" width="477" height="108" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="767" y="126" text-anchor="middle" class="heading blue">Memory Read</text>
+  <text x="767" y="157" text-anchor="middle" class="num blue">PCIe 地址 0x8000_0100</text>
+  <text x="767" y="183" text-anchor="middle" class="small">按 Memory 地址与桥窗口选择下游</text>
+  <path d="M272 204V246" fill="none" stroke="#145b9c" stroke-width="3.5" marker-end="url(#req)"/>
+  <path d="M767 204V246" fill="none" stroke="#145b9c" stroke-width="3.5" marker-end="url(#req)"/>
+  <text x="284" y="227" class="small blue">配置路径</text>
+  <text x="779" y="227" class="small blue">地址路由</text>
+  <!-- Endpoint -->
+  <rect x="34" y="247" width="972" height="302" rx="12" fill="#edf2f7" stroke="#627d98" stroke-width="1.5"/>
+  <text x="49" y="276" class="heading">Endpoint A · 03:00.0</text>
+  <rect x="52" y="290" width="459" height="234" rx="10" fill="#f5f8fb" stroke="#a9bed0"/>
+  <text x="65" y="319" class="heading">配置空间（Type 0 Header）</text>
+  <path d="M65 332H497" stroke="#cbd5e1"/>
+  <text x="68" y="359" class="small muted">偏移 0x00</text>
+  <text x="210" y="359" class="label muted">Vendor / Device ID 等</text>
+  <rect x="65" y="377" width="432" height="62" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="77" y="402" class="small">偏移 0x10</text>
+  <text x="218" y="402" class="label green">BAR0</text>
+  <text x="218" y="427" class="num green">0x8000_0000</text>
+  <text x="68" y="474" class="small">配置读得到 BAR 寄存器中的值</text>
+  <text x="68" y="498" class="small muted">并未读取窗口内的设备版本寄存器</text>
+  <rect x="529" y="290" width="459" height="234" rx="10" fill="#f5f8fb" stroke="#a9bed0"/>
+  <text x="542" y="319" class="heading">BAR0 对应设备资源（64 KiB）</text>
+  <text x="542" y="348" class="num">0x8000_0000 – 0x8000_FFFF</text>
+  <path d="M542 362H975" stroke="#cbd5e1"/>
+  <rect x="542" y="377" width="433" height="62" rx="7" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="554" y="402" class="small">窗口内偏移 0x100</text>
+  <text x="752" y="402" class="label green">版本寄存器</text>
+  <text x="752" y="427" class="num green">0x0001_0002</text>
+  <text x="542" y="474" class="small">BAR 译码将地址对应到资源中的位置</text>
+  <text x="542" y="498" class="small muted">并未读取 BAR0 配置寄存器</text>
+  <text x="520" y="580" text-anchor="middle" class="small muted">本例在地址资源已分配后观察两个成功的读；BAR 编码与逻辑布局如下文所示。</text>
+</svg>

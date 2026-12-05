@@ -292,8 +292,57 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "09-pcie", "主机与设备 I/O 互连（PCIe）",
             "i01-pcie-topology-and-enumeration", "主机怎样从一棵 PCIe 拓扑树找到设备？",
             ("pcie-physical-logical-topology.svg", "pcie-enumeration-bus-numbers.svg",
-             "pcie-config-read-path.svg"), (),
+             "pcie-config-read-path.svg"), ("i02-pcie-address-windows-bar",),
         )
+
+    def test_pcie_bar_address_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "09-pcie", "主机与设备 I/O 互连（PCIe）",
+            "i02-pcie-address-windows-bar", "CPU 访问一个 BAR 地址时，请求怎样找到设备？",
+            ("pcie-config-vs-memory-address.svg", "pcie-bar-size-and-base.svg",
+             "pcie-bridge-window-routing.svg", "pcie-mmio-read-address-path.svg"),
+            ("i01-pcie-topology-and-enumeration",),
+        )
+
+    def test_pcie_bar_address_example(self):
+        # Traditional 32-bit, fixed-size non-prefetchable BAR0.
+        mask = 0xFFFF0000 & 0xFFFFFFF0
+        size = ((~mask) & 0xFFFFFFFF) + 1
+        self.assertEqual(size, 64 * 1024)
+        bar = {"A": 0x80000000, "B": 0x80100000}
+        ranges = {name: (base, base + size - 1) for name, base in bar.items()}
+        for base in bar.values():
+            self.assertEqual(base % size, 0)
+        bridge = {"A": (0x800, 0x800), "B": (0x801, 0x801)}
+        windows = {name: (base << 20, (limit << 20) | 0xFFFFF)
+                   for name, (base, limit) in bridge.items()}
+        root_window = (0x80000000, 0x801FFFFF)
+        self.assertEqual(root_window[1] - root_window[0] + 1, 2 * 1024 * 1024)
+        self.assertEqual(windows["A"][1] + 1, windows["B"][0])
+        for name in ("A", "B"):
+            self.assertEqual(windows[name][1] - windows[name][0] + 1, 1024 * 1024)
+            self.assertTrue(windows[name][0] <= ranges[name][0] <= ranges[name][1] <= windows[name][1])
+            self.assertTrue(root_window[0] <= windows[name][0] <= windows[name][1] <= root_window[1])
+
+        def contains(window, address, length=4):
+            return window[0] <= address and address + length - 1 <= window[1]
+
+        # Main example: CPU host address -> PCIe bus address -> local address.
+        host_base, bus_base, local_base = 0x480000000, 0x80000000, 0x40000000
+        for offset, expected_bus, expected_local in (
+            (0x100, 0x80000100, 0x40000100),
+            (0x120, 0x80000120, 0x40000120),
+        ):
+            host = host_base + offset
+            bus = bus_base + (host - host_base)
+            self.assertEqual(bus, expected_bus)
+            self.assertTrue(contains(root_window, bus))
+            self.assertEqual([name for name, window in windows.items() if contains(window, bus)], ["A"])
+            self.assertTrue(contains(ranges["A"], bus))
+            self.assertEqual(local_base + bus - bar["A"], expected_local)
+        self.assertTrue(contains(windows["A"], 0x80010100))
+        self.assertFalse(contains(ranges["A"], 0x80010100))
+
 
     def test_pcie_enumeration_example(self):
         # Four logical bridges in a single segment, one shared parent and two
