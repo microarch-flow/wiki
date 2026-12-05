@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="843" viewBox="0 0 1040 843" role="img" aria-labelledby="title desc">
+<title id="title">同一个响应的第二个 Flit 出错，怎样恢复？</title><desc id="desc">B向A返回R1的Tag8完整32B响应。教学链路头H序号0x20，数据D序号0x21，A期待0x20。A接纳H并发ACK(0x21)指下期期待号；D CRC错误发NAK(0x21)。B用原序号重放D，A接纳且期待0x22，发ACK(0x22)。完整响应移交保留的Tag8槽，再归还额定响应接收信用；原32B信用不重复消费。实际发送48B即理想占线3ns，对比无错32B/2ns。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="823" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">同一个响应的第二个 Flit 出错，怎样恢复？</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">前一篇的 R1 / Tag8 / 数据 43；教学链路序号与 ACK 表示下一个期待号，不是 UCIe 字段</text>
+<rect x="33" y="96" width="974" height="619" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="56" y="111" width="276" height="586" rx="10" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<rect x="708" y="111" width="276" height="586" rx="10" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="194" y="140" class="label green" text-anchor="middle">B 侧发送逻辑</text>
+<text x="846" y="140" class="label blue" text-anchor="middle">A 侧接收逻辑</text>
+<text x="520" y="139" class="small purple" text-anchor="middle">跨 Die · 时间向下</text>
+<path d="M520 150 V687" fill="none" stroke="#6b3d9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<rect x="70" y="154" width="248" height="55" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="194" y="177" class="small amber" text-anchor="middle">使用 1 份响应信用</text>
+<text x="194" y="197" class="tiny" text-anchor="middle">保留未确认发送副本</text>
+<rect x="722" y="154" width="248" height="55" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="846" y="177" class="small amber" text-anchor="middle">接收槽 32 B 已预留</text>
+<text x="846" y="197" class="signal" text-anchor="middle">期待序号 0x20</text>
+<path d="M333 235 H704" fill="none" stroke="#0b795c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="226" class="signal green" text-anchor="middle">H · 16 B · seq=0x20</text>
+<rect x="722" y="218" width="248" height="59" rx="6" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="846" y="241" class="small green" text-anchor="middle">H 校验通过、已接纳</text>
+<text x="846" y="264" class="signal" text-anchor="middle">期待 0x21</text>
+<path d="M704 292 H336" fill="none" stroke="#6b3d9b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple-arrow)"/>
+<text x="520" y="284" class="signal purple" text-anchor="middle">ACK(0x21)</text>
+<text x="194" y="299" class="small muted" text-anchor="middle">H 已获链路确认</text>
+<path d="M333 335 H704" fill="none" stroke="#0b795c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="324" class="signal green" text-anchor="middle">D · 16 B · seq=0x21</text>
+<rect x="722" y="318" width="248" height="59" rx="6" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="846" y="342" class="small amber" text-anchor="middle">D 的 CRC 检查失败</text>
+<text x="846" y="364" class="signal" text-anchor="middle">仍期待 0x21</text>
+<path d="M704 392 H336" fill="none" stroke="#a05b10" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<text x="520" y="384" class="signal amber" text-anchor="middle">NAK(0x21)</text>
+<rect x="70" y="366" width="248" height="53" rx="6" fill="#ffffff" stroke="#a05b10" stroke-width="1.2"/>
+<text x="194" y="389" class="small amber" text-anchor="middle">仍保留 D</text>
+<text x="194" y="408" class="tiny" text-anchor="middle">按原序号重新发送</text>
+<path d="M333 456 H704" fill="none" stroke="#0b795c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="446" class="signal green" text-anchor="middle">重放 D · seq=0x21 · 16 B</text>
+<rect x="722" y="437" width="248" height="65" rx="6" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="846" y="460" class="small green" text-anchor="middle">D 校验通过、已接纳</text>
+<text x="846" y="483" class="signal" text-anchor="middle">期待 0x22</text>
+<path d="M704 522 H336" fill="none" stroke="#6b3d9b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple-arrow)"/>
+<text x="520" y="514" class="signal purple" text-anchor="middle">ACK(0x22)</text>
+<text x="194" y="550" class="small green" text-anchor="middle">D 已获链路确认</text>
+<path d="M846 503 V552" fill="none" stroke="#0b795c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<rect x="722" y="556" width="248" height="63" rx="6" fill="#ffffff" stroke="#0b795c" stroke-width="1.2"/>
+<text x="846" y="580" class="small green" text-anchor="middle">完整 H + D → Tag8</text>
+<text x="846" y="603" class="small" text-anchor="middle">43 与响应状态暂存</text>
+<path d="M704 643 H336" fill="none" stroke="#a05b10" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<text x="520" y="633" class="small amber" text-anchor="middle">32 B 接收槽已移交，归还信用</text>
+<text x="846" y="670" class="small amber" text-anchor="middle">C 尚可能未完成 R 握手</text>
+<text x="194" y="670" class="small amber" text-anchor="middle">重放 D 不消费新响应信用</text>
+<rect x="33" y="728" width="974" height="88" rx="9" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="753" class="label" text-anchor="middle">无错误：32 B / 16 GB/s = 2 ns；本次：48 B / 16 GB/s = 3 ns</text>
+<text x="520" y="785" class="small muted" text-anchor="middle">仅计算同方向所有发送尝试的理想占线时间，不含错误反馈等待、传播、组装或 C 的接纳时间。</text>
+</svg>

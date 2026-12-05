@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="681" viewBox="0 0 1040 681" role="img" aria-labelledby="title desc">
+<title id="title">怎样知道是哪一层出了问题？</title><desc id="desc">从边带、主带PHY、适配层、网关事务、系统使用等观察不同证据。边带可交互不代表主带训练完成；PHY训练或回环测试不代表适配协商和远端业务完成；Adapter正确交付不代表M已读或C已收到；对应AXI握手也不直接证明C的内部写回或所有系统任务完成。DFx能力与计数可帮助定位，不同实现与所选模式可支持不同能力。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="661" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">怎样知道是哪一层出了问题？</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">从相应状态、计数器和实际接纳事件寻找证据，而不是只看一个 Link Up 指示</text>
+<rect x="33" y="96" width="974" height="525" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="128" class="label" text-anchor="start">观察层次</text>
+<text x="305" y="128" class="label" text-anchor="start">可以用什么证据检查？</text>
+<text x="650" y="128" class="label" text-anchor="start">仍不能推出什么？</text>
+<rect x="48" y="144" width="246" height="82" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="171" y="173" class="label purple" text-anchor="middle">边带</text>
+<text x="171" y="201" class="small muted" text-anchor="middle">Sideband</text>
+<rect x="306" y="144" width="332" height="82" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="472" y="174" class="small" text-anchor="middle">状态机 / 边带消息交换</text>
+<text x="472" y="199" class="small" text-anchor="middle">边带双方能交换初始化消息</text>
+<rect x="650" y="144" width="342" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="821" y="187" class="small amber" text-anchor="middle">主带已经可采样和传业务</text>
+<rect x="48" y="236" width="246" height="82" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="171" y="265" class="label purple" text-anchor="middle">PHY</text>
+<text x="171" y="293" class="small muted" text-anchor="middle">主带与 Lane</text>
+<rect x="306" y="236" width="332" height="82" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="472" y="266" class="small" text-anchor="middle">训练状态、可用宽度 / 速率</text>
+<text x="472" y="291" class="small" text-anchor="middle">适用的误码、回环等测试</text>
+<rect x="650" y="236" width="342" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="821" y="279" class="small amber" text-anchor="middle">Adapter 已完成协商；C 得到值</text>
+<rect x="48" y="328" width="246" height="82" rx="7" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="171" y="357" class="label amber" text-anchor="middle">Adapter</text>
+<text x="171" y="385" class="small muted" text-anchor="middle">链路服务</text>
+<rect x="306" y="328" width="332" height="82" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="472" y="358" class="small" text-anchor="middle">实际协商模式、交付状态</text>
+<text x="472" y="383" class="small" text-anchor="middle">适用的 CRC / Replay / 错误计数</text>
+<rect x="650" y="328" width="342" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="821" y="371" class="small amber" text-anchor="middle">M 已读出 42 或 43</text>
+<rect x="48" y="420" width="246" height="82" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="171" y="449" class="label blue" text-anchor="middle">网关 / 事务</text>
+<text x="171" y="477" class="small muted" text-anchor="middle">Protocol</text>
+<rect x="306" y="420" width="332" height="82" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="472" y="450" class="small" text-anchor="middle">Tag7 / Tag8 在途状态、映射表</text>
+<text x="472" y="475" class="small" text-anchor="middle">本地 AR / R 接纳事件</text>
+<rect x="650" y="420" width="342" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="821" y="463" class="small amber" text-anchor="middle">其他缓存、目标或任务均完成</text>
+<rect x="48" y="512" width="246" height="82" rx="7" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="171" y="541" class="label green" text-anchor="middle">系统</text>
+<text x="171" y="569" class="small muted" text-anchor="middle">业务结果可用</text>
+<rect x="306" y="512" width="332" height="82" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="472" y="542" class="small" text-anchor="middle">目标返回成功、C 接纳响应</text>
+<text x="472" y="567" class="small" text-anchor="middle">按实际微架构检查结果写回</text>
+<rect x="650" y="512" width="342" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="821" y="555" class="small amber" text-anchor="middle">不能由单个状态推断所有系统义务</text>
+<text x="520" y="643" class="small muted" text-anchor="middle">DFx 回环及错误计数仅检验所选路径、模式和覆盖范围；需结合真实事务验证。</text>
+<text x="520" y="664" class="tiny muted" text-anchor="middle">以上证据为工程观察示意，不要求每一种 UCIe 实现都暴露相同的状态或计数器。</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="774" viewBox="0 0 1040 774" role="img" aria-labelledby="title desc">
+<title id="title">从刚上电到能够接纳一笔系统读取</title><desc id="desc">UCIe 1.1 平面封装的启动职责示意：两颗裸片分别完成本地初始化，建立边带通信，进入MBINIT与MBTRAIN的相应过程，再经LINKINIT建立RDI Active；适配层协商共同协议、格式及适用能力，满足FDI就绪条件；同时系统需具备地址、路由、信用和网关接纳所需状态。非规范完整状态机。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="754" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">从刚上电到能够接纳一笔系统读取</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">参照 UCIe 1.1 平面封装的主要阶段与就绪条件；不是完整规范状态机</text>
+<rect x="33" y="96" width="974" height="571" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="49" y="111" width="218" height="540" rx="9" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<rect x="773" y="111" width="218" height="540" rx="9" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="158" y="139" class="label blue" text-anchor="middle">计算 Die A</text>
+<text x="882" y="139" class="label green" text-anchor="middle">I/O Die B</text>
+<rect x="64" y="160" width="188" height="57" rx="7" fill="#ffffff" stroke="#627d98" stroke-width="1.2"/>
+<text x="158" y="182" class="small muted" text-anchor="middle">各自完成</text>
+<text x="158" y="203" class="tiny" text-anchor="middle">A 侧条件</text>
+<rect x="788" y="160" width="188" height="57" rx="7" fill="#ffffff" stroke="#627d98" stroke-width="1.2"/>
+<text x="882" y="182" class="small muted" text-anchor="middle">各自完成</text>
+<text x="882" y="203" class="tiny" text-anchor="middle">B 侧条件</text>
+<rect x="293" y="160" width="454" height="57" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="181" class="label muted" text-anchor="middle">本地初始化</text>
+<text x="520" y="202" class="small" text-anchor="middle">本地时钟、复位、控制状态</text>
+<path d="M158 218 V227" fill="none" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M882 218 V227" fill="none" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M254 188 H291" fill="none" stroke="#627d98" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M749 188 H786" fill="none" stroke="#627d98" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="64" y="228" width="188" height="57" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="158" y="250" class="small purple" text-anchor="middle">边带可通信</text>
+<text x="158" y="271" class="tiny" text-anchor="middle">A 侧条件</text>
+<rect x="788" y="228" width="188" height="57" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="882" y="250" class="small purple" text-anchor="middle">边带可通信</text>
+<text x="882" y="271" class="tiny" text-anchor="middle">B 侧条件</text>
+<rect x="293" y="228" width="454" height="57" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="249" class="label purple" text-anchor="middle">SBINIT</text>
+<text x="520" y="270" class="small" text-anchor="middle">建立边带通信</text>
+<path d="M158 286 V295" fill="none" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M882 286 V295" fill="none" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M254 256 H291" fill="none" stroke="#6b3d9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M749 256 H786" fill="none" stroke="#6b3d9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="64" y="296" width="188" height="57" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="158" y="318" class="small purple" text-anchor="middle">PHY 初始化</text>
+<text x="158" y="339" class="tiny" text-anchor="middle">A 侧条件</text>
+<rect x="788" y="296" width="188" height="57" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="882" y="318" class="small purple" text-anchor="middle">PHY 初始化</text>
+<text x="882" y="339" class="tiny" text-anchor="middle">B 侧条件</text>
+<rect x="293" y="296" width="454" height="57" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="317" class="label purple" text-anchor="middle">MBINIT</text>
+<text x="520" y="338" class="small" text-anchor="middle">主带物理参数及低速检查等</text>
+<path d="M158 354 V363" fill="none" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M882 354 V363" fill="none" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M254 324 H291" fill="none" stroke="#6b3d9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M749 324 H786" fill="none" stroke="#6b3d9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="64" y="364" width="188" height="57" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="158" y="386" class="small purple" text-anchor="middle">PHY 训练</text>
+<text x="158" y="407" class="tiny" text-anchor="middle">A 侧条件</text>
+<rect x="788" y="364" width="188" height="57" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="882" y="386" class="small purple" text-anchor="middle">PHY 训练</text>
+<text x="882" y="407" class="tiny" text-anchor="middle">B 侧条件</text>
+<rect x="293" y="364" width="454" height="57" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="385" class="label purple" text-anchor="middle">MBTRAIN</text>
+<text x="520" y="406" class="small" text-anchor="middle">主带采样、时钟及 Lane 对齐等训练</text>
+<path d="M158 422 V431" fill="none" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M882 422 V431" fill="none" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M254 392 H291" fill="none" stroke="#6b3d9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M749 392 H786" fill="none" stroke="#6b3d9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="64" y="432" width="188" height="57" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="158" y="454" class="small purple" text-anchor="middle">RDI Active</text>
+<text x="158" y="475" class="tiny" text-anchor="middle">A 侧条件</text>
+<rect x="788" y="432" width="188" height="57" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="882" y="454" class="small purple" text-anchor="middle">RDI Active</text>
+<text x="882" y="475" class="tiny" text-anchor="middle">B 侧条件</text>
+<rect x="293" y="432" width="454" height="57" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="453" class="label purple" text-anchor="middle">LINKINIT</text>
+<text x="520" y="474" class="small" text-anchor="middle">建立相应链路状态</text>
+<path d="M158 490 V499" fill="none" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M882 490 V499" fill="none" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M254 460 H291" fill="none" stroke="#6b3d9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M749 460 H786" fill="none" stroke="#6b3d9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="64" y="500" width="188" height="57" rx="7" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="158" y="522" class="small amber" text-anchor="middle">Adapter / FDI 就绪</text>
+<text x="158" y="543" class="tiny" text-anchor="middle">A 侧条件</text>
+<rect x="788" y="500" width="188" height="57" rx="7" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="882" y="522" class="small amber" text-anchor="middle">Adapter / FDI 就绪</text>
+<text x="882" y="543" class="tiny" text-anchor="middle">B 侧条件</text>
+<rect x="293" y="500" width="454" height="57" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="521" class="label amber" text-anchor="middle">Adapter 协商</text>
+<text x="520" y="542" class="small" text-anchor="middle">建立共同协议、格式与适用能力</text>
+<path d="M158 558 V567" fill="none" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M882 558 V567" fill="none" stroke="#0b795c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M254 528 H291" fill="none" stroke="#a05b10" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M749 528 H786" fill="none" stroke="#a05b10" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="64" y="568" width="188" height="57" rx="7" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="158" y="590" class="small green" text-anchor="middle">C 的请求可接纳</text>
+<text x="158" y="611" class="tiny" text-anchor="middle">A 侧条件</text>
+<rect x="788" y="568" width="188" height="57" rx="7" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="882" y="590" class="small green" text-anchor="middle">M 的访问可推进</text>
+<text x="882" y="611" class="tiny" text-anchor="middle">B 侧条件</text>
+<rect x="293" y="568" width="454" height="57" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="589" class="label green" text-anchor="middle">系统事务可用</text>
+<text x="520" y="610" class="small" text-anchor="middle">地址、路由、信用及网关资源均满足条件</text>
+<path d="M254 596 H291" fill="none" stroke="#0b795c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M749 596 H786" fill="none" stroke="#0b795c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="33" y="682" width="974" height="59" rx="9" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="706" class="small" text-anchor="middle">边带能通信 ≠ 主带可承载业务；RDI Active ≠ FDI 已可用；FDI 可用 ≠ 系统可接纳任意事务</text>
+<text x="520" y="729" class="small muted" text-anchor="middle">系统配置可独立或重叠进行；各层状态仍需满足自身契约。</text>
+</svg>
