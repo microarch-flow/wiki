@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="827" viewBox="0 0 720 827" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">release / acquire 建立发布后的可见性</title><desc id="desc">同样两条缓存行，假定只发布一次且没有其他并发 x 写入。A 写 x=1 已按一致性规则生效，A 持有 M，B 的旧 S 已失效，后备 Lx 仍可能是 0。A release-store ready=1，B 的 acquire-load 读到对应发布。A 的 x 写到 release，release 到匹配 acquire，acquire 到 B 的 x 读形成顺序关系。B 的 x 读未命中，从 Hx 协调 A 取得最新的 x=1。这里的同步要求可见性及顺序，不要求把 x 写进物理 DRAM。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:26px;font-weight:650}.head{font-size:22px;font-weight:650}.label{font-size:18px;font-weight:600}.sub{font-size:17px}.small{font-size:15px}.state{font-size:19px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="normal-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#243b53"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="811" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">release / acquire 建立跨地址顺序</text>
+<text x="360" y="72" class="sub muted" text-anchor="middle">同一发布：x 和 ready 位于不同的缓存行</text>
+<rect x="24" y="90" width="330" height="59" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="189.0" y="115" class="label blue" text-anchor="middle">x · 0x1008</text>
+<text x="189.0" y="138" class="sub blue" text-anchor="middle">行基址 0x1000，初始 0</text>
+<rect x="366" y="90" width="330" height="59" rx="6" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="531.0" y="115" class="label purple" text-anchor="middle">ready · 0x1040</text>
+<text x="531.0" y="138" class="sub purple" text-anchor="middle">行基址 0x1040，初始 0</text>
+<rect x="24" y="164" width="330" height="43" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="189.0" y="189" class="label muted" text-anchor="middle">核心 A · 生产者</text>
+<rect x="366" y="164" width="330" height="43" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="531.0" y="189" class="label muted" text-anchor="middle">核心 B · 消费者</text>
+<rect x="24" y="220" width="330" height="84" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="189.0" y="245" class="label green" text-anchor="middle">写 x=1 已生效</text>
+<text x="189.0" y="268" class="sub green" text-anchor="middle">A：M · x=1；B：I</text>
+<text x="189.0" y="289" class="sub green" text-anchor="middle">后备 Lx 可以仍为 0</text>
+<line x1="189" y1="304" x2="189" y2="343" stroke="#145b9c" stroke-width="2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="205" y="329" class="small blue" text-anchor="start">发布前的写入顺序</text>
+<rect x="24" y="348" width="330" height="87" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="189.0" y="373" class="label blue" text-anchor="middle">release-store ready=1</text>
+<text x="189.0" y="396" class="sub blue" text-anchor="middle">发布写入通过一致性路径</text>
+<text x="189.0" y="417" class="sub blue" text-anchor="middle">不要求先写回物理 DRAM</text>
+<rect x="366" y="348" width="330" height="87" rx="6" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="531.0" y="373" class="label purple" text-anchor="middle">acquire-load ready → 1</text>
+<text x="531.0" y="396" class="sub purple" text-anchor="middle">读到 A 的这次 release</text>
+<text x="531.0" y="417" class="sub purple" text-anchor="middle">后续访问受 acquire 约束</text>
+<path d="M354 390 H360 V329 H531 V343" fill="none" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple-end)"/>
+<text x="445" y="320" class="small purple" text-anchor="middle">synchronizes-with</text>
+<line x1="531" y1="435" x2="531" y2="471" stroke="#145b9c" stroke-width="2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="515" y="459" class="small blue" text-anchor="end">后续读取顺序</text>
+<rect x="366" y="476" width="330" height="66" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="531.0" y="501" class="label green" text-anchor="middle">B Load x</text>
+<text x="531.0" y="524" class="sub green" text-anchor="middle">旧 S 已失效；必须重新取数</text>
+<rect x="24" y="476" width="330" height="66" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="189.0" y="501" class="label amber" text-anchor="middle">约束才能成立的条件</text>
+<text x="189.0" y="524" class="sub amber" text-anchor="middle">只发布一次，x 无其他并发写入</text>
+<rect x="24" y="559" width="672" height="30" rx="6" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="39" y="580" class="label" text-anchor="start">一致性仍负责实际取数：B 的 x 未命中</text>
+<rect x="24" y="602" width="146" height="44" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="97.0" y="627" class="label green" text-anchor="middle">缓存 A</text>
+<rect x="287" y="602" width="146" height="44" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="360.0" y="627" class="label muted" text-anchor="middle">归属 Hx</text>
+<rect x="550" y="602" width="146" height="44" rx="6" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="623.0" y="627" class="label purple" text-anchor="middle">缓存 B</text>
+<line x1="623" y1="668" x2="365" y2="668" stroke="#145b9c" stroke-width="2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="494" y="661" class="small blue" text-anchor="middle">GetS x</text>
+<line x1="360" y1="668" x2="102" y2="668" stroke="#6b3d9b" stroke-width="2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="231" y="661" class="small purple" text-anchor="middle">RecallS</text>
+<line x1="97" y1="703" x2="355" y2="703" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="226" y="696" class="small green" text-anchor="middle">最新整行 · x=1</text>
+<line x1="360" y1="703" x2="618" y2="703" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="489" y="696" class="small green" text-anchor="middle">数据与读权限</text>
+<rect x="24" y="725" width="672" height="77" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="753" class="head green" text-anchor="middle">B 读取 x=1</text>
+<text x="360" y="778" class="sub green" text-anchor="middle">同步约束顺序；一致性路径提供数据，无须以 DRAM 写回为前提。</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1139" viewBox="0 0 720 1139" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">I/O 一致性：设备也能读到 CPU 的最新值</title><desc id="desc">以 64 B 行（基地址 0x1000）内位于 0x1008 的 4 B 字段 x 为例。初始 CPU A 独占脏副本 x=1，L 中旧值为 0。通过一致性 I/O 路径的设备 D 向 H 发读请求，H 协调 A 停止独占写并供给最新值；此图选择 H 更新 L，A 降为共享。D 读得 x=1。D 随后通过 H 发写请求，H 撤销 A 的旧副本、得到确认并更新 L 为 2。设备本身不保留需被探查的副本。CPU 等待设备完成、按接口同步后再经 H 读取得最新 x=2。I/O 一致性不替代设备任务完成、不保证跨地址排序；IOMMU 的地址翻译不自动提供一致性。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="1123" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">I/O 一致性：设备也能读到 CPU 的最新值</text>
+<text x="360" y="74" class="sub" text-anchor="middle">同一 64 B 缓存行：0x1000 · x 位于 0x1008（4 B）</text>
+<rect x="23" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="126" y="120" class="actor" text-anchor="middle">CPU 缓存 A</text>
+<rect x="257" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="120" class="actor" text-anchor="middle">H 与下层边界 L</text>
+<rect x="491" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="594" y="120" class="actor" text-anchor="middle">一致性 I/O 设备 D</text>
+<line x1="24" y1="142" x2="696" y2="142" stroke="#cbd5e1" stroke-width="1"/>
+<text x="27" y="166" class="actor" text-anchor="start">① 初始：最新值只在 CPU 的独占脏副本中</text>
+<rect x="25" y="180" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="126" y="204" class="state green" text-anchor="middle">M · x=1</text>
+<text x="126" y="227" class="small green" text-anchor="middle">最新值</text>
+<rect x="259" y="180" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="204" class="state amber" text-anchor="middle">L · x=0</text>
+<text x="360" y="227" class="small amber" text-anchor="middle">旧值；H 记录 A 持有</text>
+<rect x="493" y="180" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="594" y="204" class="state blue" text-anchor="middle">未缓存 x</text>
+<text x="594" y="227" class="small blue" text-anchor="middle">发起一致性请求</text>
+<line x1="24" y1="264" x2="696" y2="264" stroke="#cbd5e1" stroke-width="1"/>
+<text x="27" y="288" class="actor" text-anchor="start">② D 读 x：由一致性系统找到最新数据</text>
+<circle cx="594" cy="322" r="3.2" fill="#145b9c"/>
+<line x1="594" y1="322" x2="365" y2="322" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="477.0" y="313" class="msg blue" text-anchor="middle">读请求</text>
+<circle cx="360" cy="368" r="3.2" fill="#145b9c"/>
+<line x1="360" y1="368" x2="131" y2="368" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.0" y="359" class="msg blue" text-anchor="middle">探查 A</text>
+<circle cx="126" cy="414" r="3.2" fill="#0b795c"/>
+<line x1="126" y1="414" x2="355" y2="414" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.0" y="405" class="msg green" text-anchor="middle">供数：x=1</text>
+<text x="360" y="438" class="small muted" text-anchor="middle">H 协调权限：A 停止独占写；本图选择更新 L。</text>
+<circle cx="360" cy="470" r="3.2" fill="#0b795c"/>
+<line x1="360" y1="470" x2="589" y2="470" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="477.0" y="461" class="msg green" text-anchor="middle">返回：x=1</text>
+<rect x="25" y="488" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="126" y="512" class="state blue" text-anchor="middle">S · x=1</text>
+<text x="126" y="535" class="small blue" text-anchor="middle">本图选择共享副本</text>
+<rect x="259" y="488" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="512" class="state green" text-anchor="middle">L · x=1</text>
+<text x="360" y="535" class="small green" text-anchor="middle">本图更新下层</text>
+<rect x="493" y="488" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="594" y="512" class="state green" text-anchor="middle">读得 x=1</text>
+<text x="594" y="535" class="small green" text-anchor="middle">不保留可探查副本</text>
+<text x="360" y="574" class="note" text-anchor="middle">对此一致性访问，不需要 CPU 显式 clean。</text>
+<line x1="24" y1="593" x2="696" y2="593" stroke="#cbd5e1" stroke-width="1"/>
+<text x="27" y="617" class="actor" text-anchor="start">③ D 写 x=2：由一致性系统撤销旧副本</text>
+<circle cx="594" cy="651" r="3.2" fill="#145b9c"/>
+<line x1="594" y1="651" x2="365" y2="651" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="477.0" y="642" class="msg blue" text-anchor="middle">写请求：x=2</text>
+<circle cx="360" cy="697" r="3.2" fill="#6b3d9b"/>
+<line x1="360" y1="697" x2="131" y2="697" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="243.0" y="688" class="msg purple" text-anchor="middle">失效请求</text>
+<circle cx="126" cy="743" r="3.2" fill="#6b3d9b"/>
+<line x1="126" y1="743" x2="355" y2="743" stroke="#6b3d9b" stroke-width="2.2" stroke-linecap="round" marker-end="url(#purple-end)"/>
+<text x="243.0" y="734" class="msg purple" text-anchor="middle">失效确认</text>
+<rect x="25" y="761" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="126" y="785" class="state purple" text-anchor="middle">I</text>
+<text x="126" y="808" class="small purple" text-anchor="middle">不能命中旧值</text>
+<rect x="259" y="761" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="785" class="state green" text-anchor="middle">L · x=2</text>
+<text x="360" y="808" class="small green" text-anchor="middle">按写事务更新</text>
+<rect x="493" y="761" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="594" y="785" class="state blue" text-anchor="middle">写事务完成</text>
+<text x="594" y="808" class="small blue" text-anchor="middle">仍不保留副本</text>
+<line x1="24" y1="845" x2="696" y2="845" stroke="#cbd5e1" stroke-width="1"/>
+<text x="27" y="869" class="actor" text-anchor="start">④ CPU 等待设备完成并同步，再读 x</text>
+<circle cx="126" cy="903" r="3.2" fill="#145b9c"/>
+<line x1="126" y1="903" x2="355" y2="903" stroke="#145b9c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#blue-end)"/>
+<text x="243.0" y="894" class="msg blue" text-anchor="middle">读请求</text>
+<circle cx="360" cy="949" r="3.2" fill="#0b795c"/>
+<line x1="360" y1="949" x2="131" y2="949" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.0" y="940" class="msg green" text-anchor="middle">返回：x=2</text>
+<text x="360" y="977" class="note" text-anchor="middle">A 安装新副本 x=2；不再命中旧数据。</text>
+<rect x="24" y="1000" width="672" height="116" rx="8" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="1025" class="note" text-anchor="middle">一致性处理副本；等待设备完成及跨地址顺序仍由接口保证。</text>
+<text x="360" y="1052" class="note" text-anchor="middle">本图 D 不保留可探查缓存；完全一致性设备也可持有副本。</text>
+<text x="360" y="1079" class="small muted" text-anchor="middle">L 不特指 DRAM；IOMMU 的地址翻译不等于一致性。</text>
+</svg>

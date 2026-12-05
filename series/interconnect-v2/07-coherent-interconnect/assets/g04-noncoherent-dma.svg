@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1054" viewBox="0 0 720 1054" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">非一致性 DMA：先交接数据，再交接访问权</title><desc id="desc">以 64 B 行（基地址 0x1000）内位于 0x1008 的 4 B 字段 x 为例。初始 A 独占脏副本 x=1，设备直接访问的下层边界 L 仍为 x=0；未经交接就读会得到旧值 0。软件先完成必要的 clean 与交接顺序，让 L 保存 x=1，本图假设 A 仍有干净副本，此后 CPU 不访问整行。设备读得 1、写入 2。设备完成后按接口要求同步并失效旧缓存副本（若尚保留），CPU 再读得到 2。L 是共享可访问边界，不特指 DRAM；具体缓存维护动作由平台与 DMA API 决定。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243b53;font-size:19px}
+.title{font-size:26px;font-weight:650}.sub{font-size:17px}.actor{font-size:21px;font-weight:650}.msg{font-size:18px;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}.note{font-size:17px}.state{font-size:20px;font-weight:620}.small{font-size:15px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}</style>
+<marker id="blue-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627d98"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="1038" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">非一致性 DMA：先交接数据，再交接访问权</text>
+<text x="360" y="74" class="sub" text-anchor="middle">同一 64 B 缓存行：0x1000 · x 位于 0x1008（4 B）</text>
+<rect x="23" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="126" y="120" class="actor" text-anchor="middle">CPU 缓存 A</text>
+<rect x="257" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="120" class="actor" text-anchor="middle">下层边界 L</text>
+<rect x="491" y="92" width="206" height="44" rx="7" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="594" y="120" class="actor" text-anchor="middle">非一致性设备 D</text>
+<line x1="24" y1="142" x2="696" y2="142" stroke="#cbd5e1" stroke-width="1"/>
+<text x="27" y="166" class="actor" text-anchor="start">① 未交接就访问：设备可能读到旧值</text>
+<rect x="25" y="180" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="126" y="204" class="state green" text-anchor="middle">M · x=1</text>
+<text x="126" y="227" class="small green" text-anchor="middle">独占脏副本</text>
+<rect x="259" y="180" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="204" class="state amber" text-anchor="middle">x=0</text>
+<text x="360" y="227" class="small amber" text-anchor="middle">仍是旧值</text>
+<rect x="493" y="180" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="594" y="204" class="state purple" text-anchor="middle">未交接</text>
+<text x="594" y="227" class="small purple" text-anchor="middle">尚不可访问缓冲区</text>
+<circle cx="360" cy="270" r="3.2" fill="#a05b10"/>
+<line x1="360" y1="270" x2="589" y2="270" stroke="#a05b10" stroke-width="2.2" stroke-linecap="round" marker-end="url(#amber-end)" stroke-dasharray="5 4"/>
+<text x="477.0" y="261" class="msg amber" text-anchor="middle">若直接读：x=0</text>
+<text x="360" y="297" class="note" text-anchor="middle">反例：设备访问绕过 A 的一致性协调，不能由 A 供数。</text>
+<line x1="24" y1="318" x2="696" y2="318" stroke="#cbd5e1" stroke-width="1"/>
+<text x="27" y="342" class="actor" text-anchor="start">② CPU → 设备：先让 D 能看到最新数据</text>
+<rect x="25" y="355" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="126" y="379" class="state blue" text-anchor="middle">有效干净 · 1</text>
+<text x="126" y="402" class="small blue" text-anchor="middle">本图假设 clean 后保留</text>
+<rect x="259" y="355" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="379" class="state green" text-anchor="middle">x=1</text>
+<text x="360" y="402" class="small green" text-anchor="middle">已更新到 D 可访问处</text>
+<rect x="493" y="355" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="594" y="379" class="state amber" text-anchor="middle">待交接</text>
+<text x="594" y="402" class="small amber" text-anchor="middle">还不能开始访问</text>
+<circle cx="126" cy="442" r="3.2" fill="#0b795c"/>
+<line x1="126" y1="442" x2="355" y2="442" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.0" y="433" class="msg green" text-anchor="middle">clean：最新数据</text>
+<text x="360" y="469" class="note" text-anchor="middle">等待必要维护完成，并按接口规定排序、交接缓冲区。</text>
+<text x="360" y="491" class="small muted" text-anchor="middle">CPU 此后不访问整条缓存行，设备才可开始工作。</text>
+<line x1="24" y1="513" x2="696" y2="513" stroke="#cbd5e1" stroke-width="1"/>
+<text x="27" y="537" class="actor" text-anchor="start">③ 设备访问期间：CPU 不读取旧副本</text>
+<rect x="25" y="550" width="202" height="62" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="126" y="574" class="state amber" text-anchor="middle">缓存 x=1</text>
+<text x="126" y="597" class="small amber" text-anchor="middle">若仍有效，写后已过时</text>
+<rect x="259" y="550" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="574" class="state green" text-anchor="middle">x=1 → 2</text>
+<text x="360" y="597" class="small green" text-anchor="middle">设备读写的共享边界</text>
+<rect x="493" y="550" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="594" y="574" class="state green" text-anchor="middle">D 独用</text>
+<text x="594" y="597" class="small green" text-anchor="middle">先读 1，再写 2</text>
+<circle cx="360" cy="640" r="3.2" fill="#0b795c"/>
+<line x1="360" y1="640" x2="589" y2="640" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="477.0" y="631" class="msg green" text-anchor="middle">读：x=1</text>
+<circle cx="594" cy="682" r="3.2" fill="#0b795c"/>
+<line x1="594" y1="682" x2="365" y2="682" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="477.0" y="673" class="msg green" text-anchor="middle">写：x=2</text>
+<text x="360" y="712" class="note" text-anchor="middle">没有一致性探查，A 中有效的旧副本不会自动失效。</text>
+<line x1="24" y1="734" x2="696" y2="734" stroke="#cbd5e1" stroke-width="1"/>
+<text x="27" y="758" class="actor" text-anchor="start">④ 设备 → CPU：等待完成，再同步、重读</text>
+<rect x="25" y="771" width="202" height="62" rx="6" fill="#f1e9fa" stroke="#6b3d9b"/>
+<text x="126" y="795" class="state purple" text-anchor="middle">旧副本 → I</text>
+<text x="126" y="818" class="small purple" text-anchor="middle">按需失效，随后重新读</text>
+<rect x="259" y="771" width="202" height="62" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="795" class="state green" text-anchor="middle">x=2</text>
+<text x="360" y="818" class="small green" text-anchor="middle">设备提交的新值</text>
+<rect x="493" y="771" width="202" height="62" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="594" y="795" class="state blue" text-anchor="middle">已完成</text>
+<text x="594" y="818" class="small blue" text-anchor="middle">按设备接口确认</text>
+<circle cx="360" cy="868" r="3.2" fill="#0b795c"/>
+<line x1="360" y1="868" x2="131" y2="868" stroke="#0b795c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<text x="243.0" y="859" class="msg green" text-anchor="middle">重新读：x=2</text>
+<text x="360" y="895" class="note" text-anchor="middle">同步完成后 A 重新缓存 x=2（干净）；L 仍为 x=2。</text>
+<rect x="24" y="920" width="672" height="111" rx="8" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="360" y="947" class="note" text-anchor="middle">维护和交接以平台及 DMA API 为准，不能盲目丢弃脏数据。</text>
+<text x="360" y="975" class="note" text-anchor="middle">缓存维护可能作用于整行；设备持有期间不允许 CPU 访问该行。</text>
+<text x="360" y="1003" class="small muted" text-anchor="middle">L 是 D 可访问的共享边界，并不特指 DRAM。</text>
+</svg>

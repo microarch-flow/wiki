@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="870" viewBox="0 0 720 870" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">一致的读写不是原子的读改写</title><desc id="desc">同一 4 B x 初始为 0。普通 Load、计算、Store 分开执行时，A 和 B 都读 0，在各自寄存器算出 1。A 取得写权限后写 1；B 后续也取得写权限，写入自己先前算出的 1，最终 x=1。每次独立读写保持一致，但一次增量丢失。使用原子 fetch_add 时，每次读改写对其他观察者表现为不可分割；若 A 先完成，则 A 从 0 更新到 1，B 从 1 更新到 2，最终 x=2。具体实现可以包含多个协议消息。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:26px;font-weight:650}.head{font-size:22px;font-weight:650}.label{font-size:18px;font-weight:600}.sub{font-size:17px}.small{font-size:15px}.state{font-size:19px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="normal-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#243b53"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="854" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">一致的读写不是原子的读改写</text>
+<text x="360" y="72" class="sub muted" text-anchor="middle">两个核心都想对同一 4 B x 执行一次 +1，初始 x=0</text>
+<rect x="24" y="90" width="672" height="30" rx="6" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="39" y="111" class="label" text-anchor="start">① 普通 Load / 计算 / Store 分开执行</text>
+<rect x="24" y="130" width="672" height="44" rx="6" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="50" y="158" class="small muted" text-anchor="middle">事件</text>
+<text x="192" y="158" class="label" text-anchor="middle">核心 A</text>
+<text x="426" y="158" class="label" text-anchor="middle">核心 B</text>
+<text x="619" y="158" class="label" text-anchor="middle">最新 x</text>
+<rect x="24" y="174" width="672" height="49" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="205" class="state" text-anchor="middle">①</text>
+<text x="192" y="205" class="sub blue" text-anchor="middle">Load x → 0</text>
+<text x="426" y="205" class="sub muted" text-anchor="middle">—</text>
+<text x="619" y="205" class="state" text-anchor="middle">0</text>
+<rect x="24" y="223" width="672" height="49" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="254" class="state" text-anchor="middle">②</text>
+<text x="192" y="254" class="sub muted" text-anchor="middle">—</text>
+<text x="426" y="254" class="sub blue" text-anchor="middle">Load x → 0</text>
+<text x="619" y="254" class="state" text-anchor="middle">0</text>
+<rect x="24" y="272" width="672" height="49" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="303" class="state" text-anchor="middle">③</text>
+<text x="192" y="303" class="sub amber" text-anchor="middle">寄存器算出 1</text>
+<text x="426" y="303" class="sub amber" text-anchor="middle">寄存器算出 1</text>
+<text x="619" y="303" class="state" text-anchor="middle">0</text>
+<rect x="24" y="321" width="672" height="49" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="352" class="state" text-anchor="middle">④</text>
+<text x="192" y="352" class="sub green" text-anchor="middle">取得 M，Store 1</text>
+<text x="426" y="352" class="sub amber" text-anchor="middle">保留寄存器 1</text>
+<text x="619" y="352" class="state" text-anchor="middle">1</text>
+<rect x="24" y="370" width="672" height="49" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="401" class="state" text-anchor="middle">⑤</text>
+<text x="192" y="401" class="sub purple" text-anchor="middle">被收回写权限</text>
+<text x="426" y="401" class="sub green" text-anchor="middle">重新取得 M，Store 1</text>
+<text x="619" y="401" class="state" text-anchor="middle">1</text>
+<line x1="76" y1="130" x2="76" y2="419" stroke="#627d98" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="309" y1="130" x2="309" y2="419" stroke="#627d98" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="543" y1="130" x2="543" y2="419" stroke="#627d98" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="24" y="430" width="672" height="68" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="457" class="head amber" text-anchor="middle">最终 x=1：一次增量丢失</text>
+<text x="360" y="481" class="sub amber" text-anchor="middle">B 获得了最新整行，但写的是早先算出的寄存器值。</text>
+<rect x="24" y="513" width="672" height="30" rx="6" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="39" y="534" class="label" text-anchor="start">② 改用原子 fetch_add：读改写对外不可分割</text>
+<rect x="24" y="553" width="672" height="228" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="40" y="566" width="312" height="72" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="196.0" y="591" class="label green" text-anchor="middle">A：fetch_add(x, 1)</text>
+<text x="196.0" y="614" class="sub green" text-anchor="middle">返回旧值 0；新值 1</text>
+<line x1="352" y1="603" x2="376" y2="603" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<rect x="376" y="566" width="304" height="72" rx="6" fill="#eef2f7" stroke="#627d98"/>
+<text x="528.0" y="591" class="label muted" text-anchor="middle">x=1</text>
+<text x="528.0" y="614" class="sub muted" text-anchor="middle">第一次原子更新后</text>
+<line x1="528" y1="638" x2="528" y2="658" stroke="#627d98" stroke-width="2" stroke-linecap="round" marker-end="url(#muted-end)"/>
+<rect x="40" y="664" width="312" height="72" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="196.0" y="689" class="label green" text-anchor="middle">B：fetch_add(x, 1)</text>
+<text x="196.0" y="712" class="sub green" text-anchor="middle">返回旧值 1；新值 2</text>
+<line x1="352" y1="701" x2="376" y2="701" stroke="#0b795c" stroke-width="2" stroke-linecap="round" marker-end="url(#green-end)"/>
+<rect x="376" y="664" width="304" height="72" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="528.0" y="689" class="label green" text-anchor="middle">x=2</text>
+<text x="528.0" y="712" class="sub green" text-anchor="middle">第二次原子更新后</text>
+<text x="360" y="764" class="small muted" text-anchor="middle">示例选择 A 先、B 后的序列化顺序；反过来也会得到 2。</text>
+<rect x="24" y="795" width="672" height="51" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="360" y="827" class="sub green" text-anchor="middle">原子性约束操作的可观察结果，不等于只有一个网络报文。</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="872" viewBox="0 0 720 872" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">每行的一致性并不排列两个地址</title><desc id="desc">x 位于 0x1008，ready 位于 0x1040，分别处于 64 B 缓存行。初始两个核心的两行都是 S，值为 0。核心 A 程序顺序是 Store x=1，Store ready=1；核心 B 程序顺序是 Load ready，Load x。教学弱顺序模型允许 A 的 x Store 等待在 Store Buffer，ready 的写入先取得独占权限并可见。B 经一致性请求读取 ready=1 后，本地命中 x=0。随后 A 才完成 x 的 Upgrade 和写入。x 和 ready 各自仍遵守一致性规则。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:19px}.title{font-size:26px;font-weight:650}.head{font-size:22px;font-weight:650}.label{font-size:18px;font-weight:600}.sub{font-size:17px}.small{font-size:15px}.state{font-size:19px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+<marker id="normal-end" markerWidth="7" markerHeight="7" refX="6.4" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#243b53"/></marker>
+</defs>
+<rect x="8" y="8" width="704" height="856" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="360" y="43" class="title" text-anchor="middle">每行的一致性并不排列两个地址</text>
+<text x="360" y="72" class="sub muted" text-anchor="middle">允许的一种弱顺序执行 · 事件先后，不是周期图</text>
+<rect x="24" y="90" width="330" height="59" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="189.0" y="115" class="label blue" text-anchor="middle">数据 x · 0x1008</text>
+<text x="189.0" y="138" class="sub blue" text-anchor="middle">4 B，行基址 0x1000</text>
+<rect x="366" y="90" width="330" height="59" rx="6" fill="#efe6f8" stroke="#6b3d9b"/>
+<text x="531.0" y="115" class="label purple" text-anchor="middle">标志 ready · 0x1040</text>
+<text x="531.0" y="138" class="sub purple" text-anchor="middle">4 B，行基址 0x1040</text>
+<rect x="24" y="164" width="330" height="85" rx="6" fill="#f8fafc" stroke="#243b53"/>
+<text x="189.0" y="189" class="label normal" text-anchor="middle">核心 A 的程序顺序</text>
+<text x="189.0" y="212" class="sub normal" text-anchor="middle">Store x=1 → Store ready=1</text>
+<rect x="366" y="164" width="330" height="85" rx="6" fill="#f8fafc" stroke="#243b53"/>
+<text x="531.0" y="189" class="label normal" text-anchor="middle">核心 B 的程序顺序</text>
+<text x="531.0" y="212" class="sub normal" text-anchor="middle">Load ready → Load x</text>
+<rect x="24" y="264" width="672" height="43" rx="6" fill="#eef2f7" stroke="#cbd5e1"/>
+<text x="50" y="291" class="small muted" text-anchor="middle">序号</text>
+<text x="225" y="291" class="label" text-anchor="middle">实际推进的事件</text>
+<text x="454" y="291" class="label blue" text-anchor="middle">x 行状态</text>
+<text x="615" y="291" class="label purple" text-anchor="middle">ready 行状态</text>
+<rect x="24" y="307" width="672" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="344" class="state" text-anchor="middle">①</text>
+<text x="89" y="332" class="sub normal" text-anchor="start">初始：两行均为共享</text>
+<text x="89" y="354" class="sub normal" text-anchor="start">x=0，ready=0</text>
+<rect x="379" y="313" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="454.5" y="333.5" class="sub blue" text-anchor="middle">A:S0</text>
+<text x="454.5" y="354.5" class="sub blue" text-anchor="middle">B:S0</text>
+<rect x="540" y="313" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="615.5" y="333.5" class="sub blue" text-anchor="middle">A:S0</text>
+<text x="615.5" y="354.5" class="sub blue" text-anchor="middle">B:S0</text>
+<rect x="24" y="371" width="672" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="408" class="state" text-anchor="middle">②</text>
+<text x="89" y="396" class="sub amber" text-anchor="start">A 先登记 x=1 的 Store</text>
+<text x="89" y="418" class="sub amber" text-anchor="start">仍在 Store Buffer</text>
+<rect x="379" y="377" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="454.5" y="397.5" class="sub blue" text-anchor="middle">A:S0</text>
+<text x="454.5" y="418.5" class="sub blue" text-anchor="middle">B:S0</text>
+<rect x="540" y="377" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="615.5" y="397.5" class="sub blue" text-anchor="middle">A:S0</text>
+<text x="615.5" y="418.5" class="sub blue" text-anchor="middle">B:S0</text>
+<rect x="24" y="435" width="672" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="472" class="state" text-anchor="middle">③</text>
+<text x="89" y="460" class="sub normal" text-anchor="start">A 的 ready 写入先推进</text>
+<text x="89" y="482" class="sub normal" text-anchor="start">撤销 B 权限后写 1</text>
+<rect x="379" y="441" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="454.5" y="461.5" class="sub blue" text-anchor="middle">A:S0</text>
+<text x="454.5" y="482.5" class="sub blue" text-anchor="middle">B:S0</text>
+<rect x="540" y="441" width="151" height="52" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="615.5" y="461.5" class="sub green" text-anchor="middle">A:M1</text>
+<text x="615.5" y="482.5" class="sub green" text-anchor="middle">B:I</text>
+<rect x="24" y="499" width="672" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="536" class="state" text-anchor="middle">④</text>
+<text x="89" y="524" class="sub green" text-anchor="start">B 经一致性请求读 ready</text>
+<text x="89" y="546" class="sub green" text-anchor="start">返回 1</text>
+<rect x="379" y="505" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="454.5" y="525.5" class="sub blue" text-anchor="middle">A:S0</text>
+<text x="454.5" y="546.5" class="sub blue" text-anchor="middle">B:S0</text>
+<rect x="540" y="505" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="615.5" y="525.5" class="sub blue" text-anchor="middle">A:S1</text>
+<text x="615.5" y="546.5" class="sub blue" text-anchor="middle">B:S1</text>
+<rect x="24" y="563" width="672" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="600" class="state" text-anchor="middle">⑤</text>
+<text x="89" y="588" class="sub amber" text-anchor="start">B 本地命中 x 行</text>
+<text x="89" y="610" class="sub amber" text-anchor="start">返回 0</text>
+<rect x="379" y="569" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="454.5" y="589.5" class="sub blue" text-anchor="middle">A:S0</text>
+<text x="454.5" y="610.5" class="sub blue" text-anchor="middle">B:S0</text>
+<rect x="540" y="569" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="615.5" y="589.5" class="sub blue" text-anchor="middle">A:S1</text>
+<text x="615.5" y="610.5" class="sub blue" text-anchor="middle">B:S1</text>
+<rect x="24" y="627" width="672" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="50" y="664" class="state" text-anchor="middle">⑥</text>
+<text x="89" y="652" class="sub normal" text-anchor="start">A 随后完成 x 的 Upgrade</text>
+<text x="89" y="674" class="sub normal" text-anchor="start">撤销 B 权限后写 1</text>
+<rect x="379" y="633" width="151" height="52" rx="6" fill="#e5f5ed" stroke="#0b795c"/>
+<text x="454.5" y="653.5" class="sub green" text-anchor="middle">A:M1</text>
+<text x="454.5" y="674.5" class="sub green" text-anchor="middle">B:I</text>
+<rect x="540" y="633" width="151" height="52" rx="6" fill="#e7f1fc" stroke="#145b9c"/>
+<text x="615.5" y="653.5" class="sub blue" text-anchor="middle">A:S1</text>
+<text x="615.5" y="674.5" class="sub blue" text-anchor="middle">B:S1</text>
+<line x1="76" y1="264" x2="76" y2="691" stroke="#627d98" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="374" y1="264" x2="374" y2="691" stroke="#627d98" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="535" y1="264" x2="535" y2="691" stroke="#627d98" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="24" y="707" width="672" height="72" rx="6" fill="#fff0d4" stroke="#a05b10"/>
+<text x="360" y="735" class="head amber" text-anchor="middle">B 观察到 (ready, x) = (1, 0)</text>
+<text x="360" y="760" class="sub amber" text-anchor="middle">ready：先写 1 后读 1；x：先读 0 后写 1。</text>
+<text x="360" y="807" class="label" text-anchor="middle">每个地址分别一致，但这不是 A 的跨地址发布顺序。</text>
+<text x="360" y="833" class="small muted" text-anchor="middle">S0 表示共享且值为 0；M1 表示独占写权限且值为 1；I 表示无效。</text>
+</svg>
