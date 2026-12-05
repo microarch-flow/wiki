@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="791" viewBox="0 0 800 791" role="img" aria-labelledby="title desc">
+  <title id="title">CXL 的三个逻辑协议有不同的访问角色</title>
+  <desc id="desc">同一主机 H 和 Type 2 加速设备 A 使用 CXL.io 实现设备发现、配置、MMIO 及设备发起 DMA、消息或中断等 I/O 事务；CXL.cache 的典型数据访问由设备发起，设备访问并缓存主机内存，主机可向设备发出一致性探查；CXL.mem 的典型访问由主机发起，访问设备 HDM，设备返回读数据。示意的是传统 Host/Device 场景中协议的主要职责，不是全部消息方向。三种逻辑协议共享同一条支持相应协议的物理链路。</desc>
+  <defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:21px}
+.title{font-size:28px;font-weight:700}.heading{font-size:24px;font-weight:650}.label{font-size:22px;font-weight:600}.small{font-size:20px}.muted{fill:#526d82}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:600}</style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+    <marker id="muted" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526d82"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="771" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="49" text-anchor="middle" class="title">同一条链路上的三种逻辑协议</text>
+  <text x="400" y="80" text-anchor="middle" class="small muted">传统 Host/Device 角色 · Type 2 示例</text>
+  <text x="153" y="122" text-anchor="middle" class="heading">主机 H</text>
+  <text x="647" y="122" text-anchor="middle" class="heading">设备 A</text>
+  <rect x="28" y="142" width="744" height="174" rx="12" fill="#fdf3df" stroke="#d6aa5d" stroke-width="1.5"/>
+  <text x="44" y="174" text-anchor="start" class="heading amber">CXL.io</text>
+  <rect x="44" y="194" width="218" height="106" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="153.0" y="240.5" text-anchor="middle" class="label">配置、MMIO</text>
+  <text x="153.0" y="267.5" text-anchor="middle" class="small">主机内存</text>
+  <rect x="538" y="194" width="218" height="106" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="647.0" y="240.5" text-anchor="middle" class="label">设备配置资源</text>
+  <text x="647.0" y="267.5" text-anchor="middle" class="small">DMA／通知</text>
+  <path d="M262 230H538" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+  <text x="400" y="218" text-anchor="middle" class="small amber">配置／MMIO 请求</text>
+  <path d="M538 280H262" fill="none" stroke="#a45f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+  <text x="400" y="268" text-anchor="middle" class="small amber">DMA／中断等发起</text>
+  <rect x="28" y="330" width="744" height="174" rx="12" fill="#e7f1fc" stroke="#8bb7e0" stroke-width="1.5"/>
+  <text x="44" y="362" text-anchor="start" class="heading blue">CXL.cache</text>
+  <rect x="44" y="382" width="218" height="106" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="153.0" y="428.5" text-anchor="middle" class="label">主机内存</text>
+  <text x="153.0" y="455.5" text-anchor="middle" class="small">一致性代理</text>
+  <rect x="538" y="382" width="218" height="106" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="647.0" y="428.5" text-anchor="middle" class="label">设备计算</text>
+  <text x="647.0" y="455.5" text-anchor="middle" class="small">设备 Cache</text>
+  <path d="M538 418H262" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <text x="400" y="406" text-anchor="middle" class="small blue">一致性访问请求</text>
+  <path d="M262 468H538" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+  <text x="400" y="456" text-anchor="middle" class="small blue">探查等消息</text>
+  <rect x="28" y="518" width="744" height="174" rx="12" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.5"/>
+  <text x="44" y="550" text-anchor="start" class="heading green">CXL.mem</text>
+  <rect x="44" y="570" width="218" height="106" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="153.0" y="616.5" text-anchor="middle" class="label">CPU／主机 Cache</text>
+  <text x="153.0" y="643.5" text-anchor="middle" class="small">内存访问路径</text>
+  <rect x="538" y="570" width="218" height="106" rx="9" fill="#ffffff" stroke="#a9bed0" stroke-width="1.5"/>
+  <text x="647.0" y="616.5" text-anchor="middle" class="label">设备控制器</text>
+  <text x="647.0" y="643.5" text-anchor="middle" class="label green">HDM</text>
+  <path d="M262 606H538" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="400" y="594" text-anchor="middle" class="small green">内存访问请求</text>
+  <path d="M538 656H262" fill="none" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+  <text x="400" y="644" text-anchor="middle" class="small green">读数据返回</text>
+  <text x="400" y="733" text-anchor="middle" class="small muted">三行是三个逻辑协议，共用一条物理链路，</text>
+  <text x="400" y="761" text-anchor="middle" class="small muted">不是三条独立线缆；只显示典型访问及部分消息方向。</text>
+</svg>
