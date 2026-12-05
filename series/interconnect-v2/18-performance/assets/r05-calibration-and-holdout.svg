@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img" aria-labelledby="title desc"><title id="title">用拟合集估计参数，保留集检验预测误差</title><desc id="desc">构造教学参考，不是真实硬件测量。无额外队列的存储转发公式 T(H,L)=H(L/B+p)+(H−1)s。拟合集为H=1 L=16 T=2ns，H=1 L=32 T=3ns，H=2 L=32 T=7ns，解得B=16B/ns，p=1ns，s=1ns。冻结参数。独立保留集 H=3 L=16 预测8ns参考8ns，残差0；H=2 L=80 预测13ns参考14ns，残差预测减参考为负1ns，MAE0.5ns。示例不能证明参数代表实际硬件。</desc>
+<defs><style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:650}.body{font-size:20px}.note{font-size:18px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}
+.blue{fill:#145b9c}.green{fill:#087759}.amber{fill:#985510}.gray{fill:#627d98}.purple{fill:#7953a8}.teal{fill:#177e95}.white{fill:#ffffff}
+</style><marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#829ab1"/></marker><marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#7953a8"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#177e95"/></marker></defs>
+<rect x="10" y="10" width="1100" height="640" rx="18" fill="#f8fafc" stroke="#cbd5e1" />
+<text x="560.0" y="47" text-anchor="middle" class="title">用拟合集估计参数，保留集检验预测误差</text>
+<text x="560.0" y="78" text-anchor="middle" class="note gray">所列参考值全部是教学构造数据；假设无额外排队，按完整包存储转发</text>
+<rect x="24" y="98" width="1072" height="73" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+<text x="560" y="127" text-anchor="middle" class="label">T(H, L) = H × (L / B + p) + (H − 1) × s</text>
+<text x="560" y="153" text-anchor="middle" class="small gray">H：跳数　L：链路字节（B）　B：容量（B/ns）　p：每跳传播（ns）　s：中间交换（ns）</text>
+<rect x="24" y="189" width="500" height="370" rx="10" fill="#ffffff" stroke="#8cbcab" />
+<rect x="38" y="202" width="472" height="39" rx="7" fill="#e7f6ef" stroke="#8cbcab" />
+<text x="274" y="229" text-anchor="middle" class="label green">拟合集：允许估计参数</text>
+<text x="108" y="265" text-anchor="middle" class="note gray">H / 跳</text>
+<text x="256" y="265" text-anchor="middle" class="note gray">L / B</text>
+<text x="421" y="265" text-anchor="middle" class="note gray">参考 T / ns</text>
+<path d="M41 278L507 278" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"  />
+<text x="108" y="303" text-anchor="middle" class="body">1</text>
+<text x="256" y="303" text-anchor="middle" class="body">16</text>
+<text x="421" y="303" text-anchor="middle" class="body">2</text>
+<path d="M41 314L507 314" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="108" y="334" text-anchor="middle" class="body">1</text>
+<text x="256" y="334" text-anchor="middle" class="body">32</text>
+<text x="421" y="334" text-anchor="middle" class="body">3</text>
+<path d="M41 345L507 345" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="108" y="365" text-anchor="middle" class="body">2</text>
+<text x="256" y="365" text-anchor="middle" class="body">32</text>
+<text x="421" y="365" text-anchor="middle" class="body">7</text>
+<path d="M41 382L507 382" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"  />
+<text x="46" y="411" text-anchor="start" class="body">16 / B = 3 − 2　→　B = 16 B/ns</text>
+<text x="46" y="443" text-anchor="start" class="body">16 / 16 + p = 2　→　p = 1 ns</text>
+<text x="46" y="475" text-anchor="start" class="body">2 × (32 / 16 + p) + s = 7　→　s = 1 ns</text>
+<rect x="39" y="494" width="470" height="47" rx="7" fill="#e7f6ef" stroke="#8cbcab" />
+<text x="274" y="524" text-anchor="middle" class="label green">冻结：B = 16 B/ns，p = 1 ns，s = 1 ns</text>
+<path d="M526 371L570 371" fill="none" stroke="#829ab1" stroke-width="2" stroke-linecap="round"  marker-end="url(#arrow-gray)" />
+<rect x="572" y="189" width="524" height="370" rx="10" fill="#ffffff" stroke="#cbb5de" />
+<rect x="586" y="202" width="496" height="39" rx="7" fill="#f1eafa" stroke="#cbb5de" />
+<text x="834" y="229" text-anchor="middle" class="label purple">独立保留集：只检验预测</text>
+<text x="611" y="265" text-anchor="middle" class="note gray">H</text>
+<text x="685" y="265" text-anchor="middle" class="note gray">L / B</text>
+<text x="805" y="265" text-anchor="middle" class="note gray">参考/ns</text>
+<text x="905" y="265" text-anchor="middle" class="note gray">预测/ns</text>
+<text x="1033" y="265" text-anchor="middle" class="note gray">残差/ns</text>
+<path d="M589 278L1079 278" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"  />
+<text x="611" y="303" text-anchor="middle" class="body">3</text>
+<text x="685" y="303" text-anchor="middle" class="body">16</text>
+<text x="805" y="303" text-anchor="middle" class="body">8</text>
+<text x="905" y="303" text-anchor="middle" class="body">8</text>
+<text x="1033" y="303" text-anchor="middle" class="body purple bold">0</text>
+<path d="M589 316L1079 316" fill="none" stroke="#edf2f6" stroke-width="1" stroke-linecap="round"  />
+<text x="611" y="345" text-anchor="middle" class="body">2</text>
+<text x="685" y="345" text-anchor="middle" class="body">80</text>
+<text x="805" y="345" text-anchor="middle" class="body">14</text>
+<text x="905" y="345" text-anchor="middle" class="body">13</text>
+<text x="1033" y="345" text-anchor="middle" class="body purple bold">−1</text>
+<path d="M589 365L1079 365" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"  />
+<text x="598" y="397" text-anchor="start" class="body">T(3,16) = 3 × (1 + 1) + 2 = 8 ns</text>
+<text x="598" y="429" text-anchor="start" class="body">T(2,80) = 2 × (5 + 1) + 1 = 13 ns</text>
+<text x="834" y="470" text-anchor="middle" class="note purple">残差 = 预测 − 参考（第二笔低估 1 ns）</text>
+<rect x="586" y="494" width="496" height="47" rx="7" fill="#f1eafa" stroke="#cbb5de" />
+<text x="834" y="524" text-anchor="middle" class="label purple">MAE = (|0| + |−1|) / 2 = 0.5 ns</text>
+<rect x="24" y="580" width="1072" height="57" rx="9" fill="#fff1da" stroke="#d6af7b" />
+<text x="560" y="604" text-anchor="middle" class="label amber">只用保留集做独立检查；若据此继续调整参数，就需要新的独立验证数据。</text>
+<text x="560" y="627" text-anchor="middle" class="small gray">拟合吻合不是行为正确的证明；保留集误差也只描述已检验的数据与条件。</text>
+</svg>

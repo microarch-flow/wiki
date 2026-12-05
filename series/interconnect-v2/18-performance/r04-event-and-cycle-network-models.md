@@ -424,7 +424,7 @@ python series/interconnect-v2/18-performance/examples/r04_event_model.py
 
 但能够跑出预期的几个时间数字，并不代表模型一定正确。如果它其实重复归还了一个 Credit、漏掉一个多播分支，或者使用错误的顺序，却碰巧得到相同完成时间，该怎样发现？
 
-下一篇将围绕正确性不变量、可观察轨迹、场景测试、参考模型和实测校准建立系统的验证方法。
+[下一篇：怎样检验互连模型是否忠实地执行了硬件机制？](r05-model-verification-and-calibration.md)将围绕正确性不变量、可观察轨迹、场景测试、参考模型和实测校准建立系统的验证方法。
 
 - [上一篇：为什么相同数据量和相同路径会产生不同的完成时间？](r03-contention-and-dynamic-execution.md)
 - [返回互连性能分析、建模与设计权衡](README.md) · [新版系列导读](../README.md)
