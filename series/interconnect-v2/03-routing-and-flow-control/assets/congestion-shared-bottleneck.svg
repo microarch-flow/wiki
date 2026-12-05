@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="560" viewBox="0 0 1160 560" role="img" aria-labelledby="title desc">
+<title id="title">两路流量在同一条物理链路汇聚</title><desc id="desc">4×4 row-major Mesh 中，C 接 R0，D 接 R1，二者均向 R6 的 M 发送 16 B Flit 读请求。C 路径 R0 R1 R2 R6，D 路径 R1 R2 R6。两源各尝试 1 Flit/周期，共享段每周期至多 1 Flit。观察 R1 东输出链路：西输入、本地输入各两个槽，无输出缓冲。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1140" height="540" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="580" y="45" class="title" text-anchor="middle">两个源都能提出请求，却在同一条链路上汇聚</text>
+<text x="580" y="76" class="note" text-anchor="middle">XY 路由；C、D 各提出 1 Flit / 周期（16 B / Flit）；共同目的端 M 接在 R6</text>
+<line x1="535" y1="99" x2="535" y2="491" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="270" y="118" class="label" text-anchor="middle">4 × 4 Mesh（相同的节点编号）</text>
+<path d="M117 186 L164 186" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 211 L82 249" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 186 L281 186" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199 211 L199 249" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351 186 L398 186" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M316 211 L316 249" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M433 211 L433 249" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M117 274 L164 274" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 299 L82 337" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 274 L281 274" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199 299 L199 337" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351 274 L398 274" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M316 299 L316 337" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M433 299 L433 337" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M117 362 L164 362" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 387 L82 425" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 362 L281 362" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199 387 L199 425" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351 362 L398 362" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M316 387 L316 425" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M433 387 L433 425" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M117 450 L164 450" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 450 L281 450" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351 450 L398 450" stroke="#9caebb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M117 186 L164 186" stroke="#145b9c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M234 186 L281 186" stroke="#b66a18" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<path d="M316 211 L316 249" stroke="#b66a18" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<rect x="47" y="161" width="70" height="50" rx="8" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="82" y="183" class="small blue" text-anchor="middle">R0</text>
+<text x="82" y="202" class="small blue" text-anchor="middle">C</text>
+<rect x="164" y="161" width="70" height="50" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="199" y="183" class="small green" text-anchor="middle">R1</text>
+<text x="199" y="202" class="small green" text-anchor="middle">D</text>
+<rect x="281" y="161" width="70" height="50" rx="8" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="316" y="193" class="small orange" text-anchor="middle">R2</text>
+<rect x="398" y="161" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="433" y="193" class="small gray" text-anchor="middle">R3</text>
+<rect x="47" y="249" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="82" y="281" class="small gray" text-anchor="middle">R4</text>
+<rect x="164" y="249" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="199" y="281" class="small gray" text-anchor="middle">R5</text>
+<rect x="281" y="249" width="70" height="50" rx="8" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="316" y="271" class="small orange" text-anchor="middle">R6</text>
+<text x="316" y="290" class="small orange" text-anchor="middle">M</text>
+<rect x="398" y="249" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="433" y="281" class="small gray" text-anchor="middle">R7</text>
+<rect x="47" y="337" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="82" y="369" class="small gray" text-anchor="middle">R8</text>
+<rect x="164" y="337" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="199" y="369" class="small gray" text-anchor="middle">R9</text>
+<rect x="281" y="337" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="316" y="369" class="small gray" text-anchor="middle">R10</text>
+<rect x="398" y="337" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="433" y="369" class="small gray" text-anchor="middle">R11</text>
+<rect x="47" y="425" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="82" y="457" class="small gray" text-anchor="middle">R12</text>
+<rect x="164" y="425" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="199" y="457" class="small gray" text-anchor="middle">R13</text>
+<rect x="281" y="425" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="316" y="457" class="small gray" text-anchor="middle">R14</text>
+<rect x="398" y="425" width="70" height="50" rx="8" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="433" y="457" class="small gray" text-anchor="middle">R15</text>
+<path d="M199 139 L199 161" stroke="#087759" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="199" y="136" class="tiny green" text-anchor="middle">D 注入</text>
+<text x="258" y="239" class="tiny orange" text-anchor="middle">共享容量</text>
+<text x="270" y="500" class="note orange" text-anchor="middle">R1 → R2 和 R2 → R6 均需共享</text>
+<text x="845" y="118" class="label" text-anchor="middle">放大 R1：观察东向物理链路</text>
+<rect x="558" y="145" width="430" height="286" rx="12" fill="#ffffff" stroke="#b9c7d5" stroke-width="1.2"/>
+<text x="577" y="171" class="label" text-anchor="start">R1</text>
+<rect x="581" y="190" width="210" height="90" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="686" y="213" class="small blue" text-anchor="middle">西输入（来自 C）</text>
+<rect x="606" y="224" width="70" height="40" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="641" y="250" class="small gray" text-anchor="middle">槽 0</text>
+<rect x="696" y="224" width="70" height="40" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="731" y="250" class="small gray" text-anchor="middle">槽 1</text>
+<rect x="581" y="311" width="210" height="90" rx="10" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="686" y="334" class="small green" text-anchor="middle">本地输入（来自 D）</text>
+<rect x="606" y="345" width="70" height="40" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="641" y="371" class="small gray" text-anchor="middle">槽 0</text>
+<rect x="696" y="345" width="70" height="40" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="731" y="371" class="small gray" text-anchor="middle">槽 1</text>
+<path d="M791 235 L826 235 L826 278 L855 278" stroke="#145b9c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M791 356 L826 356 L826 319 L855 319" stroke="#087759" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="855" y="259" width="112" height="80" rx="10" fill="#eef3f8" stroke="#8da5b9" stroke-width="1.7"/>
+<text x="911" y="289" class="label" text-anchor="middle">仲裁</text>
+<text x="911" y="316" class="tiny gray" text-anchor="middle">每沿至多 1</text>
+<path d="M967 299 L1040 299" stroke="#b66a18" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<rect x="1042" y="262" width="84" height="74" rx="10" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="1084" y="291" class="label orange" text-anchor="middle">R2</text>
+<text x="1084" y="315" class="tiny orange" text-anchor="middle">接纳</text>
+<text x="1030" y="244" class="small orange" text-anchor="middle">观察边界</text>
+<text x="845" y="461" class="small gray" text-anchor="middle">无独立输出缓冲，交付受同一条链路限制</text>
+<text x="844" y="487" class="note orange" text-anchor="middle">提出速率合计 2 &gt; 链路服务能力 1 Flit / 周期</text>
+<path d="M71 521 L116 521" stroke="#145b9c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="128" y="527" class="small" text-anchor="start">C 的流量</text>
+<path d="M306 521 L351 521" stroke="#087759" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="363" y="527" class="small" text-anchor="start">D 的流量</text>
+<path d="M539 521 L584 521" stroke="#b66a18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="596" y="527" class="small" text-anchor="start">同向共享链路（1 Flit / 周期）</text>
+</svg>

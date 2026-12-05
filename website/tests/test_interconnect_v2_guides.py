@@ -224,7 +224,16 @@ class InterconnectV2GuideTests(unittest.TestCase):
             "c05-virtual-channels", "为什么一条物理链路还需要多个虚通道？",
             ("vc-bypass-hol.svg", "vc-shared-link-allocation.svg",
              "vc-credit-release-timeline.svg"),
-            ("c04-packet-switching",),
+            ("c04-packet-switching", "c06-congestion-and-qos"),
+        )
+
+    def test_congestion_qos_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "03-routing-and-flow-control", "路由、仲裁与流控",
+            "c06-congestion-and-qos", "为什么仅靠反压不能消除网络拥塞？",
+            ("congestion-shared-bottleneck.svg", "congestion-finite-queues.svg",
+             "congestion-feedback-loop.svg"),
+            ("c05-virtual-channels",),
         )
 
     def check_article(self, route, topic, slug, title, figure_names, neighbors):

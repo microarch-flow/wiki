@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img" aria-labelledby="title desc">
+<title id="title">拥塞反馈经延迟作用于源端需求</title><desc id="desc">独立示例 E0–E4 同上。E2 后拥塞观察器发现 Q=3/4，通知源控制器；通知在 E5 前生效。E3 E4 仍为旧速率。E5–E7 暂停新增需求，E5 旧的 D 待发项被接纳；E6 E7 只交付。E8/E9 协调 C/D 轮流新增一个 Flit。E1–E9 Q 为 2,3,4,4,4,3,2,2,2，G 为 2,2,2,2,0,0,0,1,1，pending 为 0,0,0,1,0,0,0,0,0。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:22px}
+.title{font-size:27px;font-weight:700}.label{font-size:23px;font-weight:650}
+.note{font-size:19px}.small{font-size:18px}.tiny{font-size:16px}
+.blue{fill:#145b9c}.green{fill:#087759}.orange{fill:#985510}.gray{fill:#627d98}.purple{fill:#74429b}</style><marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker><marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#087759"/></marker><marker id="orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b66a18"/></marker><marker id="gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9caebb"/></marker><marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#74429b"/></marker><marker id="ctrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker></defs>
+<rect x="10" y="10" width="1220" height="740" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="620" y="45" class="title" text-anchor="middle">要减少持续积压，需要让源端减少新进入的需求</text>
+<text x="620" y="74" class="note" text-anchor="middle">独立反馈示例：沿用前四沿的初始过程，E₂ 沿后监测到 R1 队列占用 3/4 槽</text>
+<rect x="31" y="100" width="1178" height="168" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="56" y="160" width="210" height="77" rx="10" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="161.0" y="189" class="label blue" text-anchor="middle">源端控制器</text>
+<text x="161.0" y="216" class="small blue" text-anchor="middle">控制新需求 G</text>
+<rect x="376" y="160" width="225" height="77" rx="10" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="488.5" y="189" class="label gray" text-anchor="middle">待发队列</text>
+<text x="488.5" y="216" class="small gray" text-anchor="middle">已有项仍可推进</text>
+<rect x="706" y="160" width="210" height="77" rx="10" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="811.0" y="189" class="label orange" text-anchor="middle">R1 输入队列</text>
+<text x="811.0" y="216" class="small orange" text-anchor="middle">总 4 槽，监测 Q</text>
+<rect x="1000" y="160" width="180" height="77" rx="10" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1090.0" y="189" class="label gray" text-anchor="middle">R1 → R2</text>
+<text x="1090.0" y="216" class="small gray" text-anchor="middle">服务 S ≤ 1</text>
+<path d="M266 199 L376 199" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M601 199 L706 199" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M916 199 L1000 199" stroke="#145b9c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="321" y="187" class="small blue" text-anchor="middle">G</text>
+<text x="653" y="187" class="small blue" text-anchor="middle">A</text>
+<text x="958" y="187" class="small blue" text-anchor="middle">S</text>
+<path d="M811 160 L811 126 L161 126 L161 160" stroke="#b66a18" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#orange)"/>
+<text x="490" y="117" class="small orange" text-anchor="middle">E₂ 监测到拥塞 → 向 C、D 发通知 → E₅ 前生效</text>
+<text x="620" y="256" class="small gray" text-anchor="middle">橙虚线为反馈控制；通知需要时间，不会立即取消已经进入的流量。</text>
+<text x="224" y="303" class="label" text-anchor="middle">E1</text>
+<text x="224" y="326" class="tiny" text-anchor="middle">首次接纳</text>
+<text x="342" y="303" class="label" text-anchor="middle">E2</text>
+<text x="342" y="326" class="tiny orange" text-anchor="middle">触发反馈</text>
+<text x="460" y="303" class="label" text-anchor="middle">E3</text>
+<text x="460" y="326" class="tiny orange" text-anchor="middle">旧速率</text>
+<text x="578" y="303" class="label" text-anchor="middle">E4</text>
+<text x="578" y="326" class="tiny orange" text-anchor="middle">旧速率</text>
+<text x="696" y="303" class="label" text-anchor="middle">E5</text>
+<text x="696" y="326" class="tiny orange" text-anchor="middle">暂停新增</text>
+<text x="814" y="303" class="label" text-anchor="middle">E6</text>
+<text x="814" y="326" class="tiny orange" text-anchor="middle">暂停新增</text>
+<text x="932" y="303" class="label" text-anchor="middle">E7</text>
+<text x="932" y="326" class="tiny orange" text-anchor="middle">暂停新增</text>
+<text x="1050" y="303" class="label" text-anchor="middle">E8</text>
+<text x="1050" y="326" class="tiny" text-anchor="middle">C 新增</text>
+<text x="1168" y="303" class="label" text-anchor="middle">E9</text>
+<text x="1168" y="326" class="tiny" text-anchor="middle">D 新增</text>
+<text x="103" y="366" class="small" text-anchor="middle">G 新需求</text>
+<text x="103" y="387" class="tiny gray" text-anchor="middle">本沿事件</text>
+<rect x="171.0" y="344" width="106" height="50" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="224" y="375.0" class="small purple" text-anchor="middle">2</text>
+<rect x="289.0" y="344" width="106" height="50" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="342" y="375.0" class="small purple" text-anchor="middle">2</text>
+<rect x="407.0" y="344" width="106" height="50" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="460" y="375.0" class="small purple" text-anchor="middle">2</text>
+<rect x="525.0" y="344" width="106" height="50" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="578" y="375.0" class="small purple" text-anchor="middle">2</text>
+<rect x="643.0" y="344" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="696" y="375.0" class="small gray" text-anchor="middle">0</text>
+<rect x="761.0" y="344" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="814" y="375.0" class="small gray" text-anchor="middle">0</text>
+<rect x="879.0" y="344" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="932" y="375.0" class="small gray" text-anchor="middle">0</text>
+<rect x="997.0" y="344" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1050" y="375.0" class="small blue" text-anchor="middle">1</text>
+<rect x="1115.0" y="344" width="106" height="50" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="1168" y="375.0" class="small green" text-anchor="middle">1</text>
+<text x="103" y="427" class="small" text-anchor="middle">A 接纳</text>
+<text x="103" y="448" class="tiny gray" text-anchor="middle">本沿事件</text>
+<rect x="171.0" y="405" width="106" height="50" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="224" y="436.0" class="small purple" text-anchor="middle">2</text>
+<rect x="289.0" y="405" width="106" height="50" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="342" y="436.0" class="small purple" text-anchor="middle">2</text>
+<rect x="407.0" y="405" width="106" height="50" rx="7" fill="#f3eafb" stroke="#ae8cc7" stroke-width="1.7"/>
+<text x="460" y="436.0" class="small purple" text-anchor="middle">2</text>
+<rect x="525.0" y="405" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="578" y="436.0" class="small blue" text-anchor="middle">1 C</text>
+<rect x="643.0" y="405" width="106" height="50" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="696" y="436.0" class="small green" text-anchor="middle">1 D</text>
+<rect x="761.0" y="405" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="814" y="436.0" class="small gray" text-anchor="middle">0</text>
+<rect x="879.0" y="405" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="932" y="436.0" class="small gray" text-anchor="middle">0</text>
+<rect x="997.0" y="405" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1050" y="436.0" class="small blue" text-anchor="middle">1 C</text>
+<rect x="1115.0" y="405" width="106" height="50" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="1168" y="436.0" class="small green" text-anchor="middle">1 D</text>
+<text x="103" y="488" class="small" text-anchor="middle">S 交付</text>
+<text x="103" y="509" class="tiny gray" text-anchor="middle">本沿事件</text>
+<rect x="171.0" y="466" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="224" y="497.0" class="small gray" text-anchor="middle">0</text>
+<rect x="289.0" y="466" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="342" y="497.0" class="small blue" text-anchor="middle">1 C</text>
+<rect x="407.0" y="466" width="106" height="50" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="460" y="497.0" class="small green" text-anchor="middle">1 D</text>
+<rect x="525.0" y="466" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="578" y="497.0" class="small blue" text-anchor="middle">1 C</text>
+<rect x="643.0" y="466" width="106" height="50" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="696" y="497.0" class="small green" text-anchor="middle">1 D</text>
+<rect x="761.0" y="466" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="814" y="497.0" class="small blue" text-anchor="middle">1 C</text>
+<rect x="879.0" y="466" width="106" height="50" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="932" y="497.0" class="small green" text-anchor="middle">1 D</text>
+<rect x="997.0" y="466" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1050" y="497.0" class="small blue" text-anchor="middle">1 C</text>
+<rect x="1115.0" y="466" width="106" height="50" rx="7" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.7"/>
+<text x="1168" y="497.0" class="small green" text-anchor="middle">1 D</text>
+<text x="103" y="549" class="small" text-anchor="middle">Q 队列占用</text>
+<text x="103" y="570" class="tiny gray" text-anchor="middle">沿后状态</text>
+<rect x="171.0" y="527" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="224" y="558.0" class="small blue" text-anchor="middle">2</text>
+<rect x="289.0" y="527" width="106" height="50" rx="7" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="342" y="558.0" class="small orange" text-anchor="middle">3</text>
+<rect x="287" y="525" width="110" height="54" rx="8" fill="none" stroke="#b66a18" stroke-width="2"/>
+<rect x="407.0" y="527" width="106" height="50" rx="7" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="460" y="558.0" class="small orange" text-anchor="middle">4</text>
+<rect x="405" y="525" width="110" height="54" rx="8" fill="none" stroke="#b66a18" stroke-width="2"/>
+<rect x="525.0" y="527" width="106" height="50" rx="7" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="578" y="558.0" class="small orange" text-anchor="middle">4</text>
+<rect x="523" y="525" width="110" height="54" rx="8" fill="none" stroke="#b66a18" stroke-width="2"/>
+<rect x="643.0" y="527" width="106" height="50" rx="7" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="696" y="558.0" class="small orange" text-anchor="middle">4</text>
+<rect x="641" y="525" width="110" height="54" rx="8" fill="none" stroke="#b66a18" stroke-width="2"/>
+<rect x="761.0" y="527" width="106" height="50" rx="7" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="814" y="558.0" class="small orange" text-anchor="middle">3</text>
+<rect x="879.0" y="527" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="932" y="558.0" class="small blue" text-anchor="middle">2</text>
+<rect x="997.0" y="527" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1050" y="558.0" class="small blue" text-anchor="middle">2</text>
+<rect x="1115.0" y="527" width="106" height="50" rx="7" fill="#eaf3fb" stroke="#79a7d0" stroke-width="1.7"/>
+<text x="1168" y="558.0" class="small blue" text-anchor="middle">2</text>
+<text x="103" y="610" class="small" text-anchor="middle">上游待发</text>
+<text x="103" y="631" class="tiny gray" text-anchor="middle">沿后状态</text>
+<rect x="171.0" y="588" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="224" y="619.0" class="small gray" text-anchor="middle">0</text>
+<rect x="289.0" y="588" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="342" y="619.0" class="small gray" text-anchor="middle">0</text>
+<rect x="407.0" y="588" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="460" y="619.0" class="small gray" text-anchor="middle">0</text>
+<rect x="525.0" y="588" width="106" height="50" rx="7" fill="#fff0d9" stroke="#dcab66" stroke-width="1.7"/>
+<text x="578" y="619.0" class="small orange" text-anchor="middle">1</text>
+<rect x="523" y="586" width="110" height="54" rx="8" fill="none" stroke="#b66a18" stroke-width="2"/>
+<rect x="643.0" y="588" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="696" y="619.0" class="small gray" text-anchor="middle">0</text>
+<rect x="761.0" y="588" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="814" y="619.0" class="small gray" text-anchor="middle">0</text>
+<rect x="879.0" y="588" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="932" y="619.0" class="small gray" text-anchor="middle">0</text>
+<rect x="997.0" y="588" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1050" y="619.0" class="small gray" text-anchor="middle">0</text>
+<rect x="1115.0" y="588" width="106" height="50" rx="7" fill="#f5f7f9" stroke="#ccd7e1" stroke-width="1.7"/>
+<text x="1168" y="619.0" class="small gray" text-anchor="middle">0</text>
+<line x1="26" y1="522" x2="1214" y2="522" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="620" y="667" class="note orange" text-anchor="middle">E₃、E₄：仍按旧速率产生请求，缓冲填满。E₅：停止新需求，但旧的 D 待发项仍能被接纳。</text>
+<text x="620" y="695" class="small" text-anchor="middle">E₆、E₇：只交付旧项，积压下降。E₈ 起本例协调两源轮流新增 1，匹配链路服务能力。</text>
+<text x="620" y="726" class="small gray" text-anchor="middle">这是固定反馈延迟下的人为简化控制轨迹，不是 ECN 或任何通用拥塞算法的精确时序。</text>
+</svg>
