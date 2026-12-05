@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="687" viewBox="0 0 920 687" role="img" aria-labelledby="title desc">
+  <title id="title">电压变化沿通道逐段传播，而不是整根线同时变化</title>
+  <desc id="desc">无损、匹配的10厘米单端传输线教学模型，传播速度2×10^8m/s，传输时延500ps。t=0、250、500ps波前分别位于0、5、10厘米；波前后电压和电场已变化，波前前尚未变化。顶部线条为信号导体，下方线条为回流导体，箭头为常规电流。分布模型将每小段串联环路电感L′Δx、并联电容C′Δx等效表示，不是电子颗粒从发送端移动到接收端的轨迹。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="667" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">电压变化沿通道逐段传播，而不是整根线同时变化</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">理想无损、终端匹配；10 cm 通道，传播速度 2 × 10⁸ m/s</text>
+  <text x="37" y="141" class="label" text-anchor="start" style="">t = 0 ps</text>
+  <text x="37" y="166" class="small" text-anchor="start" style="">波前：0 cm</text>
+  <rect x="225" y="116" width="635" height="60" rx="5" fill="#eef3f8" stroke="none"/>
+  <path d="M225 124L860 124" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M225 168L860 168" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M225 111L225 179" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <path d="M231 107L285 107" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="297" y="113" class="tiny" text-anchor="start" style="fill:#145b9c;">波前方向</text>
+  <text x="225" y="196" class="tiny" text-anchor="middle" style="">TX / 0 cm</text>
+  <text x="860" y="196" class="tiny" text-anchor="middle" style="">RX / 10 cm</text>
+  <text x="542.5" y="153" class="small" text-anchor="middle" style="fill:#627d98;">此处尚未发生电压和电场变化</text>
+  <text x="37" y="245" class="label" text-anchor="start" style="">t = 250 ps</text>
+  <text x="37" y="270" class="small" text-anchor="start" style="">波前：5 cm</text>
+  <rect x="225" y="220" width="635" height="60" rx="5" fill="#eef3f8" stroke="none"/>
+  <rect x="225" y="220" width="317.5" height="60" rx="0" fill="#e0f0e9" stroke="none"/>
+  <path d="M225 228L860 228" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M225 272L860 272" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="249" y="243" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="249" y="265" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M261 240L261 259" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="309" y="243" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="309" y="265" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M321 240L321 259" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="369" y="243" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="369" y="265" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M381 240L381 259" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="429" y="243" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="429" y="265" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M441 240L441 259" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="489" y="243" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="489" y="265" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M501 240L501 259" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M542.5 215L542.5 283" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <path d="M548.5 211L602.5 211" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="614.5" y="217" class="tiny" text-anchor="start" style="fill:#145b9c;">波前方向</text>
+  <text x="225" y="300" class="tiny" text-anchor="middle" style="">TX / 0 cm</text>
+  <text x="860" y="300" class="tiny" text-anchor="middle" style="">RX / 10 cm</text>
+  <text x="37" y="349" class="label" text-anchor="start" style="">t = 500 ps</text>
+  <text x="37" y="374" class="small" text-anchor="start" style="">波前：10 cm</text>
+  <rect x="225" y="324" width="635" height="60" rx="5" fill="#eef3f8" stroke="none"/>
+  <rect x="225" y="324" width="635" height="60" rx="0" fill="#e0f0e9" stroke="none"/>
+  <path d="M225 332L860 332" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M225 376L860 376" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="249" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="249" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M261 344L261 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="309" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="309" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M321 344L321 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="369" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="369" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M381 344L381 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="429" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="429" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M441 344L441 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="489" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="489" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M501 344L501 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="549" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="549" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M561 344L561 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="609" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="609" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M621 344L621 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="669" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="669" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M681 344L681 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="729" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="729" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M741 344L741 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="789" y="347" class="small" text-anchor="middle" style="fill:#0b795c;">+</text>
+  <text x="789" y="369" class="small" text-anchor="middle" style="fill:#0b795c;">−</text>
+  <path d="M801 344L801 363" stroke="#0b795c" stroke-width="1.4" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M860 319L860 387" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <text x="225" y="404" class="tiny" text-anchor="middle" style="">TX / 0 cm</text>
+  <text x="860" y="404" class="tiny" text-anchor="middle" style="">RX / 10 cm</text>
+  <path d="M33 426L885 426" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="460" class="heading" text-anchor="start" style="">沿线每一小段都储存电场能与磁场能</text>
+  <text x="40" y="485" class="small" text-anchor="start" style="">理想传输线的简化分布模型（省略损耗）</text>
+  <text x="35" y="531" class="small" text-anchor="start" style="">信号线</text>
+  <text x="35" y="616" class="small" text-anchor="start" style="">回流线</text>
+  <path d="M176 610L862 610" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M176 525L206 525" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M206 525q8 -24 16 0q8 -24 16 0q8 -24 16 0q8 -24 16 0" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M270 525L394 525" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="239" y="506" class="small" text-anchor="middle" style="fill:#145b9c;">L′Δx</text>
+  <path d="M330 525L330 556" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M311 556L349 556" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M311 568L349 568" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M330 568L330 610" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="354" y="567" class="small" text-anchor="start" style="fill:#0b795c;">C′Δx</text>
+  <circle cx="330" cy="525" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="330" cy="610" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M394 525L424 525" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M424 525q8 -24 16 0q8 -24 16 0q8 -24 16 0q8 -24 16 0" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M488 525L612 525" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="457" y="506" class="small" text-anchor="middle" style="fill:#145b9c;">L′Δx</text>
+  <path d="M548 525L548 556" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M529 556L567 556" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M529 568L567 568" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M548 568L548 610" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="572" y="567" class="small" text-anchor="start" style="fill:#0b795c;">C′Δx</text>
+  <circle cx="548" cy="525" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="548" cy="610" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M612 525L642 525" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M642 525q8 -24 16 0q8 -24 16 0q8 -24 16 0q8 -24 16 0" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M706 525L830 525" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <text x="675" y="506" class="small" text-anchor="middle" style="fill:#145b9c;">L′Δx</text>
+  <path d="M766 525L766 556" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M747 556L785 556" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M747 568L785 568" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M766 568L766 610" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="790" y="567" class="small" text-anchor="start" style="fill:#0b795c;">C′Δx</text>
+  <circle cx="766" cy="525" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="766" cy="610" r="3.5" fill="#627d98" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M830 525L862 525" stroke="#627d98" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="3 6"/>
+  <path d="M176 640L400 640" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="410" y="646" class="small" text-anchor="start" style="">常规信号电流方向</text>
+  <path d="M860 640L660 640" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <text x="650" y="646" class="small" text-anchor="end" style="">回流方向</text>
+  <text x="460" y="673" class="small" text-anchor="middle" style="">绿色区域表示电压差已改变，竖箭头示意局部电场；不是电子飞越通道</text>
+  </svg>

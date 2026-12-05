@@ -204,7 +204,7 @@ A 每隔 100 ps 发送一个 NRZ 符号，不代表它在 100 ps 内到达 B。�
 
 现在我们已经能算出 A 需要以怎样的节奏选择符号，也知道 B 必须在合适的时刻从电压中恢复数字数据。
 
-然而，发送端选择的高电平并不会瞬间、原样出现在接收端。线路及封装结构可能改变电压波形。下一篇将保留这两个字和 100 ps 的 NRZ 符号间隔，观察边沿如何传播，为什么会发生反射、衰减和前后符号间的相互影响。
+然而，发送端选择的高电平并不会瞬间、原样出现在接收端。线路及封装结构可能改变电压波形。[下一篇：为什么发送的电压波形到达接收端时会变形？](p02-channel-propagation-and-loss.md) 将保留这两个字和 100 ps 的 NRZ 符号间隔，观察边沿如何传播，为什么会发生反射、衰减和前后符号间的相互影响。
 
 返回[电信号传输与高速电链路](README.md)。
 
@@ -212,7 +212,7 @@ A 每隔 100 ps 发送一个 NRZ 符号，不代表它在 100 ps 内到达 B。�
 
 - [TI，LVDS Owner's Manual（第 4 版）](https://www.ti.com/lit/ug/snla187/snla187.pdf)：差分信号、并行转多路串行及随路/嵌入时钟接口实例。
 - [TI，Achieving Maximum Speed on Parallel Buses](https://www.ti.com/lit/an/scea022/scea022.pdf)：并行总线中数据与时钟偏斜、采样时序约束。
-- [Keysight，Understanding Signal Parameters](https://helpfiles.keysight.com/scopes/FlexDCA-UG/Content/Topics/Quick-Start/FlexDCA-fact-6.htm)：比特率、符号率、UI 及 NRZ/PAM4 关系。
+- [Keysight，Understanding NRZ, PAM, and Clock Signals](https://helpfiles.keysight.com/scopes/FlexDCA-UG/Content/Topics/Quick-Start/FlexDCA-fact-7.htm)：比特率、符号率、UI 及 NRZ/PAM4 关系。
 - [PCI-SIG，PCI Express 6.0 Specification](https://pcisig.com/pci-express-6.0-specification)；[采用 PAM4 的原因](https://pcisig.com/why-does-pcie-60-specification-utilize-pam4-signaling-over-nrz-signaling)：PCIe 5.0/6.0 名义速率与调制方式。
 - [UCIe Consortium，Specifications](https://www.uciexpress.org/specifications)：封装内物理接口及转发时钟；具体配置和时序以对应版本为准。
 - [TI，High Speed Layout Guidelines](https://www.ti.com/lit/an/scaa082a/scaa082a.pdf)：线路中的传播速度与介质关系。

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="609" viewBox="0 0 920 609" role="img" aria-labelledby="title desc">
+  <title id="title">线间偏斜是路径差，抖动是边沿的时间偏移</title>
+  <desc id="desc">独立交替位0101教学示例，每UI100ps。前一位为1。上图两路名义波形边沿0、100、200、300ps，B相对A延后20ps，固定偏斜0.2UI。下图一路名义边沿0、100、200、300ps，实际0、110、190、300ps，相对于理想位置的时间偏移0、+10、−10、0ps。样点按50、150、250ps固定理想中心绘制，仅为说明采样相对边沿位置而非实测。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="589" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">线间偏斜是路径差，抖动是边沿的时间偏移</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立例：交替位 0101（前一位 1），UI = 100 ps</text>
+  <rect x="31" y="94" width="857" height="229" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="50" y="126" class="heading" text-anchor="start" style="">路径 A 与 B 的固定偏差</text>
+  <text x="52" y="151" class="small" text-anchor="start" style="">B 相对 A 晚 20 ps = 0.2 UI</text>
+  <path d="M231.0 173L231.0 297" stroke="#a9bed0" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="231.0" y="315" class="small" text-anchor="middle" style="">0</text>
+  <path d="M413.0 173L413.0 297" stroke="#a9bed0" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="413.0" y="315" class="small" text-anchor="middle" style="">100</text>
+  <path d="M595.0 173L595.0 297" stroke="#a9bed0" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="595.0" y="315" class="small" text-anchor="middle" style="">200</text>
+  <path d="M777.0 173L777.0 297" stroke="#a9bed0" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="777.0" y="315" class="small" text-anchor="middle" style="">300 ps</text>
+  <path d="M322.0 173L322.0 297" stroke="#145b9c" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <text x="322.0" y="166" class="tiny" text-anchor="middle" style="fill:#145b9c;">采样</text>
+  <path d="M504.0 173L504.0 297" stroke="#145b9c" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <text x="504.0" y="166" class="tiny" text-anchor="middle" style="fill:#145b9c;">采样</text>
+  <path d="M686.0 173L686.0 297" stroke="#145b9c" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <text x="686.0" y="166" class="tiny" text-anchor="middle" style="fill:#145b9c;">采样</text>
+  <text x="52" y="210" class="label" text-anchor="start" style="fill:#0b795c;">路径 A</text>
+  <text x="52" y="278" class="label" text-anchor="start" style="fill:#a05b10;">路径 B</text>
+  <path d="M231 184H231.0V218H413.0V184H595.0V218H777.0V184H868.0" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M231 250H267.4V284H449.4V250H631.4000000000001V284H813.4V250H868.0" stroke="#a05b10" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="322.0" cy="218" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="322.0" cy="284" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="504.0" cy="184" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="504.0" cy="250" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="686.0" cy="218" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="686.0" cy="284" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M413.0 236L449.4 236" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M413.0 231L413.0 241" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M449.4 231L449.4 241" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="431.2" y="230" class="tiny" text-anchor="middle" style="fill:#a05b10;">20 ps</text>
+  <rect x="31" y="337" width="857" height="230" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="50" y="370" class="heading" text-anchor="start" style="">同一条路径：实际边沿不总在名义时刻</text>
+  <text x="52" y="394" class="small" text-anchor="start" style="">实际 − 名义 = 0、+10、−10、0 ps</text>
+  <path d="M231.0 416L231.0 540" stroke="#a9bed0" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="231.0" y="558" class="small" text-anchor="middle" style="">0</text>
+  <path d="M413.0 416L413.0 540" stroke="#a9bed0" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="413.0" y="558" class="small" text-anchor="middle" style="">100</text>
+  <path d="M595.0 416L595.0 540" stroke="#a9bed0" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="595.0" y="558" class="small" text-anchor="middle" style="">200</text>
+  <path d="M777.0 416L777.0 540" stroke="#a9bed0" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="777.0" y="558" class="small" text-anchor="middle" style="">300 ps</text>
+  <path d="M322.0 416L322.0 540" stroke="#145b9c" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <text x="322.0" y="409" class="tiny" text-anchor="middle" style="fill:#145b9c;">采样</text>
+  <path d="M504.0 416L504.0 540" stroke="#145b9c" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <text x="504.0" y="409" class="tiny" text-anchor="middle" style="fill:#145b9c;">采样</text>
+  <path d="M686.0 416L686.0 540" stroke="#145b9c" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <text x="686.0" y="409" class="tiny" text-anchor="middle" style="fill:#145b9c;">采样</text>
+  <text x="52" y="453" class="label" text-anchor="start" style="fill:#627d98;">名义边沿</text>
+  <text x="52" y="520" class="label" text-anchor="start" style="fill:#0b795c;">实际边沿</text>
+  <path d="M231 427H231.0V461H413.0V427H595.0V461H777.0V427H868.0" stroke="#627d98" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M231 493H231.0V527H431.20000000000005V493H576.8V527H777.0V493H868.0" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <circle cx="322.0" cy="527" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="504.0" cy="493" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="686.0" cy="527" r="4.5" fill="#145b9c" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M413.0 478L431.20000000000005 478" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M413.0 472L413.0 483" stroke="#a05b10" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M431.20000000000005 472L431.20000000000005 483" stroke="#a05b10" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <text x="422.1" y="475" class="tiny" text-anchor="middle" style="fill:#a05b10;">+10 ps</text>
+  <path d="M595.0 478L576.8 478" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M595.0 472L595.0 483" stroke="#a05b10" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M576.8 472L576.8 483" stroke="#a05b10" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <text x="585.9" y="475" class="tiny" text-anchor="middle" style="fill:#a05b10;">−10 ps</text>
+  <text x="460" y="591" class="small" text-anchor="middle" style="">蓝虚线为固定的示意采样时刻；实际可用余量还取决于边沿形状、噪声与接收器</text>
+  </svg>

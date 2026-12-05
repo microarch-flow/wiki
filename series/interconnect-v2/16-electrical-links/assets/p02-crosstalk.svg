@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="509" viewBox="0 0 920 509" role="img" aria-labelledby="title desc">
+  <title id="title">码间干扰来自本通道的历史，串扰来自其他信号</title>
+  <desc id="desc">独立示意，对照本通道的符号历史与邻近信号通过电场和磁场耦合造成串扰。左图历史符号残余影响当前采样；右图邻线切换通过耦合电容与互感改变受扰线信号，示意扰动的符号和形状不代表实际电路计算或测量。回流通道未画出。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="489" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">码间干扰来自本通道的历史，串扰来自其他信号</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">都可能改变受扰路径的当前采样值；以下为机制示意</text>
+  <rect x="32" y="96" width="420" height="359" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <rect x="468" y="96" width="420" height="359" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="52" y="129" class="heading" text-anchor="start" style="">本通道的历史（ISI）</text>
+  <text x="488" y="129" class="heading" text-anchor="start" style="">邻近路径的耦合（串扰）</text>
+  <text x="52" y="160" class="small" text-anchor="start" style="">同一条通道</text>
+  <rect x="53" y="187" width="79" height="48" rx="8" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="92" y="218" class="label" text-anchor="middle" style="">TX</text>
+  <rect x="351" y="187" width="79" height="48" rx="8" fill="#eaf1fa" stroke="#a9bed0"/>
+  <text x="390" y="218" class="label" text-anchor="middle" style="">RX</text>
+  <path d="M132 211L351 211" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="242" y="201" class="small" text-anchor="middle" style="fill:#0b795c;">传播方向</text>
+  <text x="55" y="267" class="detail" text-anchor="start" style="fill:#627d98;">前一位的响应尚未结束</text>
+  <path d="M61 367L418 367" stroke="#627d98" stroke-width="1.7" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M61 367L61 285" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+  <text x="417" y="385" class="small" text-anchor="end" style="">t</text>
+  <path d="M82 358Q94 292 128 305T212 344T400 365" stroke="#627d98" stroke-width="2.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <path d="M166 366Q185 306 213 300T285 321T401 366" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+  <path d="M234 282L234 370" stroke="#145b9c" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="52" y="409" class="small" text-anchor="start" style="fill:#627d98;">灰：上一符号的残余响应</text>
+  <text x="52" y="432" class="small" text-anchor="start" style="fill:#0b795c;">绿：当前符号响应；虚线为采样时刻</text>
+  <text x="489" y="163" class="small" text-anchor="start" style="fill:#a05b10;">邻线（干扰源）</text>
+  <path d="M491 194H550V172H651V194H841" stroke="#a05b10" stroke-width="3" stroke-linejoin="round" fill="none"/>
+  <path d="M492 273L842 273" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="489" y="298" class="small" text-anchor="start" style="fill:#0b795c;">受扰线（接收数据）</text>
+  <path d="M581 194L581 222" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M566 222L596 222" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M566 233L596 233" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M581 233L581 273" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M725 194L725 222" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M710 222L740 222" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M710 233L740 233" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M725 233L725 273" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <text x="653" y="251" class="tiny" text-anchor="middle" style="fill:#145b9c;">电容耦合</text>
+  <path d="M781 206Q851 236 781 261" stroke="#6b3d9b" stroke-width="1.8" stroke-linejoin="round" fill="none" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="839" y="223" class="tiny" text-anchor="end" style="fill:#6b3d9b;">磁耦合</text>
+  <text x="489" y="329" class="detail" text-anchor="start" style="">受扰采样可能出现瞬时偏移</text>
+  <path d="M492 386H843" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 3"/>
+  <path d="M492 386H589Q612 386 623 353T648 371T690 386H841" stroke="#0b795c" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+  <path d="M641 345L641 399" stroke="#145b9c" stroke-width="1.6" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="489" y="432" class="small" text-anchor="start" style="">扰动形状与符号由通道条件决定</text>
+  <text x="460" y="486" class="small" text-anchor="middle" style="">曲线只是定性示意，不是连续信道模型的数值输出；回流结构省略</text>
+  </svg>
