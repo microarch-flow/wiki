@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="565" viewBox="0 0 960 565" role="img" aria-labelledby="title desc">
+<title id="title">普通服务器之间的数据怎样搬运？</title><desc id="desc">主机 A 的 DRAM 载荷通过本地内存及 PCIe I/O 路径被 NIC A 读取，经过网络交换机到 NIC B，由 NIC B DMA 写入主机 B 的 DRAM。CPU 软件经本地设备接口提交任务并观察状态；虚线只表示 CPU 与设备的控制关系，不表示另有独立载荷链路。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="944" height="549" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="480.0" y="42" text-anchor="middle" class="title">普通服务器之间的数据怎样搬运？</text>
+<rect x="25" y="70" width="385" height="408" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="217.5" y="101" text-anchor="middle" class="heading">服务器 A</text>
+<rect x="550" y="70" width="385" height="408" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="742.5" y="101" text-anchor="middle" class="heading">服务器 B</text>
+<rect x="46" y="117" width="155" height="62" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="123.5" y="142.5" text-anchor="middle" class="label" style="fill:#145b9c">CPU A</text>
+<text x="123.5" y="167.5" text-anchor="middle" class="small" style="fill:#243b53">软件 / 驱动</text>
+<rect x="226" y="117" width="160" height="62" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="306.0" y="142.5" text-anchor="middle" class="label" style="fill:#0b795c">DRAM A</text>
+<text x="306.0" y="167.5" text-anchor="middle" class="small" style="fill:#243b53">源数据</text>
+<rect x="131" y="235" width="172" height="65" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="217.0" y="262.0" text-anchor="middle" class="label" style="fill:#243b53">主机 I/O</text>
+<text x="217.0" y="287.0" text-anchor="middle" class="small" style="fill:#243b53">内存访问与 RC</text>
+<rect x="131" y="370" width="172" height="67" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="217.0" y="398.0" text-anchor="middle" class="label" style="fill:#243b53">NIC A</text>
+<text x="217.0" y="423.0" text-anchor="middle" class="small" style="fill:#243b53">发送</text>
+<path d="M306 179V208H243V235" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M243 300V370" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M123 179V208H169V235" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<path d="M169 300V370" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<text x="257" y="337" text-anchor="start" class="small green">DMA 读</text>
+<text x="89" y="224" text-anchor="middle" class="tiny blue">控制</text>
+<rect x="574" y="117" width="160" height="62" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="654.0" y="142.5" text-anchor="middle" class="label" style="fill:#0b795c">DRAM B</text>
+<text x="654.0" y="167.5" text-anchor="middle" class="small" style="fill:#243b53">目标数据</text>
+<rect x="759" y="117" width="155" height="62" rx="8" fill="#e9f3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="836.5" y="142.5" text-anchor="middle" class="label" style="fill:#145b9c">CPU B</text>
+<text x="836.5" y="167.5" text-anchor="middle" class="small" style="fill:#243b53">软件 / 驱动</text>
+<rect x="657" y="235" width="172" height="65" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="743.0" y="262.0" text-anchor="middle" class="label" style="fill:#243b53">主机 I/O</text>
+<text x="743.0" y="287.0" text-anchor="middle" class="small" style="fill:#243b53">内存访问与 RC</text>
+<rect x="657" y="370" width="172" height="67" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="743.0" y="398.0" text-anchor="middle" class="label" style="fill:#243b53">NIC B</text>
+<text x="743.0" y="423.0" text-anchor="middle" class="small" style="fill:#243b53">接收</text>
+<path d="M716 370V300" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M716 235V208H654V179" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M788 370V300" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<path d="M788 235V208H836V179" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<text x="702" y="337" text-anchor="end" class="small green">DMA 写</text>
+<text x="873" y="224" text-anchor="middle" class="tiny blue">控制</text>
+<rect x="425" y="370" width="110" height="67" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="480.0" y="398.0" text-anchor="middle" class="label" style="fill:#a45f0a">网络</text>
+<text x="480.0" y="423.0" text-anchor="middle" class="small" style="fill:#243b53">交换机</text>
+<path d="M303 403H425" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M535 403H657" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="364" y="392" text-anchor="middle" class="tiny">网线</text>
+<text x="596" y="392" text-anchor="middle" class="tiny">网线</text>
+<text x="217" y="458" text-anchor="middle" class="tiny">NIC 主动取数，不由 CPU 逐字节复制</text>
+<text x="743" y="458" text-anchor="middle" class="tiny">NIC 将载荷写入已准备的缓冲区</text>
+<path d="M65 508H123" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="135" y="515" text-anchor="start" class="small">本例载荷方向</text>
+<path d="M375 508H433" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<text x="445" y="515" text-anchor="start" class="small">控制 / 状态交互（共用本地 I/O 路径）</text>
+<text x="480" y="543" text-anchor="middle" class="tiny muted">RC = PCIe Root Complex；简化物理路径，省略缓存、协议及队列细节。</text>
+</svg>

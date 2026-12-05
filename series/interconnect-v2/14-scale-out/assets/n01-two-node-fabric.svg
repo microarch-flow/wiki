@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="558" viewBox="0 0 1040 558" role="img" aria-labelledby="title desc">
+<title id="title">两张加速卡怎样共用一个网络出口？</title><desc id="desc">两台服务器各有 CPU、DRAM、PCIe Switch、两加速器和一个 NIC。卡间 Scale-up 连接 100 GiB/s，加速卡各 PCIe 分支 50 GiB/s，共享 NIC PCIe 分支 50 GiB/s，每条节点间网口链路 25 GiB/s，均为教学假设的单向有效载荷带宽，假设链路全双工。高亮 A1 经 PCIe Switch、NIC A、交换机、NIC B、PCIe Switch 到 B0 的载荷路径。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="1024" height="542" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="520.0" y="42" text-anchor="middle" class="title">两张加速卡怎样共用一个网络出口？</text>
+<rect x="22" y="72" width="429" height="385" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="236.5" y="103" text-anchor="middle" class="heading">服务器 A</text>
+<rect x="589" y="72" width="429" height="385" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="803.5" y="103" text-anchor="middle" class="heading">服务器 B</text>
+<path d="M167 141H184" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M245 171V257" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M155 212H171V277H184" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M155 369H171V307H184" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M306 292H337" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M99 244V337" fill="none" stroke="#145b9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M873 141H856" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M795 171V257" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M885 212H869V277H856" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M885 369H869V307H856" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M734 292H703" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M941 244V337" fill="none" stroke="#145b9c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M441 292H467" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M573 292H599" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M155 369H171V307H184" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M306 292H337" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M441 292H467" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M573 292H599" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M703 292H734" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M856 277H869V212H885" fill="none" stroke="#0b795c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<rect x="42" y="111" width="125" height="60" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="104.5" y="148.0" text-anchor="middle" class="label" style="fill:#243b53">DRAM A</text>
+<rect x="184" y="111" width="122" height="60" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="245.0" y="135.5" text-anchor="middle" class="label" style="fill:#243b53">CPU A</text>
+<text x="245.0" y="160.5" text-anchor="middle" class="small" style="fill:#243b53">PCIe RC</text>
+<rect x="43" y="180" width="112" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="99.0" y="206.5" text-anchor="middle" class="label" style="fill:#0b795c">A0</text>
+<text x="99.0" y="231.5" text-anchor="middle" class="small" style="fill:#243b53">本地内存</text>
+<rect x="43" y="337" width="112" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="99.0" y="363.5" text-anchor="middle" class="label" style="fill:#0b795c">A1</text>
+<text x="99.0" y="388.5" text-anchor="middle" class="small" style="fill:#243b53">本地内存</text>
+<rect x="184" y="257" width="122" height="70" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="245.0" y="286.5" text-anchor="middle" class="label" style="fill:#243b53">PCIe</text>
+<text x="245.0" y="311.5" text-anchor="middle" class="small" style="fill:#243b53">Switch</text>
+<rect x="337" y="257" width="104" height="70" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="389.0" y="299.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC A</text>
+<rect x="467" y="257" width="106" height="70" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="520.0" y="286.5" text-anchor="middle" class="label" style="fill:#a45f0a">网络</text>
+<text x="520.0" y="311.5" text-anchor="middle" class="small" style="fill:#243b53">交换机</text>
+<rect x="599" y="257" width="104" height="70" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="651.0" y="299.0" text-anchor="middle" class="label" style="fill:#a45f0a">NIC B</text>
+<rect x="734" y="257" width="122" height="70" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="795.0" y="286.5" text-anchor="middle" class="label" style="fill:#243b53">PCIe</text>
+<text x="795.0" y="311.5" text-anchor="middle" class="small" style="fill:#243b53">Switch</text>
+<rect x="734" y="111" width="122" height="60" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="795.0" y="135.5" text-anchor="middle" class="label" style="fill:#243b53">CPU B</text>
+<text x="795.0" y="160.5" text-anchor="middle" class="small" style="fill:#243b53">PCIe RC</text>
+<rect x="873" y="111" width="125" height="60" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="935.5" y="148.0" text-anchor="middle" class="label" style="fill:#243b53">DRAM B</text>
+<rect x="885" y="180" width="112" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="941.0" y="206.5" text-anchor="middle" class="label" style="fill:#0b795c">B0</text>
+<text x="941.0" y="231.5" text-anchor="middle" class="small" style="fill:#243b53">本地内存</text>
+<rect x="885" y="337" width="112" height="64" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="941.0" y="363.5" text-anchor="middle" class="label" style="fill:#0b795c">B1</text>
+<text x="941.0" y="388.5" text-anchor="middle" class="small" style="fill:#243b53">本地内存</text>
+<text x="191" y="218" text-anchor="middle" class="tiny muted">50</text>
+<text x="191" y="355" text-anchor="middle" class="tiny muted">50</text>
+<text x="849" y="218" text-anchor="middle" class="tiny muted">50</text>
+<text x="849" y="355" text-anchor="middle" class="tiny muted">50</text>
+<text x="321" y="279" text-anchor="middle" class="tiny amber">50</text>
+<text x="719" y="279" text-anchor="middle" class="tiny amber">50</text>
+<text x="453" y="279" text-anchor="middle" class="tiny amber">25</text>
+<text x="587" y="279" text-anchor="middle" class="tiny amber">25</text>
+<text x="84" y="283" text-anchor="end" class="tiny blue">100</text>
+<text x="956" y="283" text-anchor="start" class="tiny blue">100</text>
+<text x="240" y="432" text-anchor="middle" class="small blue">Scale-up：卡间专用链路</text>
+<text x="800" y="432" text-anchor="middle" class="small blue">Scale-up：卡间专用链路</text>
+<path d="M55 486H109" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="121" y="493" text-anchor="start" class="small green">A1 → B0 的跨节点载荷</text>
+<path d="M578 486H632" fill="none" stroke="#145b9c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="644" y="493" text-anchor="start" class="small blue">卡间 Scale-up 路径</text>
+<text x="520" y="524" text-anchor="middle" class="small muted">数值单位 GiB/s，均为假设的单向有效载荷容量；图中链路全双工。</text>
+<text x="520" y="545" text-anchor="middle" class="small amber">50 GiB/s 的 NIC 分支由本机两张卡共同使用。</text>
+</svg>

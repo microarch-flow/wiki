@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="622" viewBox="0 0 1000 622" role="img" aria-labelledby="title desc">
+<title id="title">主机内存中转与 PCIe P2P</title><desc id="desc">两种路径的载荷均从 A1 加速器内存经网络到 B0 加速器内存。主存中转时 A、B 主存分别发生一笔等于载荷长度的写和一笔读。P2P 时 NIC A 读取 A1 的已映射设备内存、NIC B 写入 B0 的已映射设备内存，主存不承载此业务载荷；仍需平台和软件建立控制、映射和完成条件。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:20px}.title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:18px}.tiny{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}</style>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#145b9c"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+<marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="8" y="8" width="984" height="606" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="500.0" y="42" text-anchor="middle" class="title">主机内存中转与 PCIe P2P</text>
+<rect x="25" y="64" width="950" height="218" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="96" text-anchor="start" class="heading amber">路径 1：主机内存中转</text>
+<rect x="37" y="113" width="379" height="129" rx="8" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="584" y="113" width="379" height="129" rx="8" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="226" y="135" text-anchor="middle" class="small blue">服务器 A</text>
+<text x="774" y="135" text-anchor="middle" class="small blue">服务器 B</text>
+<rect x="447" y="162" width="106" height="65" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="500.0" y="189.0" text-anchor="middle" class="label" style="fill:#243b53">网络</text>
+<text x="500.0" y="214.0" text-anchor="middle" class="small" style="fill:#243b53">交换机</text>
+<rect x="46" y="162" width="110" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="101.0" y="189.0" text-anchor="middle" class="label" style="fill:#0b795c">A1</text>
+<text x="101.0" y="214.0" text-anchor="middle" class="small" style="fill:#243b53">设备内存</text>
+<rect x="171" y="162" width="110" height="65" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="226.0" y="189.0" text-anchor="middle" class="label" style="fill:#a45f0a">主存 A</text>
+<text x="226.0" y="214.0" text-anchor="middle" class="small" style="fill:#243b53">中转缓冲</text>
+<rect x="296" y="162" width="110" height="65" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="351.0" y="201.5" text-anchor="middle" class="label" style="fill:#243b53">NIC A</text>
+<rect x="594" y="162" width="110" height="65" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="649.0" y="201.5" text-anchor="middle" class="label" style="fill:#243b53">NIC B</text>
+<rect x="719" y="162" width="110" height="65" rx="8" fill="#fdf3e1" stroke="#d2a75b" stroke-width="1.4"/>
+<text x="774.0" y="189.0" text-anchor="middle" class="label" style="fill:#a45f0a">主存 B</text>
+<text x="774.0" y="214.0" text-anchor="middle" class="small" style="fill:#243b53">中转缓冲</text>
+<rect x="844" y="162" width="110" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="899.0" y="189.0" text-anchor="middle" class="label" style="fill:#0b795c">B0</text>
+<text x="899.0" y="214.0" text-anchor="middle" class="small" style="fill:#243b53">设备内存</text>
+<path d="M156 194.5H171" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M281 194.5H296" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M406 194.5H447" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M553 194.5H594" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M704 194.5H719" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M829 194.5H844" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="226" y="261" text-anchor="middle" class="tiny amber">主存 A：载荷写入一次、读出一次</text>
+<text x="774" y="261" text-anchor="middle" class="tiny amber">主存 B：载荷写入一次、读出一次</text>
+<rect x="25" y="304" width="950" height="218" rx="12" fill="#f0f5f8" stroke="#c2d3df" stroke-width="1.4"/>
+<text x="45" y="336" text-anchor="start" class="heading green">路径 2：直接访问设备内存（P2P）</text>
+<rect x="37" y="353" width="379" height="129" rx="8" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<rect x="584" y="353" width="379" height="129" rx="8" fill="#eaf3fa" stroke="#9ebcda" stroke-width="1.4"/>
+<text x="226" y="375" text-anchor="middle" class="small blue">服务器 A</text>
+<text x="774" y="375" text-anchor="middle" class="small blue">服务器 B</text>
+<rect x="447" y="402" width="106" height="65" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="500.0" y="429.0" text-anchor="middle" class="label" style="fill:#243b53">网络</text>
+<text x="500.0" y="454.0" text-anchor="middle" class="small" style="fill:#243b53">交换机</text>
+<rect x="46" y="402" width="110" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="101.0" y="429.0" text-anchor="middle" class="label" style="fill:#0b795c">A1</text>
+<text x="101.0" y="454.0" text-anchor="middle" class="small" style="fill:#243b53">设备内存</text>
+<rect x="296" y="402" width="110" height="65" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="351.0" y="441.5" text-anchor="middle" class="label" style="fill:#243b53">NIC A</text>
+<rect x="594" y="402" width="110" height="65" rx="8" fill="#f1f5f9" stroke="#a9bed0" stroke-width="1.4"/>
+<text x="649.0" y="441.5" text-anchor="middle" class="label" style="fill:#243b53">NIC B</text>
+<rect x="844" y="402" width="110" height="65" rx="8" fill="#e7f6ef" stroke="#82c4ab" stroke-width="1.4"/>
+<text x="899.0" y="429.0" text-anchor="middle" class="label" style="fill:#0b795c">B0</text>
+<text x="899.0" y="454.0" text-anchor="middle" class="small" style="fill:#243b53">设备内存</text>
+<path d="M156 434.5H296" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M406 434.5H447" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M553 434.5H594" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M704 434.5H844" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="226" y="417" text-anchor="middle" class="tiny green">PCIe P2P 读</text>
+<text x="774" y="417" text-anchor="middle" class="tiny green">PCIe P2P 写</text>
+<text x="226" y="501" text-anchor="middle" class="tiny green">主存 A：不承载本次业务载荷</text>
+<text x="774" y="501" text-anchor="middle" class="tiny green">主存 B：不承载本次业务载荷</text>
+<path d="M55 551H109" fill="none" stroke="#0b795c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="121" y="558" text-anchor="start" class="small">同一份业务载荷的移动方向；连接线省略内部 PCIe Switch 等资源。</text>
+<text x="500" y="589" text-anchor="middle" class="small muted">两种路径都要准备缓冲、地址映射、传输任务与同步。</text>
+<text x="500" y="610" text-anchor="middle" class="tiny muted">图中不含控制、协议开销及完成通知。</text>
+</svg>
