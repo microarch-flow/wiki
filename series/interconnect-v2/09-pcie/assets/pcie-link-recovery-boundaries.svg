@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="752" viewBox="0 0 1040 752" role="img" aria-labelledby="title desc">
+  <title id="title">同一条 PCIe 链路的三种恢复边界</title>
+  <desc id="desc">Endpoint A 经 DSP A 向主机返回 Tag 0x12 的 512 字节读取，假设主机只收到第一片 128 字节，仍缺 384 字节。单个链路错误可按规则正常重放，保持 LinkUp 与数据链路状态的 Recovery 可恢复后继续旧可靠交付关系；链路失效进入 DL_Inactive 或被隔离则须处置未完成请求，重新初始化并恢复软件所需状态。再次进入 L0 不保证读事务成功，Posted 写是否已生效也可能未知。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}.amber{fill:#a45f0a}.red{fill:#a62f36}
+    </style>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+    <marker id="greenarrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="732" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="46" class="title" text-anchor="middle">恢复的是哪一层？观察旧链路状态是否还成立</text>
+  <!-- common outstanding request -->
+  <rect x="30" y="70" width="980" height="132" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <rect x="47" y="85" width="200" height="75" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="147" y="116" text-anchor="middle" class="label green">Endpoint A</text>
+  <text x="147" y="142" text-anchor="middle" class="small">03:00.0</text>
+  <rect x="303" y="85" width="200" height="75" rx="8" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="403" y="116" text-anchor="middle" class="label blue">Switch · DSP A</text>
+  <text x="403" y="142" text-anchor="middle" class="small">02:01.0</text>
+  <path d="M247 121H301" fill="none" stroke="#0b795c" stroke-width="3" marker-end="url(#greenarrow)"/>
+  <path d="M503 121H557" fill="none" stroke="#0b795c" stroke-width="3" marker-end="url(#greenarrow)"/>
+  <rect x="559" y="85" width="431" height="75" rx="8" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="775" y="111" text-anchor="middle" class="label blue">Requester · Tag 0x12</text>
+  <text x="775" y="140" text-anchor="middle" class="small">已收 C0 128 B / 512 B；仍缺 384 B</text>
+  <text x="520" y="185" text-anchor="middle" class="small muted">同一笔 R0 的返回过程；假设此刻 A 与 DSP A 间链路发生异常</text>
+  <!-- branches -->
+  <path d="M520 202V220" fill="none" stroke="#627d98" stroke-width="2"/>
+  <path d="M520 220H187V239" fill="none" stroke="#627d98" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M520 220V239" fill="none" stroke="#627d98" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M520 220H853V239" fill="none" stroke="#627d98" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="30" y="241" width="314" height="302" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+  <rect x="363" y="241" width="314" height="302" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <rect x="696" y="241" width="314" height="302" rx="10" fill="#fcebed" stroke="#dc9297"/>
+  <text x="187" y="273" text-anchor="middle" class="heading green">局部错误</text>
+  <text x="520" y="273" text-anchor="middle" class="heading blue">进入 Recovery</text>
+  <text x="853" y="273" text-anchor="middle" class="heading red">旧链路关系失效</text>
+  <text x="187" y="302" text-anchor="middle" class="small">链路与 DL 状态正常</text>
+  <text x="520" y="302" text-anchor="middle" class="small">LinkUp 保持、DL 状态保留</text>
+  <text x="853" y="302" text-anchor="middle" class="small">DL_Inactive 或隔离</text>
+  <path d="M52 318H322M385 318H655M718 318H988" stroke="#a9bed0"/>
+  <text x="187" y="348" text-anchor="middle" class="label green">按规则重放</text>
+  <text x="187" y="376" text-anchor="middle" class="small">原有未确认 TLP</text>
+  <text x="187" y="403" text-anchor="middle" class="small">继续逐跳交付</text>
+  <text x="187" y="430" text-anchor="middle" class="small">无需重新发出 MRd</text>
+  <text x="520" y="348" text-anchor="middle" class="label blue">重训成功，返回 L0</text>
+  <text x="520" y="376" text-anchor="middle" class="small">旧序号、未确认重放项</text>
+  <text x="520" y="403" text-anchor="middle" class="small">按保留状态继续推进</text>
+  <text x="520" y="430" text-anchor="middle" class="small">不自动清空事务状态</text>
+  <text x="853" y="348" text-anchor="middle" class="label red">错误处置与重建</text>
+  <text x="853" y="376" text-anchor="middle" class="small">旧交付关系不再保证</text>
+  <text x="853" y="403" text-anchor="middle" class="small">未完请求按协议处置</text>
+  <text x="853" y="430" text-anchor="middle" class="small">重新初始化必要状态</text>
+  <rect x="48" y="455" width="278" height="70" rx="7" fill="#f8fafc" stroke="#82c4ab"/>
+  <rect x="381" y="455" width="278" height="70" rx="7" fill="#f8fafc" stroke="#8bb7e0"/>
+  <rect x="714" y="455" width="278" height="70" rx="7" fill="#f8fafc" stroke="#dc9297"/>
+  <text x="187" y="482" text-anchor="middle" class="small green">继续等待 R0 尾部返回</text>
+  <text x="187" y="507" text-anchor="middle" class="small">Tag 仍占用</text>
+  <text x="520" y="482" text-anchor="middle" class="small blue">继续等待 R0 尾部返回</text>
+  <text x="520" y="507" text-anchor="middle" class="small">Tag 仍占用</text>
+  <text x="853" y="482" text-anchor="middle" class="small red">R0 可能错误结束或超时</text>
+  <text x="853" y="507" text-anchor="middle" class="small">按安全恢复条件处理 Tag</text>
+  <!-- boundary -->
+  <rect x="30" y="561" width="980" height="148" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="51" y="592" class="heading">端到端与软件边界</text>
+  <text x="51" y="625" class="small">恢复到 L0 或重新建立链路，只说明相应链路状态恢复。</text>
+  <text x="51" y="650" class="small">R0 仍需全部有效数据才能成功；部分数据不是成功结果。</text>
+  <text x="51" y="675" class="small">断链前的 Posted 写是否已产生副作用可能未知，不能据此盲目重试。</text>
+  <text x="520" y="732" class="small muted" text-anchor="middle">三种情况是教学观察分支，非完整 LTSSM 或错误恢复状态机。</text>
+</svg>

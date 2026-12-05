@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="732" viewBox="0 0 1040 732" role="img" aria-labelledby="title desc">
+  <title id="title">DPC 隔离发生位置决定下游影响范围</title>
+  <desc id="desc">双卡系统 Root Port 00:01.0 连接 Switch 上行端口 01:00.0。Switch 下行端口 DSP A 02:01.0 连接 Endpoint A 03:00.0，DSP B 02:02.0 连接 Endpoint B 04:00.0。若支持且启用的 DSP A 触发 DPC，将阻止 A 下游子树继续交换事务，而 B 不属于这次隔离的子树，但共享资源或上游隔离仍可能影响 B。AER 的错误记录及报告以逻辑路径示意；如果更上游的 Root Port 触发 DPC，则整个 Switch 与两张卡都可能位于隔离范围。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}.amber{fill:#a45f0a}.red{fill:#a62f36}.link{stroke:#627d98;stroke-width:4.5;fill:none}
+    </style>
+    <marker id="report" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="712" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="46" text-anchor="middle" class="title">DPC：在一个 Downstream Port 边界隔离子树</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">原双卡拓扑 · 假设 DSP A 支持并已启用 DPC，且触发条件成立</text>
+  <!-- tree -->
+  <rect x="223" y="95" width="258" height="107" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="352" y="121" class="label" text-anchor="middle">主机 · RC</text>
+  <rect x="238" y="132" width="228" height="58" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="352" y="154" text-anchor="middle" class="label blue">Root Port</text>
+  <text x="352" y="179" text-anchor="middle" class="num blue">00:01.0</text>
+  <path d="M352 202V253" class="link"/>
+  <text x="366" y="230" class="small muted">上行 Link</text>
+  <rect x="51" y="253" width="602" height="228" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <rect x="238" y="265" width="228" height="55" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="352" y="287" text-anchor="middle" class="label blue">USP</text><text x="352" y="310" text-anchor="middle" class="num blue">01:00.0</text>
+  <path d="M352 320V336" stroke="#a9bed0" stroke-width="2" fill="none"/>
+  <rect x="238" y="336" width="228" height="45" rx="7" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="352" y="365" text-anchor="middle" class="label">PCIe Switch</text>
+  <path d="M352 381V394H200V411 M352 394H504V411" stroke="#a9bed0" stroke-width="2" fill="none"/>
+  <rect x="91" y="411" width="218" height="59" rx="7" fill="#fcebed" stroke="#dc9297" stroke-width="1.6"/>
+  <text x="200" y="434" text-anchor="middle" class="label red">DSP A · DPC 触发</text>
+  <text x="200" y="460" text-anchor="middle" class="num red">02:01.0</text>
+  <rect x="395" y="411" width="218" height="59" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="504" y="434" text-anchor="middle" class="label blue">DSP B</text>
+  <text x="504" y="460" text-anchor="middle" class="num blue">02:02.0</text>
+  <!-- logical reporting path -->
+  <path d="M91 441H74V225H195V161H222" fill="none" stroke="#a45f0a" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#report)"/>
+  <text x="92" y="214" class="small amber">错误记录 / 报告</text>
+  <text x="92" y="238" class="small muted">AER（逻辑路径）</text>
+  <!-- DPC boundary and child links -->
+  <rect x="60" y="484" width="280" height="182" rx="10" fill="#fcebed" stroke="#dc9297" stroke-dasharray="7 5"/>
+  <path d="M200 481V556" stroke="#dc9297" stroke-width="4" stroke-dasharray="7 6" fill="none"/>
+  <path d="M188 507L212 531 M212 507L188 531" stroke="#a62f36" stroke-width="5" stroke-linecap="round"/>
+  <text x="220" y="520" class="small red">双向阻断</text>
+  <rect x="88" y="556" width="224" height="70" rx="8" fill="#fff4f4" stroke="#dc9297"/>
+  <text x="200" y="584" text-anchor="middle" class="label red">Endpoint A</text>
+  <text x="200" y="609" text-anchor="middle" class="num red">03:00.0</text>
+  <text x="200" y="650" text-anchor="middle" class="small red">本次被隔离的下游子树</text>
+  <path d="M504 481V556" class="link"/>
+  <rect x="392" y="556" width="224" height="70" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="504" y="584" text-anchor="middle" class="label green">Endpoint B</text>
+  <text x="504" y="609" text-anchor="middle" class="num green">04:00.0</text>
+  <text x="504" y="650" text-anchor="middle" class="small muted">不属于 A 的隔离子树</text>
+  <!-- explanation -->
+  <rect x="676" y="96" width="334" height="570" rx="11" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="696" y="126" class="heading">边界由位置决定</text>
+  <rect x="693" y="145" width="300" height="146" rx="8" fill="#fcebed" stroke="#dc9297"/>
+  <text x="711" y="175" class="label red">DSP A 触发</text>
+  <text x="711" y="202" class="small">隔离 A 所在下游链路；</text>
+  <text x="711" y="226" class="small">限制错误影响继续传播。</text>
+  <text x="711" y="250" class="small">不代表 A 的事务已经修复。</text>
+  <text x="711" y="274" class="small muted">未完事务仍需处置。</text>
+  <rect x="693" y="305" width="300" height="145" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="711" y="335" class="label green">B 的位置</text>
+  <text x="711" y="362" class="small">不在 A 的隔离范围内。</text>
+  <text x="711" y="386" class="small">但共享资源或后续恢复</text>
+  <text x="711" y="410" class="small">仍可能影响 B，不能仅凭</text>
+  <text x="711" y="434" class="small">拓扑断言 B 无影响。</text>
+  <rect x="693" y="464" width="300" height="182" rx="8" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="711" y="494" class="label amber">若 Root Port 触发</text>
+  <text x="711" y="525" class="small">整个 Switch 及两张卡</text>
+  <text x="711" y="549" class="small">都可能位于隔离子树。</text>
+  <text x="711" y="583" class="small">AER 记录 / 报告错误，</text>
+  <text x="711" y="607" class="small">DPC 执行下游围堵；</text>
+  <text x="711" y="631" class="small">两者职责不同。</text>
+  <text x="520" y="700" text-anchor="middle" class="small muted">DPC 围堵不是正常 Replay，也不等于链路重建后的设备与软件恢复完成。</text>
+</svg>

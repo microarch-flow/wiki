@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="788" viewBox="0 0 1040 788" role="img" aria-labelledby="title desc">
+  <title id="title">PCIe 物理链路训练与数据链路初始化</title>
+  <desc id="desc">示意双卡系统中 DSP A 与 Endpoint A 的一条 Gen4 x8 物理链路。初次训练从 2.5 GT/s 开始，经历 Detect、Polling、Configuration、L0；然后按需进入 Recovery，通过速率切换和均衡等训练最终进入目标 16 GT/s x8 的 L0。Recovery 可能多次发生、回退或失败。物理 LinkUp 之后，数据链路层进行适用的特性交换及 InitFC1/2 信用初始化，进入 DL_Active；这一过程与物理状态路径不是固定同步的时间轴。本文选定正常 L0、数据链路初始化完成及满足双方准入条件的观察边界，不表示完成枚举或设备任务。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}
+    </style>
+    <marker id="next" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+    <marker id="go" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="retry" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="768" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">链路从低速开始训练，再建立正常业务条件</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">双卡系统中的独立一跳：教学目标 Gen4 x8（Non-Flit）</text>
+  <rect x="30" y="92" width="279" height="65" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="169" y="119" text-anchor="middle" class="label">Switch · DSP A</text>
+  <text x="169" y="143" text-anchor="middle" class="small muted">02:01.0</text>
+  <rect x="731" y="92" width="279" height="65" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="870" y="119" text-anchor="middle" class="label green">Endpoint A</text>
+  <text x="870" y="143" text-anchor="middle" class="small muted">03:00.0</text>
+  <path d="M309 115H730" stroke="#627d98" stroke-width="2.5" marker-end="url(#next)"/>
+  <path d="M731 136H310" stroke="#627d98" stroke-width="2.5" marker-end="url(#next)"/>
+  <text x="520" y="108" text-anchor="middle" class="small muted">交换训练信息</text>
+
+  <rect x="30" y="178" width="980" height="333" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="208" class="heading">物理层 · LTSSM（省略子状态）</text>
+  <!-- Start-up states -->
+  <rect x="47" y="228" width="204" height="108" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="149" y="257" text-anchor="middle" class="heading blue">Detect</text>
+  <text x="149" y="283" text-anchor="middle" class="small">从 2.5 GT/s 开始</text>
+  <text x="149" y="310" text-anchor="middle" class="small">检测对端接收端</text>
+  <rect x="277" y="228" width="204" height="108" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="379" y="257" text-anchor="middle" class="heading blue">Polling</text>
+  <text x="379" y="283" text-anchor="middle" class="small">交换 TS1 / TS2</text>
+  <text x="379" y="310" text-anchor="middle" class="small">完成初步训练</text>
+  <rect x="507" y="228" width="244" height="108" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="629" y="257" text-anchor="middle" class="heading blue">Configuration</text>
+  <text x="629" y="283" text-anchor="middle" class="small">建立共同 Link / Lane 编号</text>
+  <text x="629" y="310" text-anchor="middle" class="small">协商有效宽度并对齐</text>
+  <rect x="777" y="228" width="216" height="108" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="885" y="257" text-anchor="middle" class="heading green">L0</text>
+  <text x="885" y="283" text-anchor="middle" class="small">Gen1 x8</text>
+  <text x="885" y="310" text-anchor="middle" class="small muted">初次到达正常状态</text>
+  <path d="M251 282H276" stroke="#627d98" stroke-width="2.5" marker-end="url(#next)"/>
+  <path d="M481 282H506" stroke="#627d98" stroke-width="2.5" marker-end="url(#next)"/>
+  <path d="M751 282H776" stroke="#627d98" stroke-width="2.5" marker-end="url(#next)"/>
+  <!-- Recovery -->
+  <path d="M885 336V354H545V368" stroke="#627d98" stroke-width="2.5" fill="none" marker-end="url(#next)"/>
+  <text x="741" y="349" class="small muted">尝试更高速度</text>
+  <rect x="290" y="368" width="500" height="94" rx="9" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="540" y="397" text-anchor="middle" class="heading amber">Recovery（可能经过多个阶段）</text>
+  <text x="540" y="422" text-anchor="middle" class="small">速率切换、重新锁定及适用的均衡训练</text>
+  <text x="540" y="446" text-anchor="middle" class="small muted">可能多次进入；允许回退或重新训练</text>
+  <rect x="47" y="368" width="216" height="94" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="155" y="397" text-anchor="middle" class="heading green">目标 L0</text>
+  <text x="155" y="423" text-anchor="middle" class="label green">Gen4 x8</text>
+  <text x="155" y="446" text-anchor="middle" class="small muted">16 GT/s / lane</text>
+  <path d="M290 415H264" stroke="#0b795c" stroke-width="3" marker-end="url(#go)"/>
+  <rect x="817" y="368" width="176" height="94" rx="9" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="905" y="397" text-anchor="middle" class="label amber">其他结果</text>
+  <text x="905" y="422" text-anchor="middle" class="small">回到较低速率</text>
+  <text x="905" y="446" text-anchor="middle" class="small">或建立失败</text>
+  <path d="M790 415H816" stroke="#a45f0a" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#retry)"/>
+  <text x="520" y="494" text-anchor="middle" class="small muted">这是一条成功升速路径示意，非完整状态机、固定转移顺序或必经速率表。</text>
+
+  <!-- Independent data-link relationship -->
+  <rect x="30" y="530" width="980" height="153" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="560" class="heading">数据链路层 · 链路建立后的必要初始化</text>
+  <rect x="47" y="577" width="248" height="70" rx="8" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="171" y="605" text-anchor="middle" class="label">PHY LinkUp</text>
+  <text x="171" y="628" text-anchor="middle" class="small muted">允许开始相关初始化</text>
+  <rect x="323" y="577" width="398" height="70" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="522" y="605" text-anchor="middle" class="label amber">适用特性交换、InitFC1 / InitFC2</text>
+  <text x="522" y="628" text-anchor="middle" class="small">建立信用等数据链路状态</text>
+  <rect x="749" y="577" width="244" height="70" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="871" y="605" text-anchor="middle" class="label green">DL_Active</text>
+  <text x="871" y="628" text-anchor="middle" class="small muted">必要初始化完成</text>
+  <path d="M295 612H322" stroke="#627d98" stroke-width="2.5" marker-end="url(#next)"/>
+  <path d="M721 612H748" stroke="#627d98" stroke-width="2.5" marker-end="url(#next)"/>
+  <text x="520" y="672" text-anchor="middle" class="small muted">此初始化示意与上方 LTSSM 路径不是固定同步的事件时间轴。</text>
+
+  <rect x="30" y="700" width="980" height="58" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="50" y="725" class="label green">观察边界：L0、必要的 DLL 初始化和双方准入条件均已满足。</text>
+  <text x="50" y="747" class="small muted">链路训练成功不等于已完成设备枚举、地址配置或软件任务准备。</text>
+</svg>

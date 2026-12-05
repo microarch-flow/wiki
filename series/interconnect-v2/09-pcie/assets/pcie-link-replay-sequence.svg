@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="888" viewBox="0 0 1040 888" role="img" aria-labelledby="title desc">
+  <title id="title">PCIe Non-Flit 链路的丢弃、NAK 与重放</title>
+  <desc id="desc">独立教学时序：在 Endpoint A 至 Switch DSP A 的单跳回程方向，原请求 R0 Tag 0x12 产生四个 Completion。假设可发送前三片，C3 尚未发送。C0、C1、C2 的本跳 12 位 Sequence Number 分别为 0x010、0x011、0x012。C0 被可靠接收并向事务层交付，接收端期待 0x011；C1 发生 LCRC 检查错误，丢弃并安排 NAK(0x010)，接收端仍期待 0x011；NAK 到达发送方之前发出的 C2 因序号向前跳过期望值而被丢弃，不缓存等待。A 收到 NAK，累计确认 C0，再按原序重放 C1、C2；接收端依次交付两片，最终累计 ACK(0x012)。重放不重新消耗该 TLP 的事务层信用，不需要重新发起 MRd 或分配 Tag。主机尚须收到 R0 的完整数据。本图是事件顺序而非实际周期。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;font-weight:600}.green{fill:#0b795c}.muted{fill:#627d98}.amber{fill:#a45f0a}.red{fill:#a63b35}
+    </style>
+    <marker id="go" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="bad" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a63b35"/></marker>
+    <marker id="ack" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="868" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">一次错误后的重放：按本跳序号确认连续接收</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">R0 · Tag=0x12 · C0/C1/C2/C3 各 128 B；假设当前前三片有可用接收额度和重放空间，C3 尚未发送。</text>
+  <rect x="30" y="95" width="255" height="72" rx="10" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="157" y="124" text-anchor="middle" class="heading green">Endpoint A</text>
+  <text x="157" y="149" text-anchor="middle" class="small">03:00.0 · 本跳发送方</text>
+  <rect x="755" y="95" width="255" height="72" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="882" y="124" text-anchor="middle" class="heading">Switch · DSP A</text>
+  <text x="882" y="149" text-anchor="middle" class="small">02:01.0 · 本跳接收方</text>
+  <path d="M285 131H754" stroke="#627d98" stroke-width="2.5" marker-end="url(#go)"/>
+  <text x="520" y="120" text-anchor="middle" class="small muted">一条物理链路的回程方向</text>
+  <text x="520" y="153" text-anchor="middle" class="small muted">12 位链路 Sequence Number</text>
+  <rect x="30" y="183" width="980" height="47" rx="8" fill="#dce6ee"/>
+  <text x="46" y="213" class="label">A 的发送与确认进展</text>
+  <text x="520" y="213" text-anchor="middle" class="label">TLP / DLLP 传输事件</text>
+  <text x="896" y="213" text-anchor="middle" class="label">DSP A 处理进展</text>
+  <!-- lane boundaries -->
+  <rect x="30" y="234" width="980" height="475" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M289 234V709M751 234V709M30 302H1010M30 370H1010M30 438H1010M30 506H1010M30 574H1010M30 642H1010" stroke="#dbe4ed"/>
+  <!-- C0 -->
+  <rect x="31" y="235" width="978" height="66" fill="#e7f6ef" opacity="0.6"/>
+  <text x="46" y="263" class="label green">新发 C0</text>
+  <text x="46" y="287" class="small">保留待确认副本</text>
+  <text x="520" y="258" text-anchor="middle" class="num green">C0 · Seq 0x010</text>
+  <path d="M310 279H730" stroke="#0b795c" stroke-width="3" marker-end="url(#go)"/>
+  <text x="768" y="263" class="label green">正确接收、交付</text>
+  <text x="768" y="286" class="small">下一期待序号 0x011</text>
+  <!-- C1 error -->
+  <rect x="31" y="303" width="978" height="66" fill="#fff0ee"/>
+  <text x="46" y="331" class="label red">新发 C1</text>
+  <text x="46" y="355" class="small">保留待确认副本</text>
+  <text x="520" y="326" text-anchor="middle" class="num red">C1 · Seq 0x011</text>
+  <path d="M310 347H730" stroke="#a63b35" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#bad)"/>
+  <path d="M515 339L525 355M525 339L515 355" stroke="#a63b35" stroke-width="4"/>
+  <text x="768" y="331" class="label red">LCRC 校验失败</text>
+  <text x="768" y="355" class="small">丢弃，期待仍为 0x011</text>
+  <!-- C2 out of sequence -->
+  <rect x="31" y="371" width="978" height="66" fill="#fff0ee"/>
+  <text x="46" y="399" class="label red">新发 C2</text>
+  <text x="46" y="423" class="small">NAK 尚未到达 A</text>
+  <text x="520" y="394" text-anchor="middle" class="num red">C2 · Seq 0x012</text>
+  <path d="M310 415H730" stroke="#a63b35" stroke-width="3" marker-end="url(#bad)"/>
+  <text x="768" y="399" class="label red">序号跳过期望值</text>
+  <text x="768" y="423" class="small">丢弃，不缓存等待</text>
+  <!-- NAK -->
+  <rect x="31" y="439" width="978" height="66" fill="#fff8e7"/>
+  <text x="46" y="467" class="label amber">确认并释放 C0 副本</text>
+  <text x="46" y="491" class="small">安排重放 C1、C2</text>
+  <text x="520" y="462" text-anchor="middle" class="num amber">NAK(0x010)</text>
+  <path d="M730 483H310" stroke="#a45f0a" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ack)"/>
+  <text x="768" y="467" class="label amber">最后连续接收 0x010</text>
+  <text x="768" y="491" class="small">此前已安排 NAK 反馈</text>
+  <!-- replay C1 -->
+  <rect x="31" y="507" width="978" height="66" fill="#e7f6ef" opacity="0.7"/>
+  <text x="46" y="535" class="label green">重放 C1</text>
+  <text x="46" y="559" class="small">仍为原 TLP</text>
+  <text x="520" y="530" text-anchor="middle" class="num green">C1 · Seq 0x011</text>
+  <path d="M310 551H730" stroke="#0b795c" stroke-width="3.5" marker-end="url(#go)"/>
+  <text x="768" y="535" class="label green">正确接收、交付</text>
+  <text x="768" y="559" class="small">下一期待序号 0x012</text>
+  <!-- replay C2 -->
+  <rect x="31" y="575" width="978" height="66" fill="#e7f6ef" opacity="0.7"/>
+  <text x="46" y="603" class="label green">重放 C2</text>
+  <text x="46" y="627" class="small">仍为原 TLP</text>
+  <text x="520" y="598" text-anchor="middle" class="num green">C2 · Seq 0x012</text>
+  <path d="M310 619H730" stroke="#0b795c" stroke-width="3.5" marker-end="url(#go)"/>
+  <text x="768" y="603" class="label green">正确接收、交付</text>
+  <text x="768" y="627" class="small">下一期待序号 0x013</text>
+  <!-- ACK -->
+  <rect x="31" y="643" width="978" height="65" fill="#fff8e7"/>
+  <text x="46" y="671" class="label amber">累计确认 C1、C2</text>
+  <text x="46" y="695" class="small">可释放其重放副本</text>
+  <text x="520" y="666" text-anchor="middle" class="num amber">ACK(0x012)</text>
+  <path d="M730 687H310" stroke="#a45f0a" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ack)"/>
+  <text x="768" y="671" class="label amber">最后连续接收 0x012</text>
+  <text x="768" y="695" class="small">本跳前三片已交付</text>
+  <text x="520" y="735" text-anchor="middle" class="small muted">图按事件先后排列，无固定周期；反馈可累计，未假设逐个 TLP 立即 ACK。</text>
+
+  <rect x="30" y="753" width="980" height="105" rx="9" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="50" y="780" class="label amber">ACK / NAK 字段表示最后连续成功接收序号，不是下一期待序号。</text>
+  <text x="50" y="808" class="small">C0 不重复交付；重放不重新消耗原 TLP 的事务层信用，不重新执行 MRd。</text>
+  <text x="50" y="835" class="small muted">尚有 C3 未发送；主机需收齐 R0 的全部 512 B，才能正常释放 Tag=0x12。</text>
+</svg>

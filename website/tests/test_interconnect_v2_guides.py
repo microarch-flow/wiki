@@ -320,8 +320,49 @@ class InterconnectV2GuideTests(unittest.TestCase):
             ("pcie-request-completion-splitting.svg", "pcie-request-4k-boundary.svg",
              "pcie-outstanding-read-matching.svg", "pcie-credit-pools.svg",
              "pcie-credit-update-lifecycle.svg", "pcie-ordering-and-progress.svg"),
-            ("i03-pcie-tlp-read-write-completion",),
+            ("i03-pcie-tlp-read-write-completion", "i05-pcie-link-lifecycle-and-reliability"),
         )
+
+    def test_pcie_link_lifecycle_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "09-pcie", "主机与设备 I/O 互连（PCIe）",
+            "i05-pcie-link-lifecycle-and-reliability", "PCIe 链路怎样建立，传输出错后又怎样恢复？",
+            ("pcie-link-training-lifecycle.svg", "pcie-link-replay-sequence.svg",
+             "pcie-nonflit-flit-protection.svg", "pcie-link-recovery-boundaries.svg",
+             "pcie-dpc-containment-tree.svg"),
+            ("i04-pcie-ordering-and-credit",),
+        )
+
+    def test_pcie_link_replay_and_mode_example(self):
+        # A -> DSP A: independent Non-Flit experiment, enough initial credits.
+        expected = 0x010
+        accepted = []
+        progress = []
+        nak = None
+        arrivals = [(0x010, True), (0x011, False), (0x012, True),
+                    (0x011, True), (0x012, True)]
+        for seq, valid in arrivals:
+            if valid and seq == expected:
+                accepted.append(seq)
+                expected = (expected + 1) % 4096
+            elif nak is None:
+                nak = (expected - 1) % 4096
+            progress.append(expected)
+        self.assertEqual(progress, [0x011, 0x011, 0x011, 0x012, 0x013])
+        self.assertEqual(nak, 0x010)
+        self.assertEqual((expected - 1) % 4096, 0x012)
+        self.assertEqual(accepted, [0x010, 0x011, 0x012])
+        # Base TLP bytes only, not wire bytes; no new Credit for retransmission.
+        payload, hdr = 128, 12
+        self.assertEqual(len(arrivals) * (payload + hdr), 700)
+        self.assertEqual(len(accepted) * (payload + hdr), 420)
+        self.assertEqual(len(accepted) * payload, 384)
+        self.assertEqual(512 - payload, 384)  # Separate link-loss experiment.
+        self.assertEqual(236 + 6, 242)
+        self.assertEqual(236 + 6 + 8 + 6, 256)
+        for rate, lanes, capacity in ((16, 8, 15.754), (8, 4, 3.938),
+                                      (8, 8, 7.877), (16, 4, 7.877)):
+            self.assertAlmostEqual(rate * lanes / 8 * 128 / 130, capacity, places=3)
 
     def test_pcie_request_splitting_and_window_example(self):
         import math

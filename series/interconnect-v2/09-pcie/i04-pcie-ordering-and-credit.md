@@ -383,7 +383,7 @@ IDO 是可选特性，在相应能力、配置及身份比较条件满足时，�
 
 MPS、MRRS 与 RCB 确定请求/返回的分段约束；Requester ID 和 Tag、返回记录控制端到端请求窗口；Credit 控制逐跳接收容量；排序规则则约束哪些候选包可以继续推进。
 
-在此基础上，还需知道 TLP 如何在每条链路建立可靠传输关系、遇到错误怎样重放，以及链路异常时哪些状态可以保持或必须恢复。下一篇将沿同一双卡拓扑进入 PCIe 链路的生命周期。
+在此基础上，还需知道 TLP 如何在每条链路建立可靠传输关系、遇到错误怎样重放，以及链路异常时哪些状态可以保持或必须恢复。下一篇[《PCIe 链路怎样建立，传输出错后又怎样恢复？》](i05-pcie-link-lifecycle-and-reliability.md)将沿同一双卡拓扑追踪链路的生命周期。
 
 - [上一篇：为什么 PCIe 读取需要 Completion，而普通写入通常不需要？](i03-pcie-tlp-read-write-completion.md) · [主机与设备 I/O 互连（PCIe）](README.md)。
 - [一条链路每秒到底能交付多少有效数据？](../01-foundations/a05-link-metrics.md)解释容量、方向和有效吞吐；[每个节点都在等待，为什么网络可能永远无法继续？](../03-routing-and-flow-control/c07-forward-progress.md)解释资源依赖与前进性。
