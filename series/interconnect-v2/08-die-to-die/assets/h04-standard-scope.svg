@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="718" viewBox="0 0 1040 718" role="img" aria-labelledby="title desc">
+<title id="title">这些标准规定的，并不是同一组工程问题</title><desc id="desc">对照 UCIe 1.1 平面、OCP BoW PHY 2.0 与另行定义的 Transaction and Link Layer 1.0 Rev A、AIB 2.0、Arm CHI C2C 的覆盖范围。UCIe覆盖物理层与适配层及上层协议映射；BoW PHY 是物理接口，TLL 是独立规范；AIB定义并行物理接口及逻辑适配接口而非完整系统事务协议；CHI C2C围绕CHI消息、容器、信用与承载，不定义具体PHY。矩阵是教学层次而非规范层次逐项等价。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="698" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">这些标准规定的，并不是同一组工程问题</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">按读事务需要的服务观察，不把各标准的模块职责逐项等同</text>
+<rect x="30" y="96" width="980" height="557" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="174" y="113" width="154" height="62" rx="6" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="251" y="137" class="label" text-anchor="middle">UCIe</text>
+<text x="251" y="159" class="small muted" text-anchor="middle">1.1 平面</text>
+<rect x="338" y="113" width="154" height="62" rx="6" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="415" y="137" class="label" text-anchor="middle">OCP BoW</text>
+<text x="415" y="159" class="small muted" text-anchor="middle">PHY 2.0</text>
+<rect x="502" y="113" width="154" height="62" rx="6" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="579" y="137" class="label" text-anchor="middle">OCP BoW</text>
+<text x="579" y="159" class="small muted" text-anchor="middle">TLL 1.0 Rev A</text>
+<rect x="666" y="113" width="154" height="62" rx="6" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="743" y="137" class="label" text-anchor="middle">AIB</text>
+<text x="743" y="159" class="small muted" text-anchor="middle">2.0</text>
+<rect x="830" y="113" width="154" height="62" rx="6" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="907" y="137" class="label" text-anchor="middle">Arm CHI</text>
+<text x="907" y="159" class="small muted" text-anchor="middle">C2C</text>
+<rect x="46" y="191" width="118" height="126" rx="8" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="105" y="237" class="label green" text-anchor="middle">事务与</text>
+<text x="105" y="265" class="label green" text-anchor="middle">上层协议</text>
+<rect x="174" y="191" width="154" height="126" rx="8" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="251" y="221.5" class="small green" text-anchor="middle">PCIe / CXL</text>
+<text x="251" y="246.5" class="small green" text-anchor="middle">Streaming</text>
+<text x="251" y="271.5" class="small green" text-anchor="middle">协议承载映射</text>
+<text x="251" y="296.5" class="small green" text-anchor="middle">非通用 AXI</text>
+<rect x="338" y="191" width="154" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="415" y="246.5" class="small muted" text-anchor="middle">上层事务</text>
+<text x="415" y="271.5" class="small muted" text-anchor="middle">另行约定</text>
+<rect x="502" y="191" width="154" height="126" rx="8" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="579" y="234.0" class="small green" text-anchor="middle">定义事务层</text>
+<text x="579" y="259.0" class="small green" text-anchor="middle">含请求 / 响应</text>
+<text x="579" y="284.0" class="small green" text-anchor="middle">字段与操作类型</text>
+<rect x="666" y="191" width="154" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="743" y="246.5" class="small muted" text-anchor="middle">上层事务</text>
+<text x="743" y="271.5" class="small muted" text-anchor="middle">另行约定</text>
+<rect x="830" y="191" width="154" height="126" rx="8" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="907" y="246.5" class="small green" text-anchor="middle">CHI 消息及</text>
+<text x="907" y="271.5" class="small green" text-anchor="middle">跨芯粒承载</text>
+<rect x="46" y="334" width="118" height="126" rx="8" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="105" y="380" class="label amber" text-anchor="middle">适配与</text>
+<text x="105" y="408" class="label amber" text-anchor="middle">传输服务</text>
+<rect x="174" y="334" width="154" height="126" rx="8" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="251" y="377.0" class="small amber" text-anchor="middle">D2D Adapter</text>
+<text x="251" y="402.0" class="small amber" text-anchor="middle">传输格式</text>
+<text x="251" y="427.0" class="small amber" text-anchor="middle">按模式可靠性</text>
+<rect x="338" y="334" width="154" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="415" y="377.0" class="small muted" text-anchor="middle">PHY 数字接口</text>
+<text x="415" y="402.0" class="small muted" text-anchor="middle">不等于完整</text>
+<text x="415" y="427.0" class="small muted" text-anchor="middle">事务承载</text>
+<rect x="502" y="334" width="154" height="126" rx="8" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="579" y="377.0" class="small amber" text-anchor="middle">独立 Link Layer</text>
+<text x="579" y="402.0" class="small amber" text-anchor="middle">Flit 等承载</text>
+<text x="579" y="427.0" class="small amber" text-anchor="middle">机制</text>
+<rect x="666" y="334" width="154" height="126" rx="8" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="743" y="377.0" class="small amber" text-anchor="middle">逻辑适配接口</text>
+<text x="743" y="402.0" class="small amber" text-anchor="middle">与相关机制</text>
+<text x="743" y="427.0" class="small amber" text-anchor="middle">非完整事务层</text>
+<rect x="830" y="334" width="154" height="126" rx="8" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="907" y="377.0" class="small amber" text-anchor="middle">消息容器</text>
+<text x="907" y="402.0" class="small amber" text-anchor="middle">信用与传输</text>
+<text x="907" y="427.0" class="small amber" text-anchor="middle">接口契约</text>
+<rect x="46" y="477" width="118" height="126" rx="8" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="105" y="523" class="label purple" text-anchor="middle">物理连接</text>
+<text x="105" y="551" class="label purple" text-anchor="middle">收发层</text>
+<rect x="174" y="477" width="154" height="126" rx="8" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="251" y="520.0" class="small purple" text-anchor="middle">PHY 及</text>
+<text x="251" y="545.0" class="small purple" text-anchor="middle">物理初始化</text>
+<text x="251" y="570.0" class="small purple" text-anchor="middle">等相关契约</text>
+<rect x="338" y="477" width="154" height="126" rx="8" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="415" y="520.0" class="small purple" text-anchor="middle">BoW PHY</text>
+<text x="415" y="545.0" class="small purple" text-anchor="middle">并行数据线</text>
+<text x="415" y="570.0" class="small purple" text-anchor="middle">转发时钟</text>
+<rect x="502" y="477" width="154" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="579" y="532.5" class="small muted" text-anchor="middle">与 BoW PHY</text>
+<text x="579" y="557.5" class="small muted" text-anchor="middle">配合使用</text>
+<rect x="666" y="477" width="154" height="126" rx="8" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="743" y="520.0" class="small purple" text-anchor="middle">并行物理接口</text>
+<text x="743" y="545.0" class="small purple" text-anchor="middle">数据、时钟</text>
+<text x="743" y="570.0" class="small purple" text-anchor="middle">及控制信号</text>
+<rect x="830" y="477" width="154" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="907" y="532.5" class="small muted" text-anchor="middle">具体物理 PHY</text>
+<text x="907" y="557.5" class="small muted" text-anchor="middle">另行选择</text>
+<text x="520" y="634" class="small amber" text-anchor="middle">BoW TLL 是单独的事务与链路层规范，不能以支持 BoW PHY 推定已实现该规范。</text>
+<text x="520" y="675" class="small muted" text-anchor="middle">颜色只标示各项主要职责，不表示不同标准的内部层次、信号或协议可以直接交换。</text>
+<text x="520" y="698" class="tiny muted" text-anchor="middle">读地址、响应关联及完成语义等仍须由相匹配的上层系统设计与实现提供。</text>
+</svg>

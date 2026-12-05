@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="650" viewBox="0 0 1040 650" role="img" aria-labelledby="title desc">
+<title id="title">同样是 16 GB/s，物理连接可以很不一样</title><desc id="desc">两个非产品教学例子：16条数据路径，每条8Gb/s，和4条差分串行Lane，每Lane32Gb/s NRZ，均得单方向16GB/s。示意并行源同步转发时钟，串行接收端采用适用时钟恢复或其他时钟策略。数据路径数不等于完整连接所需导体数或面积。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="630" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">同样是 16 GB/s，物理连接可以很不一样</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">非产品算例 · 只统计单方向原始数据传输，未计控制、编码及保护开销</text>
+<rect x="31" y="96" width="478" height="460" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="270" y="125" class="label" text-anchor="middle">方案一：较宽、较低每线速率</text>
+<text x="270" y="151" class="small muted" text-anchor="middle">16 条并行数据路径 · 8 Gb/s / 路</text>
+<rect x="531" y="96" width="478" height="460" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="770" y="125" class="label" text-anchor="middle">方案二：较窄、较高每线速率</text>
+<text x="770" y="151" class="small muted" text-anchor="middle">4 条差分串行 Lane · 32 Gb/s / Lane（NRZ）</text>
+<rect x="52" y="167" width="70" height="274" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<rect x="417" y="167" width="70" height="274" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<rect x="552" y="167" width="70" height="274" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<rect x="917" y="167" width="70" height="274" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="87" y="190" class="label blue" text-anchor="middle">Tx</text>
+<text x="452" y="190" class="label blue" text-anchor="middle">Rx</text>
+<text x="587" y="190" class="label blue" text-anchor="middle">Tx</text>
+<text x="952" y="190" class="label blue" text-anchor="middle">Rx</text>
+<path d="M122 215 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 226 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 237 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 248 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 259 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 270 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 281 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 292 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 303 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 314 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 325 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 336 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 347 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 358 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 369 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 380 H417" fill="none" stroke="#145b9c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="269.5" y="207" class="tiny blue" text-anchor="middle">16 条数据导体（本例单端）</text>
+<path d="M122 415 H415" fill="none" stroke="#6b3d9b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple-arrow)"/>
+<path d="M122 422 H415" fill="none" stroke="#6b3d9b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple-arrow)"/>
+<text x="269.5" y="407" class="tiny purple" text-anchor="middle">独立转发时钟（示意）</text>
+<path d="M622 229 H917" fill="none" stroke="#145b9c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M622 237 H917" fill="none" stroke="#145b9c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="769.5" y="221" class="tiny blue" text-anchor="middle">Lane 1</text>
+<path d="M622 277 H917" fill="none" stroke="#145b9c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M622 285 H917" fill="none" stroke="#145b9c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="769.5" y="269" class="tiny blue" text-anchor="middle">Lane 2</text>
+<path d="M622 325 H917" fill="none" stroke="#145b9c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M622 333 H917" fill="none" stroke="#145b9c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="769.5" y="317" class="tiny blue" text-anchor="middle">Lane 3</text>
+<path d="M622 373 H917" fill="none" stroke="#145b9c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M622 381 H917" fill="none" stroke="#145b9c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="769.5" y="365" class="tiny blue" text-anchor="middle">Lane 4</text>
+<text x="769.5" y="417" class="tiny muted" text-anchor="middle">每条差分 Lane 使用一对数据导体</text>
+<rect x="53" y="455" width="434" height="88" rx="8" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="270" y="480" class="label blue" text-anchor="middle">16 GB/s</text>
+<text x="270" y="504" class="signal" text-anchor="middle">16 × 8 Gb/s ÷ 8</text>
+<text x="270" y="529" class="small muted" text-anchor="middle">导体较多，需处理相对偏斜</text>
+<rect x="553" y="455" width="434" height="88" rx="8" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="770" y="480" class="label blue" text-anchor="middle">16 GB/s</text>
+<text x="770" y="504" class="signal" text-anchor="middle">4 × 32 Gb/s ÷ 8</text>
+<text x="770" y="529" class="small muted" text-anchor="middle">导体较少，但每线速率更高</text>
+<rect x="31" y="569" width="978" height="54" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="590" class="small" text-anchor="start">并行示例：源同步、转发时钟。</text>
+<text x="551" y="590" class="small" text-anchor="start">串行示例：可从码流恢复时钟，也可用其他策略。</text>
+<text x="520" y="613" class="tiny muted" text-anchor="middle">两者仍需按应用评价通道损耗、采样时序、功耗、可用接口边缘/连接面积与封包成本。</text>
+</svg>

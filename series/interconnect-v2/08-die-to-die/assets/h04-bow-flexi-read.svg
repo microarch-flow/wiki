@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="697" viewBox="0 0 1040 697" role="img" aria-labelledby="title desc">
+<title id="title">BoW.Flexi：同一笔读取，先选择双方共同的事务格式</title><desc id="desc">示意BoW.Flexi x8 SDR、无可选字段或ECC的适用教学条件。原读取0x4000_0120四字节，假定相匹配的AHB桥承载。Read编码001三位、size010三位、32位地址共38位，填充2位成为40位，五次每次8bit；RSP编码010三位加32位值42共35位，填充5位成为40位，同样五次。只计算字段数量和传输拍，不规定实际位序、等待或控制时序。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="677" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">BoW.Flexi：同一笔读取，先选择双方共同的事务格式</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">x8 SDR · 32 bit 地址 / 数据 · 不使用可选字段或 ECC；只观察字段长度和拍数</text>
+<rect x="33" y="96" width="974" height="122" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="48" y="113" width="205" height="65" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="150.5" y="139" class="label blue" text-anchor="middle">计算端 C</text>
+<text x="150.5" y="163" class="small" text-anchor="middle">读 0x4000_0120</text>
+<rect x="279" y="113" width="180" height="65" rx="7" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="369.0" y="139" class="label amber" text-anchor="middle">A 侧 AHB 桥</text>
+<text x="369.0" y="163" class="small" text-anchor="middle">示例转换</text>
+<rect x="581" y="113" width="180" height="65" rx="7" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="671.0" y="139" class="label amber" text-anchor="middle">B 侧 AHB 桥</text>
+<text x="671.0" y="163" class="small" text-anchor="middle">恢复访问</text>
+<rect x="787" y="113" width="205" height="65" rx="7" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="889.5" y="139" class="label green" text-anchor="middle">控制器 M</text>
+<text x="889.5" y="163" class="small" text-anchor="middle">取回 42</text>
+<path d="M255 133 H275" fill="none" stroke="#145b9c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M275 159 H255" fill="none" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M763 133 H783" fill="none" stroke="#145b9c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M783 159 H763" fill="none" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<path d="M462 133 H577" fill="none" stroke="#145b9c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue-arrow)"/>
+<path d="M577 159 H462" fill="none" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green-arrow)"/>
+<text x="520" y="122" class="tiny purple" text-anchor="middle">Flexi</text>
+<text x="520" y="204" class="small muted" text-anchor="middle">示例采用相匹配的 AHB 桥；不是将原 AXI 请求原封不动透传。</text>
+<rect x="33" y="231" width="974" height="188" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="259" class="label blue" text-anchor="start">请求 A → B：读取 4 B</text>
+<rect x="67.0" y="279" width="48.900000000000006" height="64" rx="0" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.4"/>
+<text x="91.45" y="303" class="tiny blue" text-anchor="middle">READ</text>
+<text x="91.45" y="326" class="tiny blue" text-anchor="middle">001</text>
+<rect x="115.9" y="279" width="48.900000000000006" height="64" rx="0" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.4"/>
+<text x="140.35000000000002" y="303" class="tiny blue" text-anchor="middle">size</text>
+<text x="140.35000000000002" y="326" class="tiny blue" text-anchor="middle">010</text>
+<rect x="164.8" y="279" width="521.6" height="64" rx="0" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.4"/>
+<text x="425.6" y="303" class="tiny blue" text-anchor="middle">地址：0x4000_0120</text>
+<text x="425.6" y="326" class="tiny blue" text-anchor="middle">32 bit</text>
+<rect x="686.4" y="279" width="32.6" height="64" rx="0" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="702.6999999999999" y="318" class="tiny muted" text-anchor="middle">2 bit</text>
+<rect x="67.0" y="353" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="132.2" y="372" class="tiny muted" text-anchor="middle">第 1 拍</text>
+<rect x="197.4" y="353" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="262.6" y="372" class="tiny muted" text-anchor="middle">第 2 拍</text>
+<rect x="327.8" y="353" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="393.0" y="372" class="tiny muted" text-anchor="middle">第 3 拍</text>
+<rect x="458.20000000000005" y="353" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="523.4000000000001" y="372" class="tiny muted" text-anchor="middle">第 4 拍</text>
+<rect x="588.6" y="353" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="653.8000000000001" y="372" class="tiny muted" text-anchor="middle">第 5 拍</text>
+<text x="756" y="287" class="small" text-anchor="start">3 + 3 + 32 = 38 bit</text>
+<text x="756" y="312" class="small" text-anchor="start">补齐 2 bit → 40 bit</text>
+<text x="756" y="341" class="label blue" text-anchor="start">5 拍</text>
+<text x="756" y="369" class="small muted" text-anchor="start">x8 SDR · 8 bit / 拍</text>
+<rect x="33" y="432" width="974" height="188" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="460" class="label green" text-anchor="start">响应 B → A：返回 42</text>
+<rect x="67.0" y="480" width="48.900000000000006" height="64" rx="0" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.4"/>
+<text x="91.45" y="504" class="tiny green" text-anchor="middle">RSP</text>
+<text x="91.45" y="527" class="tiny green" text-anchor="middle">010</text>
+<rect x="115.9" y="480" width="521.6" height="64" rx="0" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.4"/>
+<text x="376.70000000000005" y="504" class="tiny green" text-anchor="middle">数据：42</text>
+<text x="376.70000000000005" y="527" class="tiny green" text-anchor="middle">32 bit</text>
+<rect x="637.5" y="480" width="81.5" height="64" rx="0" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="678.25" y="504" class="tiny muted" text-anchor="middle">填充</text>
+<text x="678.25" y="527" class="tiny muted" text-anchor="middle">5 bit</text>
+<rect x="67.0" y="554" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="132.2" y="573" class="tiny muted" text-anchor="middle">第 1 拍</text>
+<rect x="197.4" y="554" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="262.6" y="573" class="tiny muted" text-anchor="middle">第 2 拍</text>
+<rect x="327.8" y="554" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="393.0" y="573" class="tiny muted" text-anchor="middle">第 3 拍</text>
+<rect x="458.20000000000005" y="554" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="523.4000000000001" y="573" class="tiny muted" text-anchor="middle">第 4 拍</text>
+<rect x="588.6" y="554" width="129.4" height="28" rx="2" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="653.8000000000001" y="573" class="tiny muted" text-anchor="middle">第 5 拍</text>
+<text x="756" y="488" class="small" text-anchor="start">3 + 32 = 35 bit</text>
+<text x="756" y="513" class="small" text-anchor="start">补齐 5 bit → 40 bit</text>
+<text x="756" y="542" class="label green" text-anchor="start">5 拍</text>
+<text x="756" y="570" class="small muted" text-anchor="start">x8 SDR · 8 bit / 拍</text>
+<text x="520" y="646" class="small muted" text-anchor="middle">这里的图形位置只表示字段长度，不规定实际发送位序；拍数不等于整笔读取延迟。</text>
+<text x="520" y="670" class="small muted" text-anchor="middle">控制、等待、时钟、桥接及其他可选功能的开销不计入本算例。</text>
+</svg>

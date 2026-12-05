@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="667" viewBox="0 0 1040 667" role="img" aria-labelledby="title desc">
+<title id="title">两个物理接口能对接，还要逐层确认哪些契约？</title><desc id="desc">工程检查清单示意。首先核对封装接点位置、方向和物理连接；再核对电气模式、方向、宽度、速率、采样与时钟；再核对帧格式、可靠性、接收信用；再核对协议地址、ID、顺序、数据与完成条件；最终使用真实事务验证C读0x4000_0120四字节并正确接纳42。任一不匹配都需要改变设计、转换或选择共同模式。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="647" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">两个物理接口能对接，还要逐层确认哪些契约？</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">检查顺序示意；每层必须满足两端与系统的相应条件，不能以一个速率数字代替</text>
+<rect x="32" y="96" width="976" height="528" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="54" y="112" width="200" height="83" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="154" y="149" class="label purple" text-anchor="middle">封装结构</text>
+<text x="154" y="174" class="tiny muted" text-anchor="middle">条件 1</text>
+<rect x="275" y="112" width="544" height="83" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="547" y="141" class="small" text-anchor="middle">接点位置、方向、封装通道及对应连接</text>
+<text x="547" y="168" class="small purple" text-anchor="middle">硅桥、中介层等路径能实现所需映射</text>
+<rect x="840" y="112" width="143" height="83" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.5" y="146" class="small amber" text-anchor="middle">若不匹配</text>
+<text x="911.5" y="168" class="tiny muted" text-anchor="middle">需修改/转换</text>
+<path d="M820 153 H837" fill="none" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<path d="M154 196 V208" fill="none" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted-arrow)"/>
+<rect x="54" y="209" width="200" height="83" rx="7" fill="#eae7f5" stroke="#6b3d9b" stroke-width="1.2"/>
+<text x="154" y="246" class="label purple" text-anchor="middle">电气与时序</text>
+<text x="154" y="271" class="tiny muted" text-anchor="middle">条件 2</text>
+<rect x="275" y="209" width="544" height="83" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="547" y="238" class="small" text-anchor="middle">电气模式、活动宽度、速率、时钟与采样</text>
+<text x="547" y="265" class="small purple" text-anchor="middle">PHY 的双方条件和训练结果匹配</text>
+<rect x="840" y="209" width="143" height="83" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.5" y="243" class="small amber" text-anchor="middle">若不匹配</text>
+<text x="911.5" y="265" class="tiny muted" text-anchor="middle">需修改/转换</text>
+<path d="M820 250 H837" fill="none" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<path d="M154 293 V305" fill="none" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted-arrow)"/>
+<rect x="54" y="306" width="200" height="83" rx="7" fill="#fff3df" stroke="#a05b10" stroke-width="1.2"/>
+<text x="154" y="343" class="label amber" text-anchor="middle">链路承载</text>
+<text x="154" y="368" class="tiny muted" text-anchor="middle">条件 3</text>
+<rect x="275" y="306" width="544" height="83" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="547" y="335" class="small" text-anchor="middle">传输格式、检错/恢复及接收容量规则</text>
+<text x="547" y="362" class="small amber" text-anchor="middle">需要时，双方采用同一可靠性与流控契约</text>
+<rect x="840" y="306" width="143" height="83" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.5" y="340" class="small amber" text-anchor="middle">若不匹配</text>
+<text x="911.5" y="362" class="tiny muted" text-anchor="middle">需修改/转换</text>
+<path d="M820 347 H837" fill="none" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<path d="M154 390 V402" fill="none" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted-arrow)"/>
+<rect x="54" y="403" width="200" height="83" rx="7" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="154" y="440" class="label blue" text-anchor="middle">上层事务</text>
+<text x="154" y="465" class="tiny muted" text-anchor="middle">条件 4</text>
+<rect x="275" y="403" width="544" height="83" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="547" y="432" class="small" text-anchor="middle">地址、访问属性、ID、顺序、响应及完成条件</text>
+<text x="547" y="459" class="small blue" text-anchor="middle">两端使用一致语义，或有明确的事务转换</text>
+<rect x="840" y="403" width="143" height="83" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.5" y="437" class="small amber" text-anchor="middle">若不匹配</text>
+<text x="911.5" y="459" class="tiny muted" text-anchor="middle">需修改/转换</text>
+<path d="M820 444 H837" fill="none" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<path d="M154 487 V499" fill="none" stroke="#627d98" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#muted-arrow)"/>
+<rect x="54" y="500" width="200" height="83" rx="7" fill="#e3f3ed" stroke="#0b795c" stroke-width="1.2"/>
+<text x="154" y="537" class="label green" text-anchor="middle">系统验证</text>
+<text x="154" y="562" class="tiny muted" text-anchor="middle">条件 5</text>
+<rect x="275" y="500" width="544" height="83" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="547" y="529" class="small" text-anchor="middle">C 发读 0x4000_0120，M 提供 4 B，值 42</text>
+<text x="547" y="556" class="small green" text-anchor="middle">用此基本验收案例确认 C 接纳正确完整响应</text>
+<rect x="840" y="500" width="143" height="83" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="911.5" y="534" class="small amber" text-anchor="middle">若不匹配</text>
+<text x="911.5" y="556" class="tiny muted" text-anchor="middle">需修改/转换</text>
+<path d="M820 541 H837" fill="none" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber-arrow)"/>
+<text x="520" y="645" class="small muted" text-anchor="middle">最终需要验证的是完整系统读取契约，而不是两颗裸片物理层都能收发信号。</text>
+</svg>

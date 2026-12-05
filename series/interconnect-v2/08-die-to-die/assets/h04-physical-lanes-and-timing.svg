@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="604" viewBox="0 0 1040 604" role="img" aria-labelledby="title desc">
+<title id="title">先使用相同口径，计算单方向原始数据带宽</title><desc id="desc">例一UCIe 1.1 Standard x16以8GT/s NRZ得到16GB/s。例二BoW PHY2.0有16条单端数据线，转发差分时钟4GHz DDR，每线8Gb/s，得到16GB/s。例三公开演示的AIB 2.0 Arvon实例40数据线，2GHz DDR即每线4Gb/s，得到20GB/s。数据线计数排除时钟、控制、反向数据线和备用连接等其他信号；不表示应用实际吞吐。</desc>
+<defs><style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243b53;font-size:18px}.heading{font-size:25px;font-weight:650}.label{font-size:20px;font-weight:620}.small{font-size:16px}.tiny{font-size:14px}.signal{font-family:monospace;font-size:17px;font-weight:620}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a05b10}.purple{fill:#6b3d9b}.muted{fill:#627d98}</style>
+<marker id="blue-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#145b9c"/></marker>
+<marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#0b795c"/></marker>
+<marker id="amber-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a05b10"/></marker>
+<marker id="purple-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#6b3d9b"/></marker>
+<marker id="muted-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#627d98"/></marker>
+</defs>
+<rect x="10" y="10" width="1020" height="584" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520.0" y="43" class="heading" text-anchor="middle">先使用相同口径，计算单方向原始数据带宽</text>
+<text x="520.0" y="73" class="small muted" text-anchor="middle">只统计一个方向的活动数据路径与每路径的比特率，假设持续发送</text>
+<rect x="32" y="96" width="976" height="423" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="49" y="110" width="942" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62" y="136" class="label" text-anchor="start">UCIe 1.1 Standard 模块</text>
+<text x="62" y="161" class="small" text-anchor="start">x16，8 GT/s（NRZ）</text>
+<rect x="62" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="77" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="92" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="107" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="122" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="137" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="152" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="167" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="182" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="197" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="212" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="227" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="242" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="257" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="272" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="287" y="176" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<text x="407" y="156" class="small blue" text-anchor="start">每次传输 1 bit（假设 NRZ）</text>
+<text x="407" y="185" class="small" text-anchor="start">每数据路径 8 Gb/s</text>
+<rect x="762" y="128" width="210" height="84" rx="8" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="867" y="163" class="label blue" text-anchor="middle">16 GB/s</text>
+<text x="867" y="189" class="signal" text-anchor="middle">16 × 8 ÷ 8</text>
+<rect x="49" y="242" width="942" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62" y="268" class="label" text-anchor="start">OCP BoW PHY 2.0</text>
+<text x="62" y="293" class="small" text-anchor="start">16 条单端数据线</text>
+<rect x="62" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="77" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="92" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="107" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="122" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="137" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="152" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="167" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="182" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="197" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="212" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="227" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="242" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="257" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="272" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="287" y="308" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<text x="407" y="288" class="small blue" text-anchor="start">4 GHz 差分转发时钟 · DDR</text>
+<text x="407" y="317" class="small" text-anchor="start">每数据路径 8 Gb/s</text>
+<rect x="762" y="260" width="210" height="84" rx="8" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="867" y="295" class="label blue" text-anchor="middle">16 GB/s</text>
+<text x="867" y="321" class="signal" text-anchor="middle">16 × 8 ÷ 8</text>
+<rect x="49" y="374" width="942" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62" y="400" class="label" text-anchor="start">AIB 2.0 · Arvon 公开演示</text>
+<text x="62" y="425" class="small" text-anchor="start">40 条数据线</text>
+<rect x="62" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="77" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="92" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="107" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="122" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="137" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="152" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="167" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="182" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="197" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="212" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="227" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="242" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="257" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="272" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="287" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="302" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="317" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="332" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="347" y="440" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="62" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="77" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="92" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="107" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="122" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="137" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="152" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="167" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="182" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="197" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="212" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="227" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="242" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="257" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="272" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="287" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="302" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="317" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="332" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<rect x="347" y="459" width="10" height="15" rx="2" fill="#e5f0fa" stroke="#145b9c" stroke-width="0.9"/>
+<text x="407" y="420" class="small blue" text-anchor="start">2 GHz 时钟 · DDR</text>
+<text x="407" y="449" class="small" text-anchor="start">每数据路径 4 Gb/s</text>
+<rect x="762" y="392" width="210" height="84" rx="8" fill="#e5f0fa" stroke="#145b9c" stroke-width="1.2"/>
+<text x="867" y="427" class="label blue" text-anchor="middle">20 GB/s</text>
+<text x="867" y="453" class="signal" text-anchor="middle">40 × 4 ÷ 8</text>
+<rect x="32" y="533" width="976" height="45" rx="9" fill="#f0f5fa" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="520" y="552" class="label" text-anchor="middle">单方向原始数据带宽 = 活动数据路径数 × 每路径比特率 ÷ 8</text>
+<text x="520" y="570" class="tiny muted" text-anchor="middle">不加算时钟、控制、反向路径及备用连接；也不扣协议/编码/空闲/重传开销。</text>
+</svg>
