@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="735" viewBox="0 0 1040 735" role="img" aria-labelledby="title desc">
+  <title id="title">PCIe Switch 内一个 TLP 的概念转发路径</title>
+  <desc id="desc">入端 PHY 和 DLL 按接收链路校验序号和 LCRC、反馈 ACK/NAK；接收的 TLP 交给事务层分类与路由，进入排队存储，仲裁后穿过内部交换结构，到达出端缓冲，按照排序和下一跳 Credit 调度，再由出端 DLL 和 PHY 发送。两条外部链路分别维护可靠传输和流控状态。入端存储可重新使用后，才可归还相应接收额度；虚线表示额度反馈而非原始 TLP 的回传。此图是职责划分示意而非特定芯片的内部结构。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}
+      .data{fill:none;stroke:#145b9c;stroke-width:3;marker-end:url(#data)}.fc{fill:none;stroke:#a45f0a;stroke-width:2.5;stroke-dasharray:6 5;marker-end:url(#fc)}
+    </style>
+    <marker id="data" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="fc" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="715" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">从接收一跳的 TLP，到下一跳的发送</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">Non-Flit Mode · 概念职责划分，非某款芯片内部结构或固定流水线</text>
+
+  <!-- Adjacent physical link peers -->
+  <rect x="120" y="95" width="278" height="48" rx="9" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="259" y="125" text-anchor="middle" class="label">上一跳的发送端</text>
+  <rect x="642" y="95" width="278" height="48" rx="9" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="781" y="125" text-anchor="middle" class="label">下一跳的接收端</text>
+
+
+  <rect x="30" y="185" width="980" height="426" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <!-- Conceptual ingress -->
+  <rect x="98" y="207" width="322" height="375" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="259" y="235" text-anchor="middle" class="heading">Ingress Port</text>
+  <rect x="120" y="249" width="278" height="91" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="259" y="275" text-anchor="middle" class="label blue">PHY / DLL</text>
+  <text x="259" y="300" text-anchor="middle" class="small">本跳序号、LCRC、ACK/NAK</text>
+  <text x="259" y="323" text-anchor="middle" class="small">正确接收并承担本跳责任</text>
+  <path d="M259 340V363" class="data"/>
+  <rect x="120" y="363" width="278" height="83" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="259" y="390" text-anchor="middle" class="label blue">事务层分类 / 路由</text>
+  <text x="259" y="417" text-anchor="middle" class="small">识别类型、VC、目标出端等</text>
+  <path d="M259 446V469" class="data"/>
+  <rect x="120" y="469" width="278" height="87" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="259" y="496" text-anchor="middle" class="label green">入端排队存储</text>
+  <text x="259" y="522" text-anchor="middle" class="small">占用接收资源，等待转发</text>
+  <text x="259" y="545" text-anchor="middle" class="small green">资源可重用后归还 Credit</text>
+  <!-- Feedback only on release -->
+  <path d="M120 530H61V119H120" class="fc"/>
+  <text x="48" y="460" transform="rotate(-90 48 460)" class="small amber">接收资源可重用 → 反馈 Credit</text>
+
+  <!-- Fabric -->
+  <rect x="444" y="432" width="152" height="124" rx="10" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="520" y="462" text-anchor="middle" class="heading amber">仲裁</text>
+  <text x="520" y="489" text-anchor="middle" class="small">竞争可用路径</text>
+  <text x="520" y="519" text-anchor="middle" class="heading amber">Fabric</text>
+  <text x="520" y="543" text-anchor="middle" class="small">内部转发</text>
+  <path d="M398 510H444" class="data"/>
+  <!-- Conceptual egress -->
+  <rect x="620" y="207" width="322" height="375" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="781" y="235" text-anchor="middle" class="heading">Egress Port</text>
+  <rect x="642" y="469" width="278" height="87" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="781" y="502" text-anchor="middle" class="label green">出端排队存储</text>
+  <text x="781" y="530" text-anchor="middle" class="small">等待满足发送条件</text>
+  <path d="M781 469V446" class="data"/>
+  <rect x="642" y="363" width="278" height="83" rx="9" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="781" y="390" text-anchor="middle" class="label amber">发送调度</text>
+  <text x="781" y="417" text-anchor="middle" class="small">排序、下一跳 Credit、链路</text>
+  <path d="M781 363V340" class="data"/>
+  <rect x="642" y="249" width="278" height="91" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="781" y="275" text-anchor="middle" class="label blue">DLL / PHY</text>
+  <text x="781" y="300" text-anchor="middle" class="small">建立本跳序号与链路校验</text>
+  <text x="781" y="323" text-anchor="middle" class="small">独立的 Replay 状态</text>
+  <!-- Link paths inside switch, visible on top -->
+  <path d="M382 143V249" class="data"/>
+  <path d="M900 249V143" class="data"/>
+  <text x="365" y="174" text-anchor="end" class="small blue">接收 Link</text>
+  <text x="883" y="174" text-anchor="end" class="small blue">发送 Link</text>
+  <path d="M596 510H642" class="data"/>
+
+  <text x="520" y="602" text-anchor="middle" class="small muted">同一 Switch：接收与发送是两个独立的外部 Link，内部 Fabric 不再画一条外部链路。</text>
+  <rect x="30" y="630" width="980" height="74" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M50 651H108" class="data"/>
+  <text x="121" y="658" class="small blue">TLP 与内部路由信息</text>
+  <path d="M420 651H478" class="fc"/>
+  <text x="491" y="658" class="small amber">返回上一跳的接收额度（非事务响应）</text>
+  <text x="50" y="687" class="small muted">排队存储可独立、共享或合并，仲裁也可分布；图中的方框不规定具体硬件模块边界。</text>
+</svg>

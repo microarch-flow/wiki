@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="932" viewBox="0 0 1040 932" role="img" aria-labelledby="title desc">
+  <title id="title">从单输入 FIFO 到按出口与事务类型选择候选 TLP</title>
+  <desc id="desc">上行口 U 收到先到的 NP 读 R_A 与后到的 NP 读 R_B，分别去往 A 与 B。假设 A 的接收 NPH 信用耗尽，B 有足够的 NPH。单个严格输入 FIFO 会造成队头阻塞；按出口分开的 VOQ 可让 R_B 在满足排序条件时独立推进。即使出口相同，也要按事务类型、信用及排序决定候选：R_A 阻塞时，信用充足且合法的 Posted 写 W_A 必须能越过阻塞的 Non-Posted 请求以避免死锁；普通适用排序规则下后到的 Non-Posted 请求不能越过先到的 Posted 请求。逻辑隔离不是厂商内部架构实物图。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}.amber{fill:#a45f0a}.red{fill:#a63b35}
+    </style>
+    <marker id="go" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="next" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#627d98"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="912" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" class="title" text-anchor="middle">不要用一个阻塞的 TLP 锁住所有转发机会</text>
+  <text x="520" y="75" class="small muted" text-anchor="middle">PCIe 4.0 Non-Flit · 同一 TC / VC0 · 常规排序条件下的示意</text>
+  <!-- traffic legend -->
+  <rect x="30" y="91" width="478" height="86" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="48" y="122" class="label blue">先到：R_A · NP · 512 B MRd · Tag 0x12</text>
+  <text x="48" y="151" class="num">0x8000_0200</text>
+  <text x="493" y="151" class="small red" text-anchor="end">去 A · NPH = 0</text>
+  <rect x="522" y="91" width="488" height="86" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="540" y="122" class="label green">后到：R_B · NP · 4 B MRd · Tag 0x13</text>
+  <text x="540" y="151" class="num">0x8010_0120</text>
+  <text x="995" y="151" class="small green" text-anchor="end">去 B · NPH 足够</text>
+  <!-- strict FIFO -->
+  <rect x="30" y="193" width="980" height="179" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="223" class="heading">① 单个严格输入 FIFO</text>
+  <text x="50" y="250" class="small muted">队头出不去，后面的包也不能参与仲裁。</text>
+  <text x="51" y="296" class="label">U 输入队列</text>
+  <rect x="204" y="266" width="184" height="57" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="296" y="301" text-anchor="middle" class="label green">R_B · 后到</text>
+  <rect x="391" y="266" width="184" height="57" rx="6" fill="#fcebed" stroke="#dc9297"/>
+  <text x="483" y="301" text-anchor="middle" class="label red">R_A · 队头</text>
+  <path d="M575 294H711" stroke="#a63b35" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M698 285L716 303M716 285L698 303" stroke="#a63b35" stroke-width="4"/>
+  <rect x="728" y="264" width="260" height="39" rx="6" fill="#fcebed" stroke="#dc9297"/>
+  <text x="858" y="290" class="small red" text-anchor="middle">A 出口：信用不足</text>
+  <rect x="728" y="309" width="260" height="39" rx="6" fill="#f8fafc" stroke="#82c4ab"/>
+  <text x="858" y="335" class="small green" text-anchor="middle">B 出口：可用但空闲</text>
+  <text x="204" y="350" class="small red">R_B 被 R_A 连带阻塞（Head-of-Line Blocking）。</text>
+  <!-- VOQ -->
+  <rect x="30" y="388" width="980" height="214" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="418" class="heading">② 按目标出口拆分输入队列（VOQ）</text>
+  <text x="50" y="445" class="small muted">各队列分别形成候选；符合排序与其他条件的包才能参与仲裁。</text>
+  <text x="51" y="480" class="label">去 A</text>
+  <rect x="124" y="457" width="254" height="49" rx="6" fill="#fcebed" stroke="#dc9297"/>
+  <text x="251" y="488" text-anchor="middle" class="label red">R_A · 阻塞</text>
+  <path d="M378 482H502" stroke="#a63b35" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M490 473L508 491M508 473L490 491" stroke="#a63b35" stroke-width="4"/>
+  <rect x="520" y="457" width="468" height="49" rx="6" fill="#fcebed" stroke="#dc9297"/>
+  <text x="754" y="488" class="small red" text-anchor="middle">A 出口：继续等待</text>
+  <text x="51" y="538" class="label">去 B</text>
+  <rect x="124" y="515" width="254" height="49" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="251" y="546" text-anchor="middle" class="label green">R_B · 可选</text>
+  <path d="M378 540H518" stroke="#0b795c" stroke-width="3.5" marker-end="url(#go)"/>
+  <rect x="520" y="515" width="468" height="49" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="754" y="546" class="small green" text-anchor="middle">B 出口：可独立争取转发</text>
+  <text x="124" y="587" class="small muted">按出口隔离缓解跨出口队头阻塞，但同一出口仍存在事务类型相关的约束。</text>
+  <!-- eligibility -->
+  <rect x="30" y="618" width="980" height="269" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="648" class="heading">③ 同一 A 出口：按 P / NP / C 形成逻辑候选</text>
+  <text x="50" y="675" class="small muted">W_A 比 R_A 晚到；普通 4 B MWr，地址 0x8000_0120，PH / PD 足够。</text>
+  <rect x="51" y="692" width="313" height="59" rx="6" fill="#fcebed" stroke="#dc9297"/>
+  <text x="66" y="715" class="small red">NP</text><text x="206" y="733" class="label red" text-anchor="middle">R_A · NPH = 0</text>
+  <rect x="51" y="761" width="313" height="59" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="66" y="784" class="small green">P</text><text x="206" y="802" class="label green" text-anchor="middle">W_A · PH / PD 足够</text>
+  <rect x="51" y="830" width="313" height="36" rx="6" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="66" y="854" class="small muted">C</text><text x="206" y="854" class="small muted" text-anchor="middle">本例无候选</text>
+  <path d="M364 721H441" stroke="#a63b35" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M425 712L443 730M443 712L425 730" stroke="#a63b35" stroke-width="4"/>
+  <path d="M364 790H458" stroke="#0b795c" stroke-width="3.5" marker-end="url(#go)"/>
+  <rect x="460" y="692" width="528" height="174" rx="8" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="480" y="723" class="label green">W_A 可越过阻塞的 R_A</text>
+  <text x="480" y="753" class="small">协议要求 Posted 在适用的情况下能绕过 NP，</text>
+  <text x="480" y="779" class="small">避免进展依赖被队头堵死。</text>
+  <text x="480" y="813" class="small red">反向不能照搬：普通适用排序条件下，</text>
+  <text x="480" y="840" class="small">后到的 NP 不能越过尚未转发的先到 P。</text>
+  <text x="520" y="911" class="small muted" text-anchor="middle">这是逻辑候选与排序资格示意，不代表芯片必须采用某种数量或组织形式的物理 FIFO。</text>
+</svg>

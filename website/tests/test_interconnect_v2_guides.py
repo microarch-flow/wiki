@@ -330,8 +330,57 @@ class InterconnectV2GuideTests(unittest.TestCase):
             ("pcie-link-training-lifecycle.svg", "pcie-link-replay-sequence.svg",
              "pcie-nonflit-flit-protection.svg", "pcie-link-recovery-boundaries.svg",
              "pcie-dpc-containment-tree.svg"),
-            ("i04-pcie-ordering-and-credit",),
+            ("i04-pcie-ordering-and-credit", "i06-pcie-switch-architecture"),
         )
+
+    def test_pcie_switch_article_has_public_navigation_and_figures(self):
+        self.check_article(
+            "09-pcie", "主机与设备 I/O 互连（PCIe）",
+            "i06-pcie-switch-architecture", "PCIe Switch 怎样同时接收和转发多个端口的 TLP？",
+            ("pcie-switch-forwarding-pipeline.svg", "pcie-switch-routing-cases.svg",
+             "pcie-switch-parallel-paths.svg", "pcie-switch-hol-queues.svg",
+             "pcie-switch-buffer-credit-lifecycle.svg", "pcie-switch-capacity-and-bottleneck.svg"),
+            ("i05-pcie-link-lifecycle-and-reliability",),
+        )
+
+    def test_pcie_switch_forwarding_queues_and_capacity_example(self):
+        # Independent eligible transfers; two grants can share a full-duplex
+        # port only when they use different directions.
+        packets = {"C0": ("A", "U", 140), "CB": ("B", "U", 16),
+                   "W": ("U", "B", 16)}
+        for epoch in (("C0", "W"), ("CB",)):
+            self.assertEqual(len({packets[name][0] for name in epoch}), len(epoch))
+            self.assertEqual(len({packets[name][1] for name in epoch}), len(epoch))
+        self.assertEqual(packets["C0"][1], packets["CB"][1])
+        self.assertEqual(sum(packets[name][2] for name in ("C0", "CB")), 156)
+
+        # Same TC, independent NP requests: per-output eligible selection
+        # can make progress despite A's unavailable NPH credit.
+        requests = [("A", "NP"), ("B", "NP")]
+        nph = {"A": 0, "B": 1}
+        self.assertFalse(nph[requests[0][0]])
+        self.assertEqual([dest for dest, typ in requests if nph[dest]], ["B"])
+        # A's ingress Cpl credits: a safe transfer to separately reserved
+        # egress storage releases one header and eight data credits.
+        limit = (2, 16)
+        used = (2, 16)
+        self.assertEqual(tuple(l-u for l,u in zip(limit, used)), (0, 0))
+        limit = tuple(l + freed for l, freed in zip(limit, (1, 128//16)))
+        self.assertEqual(limit, (3, 24))
+        self.assertEqual(tuple(l-u for l,u in zip(limit, used)), (1, 8))
+        used = tuple(u + new for u, new in zip(used, (1, 8)))
+        self.assertEqual(used, limit)
+
+        capacity = {p: 16 * lanes / 8 * 128 / 130
+                    for p, lanes in (("U", 16), ("A", 8), ("B", 8))}
+        self.assertAlmostEqual(capacity["U"], capacity["A"] + capacity["B"])
+        self.assertAlmostEqual(sum(capacity.values()), 63.015, places=3)
+        self.assertAlmostEqual(2 * sum(capacity.values()), 126.031, places=3)
+        self.assertAlmostEqual(capacity["A"] / 2, 7.877, places=3)
+        self.assertAlmostEqual(capacity["A"] * 128 / 140, 14.40, places=2)
+        self.assertAlmostEqual(capacity["A"] * 1000 / 140, 112.53, places=2)
+        self.assertAlmostEqual(capacity["A"] * 1000 / 16, 984.62, places=2)
+        self.assertAlmostEqual(capacity["A"] * 4 / 16, 3.94, places=2)
 
     def test_pcie_link_replay_and_mode_example(self):
         # A -> DSP A: independent Non-Flit experiment, enough initial credits.

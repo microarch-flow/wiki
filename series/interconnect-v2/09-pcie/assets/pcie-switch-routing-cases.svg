@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="805" viewBox="0 0 1040 805" role="img" aria-labelledby="title desc">
+  <title id="title">三个不同的 TLP 路由依据与同一 PCIe Switch</title>
+  <desc id="desc">Root Port 00:01.0 经 x16 Link 连接 USP 01:00.0，Switch 内 DSP A 02:01.0 经 x8 Link 连接 Endpoint A 03:00.0，DSP B 02:02.0 连接 B 04:00.0。Memory Write 目标地址 0x80000120 命中 A 的桥窗口，路径 U 到 A。来自 A 的 CplD 根据 Requester ID 0x0008 选择 U，Tag 0x12 用于请求匹配而非路径。A 向 Root Complex 报告 ERR 消息时，根据消息的向根路由规则选择 U。内部转发不是额外外部 Link。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:18px;font-weight:600}
+    </style>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="785" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">TLP 类型决定 Switch 使用哪一种路由依据</text>
+  <text x="520" y="74" class="small muted" text-anchor="middle">统一双卡系统 · U、A、B 分别表示三个 Switch Port</text>
+  <!-- RC and switch topology -->
+  <rect x="340" y="91" width="360" height="46" rx="9" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="520" y="120" text-anchor="middle" class="label">Root Port · 00:01.0</text>
+  <path d="M520 137V167" stroke="#627d98" stroke-width="3"/>
+  <text x="535" y="159" class="small muted">物理 Link · x16</text>
+  <rect x="30" y="167" width="980" height="194" rx="12" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="47" y="194" class="label">同一 Switch</text>
+  <rect x="340" y="179" width="360" height="47" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="520" y="208" text-anchor="middle" class="label blue">U · USP 01:00.0</text>
+  <path d="M520 226V249H267V269M520 249H773V269" fill="none" stroke="#627d98" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <rect x="407" y="236" width="226" height="27" rx="5" fill="#edf2f7"/>
+  <text x="520" y="256" text-anchor="middle" class="small muted">内部逻辑转发路径</text>
+  <rect x="51" y="269" width="432" height="76" rx="9" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="267" y="296" text-anchor="middle" class="label blue">A · DSP A 02:01.0</text>
+  <text x="267" y="324" text-anchor="middle" class="small">0x8000_0000 – 0x800F_FFFF</text>
+  <rect x="557" y="269" width="432" height="76" rx="9" fill="#f5f8fb" stroke="#cbd5e1"/>
+  <text x="773" y="296" text-anchor="middle" class="label">B · DSP B 02:02.0</text>
+  <text x="773" y="324" text-anchor="middle" class="small muted">0x8010_0000 – 0x801F_FFFF</text>
+  <path d="M267 345V392M773 345V392" stroke="#627d98" stroke-width="3"/>
+  <text x="282" y="383" class="small muted">物理 Link · x8</text>
+  <text x="788" y="383" class="small muted">物理 Link · x8</text>
+  <rect x="51" y="392" width="432" height="46" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="267" y="421" text-anchor="middle" class="label green">Endpoint A · 03:00.0</text>
+  <rect x="557" y="392" width="432" height="46" rx="9" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="773" y="421" text-anchor="middle" class="label green">Endpoint B · 04:00.0</text>
+  <!-- Three independent cases -->
+  <rect x="30" y="459" width="980" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="485" class="heading blue">① 地址路由</text>
+  <text x="50" y="514" class="small">MWr · 0x8000_0120</text>
+  <rect x="317" y="480" width="55" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="344.5" y="508" text-anchor="middle" class="label blue">U</text>
+  <path d="M372 502H446" stroke="#145b9c" stroke-width="3" marker-end="url(#blue)"/>
+  <rect x="446" y="480" width="55" height="44" rx="8" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="473.5" y="508" text-anchor="middle" class="label blue">A</text>
+  <text x="543" y="492" class="label">地址命中 DSP A 的 Memory 窗口</text>
+  <text x="543" y="521" class="small muted">经 A 继续转发到对应的 Endpoint BAR</text>
+
+  <rect x="30" y="565" width="980" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="591" class="heading green">② ID 路由</text>
+  <text x="50" y="620" class="small">CplD · RID 0x0008</text>
+  <rect x="317" y="586" width="55" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="344.5" y="614" text-anchor="middle" class="label green">A</text>
+  <path d="M372 608H446" stroke="#0b795c" stroke-width="3" marker-end="url(#green)"/>
+  <rect x="446" y="586" width="55" height="44" rx="8" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="473.5" y="614" text-anchor="middle" class="label green">U</text>
+  <text x="543" y="598" class="label">Requester ID 属于 Bus 00</text>
+  <text x="543" y="627" class="small muted">不属于下游 Bus；Tag 0x12 用于请求匹配</text>
+
+  <rect x="30" y="671" width="980" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="697" class="heading amber">③ 隐式路由</text>
+  <text x="50" y="726" class="small">ERR 消息 · 向根路由</text>
+  <rect x="317" y="692" width="55" height="44" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="344.5" y="720" text-anchor="middle" class="label amber">A</text>
+  <path d="M372 714H446" stroke="#a45f0a" stroke-width="3" marker-end="url(#amber)"/>
+  <rect x="446" y="692" width="55" height="44" rx="8" fill="#fff8e7" stroke="#e1c78a"/>
+  <text x="473.5" y="720" text-anchor="middle" class="label amber">U</text>
+  <text x="543" y="704" class="label">按照消息的向根路由规则</text>
+  <text x="543" y="733" class="small muted">向 Root Complex 转发，不按 Memory 地址</text>
+  <text x="520" y="785" text-anchor="middle" class="small muted">图中的三种路由案例独立；假定已满足相应转发条件。</text>
+</svg>

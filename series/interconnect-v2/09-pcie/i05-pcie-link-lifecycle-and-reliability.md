@@ -366,7 +366,7 @@ Linux 的 PCI 错误恢复机制就是一个实现例子：对不同错误层次
 
 现在我们已经能够说明一笔 TLP 在相邻端口何时可以发送、如何可靠接纳，以及何时不能再依赖原链路状态。下一步从这条链路进入 Switch 芯片内部。
 
-当 A、B 和主机同时发起请求，Switch 的多个端口怎样共享 Fabric、缓冲、路由与仲裁资源？怎样维持协议要求的信用和排序、减少队头阻塞，并在故障时处置有关资源？这些将是下一篇的核心问题。
+当 A、B 和主机同时发起请求，Switch 的多个端口怎样共享 Fabric、缓冲、路由与仲裁资源？怎样维持协议要求的信用和排序、减少队头阻塞，并在故障时处置有关资源？这些将是下一篇[《PCIe Switch 怎样同时接收和转发多个端口的 TLP？》](i06-pcie-switch-architecture.md)的核心问题。
 
 - [上一篇：多笔 PCIe 事务同时在途时，怎样进行控制？](i04-pcie-ordering-and-credit.md) · [主机与设备 I/O 互连（PCIe）](README.md)。
 - 对比[接收端怎样判断数据的边界和内容是否正确？](../04-link-reliability/d01-framing-and-error-detection.md)、[链路重置或降级时，在途事务怎么办？](../04-link-reliability/d03-link-lifecycle.md)中的共同机制。

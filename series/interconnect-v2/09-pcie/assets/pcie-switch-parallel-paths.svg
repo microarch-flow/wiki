@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="685" viewBox="0 0 1040 685" role="img" aria-labelledby="title desc">
+  <title id="title">同一交换结构上的并发与出端竞争示例</title>
+  <desc id="desc">预先满足信用、排序等准入条件的三个 TLP：C0 从 A 到 U，140B；CB 从 B 到 U，16B；W 从 U 到 B，16B。抽象模型中每轮每个输入与输出各最多获准一个分组。第一轮 A 到 U 和 U 到 B 同时获准，B 到 U 因 U 出端竞争而等待。第二轮该等候分组获准。矩阵行是输入，列是输出。U 和 B 具备全双工能力，不能将同一端口的接收和发送视为同一输出竞争。轮次不代表具体时钟周期或固定协议时序，结果也不是某一芯片实现。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.muted{fill:#627d98}.blue{fill:#145b9c}.green{fill:#0b795c}.amber{fill:#a45f0a}
+      .cell{fill:#f5f8fb;stroke:#cbd5e1}.grant{fill:#e7f6ef;stroke:#82c4ab;stroke-width:1.7}.wait{fill:#fff8e7;stroke:#e1c78a;stroke-width:1.7}
+    </style>
+  </defs>
+  <rect x="10" y="10" width="1020" height="665" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="45" text-anchor="middle" class="title">出端不同可能并发；目标出端相同需要仲裁</text>
+  <text x="520" y="74" text-anchor="middle" class="small muted">U = USP，A = DSP A，B = DSP B · 三个 TLP 已具备转发资格（长度不含链路开销）</text>
+  <rect x="30" y="93" width="312" height="54" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="186" y="127" text-anchor="middle" class="label blue">C0 · A → U · 140 B</text>
+  <rect x="364" y="93" width="312" height="54" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="520" y="127" text-anchor="middle" class="label blue">CB · B → U · 16 B</text>
+  <rect x="698" y="93" width="312" height="54" rx="10" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="854" y="127" text-anchor="middle" class="label blue">W · U → B · 16 B</text>
+  <!-- Two grant epochs -->
+  <rect x="30" y="168" width="478" height="367" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="532" y="168" width="478" height="367" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="200" class="heading">第 1 轮：两条独立路径获准</text>
+  <text x="552" y="200" class="heading">第 2 轮：剩余路径获准</text>
+  <text x="323" y="229" class="small muted" text-anchor="middle">出端（Egress）</text>
+  <text x="825" y="229" class="small muted" text-anchor="middle">出端（Egress）</text>
+  <!-- matrix headers -->
+  <text x="55" y="255" class="small muted">入端</text>
+  <text x="165" y="255" class="label" text-anchor="middle">U</text><text x="285" y="255" class="label" text-anchor="middle">A</text><text x="405" y="255" class="label" text-anchor="middle">B</text>
+  <text x="557" y="255" class="small muted">入端</text>
+  <text x="667" y="255" class="label" text-anchor="middle">U</text><text x="787" y="255" class="label" text-anchor="middle">A</text><text x="907" y="255" class="label" text-anchor="middle">B</text>
+  <g text-anchor="middle">
+    <text x="72" y="303" class="label">U</text><text x="72" y="369" class="label">A</text><text x="72" y="435" class="label">B</text>
+    <rect x="108" y="273" width="114" height="60" rx="6" class="cell"/><text x="165" y="309" class="small muted">—</text>
+    <rect x="228" y="273" width="114" height="60" rx="6" class="cell"/><text x="285" y="309" class="small muted">—</text>
+    <rect x="348" y="273" width="114" height="60" rx="6" class="grant"/><text x="405" y="296" class="label green">W</text><text x="405" y="318" class="small green">获准</text>
+    <rect x="108" y="339" width="114" height="60" rx="6" class="grant"/><text x="165" y="362" class="label green">C0</text><text x="165" y="384" class="small green">获准</text>
+    <rect x="228" y="339" width="114" height="60" rx="6" class="cell"/><text x="285" y="375" class="small muted">—</text>
+    <rect x="348" y="339" width="114" height="60" rx="6" class="cell"/><text x="405" y="375" class="small muted">—</text>
+    <rect x="108" y="405" width="114" height="60" rx="6" class="wait"/><text x="165" y="428" class="label amber">CB</text><text x="165" y="450" class="small amber">等待</text>
+    <rect x="228" y="405" width="114" height="60" rx="6" class="cell"/><text x="285" y="441" class="small muted">—</text>
+    <rect x="348" y="405" width="114" height="60" rx="6" class="cell"/><text x="405" y="441" class="small muted">—</text>
+    <text x="574" y="303" class="label">U</text><text x="574" y="369" class="label">A</text><text x="574" y="435" class="label">B</text>
+    <rect x="610" y="273" width="114" height="60" rx="6" class="cell"/><text x="667" y="309" class="small muted">—</text>
+    <rect x="730" y="273" width="114" height="60" rx="6" class="cell"/><text x="787" y="309" class="small muted">—</text>
+    <rect x="850" y="273" width="114" height="60" rx="6" class="cell"/><text x="907" y="309" class="small muted">—</text>
+    <rect x="610" y="339" width="114" height="60" rx="6" class="cell"/><text x="667" y="375" class="small muted">—</text>
+    <rect x="730" y="339" width="114" height="60" rx="6" class="cell"/><text x="787" y="375" class="small muted">—</text>
+    <rect x="850" y="339" width="114" height="60" rx="6" class="cell"/><text x="907" y="375" class="small muted">—</text>
+    <rect x="610" y="405" width="114" height="60" rx="6" class="grant"/><text x="667" y="428" class="label green">CB</text><text x="667" y="450" class="small green">获准</text>
+    <rect x="730" y="405" width="114" height="60" rx="6" class="cell"/><text x="787" y="441" class="small muted">—</text>
+    <rect x="850" y="405" width="114" height="60" rx="6" class="cell"/><text x="907" y="441" class="small muted">—</text>
+  </g>
+  <text x="50" y="493" class="small green">A → U 和 U → B 独立并发</text>
+  <text x="50" y="517" class="small amber">CB 竞争 U 出端，本轮等待</text>
+  <text x="552" y="493" class="small green">B → U 获准转发</text>
+  <text x="552" y="517" class="small muted">C0、W 已获准，不再参与这一轮</text>
+
+  <rect x="30" y="553" width="980" height="94" rx="10" fill="#edf2f7" stroke="#cbd5e1"/>
+  <text x="50" y="579" class="label">每轮模型假设：一个入端、一个出端分别最多获准一个 TLP。</text>
+  <text x="50" y="604" class="small">U 与 B 均全双工；端口的接收与发送可以独立推进。</text>
+  <text x="50" y="628" class="small muted">轮次不是固定硬件时间或协议周期；实际仲裁也可以选择别的合格组合。“—”表示无请求。</text>
+</svg>

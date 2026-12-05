@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="754" viewBox="0 0 1040 754" role="img" aria-labelledby="title desc">
+  <title id="title">PCIe Switch 端口宽度与单方向汇聚带宽</title>
+  <desc id="desc">PCIe Gen4 16 GT/s，128b/130b。x16 上行口 U 的编码后单向理论速率为 31.508 GB/s；A、B 两个 x8 各为 15.754 GB/s，两者之和与上行口相同。若上行口变为 x8，上行成为 2:1 汇聚瓶颈；两个同速流公平共享的理想单向份额各为约 7.877 GB/s，不意味着固定公平速率或实际吞吐。以每个 128 字节 CplD 的 12 字节头部、无可选额外字段等为例，仅计基本 TLP 后 x8 载荷上界为 14.404 GB/s，x16 为 28.807 GB/s，尚未扣除其他链路开销。PCIe 链路全双工；单向与双向求和并不相同。</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+      .title{font-size:25px;font-weight:700}.heading{font-size:22px;font-weight:650}.label{font-size:20px;font-weight:600}.small{font-size:17px}.num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:18px;font-weight:600}.blue{fill:#145b9c}.green{fill:#0b795c}.muted{fill:#627d98}.amber{fill:#a45f0a}.red{fill:#a63b35}
+    </style>
+    <marker id="go" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#0b795c"/></marker>
+    <marker id="amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a45f0a"/></marker>
+  </defs>
+  <rect x="10" y="10" width="1020" height="734" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="520" y="46" class="title" text-anchor="middle">容量不是端口数量：先算目的方向的瓶颈</text>
+  <text x="520" y="74" class="small muted" text-anchor="middle">PCIe 4.0，16 GT/s · 128b/130b 编码后 · 十进制 GB/s · 单方向上行汇聚</text>
+  <!-- balanced -->
+  <rect x="30" y="92" width="480" height="381" rx="11" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="122" class="heading green">上行 x16：端口总速率匹配</text>
+  <rect x="156" y="140" width="228" height="43" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="270" y="168" class="label blue" text-anchor="middle">主机 / RP</text>
+  <path d="M270 253V185" stroke="#0b795c" stroke-width="7" marker-end="url(#go)"/>
+  <text x="284" y="214" class="small green">U：x16</text>
+  <text x="284" y="237" class="num green">31.508 GB/s</text>
+  <rect x="156" y="254" width="228" height="58" rx="7" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="270" y="289" class="label" text-anchor="middle">PCIe Switch</text>
+  <path d="M151 378V330H223V314" stroke="#0b795c" stroke-width="3.5" fill="none" marker-end="url(#go)"/>
+  <path d="M389 378V330H317V314" stroke="#0b795c" stroke-width="3.5" fill="none" marker-end="url(#go)"/>
+  <text x="51" y="348" class="small green">x8</text><text x="51" y="370" class="num green">15.754</text>
+  <text x="479" y="348" class="small green" text-anchor="end">x8</text><text x="479" y="370" class="num green" text-anchor="end">15.754</text>
+  <rect x="51" y="380" width="200" height="45" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="151" y="409" class="label green" text-anchor="middle">Endpoint A</text>
+  <rect x="289" y="380" width="200" height="45" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="389" y="409" class="label green" text-anchor="middle">Endpoint B</text>
+  <text x="270" y="453" class="small green" text-anchor="middle">两个 x8 之和 = 一个 x16 的理论速率</text>
+  <!-- over-subscription -->
+  <rect x="530" y="92" width="480" height="381" rx="11" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="550" y="122" class="heading amber">上行 x8：汇聚 2:1 超额订阅</text>
+  <rect x="656" y="140" width="228" height="43" rx="7" fill="#e7f1fc" stroke="#8bb7e0"/>
+  <text x="770" y="168" class="label blue" text-anchor="middle">主机 / RP</text>
+  <path d="M770 253V185" stroke="#a45f0a" stroke-width="3.5" marker-end="url(#amber)"/>
+  <text x="784" y="214" class="small amber">U：x8</text>
+  <text x="784" y="237" class="num amber">15.754 GB/s</text>
+  <rect x="656" y="254" width="228" height="58" rx="7" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="770" y="278" class="label amber" text-anchor="middle">PCIe Switch</text>
+  <text x="770" y="302" class="small amber" text-anchor="middle">竞争同一 U 出口</text>
+  <path d="M651 378V330H723V314" stroke="#0b795c" stroke-width="3.5" fill="none" marker-end="url(#go)"/>
+  <path d="M889 378V330H817V314" stroke="#0b795c" stroke-width="3.5" fill="none" marker-end="url(#go)"/>
+  <text x="551" y="348" class="small green">x8</text><text x="551" y="370" class="num green">15.754</text>
+  <text x="979" y="348" class="small green" text-anchor="end">x8</text><text x="979" y="370" class="num green" text-anchor="end">15.754</text>
+  <rect x="551" y="380" width="200" height="45" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="651" y="409" class="label green" text-anchor="middle">Endpoint A</text>
+  <rect x="789" y="380" width="200" height="45" rx="6" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="889" y="409" class="label green" text-anchor="middle">Endpoint B</text>
+  <text x="770" y="453" class="small amber" text-anchor="middle">理想公平共享：A、B 各约 7.877 GB/s</text>
+  <!-- frame overhead -->
+  <rect x="30" y="489" width="980" height="165" rx="10" fill="#edf2f7" stroke="#a9bed0"/>
+  <text x="50" y="520" class="heading">只算基本 TLP 也不能把全部字节当成有效载荷</text>
+  <text x="50" y="548" class="small">例：每个 CplD 有 12 B 基本头部和 128 B 数据，合计 140 B。</text>
+  <rect x="50" y="563" width="42" height="34" fill="#fdf3df" stroke="#d6aa5d"/>
+  <rect x="92" y="563" width="448" height="34" fill="#e7f6ef" stroke="#82c4ab"/>
+  <text x="316" y="586" text-anchor="middle" class="small green">128 B 数据</text>
+  <path d="M71 597V614H54" fill="none" stroke="#a45f0a" stroke-width="1.5"/>
+  <text x="58" y="637" class="small amber">12 B Header</text>
+  <text x="237" y="637" class="small muted">载荷比例 = 128 / 140</text>
+  <text x="563" y="574" class="num">x8：</text><text x="627" y="574" class="num green">14.404 GB/s</text>
+  <text x="563" y="604" class="num">x16：</text><text x="627" y="604" class="num green">28.807 GB/s</text>
+  <text x="563" y="633" class="small muted">基本 TLP 层的载荷上界，未扣除其余链路开销。</text>
+  <!-- caution -->
+  <rect x="30" y="670" width="980" height="53" rx="8" fill="#fdf3df" stroke="#d6aa5d"/>
+  <text x="49" y="692" class="small amber">链路全双工：</text>
+  <text x="184" y="692" class="small">上、下行各拥有独立方向的速率；双向合计数字不能替代单向汇聚容量。</text>
+  <text x="49" y="714" class="small muted">内部 Fabric、仲裁、信用、协议开销及业务流量等因素还会限制实际吞吐。</text>
+</svg>
