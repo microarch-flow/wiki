@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="534" viewBox="0 0 920 534" role="img" aria-labelledby="title desc">
+  <title id="title">训练是观察、调整、再观察的闭环过程</title>
+  <desc id="desc">示意A端TX产生已知训练序列，经过通道到B端RX，对接收波形或已知判决结果进行观察，B端本地调节模拟接收增益/CTLE/DFE/采样相位等。若协议支持调节远端TX参数，B经反向通路发送TX系数请求，A按规则处理并返回响应，继续发送序列供B观察。CDR采样时钟跟踪属于RX本地闭环，并不等于远端发送器调参。A、B可在反方向承担镜像职责，但并不假定所有链路支持相同的训练消息或算法。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="514" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">训练是观察、调整、再观察的闭环过程</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">示意 A → B 的训练方向，反方向可承担相应职责</text>
+  <rect x="31" y="111" width="195" height="97" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="128.5" y="139" class="label" text-anchor="middle" style="fill:#0b795c;">A · TX</text>
+  <text x="128.5" y="163" class="small" text-anchor="middle" style="fill:#0b795c;">发已知训练序列</text>
+  <rect x="345" y="111" width="174" height="97" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="432.0" y="139" class="label" text-anchor="middle" style="fill:#627d98;">物理通道</text>
+  <text x="432.0" y="163" class="small" text-anchor="middle" style="fill:#627d98;">改变接收信号</text>
+  <rect x="647" y="111" width="242" height="97" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="768.0" y="139" class="label" text-anchor="middle" style="fill:#0b795c;">B · RX 观察</text>
+  <text x="768.0" y="163" class="small" text-anchor="middle" style="fill:#0b795c;">比较已知参考 / 信号</text>
+  <path d="M226 159L345 159" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M519 159L647 159" stroke="#0b795c" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <text x="285" y="147" class="small" text-anchor="middle" style="fill:#0b795c;">训练符号</text>
+  <text x="583" y="147" class="small" text-anchor="middle" style="fill:#0b795c;">到达波形</text>
+  <rect x="647" y="254" width="242" height="107" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="768.0" y="282" class="label" text-anchor="middle" style="fill:#145b9c;">B · RX 本地调整</text>
+  <text x="768.0" y="306" class="small" text-anchor="middle" style="fill:#145b9c;">CTLE / DFE / 采样</text>
+  <text x="768.0" y="329" class="small" text-anchor="middle" style="fill:#145b9c;">CDR 本地时序反馈</text>
+  <path d="M663 208L663 254" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <text x="680" y="238" class="tiny" text-anchor="start" style="fill:#145b9c;">观测</text>
+  <path d="M873 254V226H850V208" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="5 3" marker-end="url(#blue)"/>
+  <text x="845" y="247" class="tiny" text-anchor="end" style="fill:#145b9c;">再观察</text>
+  <rect x="31" y="254" width="195" height="107" rx="10" fill="#fbf0e0" stroke="#cbd5e1"/>
+  <text x="128.5" y="282" class="label" text-anchor="middle" style="fill:#a05b10;">A · TX 调整</text>
+  <text x="128.5" y="306" class="small" text-anchor="middle" style="fill:#a05b10;">处理系数请求</text>
+  <text x="128.5" y="329" class="small" text-anchor="middle" style="fill:#a05b10;">再发训练序列</text>
+  <path d="M128 254V208" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="144" y="236" class="tiny" text-anchor="start" style="fill:#a05b10;">应用参数</text>
+  <path d="M647 286L226 286" stroke="#a05b10" stroke-width="2.3" stroke-linejoin="round" fill="none" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="437" y="277" class="small" text-anchor="middle" style="fill:#a05b10;">可选请求：B → A</text>
+  <path d="M226 332L647 332" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="437" y="323" class="small" text-anchor="middle" style="fill:#627d98;">响应：A → B</text>
+  <path d="M33 389L889 389" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="460" y="421" class="label" text-anchor="middle" style="fill:#a05b10;">协议支持时：B 与 A 协作调节 A 的 TX 系数</text>
+  <text x="460" y="455" class="small" text-anchor="middle" style="">请求经反向通路传递，响应按协议返回；调整后继续提供训练符号</text>
+  <text x="460" y="510" class="small" text-anchor="middle" style="">远端 TX 调参需要协议协作；RX 本地 CDR 不等于发送器系数协商</text>
+  </svg>

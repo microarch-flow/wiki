@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="609" viewBox="0 0 920 609" role="img" aria-labelledby="title desc">
+  <title id="title">本地收发器就绪、物理链路可用，不等于协议事务可以开始</title>
+  <desc id="desc">示意高速链路的功能条件，非通用标准状态机严格顺序。本地供电、参考时钟和复位条件满足后，收发器执行PLL和AFE校准、TX/RX初始化。对端识别、共同模式匹配及训练，包含CDR跟踪、均衡调整、块和lane对齐等，可能并行迭代。只有两端满足指定物理就绪条件后，才进一步完成协议层自己的初始化、流控、事务接纳等条件。失败处理可能返回先前阶段重试或报告错误，不存在通用于所有标准的统一状态转换。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="589" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">本地收发器就绪、物理链路可用，不等于协议事务可以开始</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">功能条件示意，不是统一标准的启动状态机或严格串行步骤</text>
+  <rect x="33" y="99" width="407" height="94" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="236.5" y="127" class="label" text-anchor="middle" style="fill:#145b9c;">本地先具备运行条件</text>
+  <text x="236.5" y="151" class="small" text-anchor="middle" style="fill:#145b9c;">供电、参考时钟、复位</text>
+  <rect x="480" y="99" width="407" height="94" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="683.5" y="127" class="label" text-anchor="middle" style="fill:#145b9c;">识别对端与共同模式</text>
+  <text x="683.5" y="151" class="small" text-anchor="middle" style="fill:#145b9c;">按接口约定检测、选择速率 / 模式</text>
+  <path d="M236.5 193L236.5 218" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M683.5 193L683.5 218" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="33" y="218" width="407" height="116" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="236.5" y="246" class="label" text-anchor="middle" style="fill:#0b795c;">收发器初始化与校准</text>
+  <text x="236.5" y="270" class="small" text-anchor="middle" style="fill:#0b795c;">PLL、模拟前端 AFE</text>
+  <text x="236.5" y="293" class="small" text-anchor="middle" style="fill:#0b795c;">TX / RX 初始化</text>
+  <rect x="480" y="218" width="407" height="116" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="683.5" y="246" class="label" text-anchor="middle" style="fill:#0b795c;">训练及接收信息恢复</text>
+  <text x="683.5" y="270" class="small" text-anchor="middle" style="fill:#0b795c;">CDR 跟踪、均衡调整</text>
+  <text x="683.5" y="293" class="small" text-anchor="middle" style="fill:#0b795c;">块 / Lane 对齐等</text>
+  <path d="M440 276L480 276" stroke="#627d98" stroke-width="1.7" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="460" y="211" class="small" text-anchor="middle" style="">可并行、协同、反复调整</text>
+  <path d="M887 279H900V145H887" stroke="#a05b10" stroke-width="1.9" stroke-linejoin="round" fill="none" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="875" y="356" class="small" text-anchor="end" style="fill:#a05b10;">失败可能返回调整</text>
+  <path d="M236.5 334V363H460V382" stroke="#0b795c" stroke-width="2.3" stroke-linejoin="round" fill="none" marker-end="url(#green)"/>
+  <path d="M683.5 334V363H460" stroke="#0b795c" stroke-width="2.3" stroke-linejoin="round" fill="none"/>
+  <rect x="143" y="383" width="634" height="72" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="460.0" y="411" class="label" text-anchor="middle" style="fill:#0b795c;">物理：两端满足接口规定的就绪条件</text>
+  <text x="460" y="434" class="small" text-anchor="middle" style="fill:#0b795c;">在约定模式下满足规定的物理收发条件</text>
+  <path d="M460 455L460 482" stroke="#145b9c" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#blue)"/>
+  <rect x="143" y="482" width="634" height="80" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="460.0" y="510" class="label" text-anchor="middle" style="fill:#145b9c;">协议：完成自己的初始化与运行条件</text>
+  <text x="460" y="538" class="small" text-anchor="middle" style="fill:#145b9c;">按协议规则决定何时接纳事务、如何处理异常等</text>
+  <text x="460" y="591" class="small" text-anchor="middle" style="">各标准的检测、协商、训练、对齐、就绪和失败回退规则须分别核对</text>
+  </svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="594" viewBox="0 0 920 594" role="img" aria-labelledby="title desc">
+  <title id="title">把多个符号的连续波形对齐叠加，可以观察眼图</title>
+  <desc id="desc">独立100ps UI眼图教学几何示例，叠加有限条连续分段线性电压轨迹，不是P02离散采样的插值，也不是仿真或测量。所有图示左侧和右侧门限0的交越分别位于示意窗口左15或25ps、右75或85ps。最近两边界左25ps、右75ps，因此在零门限观察的开口宽度50ps=0.5UI。中心50ps时，上方轨迹最小+100mV，下方轨迹最大−100mV，故示例垂直开口200mV。仅定义这有限轨迹的几何开口，不推断完整统计眼图或BER。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="574" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">把多个符号的连续波形对齐叠加，可以观察眼图</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立 100 ps UI；有限条教学连续轨迹叠放，非仿真、非实测</text>
+  <path d="M151.0 138.0L151.0 470.0" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="151.0" y="491" class="small" text-anchor="middle" style="">0</text>
+  <path d="M321.5 138.0L321.5 470.0" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="321.5" y="491" class="small" text-anchor="middle" style="">25</text>
+  <path d="M492.0 138.0L492.0 470.0" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="492.0" y="491" class="small" text-anchor="middle" style="">50</text>
+  <path d="M662.5 138.0L662.5 470.0" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="662.5" y="491" class="small" text-anchor="middle" style="">75</text>
+  <path d="M833.0 138.0L833.0 470.0" stroke="#a9bed0" stroke-width="1.2" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="833.0" y="491" class="small" text-anchor="middle" style="">100 ps</text>
+  <path d="M151 470.0L833.0 470.0" stroke="#dce5ee" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="134" y="475.0" class="small" text-anchor="end" style="fill:#627d98;">-200</text>
+  <path d="M151 387.0L833.0 387.0" stroke="#dce5ee" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="134" y="392.0" class="small" text-anchor="end" style="fill:#627d98;">-100</text>
+  <path d="M151 304.0L833.0 304.0" stroke="#627d98" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="134" y="309.0" class="small" text-anchor="end" style="fill:#627d98;">0</text>
+  <path d="M151 221.0L833.0 221.0" stroke="#dce5ee" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="134" y="226.0" class="small" text-anchor="end" style="fill:#627d98;">+100</text>
+  <path d="M151 138.0L833.0 138.0" stroke="#dce5ee" stroke-width="1.5" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+  <text x="134" y="143.0" class="small" text-anchor="end" style="fill:#627d98;">+200</text>
+  <text x="79" y="115" class="small" text-anchor="middle" style="">差分 mV</text>
+  <path d="M151 428.5L253.3 366.25L321.5 304L423.8 245.9L492 221L560.2 245.9L662.5 304L730.7 366.25L833 428.5" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+  <path d="M151 179.5L219.2 237.6L321.5 304L423.8 362.1L492 387L573.84 372.06L662.5 304L764.8 229.3L833 179.5" stroke="#145b9c" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+  <path d="M151 432.65L253.3 304L341.96 221L492 187.8L594.3 204.4L730.7 304L833 432.65" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+  <path d="M151 175.35L253.3 304L355.6 411.9L492 424.35L594.3 403.6L730.7 304L833 175.35" stroke="#145b9c" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+  <path d="M151 183.65L321.5 177.01L492 179.5L662.5 178.67L833 183.65" stroke="#0b795c" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+  <path d="M151 424.35L321.5 430.16L492 428.5L662.5 428.5L833 424.35" stroke="#145b9c" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+  <circle cx="321.5" cy="304.0" r="5.5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="662.5" cy="304.0" r="5.5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="492.0" cy="221.0" r="5.5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="492.0" cy="387.0" r="5.5" fill="#a05b10" stroke="#f8fafc" stroke-width="1.2"/>
+  <path d="M321.5 304.0L662.5 304.0" stroke="#a05b10" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M321.5 298.0L321.5 310.0" stroke="#a05b10" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M662.5 298.0L662.5 310.0" stroke="#a05b10" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <rect x="393.0" y="275.0" width="198" height="24" rx="5" fill="#fbf0e0" stroke="none"/>
+  <text x="492.0" y="293.0" class="small" text-anchor="middle" style="fill:#a05b10;">眼宽 50 ps = 0.5 UI</text>
+  <path d="M492.0 221.0L492.0 387.0" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M486.0 221.0L498.0 221.0" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <path d="M486.0 387.0L498.0 387.0" stroke="#a05b10" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <rect x="500.0" y="321.0" width="91" height="25" rx="4" fill="#fbf0e0" stroke="none"/>
+  <text x="545.0" y="339.0" class="small" text-anchor="middle" style="fill:#a05b10;">200 mV</text>
+  <text x="460" y="529" class="small" text-anchor="middle" style="">零门限处：左侧最晚交越 25 ps，右侧最早交越 75 ps</text>
+  <text x="460" y="552" class="small" text-anchor="middle" style="">50 ps 中心：上方最小 +100 mV，下方最大 −100 mV，眼高 200 mV</text>
+  <text x="460" y="577" class="small" text-anchor="middle" style="">这些尺寸仅描述图中有限轨迹形成的开口；不能据此断言误码率</text>
+  </svg>

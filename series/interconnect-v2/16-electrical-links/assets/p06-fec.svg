@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="590" viewBox="0 0 920 590" role="img" aria-labelledby="title desc">
+  <title id="title">相同的线路错误数量，纠错后得到的结果可能不同</title>
+  <desc id="desc">独立教学三重复码：发送信息位0和1，各重复3次，线上发000和111，共6码位；多数判决恢复各1信息位。分散错误示例收100和011，两个码字各错1位，FEC前2/6，解码为01，FEC后0/2。集中错误示例收110和111，第一个码字两位错，第二码字无错，FEC前2/6，解码为11，FEC后1/2。这里的前后BER分母分别为被比较线路码位和输出信息位，是人为构造的重复码例，不代表真实FEC算法或实际链路错误分布。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="570" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">相同的线路错误数量，纠错后得到的结果可能不同</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">教学 3 重复码：0 → 000，1 → 111；每三位取多数（不是实际高速链路 FEC）</text>
+  <text x="39" y="118" class="heading" text-anchor="start" style="">原始信息位：0  1，编码后实际发送：000   111</text>
+  <rect x="33" y="142" width="854" height="163" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="48" y="171" class="label" text-anchor="start" style="fill:#0b795c;">两个错误分散到两个码字</text>
+  <text x="48" y="200" class="small" text-anchor="start" style="">线路收到</text>
+  <rect x="230" y="179" width="45" height="40" rx="4" fill="#fcecee" stroke="#a9bed0"/>
+  <text x="252.5" y="206" class="label mono" text-anchor="middle" style="fill:#b2373e;">1</text>
+  <rect x="278" y="179" width="45" height="40" rx="4" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="300.5" y="206" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="326" y="179" width="45" height="40" rx="4" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="348.5" y="206" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="394" y="179" width="45" height="40" rx="4" fill="#fcecee" stroke="#a9bed0"/>
+  <text x="416.5" y="206" class="label mono" text-anchor="middle" style="fill:#b2373e;">0</text>
+  <rect x="442" y="179" width="45" height="40" rx="4" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="464.5" y="206" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="490" y="179" width="45" height="40" rx="4" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="512.5" y="206" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <path d="M230 233L371 233" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M230 227L230 239" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M371 227L371 239" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M394 233L535 233" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M394 227L394 239" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M535 227L535 239" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <text x="302.0" y="252" class="small" text-anchor="middle" style="">码字 0</text>
+  <text x="466.0" y="252" class="small" text-anchor="middle" style="">码字 1</text>
+  <text x="630" y="192" class="label" text-anchor="start" style="fill:#b2373e;">前：2 / 6</text>
+  <text x="630" y="218" class="small" text-anchor="start" style="fill:#b2373e;">错误码位 / 6 码位</text>
+  <text x="48" y="281" class="label" text-anchor="start" style="fill:#0b795c;">多数判决输出：01</text>
+  <text x="630" y="279" class="label" text-anchor="start" style="fill:#0b795c;">后：0 / 2</text>
+  <text x="815" y="279" class="tiny" text-anchor="start" style="fill:#627d98;">信息位</text>
+  <rect x="33" y="322" width="854" height="163" rx="10" fill="#fbf0e0" stroke="#cbd5e1"/>
+  <text x="48" y="351" class="label" text-anchor="start" style="fill:#a05b10;">两个错误都集中在第一个码字</text>
+  <text x="48" y="380" class="small" text-anchor="start" style="">线路收到</text>
+  <rect x="230" y="359" width="45" height="40" rx="4" fill="#fcecee" stroke="#a9bed0"/>
+  <text x="252.5" y="386" class="label mono" text-anchor="middle" style="fill:#b2373e;">1</text>
+  <rect x="278" y="359" width="45" height="40" rx="4" fill="#fcecee" stroke="#a9bed0"/>
+  <text x="300.5" y="386" class="label mono" text-anchor="middle" style="fill:#b2373e;">1</text>
+  <rect x="326" y="359" width="45" height="40" rx="4" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="348.5" y="386" class="label mono" text-anchor="middle" style="fill:#0b795c;">0</text>
+  <rect x="394" y="359" width="45" height="40" rx="4" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="416.5" y="386" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="442" y="359" width="45" height="40" rx="4" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="464.5" y="386" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <rect x="490" y="359" width="45" height="40" rx="4" fill="#f8fafc" stroke="#a9bed0"/>
+  <text x="512.5" y="386" class="label mono" text-anchor="middle" style="fill:#0b795c;">1</text>
+  <path d="M230 413L371 413" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M230 407L230 419" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M371 407L371 419" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M394 413L535 413" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M394 407L394 419" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <path d="M535 407L535 419" stroke="#627d98" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <text x="302.0" y="432" class="small" text-anchor="middle" style="">码字 0</text>
+  <text x="466.0" y="432" class="small" text-anchor="middle" style="">码字 1</text>
+  <text x="630" y="372" class="label" text-anchor="start" style="fill:#b2373e;">前：2 / 6</text>
+  <text x="630" y="398" class="small" text-anchor="start" style="fill:#b2373e;">错误码位 / 6 码位</text>
+  <text x="48" y="461" class="label" text-anchor="start" style="fill:#b2373e;">多数判决输出：11</text>
+  <text x="630" y="459" class="label" text-anchor="start" style="fill:#b2373e;">后：1 / 2</text>
+  <text x="815" y="459" class="tiny" text-anchor="start" style="fill:#627d98;">信息位</text>
+  <text x="460" y="522" class="detail" text-anchor="middle" style="">FEC 前与 FEC 后的比特数分母不同（6 线路码位 vs 2 信息位）</text>
+  <text x="460" y="550" class="small" text-anchor="middle" style="">相同前 BER 并不唯一决定后 BER；真实 FEC 的能力与失效行为取决于所用码</text>
+  <text x="460" y="574" class="small" text-anchor="middle" style="fill:#b2373e;">红色位：与原发送位置相比发生错误</text>
+  </svg>

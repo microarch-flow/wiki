@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="581" viewBox="0 0 920 581" role="img" aria-labelledby="title desc">
+  <title id="title">误码率的分母，是实际被检查的比特数</title>
+  <desc id="desc">BERT示意：测试码发生器产生已知序列，经过TX、物理通道和RX，由接收端参考序列生成与同步比较功能统计实际检查比特及错判位。假设总测试10秒，其中8秒确实锁定并比较，2秒失锁未进行比较。单方向10Gb/s不计开销，实际比较8×10^10 bit，观察错误8个，样本误码率8/(8×10^10)=1×10^-10；失锁的2秒另记，不能把未比较的比特视为正确。示意时间段分为0–4s、4–6s、6–10s。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="561" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">误码率的分母，是实际被检查的比特数</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">测试码与已知参考序列同步后逐位比较；失锁期间不算作通过</text>
+  <rect x="33" y="107" width="185" height="89" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="125.5" y="139" class="label" text-anchor="middle" style="fill:#0b795c;">测试码发生器</text>
+  <text x="125.5" y="170" class="small" text-anchor="middle" style="fill:#0b795c;">已知序列</text>
+  <rect x="277" y="107" width="194" height="89" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="374.0" y="139" class="label" text-anchor="middle" style="fill:#627d98;">TX / 通道 / RX</text>
+  <text x="374.0" y="170" class="small" text-anchor="middle" style="fill:#627d98;">被测链路</text>
+  <rect x="550" y="107" width="201" height="89" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="650.5" y="139" class="label" text-anchor="middle" style="fill:#145b9c;">同步比较</text>
+  <text x="650.5" y="170" class="small" text-anchor="middle" style="fill:#145b9c;">参考序列 + 比对</text>
+  <rect x="797" y="107" width="90" height="89" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="842.0" y="139" class="label" text-anchor="middle" style="fill:#145b9c;">计数</text>
+  <text x="842.0" y="170" class="small" text-anchor="middle" style="fill:#145b9c;">错 / 总</text>
+  <path d="M218 152L277 152" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M471 152L550 152" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M751 152L797 152" stroke="#627d98" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M125 196V230H651V196" stroke="#145b9c" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="5 4" marker-end="url(#blue)"/>
+  <text x="389" y="222" class="small" text-anchor="middle" style="fill:#145b9c;">参考模式 / 同步信息（功能示意）</text>
+  <path d="M33 255L886 255" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="287" class="heading" text-anchor="start" style="">假设：测试窗口 10 s；锁定且实际比较 8 s；失锁 2 s</text>
+  <rect x="91" y="308" width="296" height="65" rx="5" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="239.0" y="337" class="label" text-anchor="middle" style="fill:#0b795c;">比较：4 s</text>
+  <text x="239.0" y="357" class="small" text-anchor="middle" style="fill:#0b795c;">锁定</text>
+  <rect x="387" y="308" width="148" height="65" rx="5" fill="#fbf0e0" stroke="#a9bed0"/>
+  <text x="461.0" y="337" class="label" text-anchor="middle" style="fill:#a05b10;">未比较：2 s</text>
+  <text x="461.0" y="357" class="small" text-anchor="middle" style="fill:#a05b10;">失锁，另计</text>
+  <rect x="535" y="308" width="296" height="65" rx="5" fill="#e7f6ef" stroke="#a9bed0"/>
+  <text x="683.0" y="337" class="label" text-anchor="middle" style="fill:#0b795c;">比较：4 s</text>
+  <text x="683.0" y="357" class="small" text-anchor="middle" style="fill:#0b795c;">锁定</text>
+  <text x="91" y="397" class="small" text-anchor="middle" style="">0 s</text>
+  <text x="387" y="397" class="small" text-anchor="middle" style="">4 s</text>
+  <text x="535" y="397" class="small" text-anchor="middle" style="">6 s</text>
+  <text x="831" y="397" class="small" text-anchor="middle" style="">10 s</text>
+  <rect x="34" y="421" width="853" height="105" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="460" y="451" class="label" text-anchor="middle" style="fill:#145b9c;">单向 10 Gb/s × 8 s = 8 × 10¹⁰ bit（实际检查）</text>
+  <text x="460" y="482" class="heading" text-anchor="middle" style="fill:#145b9c;">若计到 8 个错误：8 / (8 × 10¹⁰) = 1 × 10⁻¹⁰</text>
+  <text x="460" y="507" class="small" text-anchor="middle" style="fill:#145b9c;">这是该检查窗口的观察 BER，不包含未比较的 2 s</text>
+  <text x="460" y="559" class="small" text-anchor="middle" style="">另记失锁 / 重新同步次数及持续时间；未检查不等于没有错误</text>
+  </svg>

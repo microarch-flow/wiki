@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="567" viewBox="0 0 920 567" role="img" aria-labelledby="title desc">
+  <title id="title">链路异常后，系统需要重新观察实际运行结果</title>
+  <desc id="desc">非标准状态机的独立假想事件演示。链路运行期间观察错误计数增加，按具体协议进入Recovery或重训练，可能暂停或影响承载业务；不同结果包括同模式恢复、降速或降宽后恢复、训练失败。应记录事件时实际协商的模式/宽度、校准或错误计数器及温度等环境、业务停顿的持续时间或影响；症状和时间相关性不能直接断言根因。每个协议如何重训、降级或报告失败须参考具体规范。</desc>
+  <defs>
+<style>
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#243b53;font-size:20px}
+.title{font-size:25px;font-weight:650}.heading{font-size:22px;font-weight:650}.label{font-size:19px;font-weight:650}
+.detail{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.mono{font-family:monospace}
+</style>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#627d98"/></marker>
+<marker id="blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#145b9c"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#0b795c"/></marker>
+</defs>
+  <rect x="10" y="10" width="900" height="547" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460.0" y="45" class="title" text-anchor="middle" style="">链路异常后，系统需要重新观察实际运行结果</text>
+  <text x="460" y="74" class="detail" text-anchor="middle" style="">独立假想事件线；不对应任何协议的完整状态机</text>
+  <rect x="32" y="111" width="184" height="112" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="124.0" y="139" class="label" text-anchor="middle" style="fill:#0b795c;">运行</text>
+  <text x="124.0" y="163" class="small" text-anchor="middle" style="fill:#0b795c;">记录实际模式</text>
+  <text x="124.0" y="186" class="small" text-anchor="middle" style="fill:#0b795c;">正常传输</text>
+  <rect x="264" y="111" width="188" height="112" rx="10" fill="#fbf0e0" stroke="#cbd5e1"/>
+  <text x="358.0" y="139" class="label" text-anchor="middle" style="fill:#a05b10;">异常观察</text>
+  <text x="358.0" y="163" class="small" text-anchor="middle" style="fill:#a05b10;">错误计数增加</text>
+  <text x="358.0" y="186" class="small" text-anchor="middle" style="fill:#a05b10;">记录触发条件</text>
+  <rect x="502" y="111" width="384" height="112" rx="10" fill="#eaf1fa" stroke="#cbd5e1"/>
+  <text x="694.0" y="139" class="label" text-anchor="middle" style="fill:#145b9c;">Recovery / 重训练</text>
+  <text x="694.0" y="163" class="small" text-anchor="middle" style="fill:#145b9c;">按具体协议重新调整或建立</text>
+  <text x="694.0" y="186" class="small" text-anchor="middle" style="fill:#145b9c;">业务可能暂停 / 受到影响</text>
+  <path d="M216 167L264 167" stroke="#627d98" stroke-width="2.7" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M452 167L502 167" stroke="#627d98" stroke-width="2.7" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M694 223V250H164V275" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M694 250H460V275" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M694 250H757V275" stroke="#627d98" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <rect x="32" y="275" width="264" height="87" rx="10" fill="#e7f6ef" stroke="#cbd5e1"/>
+  <text x="164.0" y="303" class="label" text-anchor="middle" style="fill:#0b795c;">结果 A：恢复</text>
+  <text x="164.0" y="327" class="small" text-anchor="middle" style="fill:#0b795c;">仍用原模式</text>
+  <rect x="328" y="275" width="264" height="87" rx="10" fill="#fbf0e0" stroke="#cbd5e1"/>
+  <text x="460.0" y="303" class="label" text-anchor="middle" style="fill:#a05b10;">结果 B：降级恢复</text>
+  <text x="460.0" y="327" class="small" text-anchor="middle" style="fill:#a05b10;">速率 / 宽度变化等</text>
+  <rect x="624" y="275" width="262" height="87" rx="10" fill="#fcecee" stroke="#cbd5e1"/>
+  <text x="755.0" y="303" class="label" text-anchor="middle" style="fill:#b2373e;">结果 C：失败</text>
+  <text x="755.0" y="327" class="small" text-anchor="middle" style="fill:#b2373e;">进一步重试或上报</text>
+  <path d="M33 380L886 380" stroke="#dce5ee" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="412" class="heading" text-anchor="start" style="">调试时把不同观测量放在同一事件时间线上</text>
+  <rect x="33" y="431" width="203" height="73" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="134.5" y="457" class="label" text-anchor="middle" style="">协商模式</text>
+  <text x="134.5" y="482" class="tiny" text-anchor="middle" style="">速率、宽度、链路状态</text>
+  <rect x="250" y="431" width="203" height="73" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="351.5" y="457" class="label" text-anchor="middle" style="">错误观测</text>
+  <text x="351.5" y="482" class="tiny" text-anchor="middle" style="">计数、失锁、重训次数</text>
+  <rect x="467" y="431" width="203" height="73" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="568.5" y="457" class="label" text-anchor="middle" style="">环境</text>
+  <text x="568.5" y="482" class="tiny" text-anchor="middle" style="">温度、电源、电压等</text>
+  <rect x="684" y="431" width="203" height="73" rx="10" fill="#eef3f8" stroke="#cbd5e1"/>
+  <text x="785.5" y="457" class="label" text-anchor="middle" style="">业务影响</text>
+  <text x="785.5" y="482" class="tiny" text-anchor="middle" style="">实际停顿与恢复时间</text>
+  <text x="460" y="541" class="detail" text-anchor="middle" style="">错误增多是一种症状；不能仅凭一个计数器或时间相关性断定物理根因</text>
+  </svg>
