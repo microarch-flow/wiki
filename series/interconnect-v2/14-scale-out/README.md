@@ -24,9 +24,9 @@
 
 ## 阅读顺序 {#计划阅读顺序}
 
-初版规划 4 篇（4 篇常规、0 篇深化）；四篇常规正文均已发布，首轮重构完成。建议按问题及前置认知选择阅读，深化不是基本主线的必修。编号仅供规划与阅读定位，具体篇数可以按认知密度合并或拆分。
+从一张加速卡画到同机网卡，再延伸到另一台服务器。把通信量标到每个端口上。删去一条链路重画，就能检查哪些任务仍有路径、哪些出口会变得更忙。
 
-| 编号 | 文章计划 | 读完应理解什么 | 建议先了解 | 状态 |
+| 编号 | 文章 | 读完应理解什么 | 建议先了解 | 状态 |
 | --- | --- | --- | --- | --- |
 | N01 | [一台服务器中的计算单元怎样连接跨节点网络？](n01-node-communication-path.md) | 节点内 CPU、GPU/NPU、内存、NIC、PCIe 和 Scale-up/Scale-out 的物理路径；独立控制、数据及完成方向；NIC 位置、NUMA、亲和性、跨设备访问条件；先用普通服务器建立独立入口，再扩展到加速器节点。 | 理解主机、内存、网卡和设备间数据交换；遇到具体加速器接口时可按需补充。 | 已发布 |
 | N02 | [怎样把大量计算节点连接成一个集群？](n02-cluster-fabric-topology.md) | 服务器、机架及网络层级；ToR、Leaf-Spine、Clos、Fat-tree 的实际组织；Multi-rail 和多平面；计算、服务、存储与管理网络；上下行端口、收敛比、物理截面与路径容量；选取实际 Ethernet 或 InfiniBand 网络解释连接部署。 | 理解节点到网卡的数据路径、多级交换拓扑及一种网络的基本转发机制。 | 已发布 |
@@ -44,8 +44,6 @@
 - [既有资料：四张 GPU 做一次 AllReduce，哪个出口最忙？](../../../series/interconnect/SCALEUP/04-software-and-collectives/four-gpu-allreduce-egress.md)
 - [旧版：05 负载与性能](../../../series/interconnect/SCALEUP/05-workloads-and-performance/README.md)
 - [旧版：07 性能、诊断与查阅](../../../series/interconnect/NETWORK/07-performance-and-reference/README.md)
-
-这些既有资料用于深入学习和后续重构核查，不等同于新版已发布正文。
 
 返回[新版芯片与系统互连导读](../README.md)。原有[芯片与系统互连](../../interconnect/README.md)继续保留。
 

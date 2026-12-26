@@ -20,9 +20,9 @@ RDMA 共同操作不依赖完整 Ethernet/TCP/IP；InfiniBand、RoCE 及其他�
 
 ## 阅读顺序 {#计划阅读顺序}
 
-初版规划 6 篇（5 篇常规、1 篇深化）；六篇正文（五篇常规、1 篇深化）已全部发布，首轮重构完成。建议按问题及前置认知选择阅读，深化不是基本主线的必修。编号仅供规划与阅读定位，具体篇数可以按认知密度合并或拆分。
+先确定网卡获准访问哪一块内存。再追问本端收到完成通知时，远端应用是否已经读到结果。理解这两个时刻后，可以按实际网络选择 InfiniBand 或以太网路线。
 
-| 编号 | 文章计划 | 读完应理解什么 | 建议先了解 | 状态 |
+| 编号 | 文章 | 读完应理解什么 | 建议先了解 | 状态 |
 | --- | --- | --- | --- | --- |
 | M01 | [为什么网卡可以直接访问应用程序的内存？](m01-rdma-resources.md) | 普通网络数据路径与 RNIC 卸载；Memory Region、Memory Registration、Protection Domain、访问密钥；QP、SQ、RQ、WQE、CQ/CQE 等端点资源；DMA 与内存访问授权；硬件资源状态与缓冲区生命周期。 | 理解 DMA、地址权限、发送与接收队列以及通信操作的完成语义。 | 已发布 |
 | M02 | [一次 RDMA 读、写或消息发送什么时候真正完成？](m02-rdma-operations-completion.md) | Send/Recv、Read、Write 与 Atomic；不同操作需要的远端资源及访问权限；请求、数据放置、响应和完成队列；不同传输服务的保证范围；本地完成、远端通知、数据可见和消费者同步；普通 Write 与 Write with Immediate 的边界。 | 了解 RNIC 的内存授权、提交队列及完成队列。 | 已发布 |
@@ -47,8 +47,6 @@ RDMA 共同操作不依赖完整 Ethernet/TCP/IP；InfiniBand、RoCE 及其他�
 - [旧版：04 RoCE](../../../series/interconnect/NETWORK/04-roce/README.md)
 - [旧版：05 InfiniBand](../../../series/interconnect/NETWORK/05-infiniband/README.md)
 - [旧版：06 系统集成与新协议](../../../series/interconnect/NETWORK/06-system-integration/README.md)
-
-这些既有资料用于深入学习和后续重构核查，不等同于新版已发布正文。
 
 返回[新版芯片与系统互连导读](../README.md)。原有[芯片与系统互连](../../interconnect/README.md)继续保留。
 
