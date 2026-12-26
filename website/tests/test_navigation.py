@@ -133,14 +133,26 @@ class GeneratedNavigationTests(unittest.TestCase):
         self.assertIn('src="assets/article-map.svg"', overview)
         self.assertTrue((SITE / "foundations/assets/article-map.svg").is_file())
         self.assertIn('按学习目标选择', guide_body)
-        # The remaining two planned articles are discoverable but visibly marked as outlines.
-        for slug in ("registers-and-sequential-logic", "digital-control"):
-            with self.subTest(outline=slug):
-                row = re.search(rf'<tr>\s*<td>\d+\. <a href="{slug}/">.*?</tr>', overview, re.DOTALL)
-                self.assertIsNotNone(row)
-                self.assertIn("待完善", row.group(0))
-                draft = (SITE / "foundations" / slug / "index.html").read_text(encoding="utf-8")
-                self.assertIn("待完善（文章提纲，尚非完整正文）", draft)
+        self.assertNotIn("待完善", overview)
+        for slug, anchors, figures in (
+            ("registers-and-sequential-logic",
+             ("register", "enable", "reset", "transfer", "shift-register", "next"),
+             ("hold-or-load", "shift-one-bit")),
+            ("digital-control",
+             ("next-state", "counter", "fsm", "datapath-control", "next"),
+             ("receiver-states", "last-bit-timing")),
+        ):
+            with self.subTest(article=slug):
+                directory = SITE / "foundations" / slug
+                page = (directory / "index.html").read_text(encoding="utf-8")
+                content = re.search(r'<article\b[^>]*>(.*?)</article>', page, re.DOTALL).group(1)
+                self.assertNotIn("待完善", content)
+                for anchor in anchors:
+                    self.assertEqual(content.count(f'id="{anchor}"'), 1)
+                for figure in figures:
+                    path = f"img/{figure}.svg"
+                    self.assertIn(f'src="{path}"', content)
+                    self.assertTrue((directory / path).is_file())
         completed = re.search(r'<tr>\s*<td>4\. <a href="combinational-logic/">.*?</tr>', overview, re.DOTALL)
         self.assertIsNotNone(completed)
         self.assertNotIn("待完善", completed.group(0))

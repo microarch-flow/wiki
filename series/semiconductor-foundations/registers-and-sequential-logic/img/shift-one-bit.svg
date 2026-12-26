@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="287" viewBox="0 0 480 287" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">第四次移位，最早送来的 1 到达第 3 位</title>
+  <desc id="desc">寄存器 R 的原值是 0101，新输入是 1。旧的第 3 位移出，原来的第 2、1、0 位成为新的第 3、2、1 位。第 0 位接收输入，沿后得到 1011。</desc>
+  <defs>
+    <marker id="step" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#235e50"/>
+    </marker>
+    <marker id="first" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#146980"/>
+    </marker>
+    <g id="bit"><rect x="-26" y="-23" width="52" height="46" rx="7" fill="#e6efe7" stroke="#7c9e89" stroke-width="1.5"/></g>
+    <g id="tracked"><rect x="-26" y="-23" width="52" height="46" rx="7" fill="#dceef1" stroke="#146980" stroke-width="2.2"/></g>
+  </defs>
+  <rect x="1" y="1" width="478" height="285" rx="14" fill="#f7f6ef" stroke="#c6cec2"/>
+  <g font-family="system-ui,'Noto Sans CJK SC',sans-serif" font-size="19" text-anchor="middle" fill="#173d35">
+    <text x="100" y="37">第 3 位</text><text x="181" y="37">第 2 位</text>
+    <text x="262" y="37">第 1 位</text><text x="343" y="37">第 0 位</text>
+    <text x="424" y="37">输入</text>
+    <text x="36" y="86">沿前</text><text x="36" y="217">沿后</text>
+    <use href="#bit" x="100" y="79"/><use href="#tracked" x="181" y="79"/>
+    <use href="#bit" x="262" y="79"/><use href="#bit" x="343" y="79"/>
+    <rect x="398" y="56" width="52" height="46" rx="7" fill="#f5e4d0" stroke="#a36d34" stroke-width="1.5"/>
+    <use href="#tracked" x="100" y="210"/><use href="#bit" x="181" y="210"/>
+    <use href="#bit" x="262" y="210"/><use href="#bit" x="343" y="210"/>
+    <g font-weight="700" font-size="26">
+      <text x="100" y="88">0</text><text x="181" y="88" fill="#146980">1</text>
+      <text x="262" y="88">0</text><text x="343" y="88">1</text><text x="424" y="88">1</text>
+      <text x="100" y="219" fill="#146980">1</text><text x="181" y="219">0</text>
+      <text x="262" y="219">1</text><text x="343" y="219">1</text>
+    </g>
+    <g fill="none" stroke="#235e50" stroke-width="2.4" marker-end="url(#step)">
+      <path d="M100 105L67 137"/><path d="M262 105L181 183"/>
+      <path d="M343 105L262 183"/><path d="M424 105L343 183"/>
+    </g>
+    <path d="M181 105L100 183" stroke="#146980" stroke-width="3" marker-end="url(#first)"/>
+    <text x="47" y="158">移出</text>
+    <text x="240" y="267" fill="#146980" font-weight="650">蓝框标出最早送进来的 1</text>
+  </g>
+</svg>

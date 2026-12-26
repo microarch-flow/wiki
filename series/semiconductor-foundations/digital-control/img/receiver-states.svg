@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="395" viewBox="0 0 470 395" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">等待、接收和交付三个阶段的转移条件</title>
+  <desc id="desc">复位进入等待。等待时 start 为 1 则转入接收，否则仍等待。接收时 valid 为 1 且 C 为 3 则转入交付，否则仍接收。交付后无条件回到等待。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#235e50"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="468" height="393" rx="14" fill="#f7f6ef" stroke="#c6cec2"/>
+  <g font-family="system-ui,'Noto Sans CJK SC',sans-serif" font-size="19" text-anchor="middle" fill="#173d35">
+    <rect x="127" y="28" width="138" height="60" rx="15" fill="#e6efe7" stroke="#548264" stroke-width="2"/>
+    <rect x="127" y="168" width="138" height="60" rx="15" fill="#dceef1" stroke="#146980" stroke-width="2"/>
+    <rect x="127" y="308" width="138" height="60" rx="15" fill="#f5e4d0" stroke="#a36d34" stroke-width="2"/>
+    <g font-size="23" font-weight="650">
+      <text x="196" y="66">等待 00</text><text x="196" y="206">接收 01</text><text x="196" y="346">交付 10</text>
+    </g>
+    <g stroke="#235e50" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path d="M196 89V166"/>
+      <path d="M196 229V306"/>
+      <path d="M126 338H50V58H125"/>
+      <path d="M266 40C340 18 340 98 267 76"/>
+      <path d="M266 180C340 158 340 238 267 216"/>
+    </g>
+    <text x="260" y="134">start = 1</text>
+    <text x="388" y="65">start = 0</text>
+    <text x="387" y="193">valid = 0</text><text x="387" y="219">或 C ≠ 3</text>
+    <text x="306" y="274">valid = 1 且 C = 3</text>
+    <text x="88" y="280">无条件</text>
+  </g>
+</svg>

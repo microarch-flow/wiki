@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">一位寄存器怎样在写入与保持之间选择</title>
+  <desc id="desc">EN 接多路选择器的选择端。0 号口接回触发器的输出 Q，1 号口接新数据。选择结果送往触发器的 D。时钟直接接触发器。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#235e50"/>
+    </marker>
+    <marker id="blue" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#146980"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="478" height="278" rx="14" fill="#f7f6ef" stroke="#c6cec2"/>
+  <g font-family="system-ui,'Noto Sans CJK SC',sans-serif" font-size="20" text-anchor="middle" fill="#173d35">
+    <text x="250" y="34" fill="#146980" font-weight="650">保持时选回旧 Q</text>
+    <path d="M114 86L203 112V179L114 205Z" fill="#e6efe7" stroke="#548264" stroke-width="2"/>
+    <rect x="261" y="109" width="106" height="94" rx="4" fill="#dfeeed" stroke="#357676" stroke-width="2"/>
+    <path d="M296 203L307 189L318 203" fill="none" stroke="#357676" stroke-width="2"/>
+    <g stroke="#235e50" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path d="M73 176H113"/>
+      <path d="M203 146H260"/>
+      <path d="M367 146H423"/>
+      <path d="M159 228V193"/>
+      <path d="M307 228V204"/>
+    </g>
+    <path d="M398 146V50H86V116H113" fill="none" stroke="#146980" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+    <circle cx="398" cy="146" r="4" fill="#146980"/>
+    <text x="45" y="183">新值</text>
+    <text x="132" y="123" fill="#146980">0</text>
+    <text x="132" y="183">1</text>
+    <text x="161" y="153" font-weight="650">MUX</text>
+    <text x="282" y="153">D</text><text x="345" y="153">Q</text>
+    <text x="440" y="153">灯</text>
+    <text x="159" y="254" font-weight="650">EN</text>
+    <text x="307" y="254" font-weight="650">CLK</text>
+  </g>
+</svg>
