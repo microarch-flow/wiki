@@ -1,138 +1,134 @@
 # 分块与双缓冲：搬运和计算何时能重叠
 
 <span class="micro-legacy-anchor" id="tilingdouble-buffer-与-overlap"></span>
-<span class="micro-legacy-anchor" id="为什么它总是和-dma-绑在一起"></span>
-
+<span class="micro-legacy-anchor" id="这页在回答什么问题"></span>
 
 上级：[04 软件栈与编程模型](./README.md)
 
-相关：[AI 加速器里的 DMA](../07-workloads-case-studies/ai-accelerator-dma.md)、[DMA 与 Local Memory / DDR / HBM](../05-system-integration/dma-and-memory-system.md)、[HBM 到 Tile 的数据供给链](../07-workloads-case-studies/hbm-to-tile-data-supply-chain.md)
+一块输入搬进来要 2 拍，计算要 5 拍。现在有三块，片上可以同时放两块。第 4 拍结束时，第二块已经搬完，直接内存访问（DMA）引擎也空了。**能不能马上搬第三块？**
 
-## 这页在回答什么问题
+要回答它，得跟着两块片上存储看。引擎空闲时，存储位置可能还没有归还。
 
-为什么在 AI 和高性能系统里，DMA 最重要的价值往往不是单次搬运速度，而是支撑稳定 overlap；以及为什么 double buffering 不是“多开一块 buffer”这么简单，而是一个严格受搬运与计算时序约束的设计选择。
+## 只有一个位置时，谁在等谁？ {#没有-tiling-和-buffering-时系统节拍通常是串行的}
 
-## 没有 tiling 和 buffering 时，系统节拍通常是串行的
+把输入分成能逐块处理的小块，这个过程叫**分块（tiling）**。每一块叫作一个 tile。能放下一块输入的片上存储区域叫作一个槽。下面假设三块输入相互独立，依次编号为 1、2、3。
 
-先看最朴素的执行方式。假设一层计算需要处理很多数据块，而片上 buffer 放不下整份数据，于是系统只能按 tile 分批处理。若没有任何重叠机制，节拍通常是：
+先只给一个槽 A。DMA 在时刻 0 到 2 写入第 1 块。计算从时刻 2 开始，直到时刻 7 才保证不再读 A。此时第 2 块才能写进去。每块都按这个顺序进行，三块共需 **3 × (2 + 5) = 21 拍**。
 
-1. DMA 把 tile `i` 从外存搬到片上 buffer。
-2. compute 消费 tile `i`。
-3. DMA 再把 tile `i+1` 搬进来。
-4. compute 再消费 tile `i+1`。
+这里限制搬运的条件很具体。第 2 块不需要第 1 块的计算结果，却要用同一个地址。若在时刻 2 就写入第 2 块，第 1 块还没读完的数据就可能被覆盖。
 
-这条链是严格串行的。总时间近似等于每个 tile 的 `搬运时间 + 计算时间` 之和。只要外存 latency 不小，compute 就会大量空等。
+<span class="micro-legacy-anchor" id="tiling-先决定任务粒度double-buffering-再决定节拍组织"></span>
 
-## Tiling 先决定任务粒度，double buffering 再决定节拍组织
+## 有了两个槽，哪一段能提前？ {#double-buffering-的核心是用空间换时间}
 
-很多讨论把 tiling 和 double buffering 混成一件事，但它们解决的是两个不同层次的问题。tiling 回答的是“每次处理多大的一块数据”，它影响 local SRAM 占用、burst 形状、row locality 和单次 DMA 任务粒度。double buffering 回答的是“这些 tile 的搬运与计算是否能重叠”，它影响的是时间组织，而不是空间切分本身。
+保持每块大小不变，再给一个槽 B。这就是**双缓冲（double buffering）**。使用 A 时可以往 B 写，使用 B 时可以往 A 写。这样前后两块能同时留在片上。
 
-这也是为什么 tile size 选错时，double buffering 往往救不了系统。tile 太小，DMA 任务碎、burst 短、控制开销高；tile 太大，又会吃掉过多 SRAM，让双缓冲本身放不下。真正有效的设计必须把 tile 大小和 buffering 策略一起考虑。
+先约定计时条件。DMA 和计算引擎各自一次只处理一块，访问不同槽时可以并行。搬完整块后才允许读，算完整块才允许覆盖。命令提前准备好，交接不额外占用周期，结果另有去处，计时止于最后一次计算完成。
 
-## Double buffering 的核心是用空间换时间
+<span class="micro-legacy-anchor" id="一个简化时序图"></span>
 
-double buffering 的最小结构，是准备两个可轮换的 buffer：A 和 B。当 compute 正在消费 A 时，DMA 同时向 B 填充下一块；两者完成后才能轮换角色。这个机制像餐厅的两个备菜台：一个台正被厨师取用时，另一个台在准备下一批菜，让厨师不必在每道菜之间停下来等。这个类比只在“取用”和“备菜”能并行时成立；它一旦被理解成“只要多一个台就一定不等”，就错了。
+用 [2,4) 表示从时刻 2 开始、到时刻 4 结束的两拍。下表中的“等待计算”表示数据已经到齐，下一块仍不能覆盖它。
 
-真正的边界条件是：只有当下一块数据准备速度足以跟上当前块消耗速度时，double buffering 才能把等待隐藏掉。否则厨师仍然会空等，只不过等待的位置从“每轮都显式停住”变成了“某个 buffer 迟迟没准备好”。
+| 时间 | DMA 在做什么 | 槽 A | 槽 B |
+| --- | --- | --- | --- |
+| [0,2) | 搬第 1 块 | 写入 1 | 空闲 |
+| [2,4) | 搬第 2 块 | 计算读 1 | 写入 2 |
+| [4,7) | 等空槽 | 计算读 1 | 2 等待计算 |
+| [7,9) | 搬第 3 块 | 写入 3 | 计算读 2 |
+| [9,12) | 全部搬完 | 3 等待计算 | 计算读 2 |
+| [12,17) | 全部搬完 | 计算读 3 | 空闲 |
 
-## 关键条件：收益取决于搬运时间和计算时间的相对关系
+时刻 4 的答案就清楚了。A 的第 1 块还没用完，B 的第 2 块还没开始用。**搬完意味着 B 可以读，读完才意味着 B 可以再写。** DMA 要等到时刻 7，才有槽 A 可用。
 
-设单个 tile 的 DMA 搬运时间为 `T_dma`，计算时间为 `T_comp`。没有重叠时，每个 tile 大致花 `T_dma + T_comp`。有理想 double buffering 时，稳态每轮吞吐更接近 `max(T_dma, T_comp)`。
+计算引擎从时刻 2 到 17 一直有活干。虽然 DMA 中途空了 3 拍，整项任务仍然从 21 拍缩到 17 拍。省下的 4 拍，正是第 2、3 块各有 2 拍搬运与计算同时进行。
+
+## 搬得慢和算得慢，分别怎样计时？ {#关键条件收益取决于搬运时间和计算时间的相对关系}
+
+把每块固定的搬入时间记为 D，计算时间记为 C。第一块从空槽开始，必须先搬再算，所以首块完成时间总是 D + C。第二块能在第一块开算时开始搬。到了该换块的时刻，谁还没做完？
+
+- 若 D ≤ C，下一块在本块算完前或同时就绪。计算引擎一空就能接着算，后续每隔 C 拍完成一块。
+- 若 D > C，本块算完时，下一块还差 D − C 拍才能到齐。计算引擎要等这几拍，后续每隔 D 拍完成一块。
 
 ### 单次任务与有限批次
 
-假设每块输入 DMA 要 `D=2` cycle，计算要 `C=5` cycle。DMA 与计算资源独立，各自一次处理一块；两个 buffer A、B 轮换；计算只能在对应搬运完成后开始，且 buffer 在计算结束前不可覆盖。忽略启动、写回和仲裁成本。
+在前面两个独立引擎、两个轮换槽、每块耗时固定的条件下，N 块输入只有 N − 1 个相邻的完成间隔。因此对 N ≥ 1：
 
-| 时间区间 | DMA | Compute | buffer 约束 |
-|---|---|---|---|
-| 0–2 | tile 1 → A | 等待 | A 写入中 |
-| 2–4 | tile 2 → B | tile 1：2–7 | B 写入后等待 |
-| 4–7 | 空闲 | tile 1 | A 不能提前复用 |
-| 7–9 | tile 3 → A | tile 2：7–12 | A 已由 tile 1 释放 |
-| 9–12 | 空闲 | tile 2 | tile 3 等待计算 |
-| 12–17 | 空闲 | tile 3 | 结束后释放 A |
+**双缓冲时间 = D + C + (N − 1) × max(D, C)**
 
-因此单 tile 完成时间为 `D+C=7`，三个 tile 的总时间为 17，理想稳态完成间隔为 `max(D,C)=5`。串行执行三个 tile 需要 21 cycle。一般情况下，`N≥1` 的理想有限批次是 `D+C+(N-1)×max(D,C)`。`N=0` 时没有工作。这里的稳态间隔既不是首块完成延迟，也不是有限批次总时间。 这 17 拍止于最后一块计算结束。如果还要把结果搬回去，输出槽也要计时；两块数据、三阶段的 10 拍与 12 拍日程见[第一块还在算，第二块能开始搬吗？](../../06-task-control/dma-compute-writeback.md)。
+逐块串行需要 N × (D + C) 拍。两式相减，每次交接可以省下较短的那段工作，共节省 **(N − 1) × min(D, C)** 拍。N = 1 时没有交接，N = 0 时没有工作，两种情况都不会因重叠省时。
 
-若 DMA 和 compute 共用单端口 SRAM，或 DMA 读、写争同一半双工互连，独立并行假设失效。即使有两个 buffer，操作也可能因端口冲突而串行。资源带宽的计算见 [参数与公式速查](../06-performance-modeling/parameter-reference.md#1-路径带宽上界与共享资源)。
+| 三块输入 | 首块完成 | 后续间隔 | 双缓冲总时间 | 串行总时间 |
+| --- | ---: | ---: | ---: | ---: |
+| D = 2，C = 5 | 7 拍 | 5 拍 | 17 拍 | 21 拍 |
+| 只把 D 延长到 5 | 10 拍 | 5 拍 | 20 拍 | 30 拍 |
+| 再把 D 延长到 7 | 12 拍 | 7 拍 | 26 拍 | 36 拍 |
 
-这立刻给出三个判断：
+第二行比第一行多隐藏了 6 拍，任务却晚了 3 拍。延长搬运增加了可以重叠的工作，也拉长了首次等待。评价优化时，先比较**相同任务的总时间**。稳态吞吐 1 / max(D, C) 块/拍，适合描述长序列中段。
 
-- 若 `T_dma ~= T_comp`，重叠收益最大，因为两者都被较充分利用。
-- 若 `T_dma >> T_comp`，在上述两阶段模型中由搬运路径限制吞吐。原因可能是软件提交、队列、NoC、目标端口或完成回收；需要观测证据才能进一步归因于内存带宽。
-- 若 `T_comp >> T_dma`，系统更偏 compute-bound。double buffering 能轻松隐藏搬运，但额外 buffer 可能收益有限。
+<span class="micro-legacy-anchor" id="为什么它总是和-dma-绑在一起"></span>
 
-所以常见误解“double buffering 总能消除 stall”是错的。它最多只能把总时间压向两者中的较大者，不能消除主导瓶颈本身。
+## 哪些条件会让 17 拍失效？ {#dma-如何提供独立搬运进度}
 
-## DMA 如何提供独立搬运进度
+### 两个地址共用一个端口
 
-双缓冲需要可并行推进的生产者和消费者。DMA 是一种实现方式；专用加载管线、异步拷贝指令或运行在独立资源上的软件任务，也可能提供生产进度。DMA 让搬运成为独立执行流，使计算与搬运有机会并行。更进一步，DMA 还要负责让这种并行不是偶尔成立，而是稳态成立：descriptor 不能断、outstanding 不能太小、SRAM 端口不能被 writeback 压死、completion 不能拖住下一轮切换。
+只改变一项条件。假设 A、B 在同一片单端口 SRAM 中。每块搬入的 2 拍都要写这个端口，每块计算的 5 拍也都要读这个端口。此时即使有两个槽，三块也必须占用端口 **3 × (2 + 5) = 21 拍**。原本能省下的 4 拍全都消失了。
 
-所以 double buffering 不是“软件技巧”，而是 DMA、local memory 和 compute pipeline 的联合设计。
+若计算只在开始时取走数据，后面几拍在寄存器中计算，就要按实际读端口的占用时间重新排。只知道“单端口”还不能算出损失。可对照[双槽和单端口的逐拍例子](../../../microarchitecture-v2/06-resource-cooperation/f01-overlap-and-buffer-reuse.md#shared-port)。
 
-## Tiling 和 memory system 的耦合不能回避
+### 先看数据请求，再看整块完成
 
-tile 大小既决定 compute 的工作集，也决定 DMA 和 memory system 看到的访问形状。大 tile 常常更有利于长 burst、DDR/HBM row locality 和较低控制开销；但它也要求更大的片上 buffer，使双缓冲代价上升。小 tile 则可能更易调度、更易塞进 SRAM，却会让 DMA 任务碎裂、completion 更频繁、overlap 更难维持。
+DMA 能独立发出请求，软件仍要及时提供下一条命令。若命令已经提交而数据迟迟未到，可以分别检查[允许多少笔请求在途](../../../microarchitecture-v2/05-data-movement/e02-outstanding-requests-and-completion.md)、读写是否[共用传输路径](../06-performance-modeling/parameter-reference.md#1-路径带宽上界与共享资源)，以及搬完多久后消费者才收到通知。
 
-这正是为什么 tiling 不能只从算子映射角度选，而必须同时看 [RAM wiki 的 row locality](../../../storage/01-memory-hierarchy/02-access-paths/sram-vs-dram-access-pattern.md) 和外存带宽利用率。某些数学上漂亮的 tile，可能在 memory system 视角里非常糟糕。
+专用 DMA、异步拷贝指令或独立的软件任务都可能承担生产者的角色。关键是它们能在计算进行时推进下一块。一个实例如 [H100 的异步张量搬运](../../../chip-architectures/nvidia-h100-sxm/README.md#一个缓冲何时能读何时能覆盖)，接口细节可对照 [CUDA 异步拷贝说明](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/async-copies.html)。
 
-## 什么情况下需要 N-buffering 或 triple buffering
+## 有更多片上空间，扩大分块还是增加槽数？ {#tiling-和-memory-system-的耦合不能回避}
 
-双缓冲不是唯一答案。若 `T_dma` 波动很大，或者路径里除了 refill 与 compute 之外还有显著 writeback / post-process 阶段，双缓冲可能不足以覆盖所有不确定性。这时会出现 triple buffering 或更一般的 N-buffering，用更多空间换更平滑的流水。
+假设输入区有 32 KiB。分成 16 KiB 一块，正好两个槽。若每块扩大到 24 KiB，单块仍放得下，两块却需要 48 KiB。此时即使一次传输效率提高，之前的双缓冲日程也无法原样执行。
 
-但这不是免费午餐。buffer 数量一增加，状态机、依赖关系、completion 追踪和 SRAM 占用都会变复杂。只有当时序波动或多级流水确实让双缓冲不够时，N-buffering 才值得。
+比较分块方案时，要固定整项任务的输入总量，重新数块数和尾块。较大的连续块可能减少提交次数、形成较长的突发传输。若一块跨越许多不连续的行，还要检查[行步长与访问模式](../../../storage/01-memory-hierarchy/02-access-paths/sram-vs-dram-access-pattern.md)。一项大命令可能仍被拆成许多短请求。
 
-## 一个简化时序图
+### 第三个槽能吸收多大波动？ {#什么情况下需要-n-buffering-或-triple-buffering}
 
-```text
-time ---->
+回到 D = 2、C = 5 的三块日程。只让第 3 块搬得慢一些。它最迟在时刻 12 就绪，计算才能不断档。
 
-DMA:   fill A      fill B      fill A      fill B
-COMP:            use A      use B      use A
+| 输入槽 | 第 3 块最早何时能搬 | 留给这次搬运的时间 | 若第 3 块搬 7 拍 |
+| --- | ---: | ---: | --- |
+| 两个 | 7 | 12 − 7 = 5 拍 | 14 到齐，19 算完 |
+| 三个 | 4 | 12 − 4 = 8 拍 | 11 到齐，17 算完 |
 
-Buffer A: filling -> ready -> draining -> empty -> filling
-Buffer B: empty   -> filling -> ready -> draining -> empty
+第三个槽把一次搬运的可用时间扩大了 3 拍。若每块都要搬 7 拍，DMA 长期只能每 7 拍供一块。多留几个槽也无法持续满足每 5 拍一块的需求。还要为新槽付出存储、状态跟踪和同步的成本。
+
+<span class="micro-legacy-anchor" id="常见误解"></span>
+<span class="micro-legacy-anchor" id="一句话理解"></span>
+
+## 怎样用一段程序复算这些时间？ {#建模启示}
+
+为每个槽记住它最早何时可写。第 i 块开始搬时，要同时等 DMA 空闲和目标槽归还。开始计算时，要同时等整块就绪和计算引擎空闲。以下 Python 示例按固定顺序轮换槽，允许各块搬运时间不同。
+
+```python
+def finish(loads, compute=5, slots=2):
+    free = [0] * slots
+    dma_end = compute_end = 0
+    for i, duration in enumerate(loads):
+        slot = i % slots
+        dma_start = max(dma_end, free[slot])
+        dma_end = dma_start + duration
+        compute_start = max(compute_end, dma_end)
+        compute_end = compute_start + compute
+        free[slot] = compute_end
+    return compute_end
+
+assert finish([2, 2, 2]) == 17
+assert finish([2, 2, 7]) == 19
+assert finish([2, 2, 7], slots=3) == 17
 ```
 
-这个图只表达稳态节拍，不表达启动阶段和尾部 bubble。真实系统里，第一块 tile 前面一定有 warm-up，最后一块后面一定有 drain；如果这些边角成本也重要，模型里就不能只用稳态 `max(T_dma, T_comp)` 近似。
+这里假设槽数为正，时间为非负拍数。试着把最后一次更新从 `compute_end` 改成 `dma_end`。两槽下第 3 块就会在时刻 4 开搬，程序可能算出更短的时间，代价是覆盖仍在读取的第 1 块。
 
-## 常见误解
-
-常见误解：`double buffering 就是多开一块 buffer`。实际上它的本质是把串行的搬运-计算链改写成可重叠的两条执行流。
-
-常见误解：`double buffering 总能消除 stall`。实际上独立资源等条件成立且 `T_dma≤T_comp` 时，计算侧才可能在稳态不等搬运；共享资源和时延波动仍可引起 stall。
-
-常见误解：`tile 只由算子计算逻辑决定`。实际上 tile 同时决定 DMA 粒度、burst 效率、外存 row locality 和片上 SRAM 压力。
-
-## 一句话理解
-
-double buffering 的本质是用额外 buffer 空间把 `搬运` 和 `计算` 组织成并行流水，而它能否真正隐藏延迟，取决于搬运时间和计算时间是否匹配。
-
-## 建模启示
-
-这页最关键的不是建带宽公式，而是建 buffer 状态机。event-driven 仿真里，至少要显式追踪两个或多个 buffer 的状态，以及 compute 请求下一块时目标 buffer 是否已经 ready。
-
-一个最小结构草图是：
-
-```text
-TileBuffer {
-  state: empty | filling | ready | draining
-  tile_id
-}
-```
-
-建议至少保留这些事件：
-
-```text
-fill_start
-fill_done
-compute_start
-compute_done
-buffer_flip
-```
-
-如果只关心稳态吞吐，可以用 `throughput ~= 1 / max(T_dma, T_comp)` 的近似；如果关心启动 bubble、尾部 drain 或偶发断供，就必须显式建模 buffer 状态转换。
+若实现事件模拟器，可给每个槽记下块号和当前状态。开始搬入时占槽，搬完转为就绪，开始计算后转为使用中，最后一次读取结束再归还。轮换时核对槽号和块号，可以防止上一轮迟到的完成通知释放这一轮的数据。
 
 ## 扩展到写回与任务同步
 
-本页的有限批次公式只覆盖搬入与计算。第三个写回阶段、buffer 版本、错误与资源释放见[DMA、计算与写回如何协作](../../06-task-control/dma-compute-writeback.md)。
+如果结果还要搬回外存，先确定写回要用哪个槽、谁来搬。用独立的输出槽时，可对照[两块数据的 10 拍和 12 拍日程](../../06-task-control/dma-compute-writeback.md)。若输入和输出整槽一起归还、搬入和写回还共用 DMA，则要重新判断[最后一次搬入能否提前](../../../microarchitecture-v2/08-performance/h01-task-time-and-bottlenecks.md#last-load-first)。
+
+相关：[AI 加速器里的 DMA](../07-workloads-case-studies/ai-accelerator-dma.md)、[DMA 与局部及外部存储](../05-system-integration/dma-and-memory-system.md)、[HBM 到计算块的数据供给](../07-workloads-case-studies/hbm-to-tile-data-supply-chain.md)。

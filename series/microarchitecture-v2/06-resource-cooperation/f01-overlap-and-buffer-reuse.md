@@ -173,6 +173,8 @@ AMD Versal AI Engine 的[存储模块说明（AM009）](https://docs.amd.com/r/e
 
 在本例中，双缓冲比单缓冲多占一块 2 × 2 输入矩阵的存储容量；三缓冲再多占一块。实际芯片的块会大得多，还要考虑其他任务占用的空间、额外的状态记录与带宽。增加缓冲的收益要与这些成本一起判断。
 
+在 [H100 的双缓冲算例](../../chip-architectures/nvidia-h100-sxm/README.md#双缓冲能重叠多少时间)中，你也会看到两个槽都在使用，搬运却已经停下。注意分块方向变了。那里每组为同一个输出贡献一段乘积，这里每块都能写回独立的输出。
+
 例如 NVIDIA 的 [CUTLASS GEMM 实现](https://docs.nvidia.com/cutlass/4.3.5/media/docs/cpp/efficient_gemm.html#pipelining)使用两组共享存储 tile，使当前运算读取一组，同时另一组接收后续数据。[AMD AI Engine 的缓冲区分配说明（UG1079）](https://docs.amd.com/r/2022.2-English/ug1079-ai-engine-kernel-coding/Buffer-Allocation-Control)也讨论了不同执行实体之间采用双缓冲及容量受限时采用单缓冲的情况。它们是这种机制的实际用法，不代表本例的服务时间也适用于这些硬件。
 
 ## 回到开始的问题：怎样判断下一块能否开始搬入？ {#conditions}

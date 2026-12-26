@@ -6,6 +6,8 @@
 
 读者可以从一个交付物出发，追到上游假设、负责团队和放行证据。例如，一颗首硅跑通演示后，继续检查测试限值能否支撑数据手册、样本是否覆盖资格鉴定要求，以及生产线是否可以稳定分档和追溯。
 
+可以先审一条[16 B 搬运的验收记录](01_product_definition_and_architecture/02_spec_definition.md#acceptance-clock)。同一次测试，RTL 团队量出 7 拍，系统团队量出 12 拍。找出两个计时起点和两个终点，再判断该修改硬件、软件还是规格。
+
 ## 总流程图
 
 [生命周期导读的依赖图](00_overview/01_full_lifecycle.md#阶段之间的回环)给出设计、物理实现、封测准备和硅后放行的关系。制造现场的对象流见 [一片晶圆到成品芯片](../FAB/wiki/01-overview/from-wafer-to-product.md)。

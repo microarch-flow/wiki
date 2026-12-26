@@ -4,7 +4,7 @@
 
 ## 数据中心 GPU
 
-1. [NVIDIA H100 SXM](nvidia-h100-sxm/README.md)。从 TMA 搬运跟到 Tensor Core 计算，理解双缓冲和异步同步点。
+1. [NVIDIA H100 SXM](nvidia-h100-sxm/README.md)。TMA 已经空闲，下一组输入为什么还不能搬？看 Tensor Core 何时用完旧数据。
 2. [AMD Instinct MI300X](amd-instinct-mi300x/README.md)。区分软件可见的逻辑 GPU、HBM 内存域和单分区显存。
 
 ## 数据中心专用 AI 加速器
@@ -48,7 +48,7 @@
 
 ## 按问题查阅
 
-- **矩阵计算怎样供数？** 先看 [H100 的双缓冲](nvidia-h100-sxm/README.md#双缓冲能重叠多少时间)，再看 [Inferentia2 的片上累加](AWS-NeuronCore/README.md#两段乘法共用一个累加缓冲)。
+- **矩阵计算怎样供数？** 同样算一个 64 × 64 输出块，[H100 的例子](nvidia-h100-sxm/README.md#双缓冲能重叠多少时间)把部分和留在寄存器，[Inferentia2 的例子](AWS-NeuronCore/README.md#两段乘法共用一个累加缓冲)用专门的 PSUM。两例的求和长度不同，适合比较数据存放位置。
 - **应用怎样看到芯片的计算资源？** 对照 [Trainium2 的逻辑核](aws-trainium2/README.md)与 [MI300X 的逻辑 GPU](amd-instinct-mi300x/README.md)，看物理资源如何分组以及应用可用的内存。
 - **推荐模型怎样做查表？** 对照 [TPU v4 的 SparseCore](google-tpu-v4/README.md#索引驱动的查表交给-sparsecore) 与 [MTIA 2i 的共享 SRAM 划分](Meta_MTIA/README.md#为什么共享-sram-分成缓存和暂存区)。
 - **谁决定何时计算和交换？** 比较 [Groq 的编译期安排](groq-tsp/README.md#一个编译期安排示例)、[Graphcore 的 BSP 屏障](Graphcore_IPU/README.md#两个-tile-如何交换中间结果) 和 [Cerebras 的 wavelet 触发](Cerebras/README.md#晶圆内的消息怎样启动计算)。
