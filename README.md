@@ -1,6 +1,15 @@
 # 从硅到系统
 
-这份笔记记录从模型到芯片的工程问题。[首页序章《第一个字出现之前》](https://microarch-flow.github.io/wiki/)讲述这些笔记的来由。想从器件开始，可先读[半导体与电路基础](./series/semiconductor-foundations/README.md)，从硅原子间的共价键读到门电路与时钟边沿。
+换了台机器，模型提前 40 ms 给出第一个 token，整段回答却晚了 40 ms。假设两台机器都要返回 5 个 token。甲等 100 ms 收到第一个，后面每隔 20 ms 收到一个。乙只等 60 ms，后面每个间隔却有 40 ms。算下来，甲用 180 ms，乙用 220 ms。
+
+为什么第一个 token 和后面几个要分开算？可以从[模型怎样选出下一个 token](./series/workload/generative-models/autoregressive-generation.md)读起，也可以沿着下面的算例进入感兴趣的专题。
+
+| 想弄清什么 | 接着读 |
+| --- | --- |
+| 四盏灯怎样一次换成新图案？ | [用触发器收齐四位](./series/semiconductor-foundations/registers-and-sequential-logic/README.md) → [遇到空拍怎么办](./series/semiconductor-foundations/digital-control/README.md) |
+| 模型已经输出一个 token，为什么缓存里还没有它？ | [错位预测](./series/workload/generative-models/autoregressive-generation.md) → [逐层数 KV](./series/workload/06-chip-workload-analysis/transformer-workload.md) → [跟踪一条请求](./series/compiler-runtime/07-model-execution/g02-prefill-and-decode.md) |
+| 两个单元做 16 次乘加，结果何时能拿走？ | [数据分工](./series/microarchitecture-v2/04-compute-arrays/d01-macs-and-array-data-paths.md) → [数每层的字节](./series/storage-v2/12-performance/l02-hierarchy-traffic-and-bandwidth-budget.md) → [排时间表](./series/compiler-runtime/03-mapping-and-planning/c03-static-execution-planning.md) |
+| 两张卡直接通信能快多少？ | [交换端口竞争](./series/interconnect-v2/09-pcie/i06-pcie-switch-architecture.md) → [比较直连与中转](./series/interconnect-v2/09-pcie/i07-pcie-device-dma-and-p2p.md) |
 
 网站版的本地预览、内容维护与 GitHub Pages 发布方法见[网站构建与维护](./website/README.md)。
 
@@ -13,13 +22,11 @@
 | 系列 | 内容 |
 | --- | --- |
 | [半导体与电路基础](./series/semiconductor-foundations/README.md) | 硅、掺杂、晶体管、门电路与寄存器采样 |
-| [计算微架构](./series/microarchitecture-v2/README.md) | 运算、流水线、指令控制、并行执行、异步搬运与资源协作（新版逐步发布；[旧版资料](./series/microarchitecture/README.md)） |
+| [计算微架构](./series/microarchitecture-v2/README.md) | 运算、流水线、指令控制、并行执行、异步搬运与资源协作（新版；[旧版资料](./series/microarchitecture/README.md)） |
 | [存储系统](./series/storage/README.md) | SRAM、DRAM、HBM 和高带宽闪存 |
 | [芯片与系统互连](./series/interconnect/README.md) | 片上总线、网络、PCIe、SerDes 和光互连 |
 
-新版 [存储系统导读](./series/storage-v2/README.md) 正在独立建设，覆盖存储介质、访问机制与系统组织。详见[存储系统重构计划书](./docs/storage-v2-plan.md)，原存储资料仍可阅读。
-
-新版 [芯片与系统互连导读](./series/interconnect-v2/README.md) 已独立建立，规划 18 个专题、97 篇初版文章。详见[重构计划书](./docs/interconnect-v2-plan.md)，重构期间保留现有互连资料和公开路径。
+按算例连续阅读，可进入新版[存储系统](./series/storage-v2/README.md)和[芯片与系统互连](./series/interconnect-v2/README.md)。前者有 57 篇初稿，后者有 97 篇正文。上表保留原有专题。
 
 ### 模型怎样计算，一次推理怎样跑起来？
 
@@ -28,7 +35,7 @@
 | [算法与模型](./series/workload/README.md) | 模型组件、视觉、自动驾驶、机器人和芯片工作负载 |
 | [推理运行时](./series/inference-runtime/README.md) | 请求路径、模型执行、状态管理、调度、解码、分布式服务与性能验证 |
 
-新版 [编译器与运行时系统](./series/compiler-runtime/README.md) 正在独立建设，将覆盖从编译器、设备驱动到推理服务的完整软件栈。详见[重构计划书](./docs/compiler-runtime-plan.md)，原推理运行时资料仍可阅读。
+[编译器与运行时系统](./series/compiler-runtime/README.md)另有 59 篇正文，覆盖程序表示、资源映射、代码生成、设备驱动、模型执行和推理服务。
 
 ### 一颗真实芯片怎样设计、实现和交付？
 
@@ -37,7 +44,7 @@
 | [芯片架构实例](./series/chip-architectures/README.md) | 具体产品代际的计算、存储、互连和软件映射 |
 | [芯片开发与实现](./series/chip-development/README.md) | 开发流程、晶圆制造、封装与测试 |
 
-网站首页的[从哪里读起](https://microarch-flow.github.io/wiki/#series)提供各系列的阅读入口。源码目录归属与网站的文件级导航归属可以不同。
+网站首页的[从哪里读起](https://microarch-flow.github.io/wiki/#reading-paths)提供各系列的阅读入口。源码目录归属与网站的文件级导航归属可以不同。
 
 ## 先回答哪些问题
 

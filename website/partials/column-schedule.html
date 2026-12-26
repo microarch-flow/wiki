@@ -1,0 +1,15 @@
+<div class="column-schedule" hidden>
+  <fieldset>
+    <legend>换一个条件，看看第二列何时能开算</legend>
+    <label><input type="radio" name="schedule" value="store" checked>单槽，先写回</label>
+    <label><input type="radio" name="schedule" value="load">单槽，先装入</label>
+    <label><input type="radio" name="schedule" value="dual">双槽，可并行</label>
+    <label><input type="radio" name="schedule" value="port">双槽，端口互斥</label>
+  </fieldset>
+  <div class="column-chart" aria-hidden="true">
+    <div class="clock-scale"><span>拍</span><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span></div>
+    <div class="schedule-track"><strong>DMA</strong><span>L₀</span><span data-start="load">L₁</span><span data-start="store">S₀</span><span data-start="last">S₁</span></div>
+    <div class="schedule-track"><strong>计算</strong><span>C₀</span><span data-start="compute">C₁</span></div>
+  </div>
+  <p role="status" aria-live="polite" aria-atomic="true"></p>
+</div>

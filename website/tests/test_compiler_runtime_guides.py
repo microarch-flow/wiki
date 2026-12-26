@@ -93,7 +93,7 @@ class CompilerRuntimeGuideTests(unittest.TestCase):
         legacy = SITE / "series/inference-runtime/index.html"
         self.assertTrue(legacy.is_file())
         page = legacy.read_text()
-        self.assertIn("新版建设中", page)
+        self.assertIn("已收录 59 篇正文", page)
         links = GuideContent(page).links
         self.assertIn("../compiler-runtime/", links)
         self.assertTrue((SITE / PREFIX / "index.html").is_file())

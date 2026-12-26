@@ -86,7 +86,7 @@ class InterconnectV2GuideTests(unittest.TestCase):
         self.assertNotIn(PREFIX.rstrip("/"), [entry.get("local", {}).get("publish") for entry in entries])
 
         legacy = (SITE / "interconnect/index.html").read_text(encoding="utf-8")
-        self.assertIn("新版建设中", legacy)
+        self.assertIn("已收录 97 篇正文", legacy)
         self.assertIn("../interconnect-v2/", GuideContent(legacy).links)
         for topic in LEGACY_TOPICS:
             self.assertTrue((SITE / topic / "wiki/index.html").is_file(), topic)

@@ -61,3 +61,29 @@
     render();
   });
 })();
+
+// One DMA, two columns. The first column loads in [0,2) and computes in [2,6).
+document.querySelectorAll(".column-schedule").forEach((lab) => {
+  function redraw() {
+    const mode = lab.querySelector("input:checked").value;
+    const load = mode === "dual" ? 2 : mode === "store" ? 8 : 6;
+    const store = load === 6 ? 8 : 6;
+    const compute = Math.max(6, load + 2);
+    const last = Math.max(store + 2, compute + 4);
+    const starts = { load, store, compute, last };
+    const why = {
+      store: "槽在时刻 6 腾空，DMA 先写回第一列，第二列权重又等了 2 拍。",
+      load: "槽在时刻 6 腾空，先装入第二列，第一列写回就能与第二列计算重叠。",
+      dual: "时刻 2 就可以往空槽写。时刻 4 权重已到，计算单元还要忙到时刻 6。",
+      port: "空槽一直在等端口。时刻 6 第一列读完，第二列才能装入。"
+    };
+    lab.querySelectorAll("[data-start]").forEach((bar) => {
+      bar.style.gridColumnStart = String(2 + starts[bar.dataset.start] / 2);
+    });
+    lab.querySelector('[role="status"]').textContent =
+      why[mode] + "第二列在时刻 " + compute + " 开算，两列全部写回共用 " + (last + 2) + " 拍。";
+  }
+  lab.addEventListener("change", redraw);
+  redraw();
+  lab.hidden = false;
+});

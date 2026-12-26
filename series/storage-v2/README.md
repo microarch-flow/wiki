@@ -1,14 +1,14 @@
 # 存储系统（新版）
 
-存储系统为计算单元保存数据，并在需要时提供正确的数据。一次读取需要找出目标位置，取得数据，再将它交给请求者。不同介质、资源组织、访问方式和数据管理机制，会改变这一过程所需的时间、带宽和成本。
-
-假设处理器要读数组中两个相邻的整数。为什么第一次可能需要从外存取回一整块数据，第二次却能从附近的缓存得到结果？如果改用显式管理的片上存储，数据又该怎样提前到达？
+处理器连续读两个整数，各要 4 B。第一笔却取回了 64 B，第二笔连一条外存命令都没有发。多出来的 60 B 去了哪里？换成加速器反复读取同一列权重，又是谁决定哪些数据可以留下？
 
 ## 从共同基础进入不同存储机制
 
-先建立数据、地址、访问请求、资源和存储层次的共同认知。再按问题选择阅读 SRAM、Cache、DRAM、地址翻译或非易失性存储等分支。器件路线可以从[半导体与电路基础](../semiconductor-foundations/README.md)中补充 MOS 管、电容、反馈与采样知识。
+**跟一笔读请求。** 从[地址和大小](01-foundations/a01-storage-request.md)开始。看[缓存怎样留下 64 B](04-cache/d01-cache-lookup.md)，再把第二个整数挪到下一条缓存行，试着判断原来的推论是否还成立。
 
-系统级组织将相关机制组合起来，解释 MCU、CPU、GPU 和 NPU 的不同需求。可靠性与性能分析贯穿这些路线，不要求在开始之前读完所有存储机制。
+**跟一列权重。** 先看[两个单元如何共用一份权重](10-system-integration/j03-accelerator-memory-organization.md)。再数[外存、共享 SRAM 和乘加单元各收到多少字节](12-performance/l02-hierarchy-traffic-and-bandwidth-budget.md)。如果读写卡在同一个端口，接着看[双缓冲怎样映射到 Bank](03-on-chip-storage/c03-shared-on-chip-storage.md#buffer-and-bank-mapping)。
+
+**跟一次断电。** 主机收到写入完成，数据就能熬过掉电吗？从[SSD 的写入确认和恢复](09-nonvolatile-storage/i04-persistence-and-recovery.md)反查哪些内容必须持久保存。想从晶体管看起，可先读[半导体与电路基础](../semiconductor-foundations/README.md)。
 
 ## 十二个专题的知识关系
 
@@ -20,11 +20,9 @@
 
 </figure>
 
-初版规划 **57 篇正文**，其中 54 篇常规、3 篇深化阅读。已完成初稿的正文可从各专题导读进入（包括共同基础四篇、SRAM 单元与存储宏四篇、片上存储组织与显式管理三篇、Cache 与多级缓存五篇、地址空间、翻译缓存、Cache 协作、设备及虚拟化翻译五篇、DRAM 单元、阵列、接口组织、命令时序、共享资源与接口家族六篇、内存控制器的请求接纳与地址映射、命令调度、写排空、刷新、公平性与服务质量五篇，非易失性存储介质五篇，非易失性存储系统七篇（SSD 四篇、HBF 三篇），系统级存储组织与集成五篇（系统层次、多通道与 NUMA、加速器存储组织、异构内存扩展、物理集成），数据完整性与存储可靠性三篇，以及存储资源服务与实际带宽、多层流量预算、存储事件建模、测量校准和设计权衡五篇）。
+以下 12 个专题共 57 篇初稿，含 3 篇深化阅读。图中的字母对应表格第一列，方便对照。
 
-目前 57 篇正文均已完成初稿，后续仍将按认知路线逐篇复核和打磨。初稿完成不等于新版已经最终验收，也不代表旧版入口已退出。
-
-| 专题 | 核心问题 | 建议先了解 | 规划篇数 |
+| 专题 | 核心问题 | 建议先了解 | 篇数 |
 | --- | --- | --- | ---: |
 | A · [存储系统共同基础](01-foundations/README.md) | 怎样描述存储状态、寻址、请求和共享资源？ | 基本数字表示 | 4 |
 | B · [SRAM 单元与存储宏](02-sram/README.md) | SRAM 怎样保持、读写数据并向系统提供访问能力？ | MOS 管、反馈、A 中的逻辑阵列 | 4 |
@@ -41,15 +39,14 @@
 
 ## 按学习目标选择
 
-- **理解 SRAM 与片上存储**：A → B、C 中所需的路径。
-- **理解 CPU 存储系统**：A → D、E 两条分支 → F、G → J 中的 CPU/NUMA 场景；共享访问按需了解一致性。
-- **理解 GPU 或 NPU 存储系统**：A → B、C → 相关外存接口与控制器 → J03、L。GPU 的缓存与地址翻译按需补充；显式管理的 NPU 不要求先学完整的 Cache 和 MMU。
-- **理解 SSD 与 HBF**：A → H → I 的 SSD 或 HBF 分支；跨介质选型时补充 F、J、L。
-- **架构设计与建模**：从已理解的存储资源出发，随时进入 K、L，再依据目标系统分析供数、容量与成本。
+- **存储单元**　从 [SRAM 单元](02-sram/README.md)和 [DRAM 电容](06-dram/f01-1t1c-dram-cell.md)比较保存一个比特的方式，再看怎样把它们组织成阵列。
+- **CPU 访问内存**　从[地址翻译](05-address-translation/e01-address-spaces-and-page-tables.md)找到物理地址。若各级缓存都缺失，再查[控制器](07-memory-controller/README.md)如何安排[开行和读写](06-dram/f04-dram-commands-and-timing.md)。跨处理器时补充[多通道与 NUMA](10-system-integration/j02-multichannel-and-numa.md)。
+- **SSD 与 HBF**　先了解 [NAND 的读写限制](08-nonvolatile-media/README.md)，再比较[返回一页数据](09-nonvolatile-storage/i01-ssd-read-path.md)和[并行供给权重](09-nonvolatile-storage/i05-hbf-architecture-and-read.md)各需要哪些资源。
+- **架构选型**　先明确[出错时要保证什么](11-reliability/README.md)，再用[测量结果校准模型](12-performance/l04-measurement-and-calibration.md)，最后比较[扩容、加通道和更换接口](12-performance/l05-memory-design-exploration.md)。
 
 ## 与相邻系列的分工
 
-[计算微架构](../microarchitecture-v2/README.md)负责指令执行、数据搬运与计算资源协作；[芯片与系统互连](../interconnect/README.md)负责事务传输、路由、流控及详细一致性协议；[编译器与运行时系统](../compiler-runtime/README.md)负责数据放置、缓冲分配与软件执行计划。本系列负责存储介质、资源组织和硬件访问服务本身。
+[计算微架构](../microarchitecture-v2/README.md)负责指令执行、数据搬运与计算资源协作；[芯片与系统互连](../interconnect-v2/README.md)负责事务传输、路由、流控及详细一致性协议；[编译器与运行时系统](../compiler-runtime/README.md)负责数据放置、缓冲分配与软件执行计划。本系列负责存储介质、资源组织和硬件访问服务本身。
 
 [芯片开发与实现](../chip-development/process/README.md)讲工艺、封装和测试流程，本系列只解释这些技术条件怎样影响存储行为与系统取舍。
 

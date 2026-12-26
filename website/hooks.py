@@ -983,8 +983,42 @@ def on_nav(nav, config, files, **kwargs):
     return nav
 
 
+# Topic guides keep a five-column editorial inventory in Git. Present the same
+# entries in reading order, without requiring horizontal scrolling on a phone.
+GUIDE_TABLE = re.compile(
+    r"^\| 编号 \|[^\n]+\| 状态 \|\n\|[ :|-]+\|\n"
+    r"(?P<entries>(?:\| [A-R]\d{2} \|[^\n]+\|(?:\n|$))+)", re.M
+)
+
+
+def reading_list(match):
+    rows = [list(map(str.strip, line.strip("|").split("|")))
+            for line in match["entries"].splitlines()]
+    if any(len(row) != 5 for row in rows):
+        return match[0]
+    items = []
+    for code, article, goal, previous, status in rows:
+        prefix = f'<span class="guide-code">{escape(code)}</span>'
+        if "深化" in status and "深化" not in article:
+            article += "（深化）"
+        if status not in {"初稿完成", "已发布", "初稿完成（深化）", "已发布（深化）"}:
+            article += f"（{status}）"
+        detail = "" if previous == "无" else f"  \n    先了解　{previous}"
+        items.append(f"1. {prefix} **{article}**  \n    {goal}{detail}")
+    return '<div class="guide-reading" markdown="1">\n\n' + "\n".join(items) + "\n\n</div>\n"
+
+
 def on_page_markdown(markdown, page, **kwargs):
     """Add website interactions while keeping Markdown usable on GitHub."""
+    uri = page.file.src_uri
+    if re.fullmatch(r"(?:storage-v2|interconnect-v2|series/compiler-runtime)/[^/]+/README\.md", uri):
+        markdown = GUIDE_TABLE.sub(reading_list, markdown)
+        if 'class="guide-reading"' in markdown and "{#计划阅读顺序}" in markdown:
+            markdown = re.sub(r"^## ", "[跳到文章目录](#计划阅读顺序)\n\n## ",
+                              markdown, count=1, flags=re.MULTILINE)
+    if uri == "series/compiler-runtime/03-mapping-and-planning/c03-static-execution-planning.md":
+        lab = (Path(__file__).parent / "partials" / "column-schedule.html").read_text(encoding="utf-8")
+        markdown = markdown.replace("<!-- column-schedule -->", lab)
     if page.file.src_uri.startswith("FAB/wiki/"):
         markdown = re.sub(r"^```text[ \t]*$", "``` {.text .fab-text-diagram}", markdown, flags=re.MULTILINE)
     if page.file.src_uri.startswith("reviews/"):
@@ -996,24 +1030,24 @@ def on_page_markdown(markdown, page, **kwargs):
         markdown = label_noc_original_parent(markdown, page, Path(kwargs["config"].docs_dir),
                                              kwargs["config"].extra.get("noc_legacy_pages", set()))
     if page.file.src_uri == "microarchitecture.md" and (Path(kwargs["config"].docs_dir) / "microarchitecture-v2/README.md").is_file():
-        notice = "> **旧版资料。** 新版正在逐步重构和发布；可前往[新版计算微架构导读](microarchitecture-v2/README.md)。本页与原有文章仍可阅读。\n\n"
+        notice = "> **旧版资料。** 从运算单元读到任务瓶颈，可前往[新版计算微架构导读](microarchitecture-v2/README.md)。本页与原有文章仍可阅读。\n\n"
         # Preserve the legacy intro/cover and all of its original headings and anchors.
         markdown = re.sub(r"^## ", lambda match: notice + match.group(0), markdown, count=1, flags=re.MULTILINE)
     if (page.file.src_uri == "storage.md"
             and (Path(kwargs["config"].docs_dir) / "storage-v2/README.md").is_file()):
-        notice = ("> **新版建设中。** 可前往[新版存储系统导读](storage-v2/README.md)了解新的阅读路线；"
+        notice = ("> **新版建设中。** [新版存储系统导读](storage-v2/README.md)已有 57 篇初稿，可沿一次读取或一列权重往下读。"
                   "本页与原有文章仍可正常阅读。\n\n")
         # Keep the legacy source and all existing heading anchors unchanged.
         markdown = re.sub(r"^## ", lambda match: notice + match.group(0), markdown, count=1, flags=re.MULTILINE)
     if (page.file.src_uri == "interconnect.md"
             and (Path(kwargs["config"].docs_dir) / "interconnect-v2/README.md").is_file()):
-        notice = ("> **新版建设中。** 可前往[新版芯片与系统互连导读](interconnect-v2/README.md)了解新的阅读路线；"
+        notice = ("> **新版导读。** [新版芯片与系统互连导读](interconnect-v2/README.md)已收录 97 篇正文，覆盖从片上读请求到多机通信的路径。"
                   "本页与原有文章仍可正常阅读。\n\n")
         # Preserve the original headings, anchors, article links and source.
         markdown = re.sub(r"^## ", lambda match: notice + match.group(0), markdown, count=1, flags=re.MULTILINE)
     if (page.file.src_uri == "series/inference-runtime/README.md"
             and (Path(kwargs["config"].docs_dir) / "series/compiler-runtime/README.md").is_file()):
-        notice = ("> **新版建设中。** 可前往[编译器与运行时系统导读](../compiler-runtime/README.md)了解新的阅读路线；"
+        notice = ("> **新版导读。** [编译器与运行时系统导读](../compiler-runtime/README.md)已收录 59 篇正文，可从编译、异步执行或推理调度进入。"
                   "本系列及原有文章仍可正常阅读。\n\n")
         # Add a reader-facing link without modifying the old source or anchors.
         markdown = re.sub(r"^## ", lambda match: notice + match.group(0), markdown, count=1, flags=re.MULTILINE)

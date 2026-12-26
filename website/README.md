@@ -8,7 +8,7 @@ Wiki 与博客的共同写作和设计要求见 [Wiki 与博客设计规则](../
 
 `website/ownership.py` 指定原有文章和芯片开发流程文章的主系列和主专题。按更具体的文件规则处理 HBM、FAB 良率等例外。文章可以从多个导读链接，但只能在主导航出现一次；构建会拒绝重复的主导航条目。新增文章时，检查其路径是否落在正确的规则内，并核对面包屑与阅读链接。
 
-「半导体与电路基础」的导读、文章和配图位于 `series/semiconductor-foundations/`，发布在 `foundations/`。侧栏按系列导读中“文章知识关系”表格的编号排列十篇正文，链接文字兼作短标题。旧“阅读顺序”锚点保留在表格之前。早期综合文章的旧网址按小节跳转到对应正文，已有配图保留原地址。第十篇的离线实验位于 `pvt-and-path-delay/experiment.html`，系列配套 HTML 的发布清单见 [prepare.py 中的 FOUNDATION_COMPANIONS](prepare.py)。
+「半导体与电路基础」的导读、文章和配图位于 `series/semiconductor-foundations/`，发布在 `foundations/`。侧栏按系列导读中“文章知识关系”表格的编号排列十三篇正文，链接文字兼作短标题。旧“阅读顺序”锚点保留在表格之前。早期综合文章的旧网址按小节跳转到对应正文，已有配图保留原地址。第十三篇的离线实验位于 `pvt-and-path-delay/experiment.html`，系列配套 HTML 的发布清单见 [prepare.py 中的 FOUNDATION_COMPANIONS](prepare.py)。
 
 门延迟与翻转能量合并后，旧的 `switching-energy-and-power/` 指向 `fanout-and-wire-delay/#energy`。供电压降与去耦合并后，旧的 `ir-drop-and-decoupling/` 指向 `supply-voltage-and-frequency/#supply-loop`。两个旧目录分别保留 GitHub 迁移说明和网站跳转页。带旧小节的书签会转到对应位置，原供电回路图也保留原网址。《从硅到门电路》的六个历史小节地址仍由构建脚本生成。
 
@@ -145,7 +145,7 @@ mkdocs build
 
 构建时，`website/hooks.py` 会根据自定义 CSS 和 JavaScript 的内容生成版本参数，避免新页面继续使用浏览器缓存的旧资源。
 
-推理运行时与 Workload 文章中的数学公式使用仓内 KaTeX 渲染，不依赖运行时访问外部 CDN。窄屏下的长公式可以横向滚动，并可通过键盘聚焦。其他系列的 Markdown 解析保持原有方式。
+推理运行时、Workload、新版互连，以及显式标记的编译器文章中的数学公式使用仓内 KaTeX 渲染，不依赖运行时访问外部 CDN。窄屏下的长公式可以横向滚动，并可通过键盘聚焦。其他系列的 Markdown 解析保持原有方式。
 
 推理运行时的源码按九个专题维护。`website/inference.py` 保存 15 篇旧文的源码到公开路径映射；正文移动后仍发布到原 `series/inference-runtime/topics/` 地址。每个专题首页的编号“阅读顺序”决定侧栏顺序与短标题，构建拒绝漏列、重复或放错专题的文章。新增文章直接使用专题路径，不创建第二份旧文正文。
 
@@ -176,6 +176,12 @@ mkdocs build
 - 6T SRAM 文章通过 `website/hooks.py` 在正文标记处插入读写图解；模板位于 `website/partials/sram-demo.html`，状态与控制逻辑位于 `website/assets/javascripts/sram.js`。结构图和操作步骤都是教学示意，不是电路仿真。
 - RAM 概览通过正文标记插入 cache miss 与后续复用图解；模板为 `website/partials/ram-overview-demo.html`，状态与控制逻辑为 `website/assets/javascripts/ram-overview.js`。图解采用文章中的两次顺序读取示例；路径示意图分别提供桌面和窄屏版本。
 - 修改图解时，同步检查状态文案、相关约束、链接，以及键盘操作和减少动态效果的设置。
+
+## 专题目录与排程实验
+
+新版存储、互连和编译器的专题导读在源码中保留五列表格。网页构建时，`website/hooks.py` 按原顺序生成纵向目录，保留每篇的目标、前置知识和深化标记。文章链接仍由 Markdown 和 MkDocs 处理。结构不同的表格保持原样。
+
+两列矩阵的排程实验嵌在[静态调度](../series/compiler-runtime/03-mapping-and-planning/c03-static-execution-planning.md)的 `column-schedule` 标记处。控件位于 `partials/column-schedule.html`，时间计算在 `assets/javascripts/visuals.js`。无脚本时直接读文中的四行对照。每次调整要同步核对单槽与双槽、写回次序和共享端口的约束。
 
 ## 文章评论
 
