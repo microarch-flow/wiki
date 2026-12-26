@@ -29,10 +29,23 @@ class FormulaExamples(unittest.TestCase):
         self.assertEqual(sum(s*s for s in [3, 5]), 34)
         self.assertEqual(2 * max(3, 5)**2, 50)
         self.assertEqual(2*4096*4096, 33554432)
+        # Same causal pairs for one prefill and for chunks of 5 + 3.
+        pair_counts = [sum(range(1, 6)), sum(range(6, 9))]
+        self.assertEqual(pair_counts, [15, 21])
+        self.assertEqual(sum(pair_counts), sum(range(1, 9)))
+        weight_bytes = 2 * (2*64*64 + 2*64*32 + 2*64*128)
+        self.assertEqual(2*weight_bytes, 112*1024)
+        kv_bytes = 2 * 2 * 16 * 2
+        self.assertEqual(5*kv_bytes, 640)
+        self.assertEqual((5+3)*kv_bytes, 1024)
 
     def test_latency_samples_and_joint_slo(self):
         times = [100, 120, 160]
+        gaps = [after - before for before, after in zip(times, times[1:])]
+        self.assertEqual(gaps, [20, 40])
         self.assertEqual((times[-1]-times[0])/(len(times)-1), 30)
+        self.assertEqual((sum(gaps) / len(gaps) + 60) / 2, 45)
+        self.assertEqual((sum(gaps) + 60) / (len(gaps) + 1), 40)
         samples = sorted([25]*999+[570])
         self.assertEqual(samples[math.ceil(.99*len(samples))-1], 25)
         ttft_pass = set(range(99))
@@ -82,6 +95,28 @@ class EventExamples(unittest.TestCase):
             [3.1, 3.1, 3.53],
         )
 
+        # Apply the same deadline and *per-gap* limit to both teaching traces.
+        for run, expected_gaps, expected_pass, expected_tokens in (
+            (result, [1.308, 1.412, 1.610], {"A", "C"}, 7),
+            (larger_budget, [1.411, 1.209, 1.710], {"B", "C"}, 5),
+        ):
+            self.assertEqual(sum(step["decode_kv_positions"] for step in run["steps"]), 43)
+            self.assertAlmostEqual(run["requests"]["A"]["tpot_ms"], 4.330 / 3)
+            passed = set()
+            for name, request in run["requests"].items():
+                times = request["output_times_ms"]
+                gaps = [round(b - a, 12) for a, b in zip(times, times[1:])]
+                if name == "A":
+                    self.assertEqual(gaps, expected_gaps)
+                if request["ttft_ms"] <= 3.6 and max(gaps) <= 1.65:
+                    passed.add(name)
+                if run is larger_budget:
+                    self.assertLessEqual(request["ttft_ms"], 3.6)
+                    self.assertLessEqual(request["tpot_ms"], 1.65)
+            self.assertEqual(passed, expected_pass)
+            self.assertEqual(sum(len(run["requests"][n]["output_times_ms"]) for n in passed),
+                             expected_tokens)
+
     def test_arrival_budget_progress_and_output_invariants(self):
         requests = [Request("late", 8, 2, 3), Request("early", 0, 7, 2), Request("one", 3, 1, 1)]
         for budget in [1, 2, 5, 20]:
@@ -116,6 +151,13 @@ class EventExamples(unittest.TestCase):
         self.assertEqual(result["steps"][0]["start_ms"], 50)
         self.assertIsNone(result["requests"]["one"]["tpot_ms"])
         self.assertEqual(simulate([])["steps"], [])
+        for budget, counts in ((5, [5, 3, 1, 1, 1]), (8, [8, 1, 1, 1])):
+            run = simulate([Request("A", 0, 8, 4)], token_budget=budget)
+            work = [step["work"][0] for step in run["steps"]]
+            self.assertEqual([w["tokens"] for w in work], counts)
+            self.assertEqual(sum(w["tokens"] for w in work), 11)
+            self.assertEqual([step["decode_kv_positions"] for step in run["steps"][-3:]],
+                             [8, 9, 10])
 
     def test_invalid_inputs(self):
         for budget in [0, -1, True, 1.5]:

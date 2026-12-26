@@ -1,13 +1,13 @@
 <!-- site-inference-math -->
 # 一个很长的提示词，怎样避免长时间阻塞正在生成的请求？
 
-在 [H01](h01-continuous-batching.md) 中，请求 A 仍在生成文本时，新到达的请求 C 就可以进入下一轮计算。但是，如果 C 提供了一段很长的输入，A 会不会因此长时间得不到下一个 Token？
+[上一轮组批](h01-continuous-batching.md#benefit-and-limits)让新来的 C 更早拿到了首个 Token。代价是 A 的一次等待从 3 ms 增到了 10 ms。如果 C 的提示再长一倍，能不能先算其中一部分，给 A 留出下一次生成的机会？
 
 **分块 Prefill（Chunked Prefill）** 是将一个请求的已知输入分成多个连续的位置区间，安排在不同轮次计算。引擎可以在这些轮次之间重新分配执行机会，让正在生成的请求继续 Decode，同时逐步处理新请求的输入。
 
 这解决的是一次安排多少工作的问题。连续批处理允许改变批成员，分块 Prefill 进一步允许只执行某个批成员的一部分输入，而不必一次处理完整的提示词。
 
-本篇通过改变 H01 中请求 C 的输入长度，解释如何选择每轮的工作量，以及分块为何能改善生成间隔、又可能增加首 Token 等待和计算开销。
+下面先把 C 的输入加长到 12 个 Token，看怎样在同一轮给 A 算 1 个位置、给 C 算 4 个位置。最后再换回 6 个输入，对照可复算的调度记录。
 
 ## 为什么 C 已经能够加入批次，A 还是要等待？ {#prefill-interference}
 
@@ -270,7 +270,7 @@ N_prefill、N_decode 为本轮两类新输入位置的数量；S_decode 为本�
 
 预算为 6 时，第一轮 A P6，第二轮 A P2、B P3。A 与 B 都在第二轮产生首 Token；因此 B 提早一轮出结果，A 也需要等同一轮多计算一个位置。
 
-两组都执行 8 轮、产生 9 个输出、最终结束时刻相同。只看总吞吐会遗漏 A、B 的等待时间变化。
+两组都执行 8 轮、产生 9 个输出，最终结束时刻也相同。甚至连 A 的平均生成间隔都一样。但第 5 轮，C 可以多算 1 个位置，A 就得再等 0.100 ms。对照[三段等待的长度](../../inference-runtime/09-measurement-and-cases/trace-and-event-model.md#只改变每轮预算)，可以看到哪次停顿最容易超过阈值。
 
 可以在仓库中使用旧版 [runtime_model.py](https://github.com/microarch-flow/wiki/blob/main/series/inference-runtime/examples/runtime_model.py) 复算：
 

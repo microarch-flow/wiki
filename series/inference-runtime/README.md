@@ -2,9 +2,11 @@
 
 <div class="inference-legacy-anchors" aria-hidden="true"><span id="大模型推理与推理引擎-学习-wiki"></span></div>
 
-推理运行时把模型计算变成可持续处理请求的系统。本系列以自回归 LLM 服务为主线，连接模型加载、算子执行、状态管理、调度、解码和分布式服务，并说明如何验证性能结论。
+你按下发送键，等了一会儿，回答开始逐字出现。另一个人同时发来了更长的问题。你的回答会停下来等他吗？
 
-读者可以从一次请求的完整路径开始。涉及模型结构的数学基础链接到“算法与模型”；通用存储与通信机制分别链接到“存储系统”和“芯片与系统互连”。GPU 是主要示例平台，硬件相关结论均需保留其条件。
+模型决定下一步要算什么。**推理运行时决定这一轮先算谁、各算多少，以及上轮的结果存在哪里。** 它可以让两个请求共用一次计算，也可以把长输入拆开处理。两种安排即使同时算完最后一个 token，中途的等待也可能差很多。
+
+第一次读，先跟着[请求 A 走完一次推理](01-request-and-metrics/request-path.md)。如果你在调度器里改过每轮的 token 上限，可以直接[试算把预算从 5 调到 6](09-measurement-and-cases/trace-and-event-model.md#只改变每轮预算)。一条请求更早收到首个 token，另一条的最长停顿却变长了。
 
 <div class="inference-legacy-anchors" aria-hidden="true"><span id="单机服务栈-single-node-serving-stack"></span><span id="加速与扩展-acceleration-scale-out"></span><span id="应用层与收口-app-layer-synthesis"></span></div>
 
@@ -24,7 +26,7 @@
 
 ## 先建立主线，再深入机制
 
-第一次阅读可沿一次请求的生命周期前进。
+本系列以自回归语言模型为例。可以先弄清一条请求怎样生成回答，再加入第二条、第三条，观察它们怎样争用时间和内存。
 
 1. 从[完整请求路径](01-request-and-metrics/request-path.md)认清各模块的职责。
 2. 先读 [Prefill 与 Decode 的阶段解释](01-request-and-metrics/01-prefill-decode.md#从自回归依赖到两个阶段)，再看[延迟、吞吐与 SLO](01-request-and-metrics/02-metrics-slo.md)。阶段篇的工作量和带宽推导可在第二遍阅读时回看。
@@ -40,9 +42,9 @@
 
 ## 内容状态与证据边界
 
-本版包含 29 篇正文与 9 个专题导读。原有 15 篇保留主文并完成职责调整，新增或拆出 14 篇。正文区分来源事实、构造示例、条件估算和需要实测的结果。
+本版包含 29 篇正文与 9 个专题导读。主例使用构造的请求和耗时，便于逐轮核算。涉及 GPU 的算例会单列设备、精度和并行条件，换用其他平台时要重新估算。
 
-公式复算与最小事件模型可在本地运行。它们验证算术和事件关系，不证明某个 GPU 配置满足 p99 SLO。框架案例固定源码版本，不提供未经同条件测试的性能排名。
+[本地复算](09-measurement-and-cases/trace-and-event-model.md#一个可运行的最小模型)能检查算术和事件先后。要判断真实服务能否让 99% 的请求如期返回，还要记录负载、排队、传输和失败情况。框架案例固定源码版本，便于对照实现。
 
 <div class="inference-legacy-anchors" aria-hidden="true"><span id="约定"></span></div>
 
